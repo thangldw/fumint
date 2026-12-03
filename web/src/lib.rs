@@ -1,12 +1,12 @@
-//! WebAssembly bindings. Results are JSON strings (see `sumi::json`) to avoid a serde
+//! WebAssembly bindings. Results are JSON strings (see `fumint::json`) to avoid a serde
 //! dependency; offsets `start16`/`end16` index JavaScript strings directly.
 
-use sumi::vi::ToneStyle;
-use sumi::{Checker, Config, Lang};
+use fumint::vi::ToneStyle;
+use fumint::{Checker, Config, Lang};
 use wasm_bindgen::prelude::*;
 
 #[wasm_bindgen]
-pub struct Sumi {
+pub struct Fumint {
     checker: Checker,
 }
 
@@ -20,16 +20,16 @@ fn parse_lang(lang: Option<String>) -> Result<Option<Lang>, JsError> {
 }
 
 #[wasm_bindgen]
-impl Sumi {
+impl Fumint {
     /// `disabled`: rule names to turn off. `tone_style`: "auto" | "old" | "new".
     #[wasm_bindgen(constructor)]
-    pub fn new(disabled: Option<Vec<String>>, tone_style: Option<String>) -> Sumi {
+    pub fn new(disabled: Option<Vec<String>>, tone_style: Option<String>) -> Fumint {
         let tone_style = match tone_style.as_deref() {
             Some("old") => ToneStyle::Old,
             Some("new") => ToneStyle::New,
             _ => ToneStyle::Auto,
         };
-        Sumi {
+        Fumint {
             checker: Checker::new(Config {
                 disabled: disabled.unwrap_or_default(),
                 tone_style,
@@ -46,7 +46,7 @@ impl Sumi {
         let chars: Vec<char> = text.chars().collect();
         let items: Vec<String> = lints
             .iter()
-            .map(|l| sumi::json::lint(None, lang, &chars, l))
+            .map(|l| fumint::json::lint(None, lang, &chars, l))
             .collect();
         Ok(format!("[{}]", items.join(",")))
     }
@@ -57,7 +57,7 @@ impl Sumi {
             .checker
             .lint(text, parse_lang(lang)?)
             .map_err(|e| JsError::new(&e))?;
-        Ok(sumi::apply_first_suggestions(text, &lints))
+        Ok(fumint::apply_first_suggestions(text, &lints))
     }
 
     /// JSON array of `{lang, name, description}` for every rule.
@@ -67,8 +67,8 @@ impl Sumi {
             for r in Checker::rules(lang) {
                 items.push(format!(
                     "{{\"lang\":\"{tag}\",\"name\":{},\"description\":{}}}",
-                    sumi::json::string(r.name),
-                    sumi::json::string(r.description)
+                    fumint::json::string(r.name),
+                    fumint::json::string(r.description)
                 ));
             }
         }

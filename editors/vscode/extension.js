@@ -4,11 +4,11 @@ const { LanguageClient } = require("vscode-languageclient/node");
 let client;
 
 function activate(context) {
-  const config = vscode.workspace.getConfiguration("sumi");
-  const command = config.get("path", "sumi-ls");
+  const config = vscode.workspace.getConfiguration("fumint");
+  const command = config.get("path", "fumint-ls");
   client = new LanguageClient(
-    "sumi",
-    "Sumi",
+    "fumint",
+    "Fumint",
     { command },
     {
       documentSelector: [
@@ -19,8 +19,8 @@ function activate(context) {
         disabled: config.get("disabled", []),
         toneStyle: config.get("toneStyle", "auto"),
       },
-      // Sends workspace/didChangeConfiguration with { sumi: {...} } on settings changes.
-      synchronize: { configurationSection: "sumi" },
+      // Sends workspace/didChangeConfiguration with { fumint: {...} } on settings changes.
+      synchronize: { configurationSection: "fumint" },
     },
   );
   context.subscriptions.push({ dispose: () => client && client.stop() });

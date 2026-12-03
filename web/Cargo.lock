@@ -1991,6 +1991,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7ab85b9b05e3978cc9a9cf8fea7f01b494e1a09ed3037e16ba39edc7a29eb61a"
 
 [[package]]
+name = "fumint"
+version = "0.1.0"
+dependencies = [
+ "harper-core",
+ "lindera",
+ "regex",
+ "unicode-normalization",
+]
+
+[[package]]
+name = "fumint-wasm"
+version = "0.1.0"
+dependencies = [
+ "fumint",
+ "getrandom 0.3.4",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "futures-channel"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4549,25 +4568,6 @@ name = "subtle"
 version = "2.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
-
-[[package]]
-name = "sumi-lint"
-version = "0.1.0"
-dependencies = [
- "harper-core",
- "lindera",
- "regex",
- "unicode-normalization",
-]
-
-[[package]]
-name = "sumi-wasm"
-version = "0.1.0"
-dependencies = [
- "getrandom 0.3.4",
- "sumi-lint",
- "wasm-bindgen",
-]
 
 [[package]]
 name = "syn"

@@ -1,12 +1,14 @@
-//! `sumi-ls`: a stdio language server publishing Sumi lints as diagnostics, with quick fixes.
+//! `fumint-ls`: a stdio language server publishing Fumint lints as diagnostics, with quick fixes.
 //! Full-document sync; positions use UTF-16 code units as LSP requires.
 //!
 //! Settings (from `initializationOptions` or `workspace/didChangeConfiguration`, either flat or
-//! under a `sumi` key): `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new"}`.
+//! under a `fumint` key): `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new"}`.
 
 use std::collections::HashMap;
 use std::error::Error;
 
+use fumint::vi::ToneStyle;
+use fumint::{Checker, Config, Lint, Suggestion};
 use lsp_server::{Connection, Message, Notification, Response};
 use lsp_types::notification::{
     DidChangeConfiguration, DidChangeTextDocument, DidCloseTextDocument, DidOpenTextDocument,
@@ -21,8 +23,6 @@ use lsp_types::{
     TextDocumentSyncKind, TextEdit, Uri, WorkspaceEdit,
 };
 use serde_json::Value;
-use sumi::vi::ToneStyle;
-use sumi::{Checker, Config, Lint, Suggestion};
 
 struct Doc {
     uri: Uri,
@@ -38,7 +38,7 @@ struct Server {
 
 /// Parse settings; missing or malformed fields keep their defaults.
 fn parse_config(v: &Value) -> Config {
-    let v = v.get("sumi").unwrap_or(v);
+    let v = v.get("fumint").unwrap_or(v);
     let disabled = v
         .get("disabled")
         .and_then(Value::as_array)
@@ -104,7 +104,7 @@ impl Server {
         let lints = match self.checker.lint(&text, None) {
             Ok((_, l)) => l,
             Err(e) => {
-                eprintln!("sumi-ls: {e}");
+                eprintln!("fumint-ls: {e}");
                 Vec::new()
             }
         };
@@ -114,7 +114,7 @@ impl Server {
             .map(|l| Diagnostic {
                 range: range(&chars, l.span.start, l.span.end),
                 severity: Some(DiagnosticSeverity::WARNING),
-                source: Some("sumi".into()),
+                source: Some("fumint".into()),
                 code: Some(lsp_types::NumberOrString::String(format!(
                     "{:?}",
                     l.lint_kind

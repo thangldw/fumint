@@ -1,6 +1,6 @@
-# Sumi (墨 / mực)
+# Fumint (文 + lint)
 
-Crate: `sumi-lint` (library `sumi`, binaries `sumi`, `sumi-ls`).
+Crate: `fumint` (library `fumint`, binaries `fumint`, `fumint-ls`).
 
 Offline grammar and style checker for **Vietnamese** and **Japanese**, in Rust. Lints use
 [Harper](https://github.com/Automattic/harper)'s `Lint` / `Suggestion` / `Span` types, so the
@@ -9,7 +9,7 @@ Harper's core is English-only (Japanese lexes to `Unlintable`, Vietnamese has no
 
 ## Rules
 
-**Vietnamese** (`sumi::vi`, no external dictionary; syllable structure is validated by rule)
+**Vietnamese** (`fumint::vi`, no external dictionary; syllable structure is validated by rule)
 
 | name | example |
 | --- | --- |
@@ -25,7 +25,7 @@ Harper's core is English-only (Japanese lexes to `Unlintable`, Vietnamese has no
 | `sentence_capitalization` | lowercase after `.` `!` `?` |
 | `common_misspellings` | `xử dụng` → `sử dụng`, `sát nhập` → `sáp nhập` |
 
-**Japanese** (`sumi::ja`, feature `ja`, default; Lindera + embedded IPADIC)
+**Japanese** (`fumint::ja`, feature `ja`, default; Lindera + embedded IPADIC)
 
 ら抜き言葉, doubled particles (`がが`), double keigo (`おっしゃられる`), mixed です・ます / である,
 ASCII `, . ! ?` in Japanese text, sentences over 100 characters, 4+ 読点 in one sentence, full-width alphanumerics, half-width kana, 表記ゆれ for
@@ -34,25 +34,25 @@ long-vowel variants (`サーバ` / `サーバー`).
 ## Usage
 
 ```sh
-cargo install sumi-lint                       # CLI: sumi   (or: cargo install --path .)
-sumi file.txt other.md                        # language detected per file; or --lang=vi|ja
-echo "Tôi yêu Vieetj Nam" | sumi
-sumi --format=json docs/*.md                  # machine-readable output
-sumi --fix --write notes.txt                  # apply first suggestion of each lint in place
-sumi --disable=spacing,tone_style --tone-style=new file.txt
-sumi --list-rules
+cargo install fumint                       # CLI: fumint   (or: cargo install --path .)
+fumint file.txt other.md                        # language detected per file; or --lang=vi|ja
+echo "Tôi yêu Vieetj Nam" | fumint
+fumint --format=json docs/*.md                  # machine-readable output
+fumint --fix --write notes.txt                  # apply first suggestion of each lint in place
+fumint --disable=spacing,tone_style --tone-style=new file.txt
+fumint --list-rules
 ```
 
-Exit status: `0` no lints, `1` lints found, `2` usage or I/O error, so `sumi` can gate CI.
+Exit status: `0` no lints, `1` lints found, `2` usage or I/O error, so `fumint` can gate CI.
 
 ```sh
-cargo install sumi-lint --features lsp        # language server: sumi-ls (stdio)
+cargo install fumint --features lsp        # language server: fumint-ls (stdio)
 ```
 
 ```rust
-let lints = sumi::vi::Linter::new().lint("Sách cuả tôi");
-let fixed = sumi::apply_first_suggestions("Sách cuả tôi", &lints); // "Sách của tôi"
-let ja = sumi::ja::Linter::new()?.lint("朝ご飯を食べれる。")?;
+let lints = fumint::vi::Linter::new().lint("Sách cuả tôi");
+let fixed = fumint::apply_first_suggestions("Sách cuả tôi", &lints); // "Sách của tôi"
+let ja = fumint::ja::Linter::new()?.lint("朝ご飯を食べれる。")?;
 ```
 
 ### Browser (WebAssembly)
@@ -60,18 +60,18 @@ let ja = sumi::ja::Linter::new()?.lint("朝ご飯を食べれる。")?;
 `web/` builds the checker for the browser (`web/build.sh`, needs `wasm-bindgen-cli`). The
 Vietnamese bundle is about 270 KB (200 KB gzipped) and loads up front; the Japanese bundle
 carries IPADIC (about 11 MB gzipped) and loads on the first Japanese input. Everything runs
-locally; no text leaves the page. API: `new Sumi(disabled?, toneStyle?)`, `.lint(text, lang?)`
-(JSON with UTF-16 offsets `start16`/`end16`), `.fix(text, lang?)`, `Sumi.rules()`.
+locally; no text leaves the page. API: `new Fumint(disabled?, toneStyle?)`, `.lint(text, lang?)`
+(JSON with UTF-16 offsets `start16`/`end16`), `.fix(text, lang?)`, `Fumint.rules()`.
 
 ### Editors
 
 - **VS Code**: `editors/vscode` (`npm install`, then `npx @vscode/vsce package` and install the
-  `.vsix`). Set `sumi.path` if `sumi-ls` is not on `PATH`.
-- Settings (VS Code `sumi.*`, or LSP `initializationOptions` / `workspace/didChangeConfiguration`): `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new"}`.
+  `.vsix`). Set `fumint.path` if `fumint-ls` is not on `PATH`.
+- Settings (VS Code `fumint.*`, or LSP `initializationOptions` / `workspace/didChangeConfiguration`): `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new"}`.
 - **Neovim** (0.11+):
   ```lua
-  vim.lsp.config('sumi', { cmd = { 'sumi-ls' }, filetypes = { 'text', 'markdown' } })
-  vim.lsp.enable('sumi')
+  vim.lsp.config('fumint', { cmd = { 'fumint-ls' }, filetypes = { 'text', 'markdown' } })
+  vim.lsp.enable('fumint')
   ```
 
 ## Features
@@ -79,7 +79,7 @@ locally; no text leaves the page. API: `new Sumi(disabled?, toneStyle?)`, `.lint
 | feature | default | adds |
 | --- | --- | --- |
 | `ja` | yes | Japanese linter (Lindera, ~10 MB dictionary downloaded at build time) |
-| `lsp` | no | `sumi-ls` binary |
+| `lsp` | no | `fumint-ls` binary |
 
 Build Vietnamese only with `--no-default-features`.
 

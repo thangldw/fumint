@@ -2,7 +2,7 @@ use std::io::Write;
 use std::process::{Command, Stdio};
 
 fn run(args: &[&str], stdin: &str) -> (i32, String) {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_sumi"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_fumint"))
         .args(args)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())

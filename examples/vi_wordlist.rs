@@ -1,6 +1,6 @@
 //! Lints every entry of a one-word-per-line list (e.g. hunspell-vi `.dic`) in isolation and
 //! prints the ones that get flagged. Used to measure false positives of syllable-level rules.
-use sumi::vi::Linter;
+use fumint::vi::Linter;
 
 fn main() {
     let path = std::env::args().nth(1).expect("usage: vi_wordlist FILE");

@@ -1,5 +1,5 @@
 #![cfg(feature = "lsp")]
-//! Drives `sumi-ls` over stdio like an editor would.
+//! Drives `fumint-ls` over stdio like an editor would.
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
@@ -14,7 +14,7 @@ struct Client {
 
 impl Client {
     fn start() -> Self {
-        let mut child = Command::new(env!("CARGO_BIN_EXE_sumi-ls"))
+        let mut child = Command::new(env!("CARGO_BIN_EXE_fumint-ls"))
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .spawn()
@@ -91,7 +91,7 @@ fn lifecycle_config_and_quick_fix() {
 
     c.send(
         json!({"jsonrpc":"2.0","method":"workspace/didChangeConfiguration",
-        "params":{"settings":{"sumi":{"disabled":[]}}}}),
+        "params":{"settings":{"fumint":{"disabled":[]}}}}),
     );
     assert_eq!(c.diagnostics().len(), 2);
 

@@ -1,12 +1,12 @@
-<title>Sumi Checker</title>
+<title>Fumint Checker</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work tool, quiet and exact
-   IDEA a teacher's red-ink (朱) corrections on washi paper written in sumi ink
+   IDEA a teacher's red-ink (朱) corrections on washi paper written in fumint ink
    PICTURE the manuscript itself: the text with vermilion underlines and margin notes
-   COLOUR washi #f7f4ec ground, sumi ink #16140f, vermilion #c8361b accent, moss #4d6b3c for "clean"
+   COLOUR washi #f7f4ec ground, fumint ink #16140f, vermilion #c8361b accent, moss #4d6b3c for "clean"
    TYPE Shippori Mincho 700 for the title + Be Vietnam Pro (Vietnamese diacritics) for text
    LAYOUT laptop: manuscript 2/3 left, margin notes 1/3 right, same height; phone: title, manuscript, notes */
 :root{color-scheme:light dark;--bg:light-dark(#f7f4ec,#14130f);--paper:light-dark(#fffdf7,#1d1b16);--ink:light-dark(#16140f,#ece6d8);--mute:light-dark(#6b6457,#a79f8f);--rule:light-dark(#e2dccd,#35312a);--red:light-dark(#c8361b,#ff7a5c);--redbg:light-dark(#c8361b1f,#ff7a5c2e);--ok:light-dark(#4d6b3c,#9cc48a)}
@@ -60,7 +60,7 @@ footer a{color:inherit}
 <div class="band">
   <header>
     <div>
-      <h1>Sumi <span>墨</span></h1>
+      <h1>Fumint <span>文</span></h1>
       <p class="sub">Kiểm tra chính tả, ngữ pháp tiếng Việt và 日本語 ngay trong trình duyệt. Văn bản không rời khỏi máy bạn.</p>
     </div>
     <div class="bar">
@@ -101,7 +101,7 @@ footer a{color:inherit}
     <div class="rules" id="rules"></div>
   </details>
 
-  <footer>Chạy hoàn toàn bằng WebAssembly. Tiếng Nhật cần tải thêm từ điển IPADIC (khoảng 11 MB) ở lần đầu. Mã nguồn: thangldw/sumi.</footer>
+  <footer>Chạy hoàn toàn bằng WebAssembly. Tiếng Nhật cần tải thêm từ điển IPADIC (khoảng 11 MB) ở lần đầu. Mã nguồn: thangldw/fumint.</footer>
 </div>
 
 <script type="module">
@@ -118,14 +118,14 @@ const hasKana = s => /[぀-ヿ]/.test(s);
 let vi = null, full = null, fullLoading = null, lints = [], active = -1, history = [], disabled = new Set(), timer = 0;
 
 async function loadVi() {
-  const m = await import('./pkg-vi/sumi_wasm.js');
-  await m.default({module_or_path: new URL('./pkg-vi/sumi_wasm_bg.wasm', import.meta.url)});
+  const m = await import('./pkg-vi/fumint_wasm.js');
+  await m.default({module_or_path: new URL('./pkg-vi/fumint_wasm_bg.wasm', import.meta.url)});
   return m;
 }
 
 async function loadFull() {
-  const m = await import('./pkg-full/sumi_wasm.js');
-  const res = await fetch(new URL('./pkg-full/sumi_wasm_bg.gz.wasm', import.meta.url));
+  const m = await import('./pkg-full/fumint_wasm.js');
+  const res = await fetch(new URL('./pkg-full/fumint_wasm_bg.gz.wasm', import.meta.url));
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const total = +res.headers.get('Content-Length') || 0;
   const reader = res.body.getReader();
@@ -148,7 +148,7 @@ async function loadFull() {
 }
 
 function makeChecker(m) {
-  return new m.Sumi([...disabled], els.tone.value);
+  return new m.Fumint([...disabled], els.tone.value);
 }
 
 let viChecker = null, fullChecker = null;
@@ -253,7 +253,7 @@ els.lang.addEventListener('change', check);
 els.tone.addEventListener('change', () => { rebuild(); check(); });
 
 function renderRules(m) {
-  const rules = JSON.parse(m.Sumi.rules());
+  const rules = JSON.parse(m.Fumint.rules());
   els.rules.innerHTML = rules.map(r => '<label><input type="checkbox" data-r="' + esc(r.name) + '"' + (disabled.has(r.name) ? '' : ' checked') + '><span><code>' + esc(r.lang) + ' · ' + esc(r.name) + '</code><small>' + esc(r.description) + '</small></span></label>').join('');
 }
 els.rules.addEventListener('change', e => {

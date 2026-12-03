@@ -1,13 +1,13 @@
-//! `sumi`: lint Vietnamese / Japanese text from files or stdin.
+//! `fumint`: lint Vietnamese / Japanese text from files or stdin.
 
 use std::io::Read;
 use std::process::ExitCode;
 
-use sumi::vi::ToneStyle;
-use sumi::{Checker, Config, Lang, Suggestion, apply_first_suggestions};
+use fumint::vi::ToneStyle;
+use fumint::{Checker, Config, Lang, Suggestion, apply_first_suggestions};
 
 const USAGE: &str = "\
-usage: sumi [OPTIONS] [FILE...]          (stdin when no FILE or '-')
+usage: fumint [OPTIONS] [FILE...]          (stdin when no FILE or '-')
 
 options:
   --lang=vi|ja           force the language (default: detect per input)
@@ -111,7 +111,7 @@ fn main() -> ExitCode {
         Ok(Some(o)) => o,
         Ok(None) => return ExitCode::SUCCESS,
         Err(e) => {
-            eprintln!("sumi: {e}\n\n{USAGE}");
+            eprintln!("fumint: {e}\n\n{USAGE}");
             return ExitCode::from(2);
         }
     };
@@ -122,14 +122,14 @@ fn main() -> ExitCode {
         let text = match read(file) {
             Ok(t) => t,
             Err(e) => {
-                eprintln!("sumi: {file}: {e}");
+                eprintln!("fumint: {file}: {e}");
                 return ExitCode::from(2);
             }
         };
         let (lang, lints) = match checker.lint(&text, o.lang) {
             Ok(r) => r,
             Err(e) => {
-                eprintln!("sumi: {file}: {e}");
+                eprintln!("fumint: {file}: {e}");
                 return ExitCode::from(2);
             }
         };
@@ -140,7 +140,7 @@ fn main() -> ExitCode {
                 if fixed != text
                     && let Err(e) = std::fs::write(file, &fixed)
                 {
-                    eprintln!("sumi: {file}: {e}");
+                    eprintln!("fumint: {file}: {e}");
                     return ExitCode::from(2);
                 }
             } else {
@@ -151,10 +151,10 @@ fn main() -> ExitCode {
         let chars: Vec<char> = text.chars().collect();
         for l in &lints {
             if o.json {
-                json_items.push(sumi::json::lint(Some(file), lang, &chars, l));
+                json_items.push(fumint::json::lint(Some(file), lang, &chars, l));
                 continue;
             }
-            let (line, col) = sumi::json::line_col(&chars, l.span.start);
+            let (line, col) = fumint::json::line_col(&chars, l.span.start);
             let sugg: Vec<String> = l.suggestions.iter().map(describe).collect();
             let tail = if sugg.is_empty() {
                 String::new()

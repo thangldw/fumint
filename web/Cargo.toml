@@ -1,8 +1,8 @@
 [package]
-name = "sumi-wasm"
+name = "fumint-wasm"
 version = "0.1.0"
 edition = "2024"
-description = "WebAssembly bindings for Sumi"
+description = "WebAssembly bindings for Fumint"
 license = "Apache-2.0"
 publish = false
 
@@ -11,10 +11,10 @@ crate-type = ["cdylib", "rlib"]
 
 [features]
 default = ["ja"]
-ja = ["sumi-lint/ja"]
+ja = ["fumint/ja"]
 
 [dependencies]
-sumi-lint = { path = "..", default-features = false }
+fumint = { path = "..", default-features = false }
 wasm-bindgen = "0.2.130"
 
 [workspace]

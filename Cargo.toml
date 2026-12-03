@@ -1,17 +1,17 @@
 [package]
-name = "sumi-lint"
+name = "fumint"
 version = "0.1.0"
 edition = "2024"
-description = "Sumi: Vietnamese and Japanese grammar checker emitting harper-core Lints"
+description = "Fumint: Vietnamese and Japanese grammar checker emitting harper-core Lints"
 license = "Apache-2.0"
-repository = "https://github.com/thangldw/sumi"
+repository = "https://github.com/thangldw/fumint"
 readme = "README.md"
 keywords = ["grammar", "vietnamese", "japanese", "linter", "lsp"]
 categories = ["text-processing", "command-line-utilities"]
 include = ["/src/**", "/examples/**", "/tests/**", "/README.md", "/LICENSE", "/Cargo.toml"]
 
 [lib]
-name = "sumi"
+name = "fumint"
 
 [dependencies]
 harper-core = { version = "3.2.0", default-features = false }
@@ -26,14 +26,14 @@ serde_json = { version = "1.0.154", optional = true }
 default = ["ja"]
 # Japanese needs a morphological analyzer (Lindera + embedded IPADIC, ~10 MB of dictionary).
 ja = ["dep:lindera", "dep:regex"]
-# Language server binary `sumi-ls`.
+# Language server binary `fumint-ls`.
 lsp = ["dep:lsp-server", "dep:lsp-types", "dep:serde_json"]
 
 [[bin]]
-name = "sumi"
-path = "src/bin/sumi.rs"
+name = "fumint"
+path = "src/bin/fumint.rs"
 
 [[bin]]
-name = "sumi-ls"
-path = "src/bin/sumi-ls.rs"
+name = "fumint-ls"
+path = "src/bin/fumint-ls.rs"
 required-features = ["lsp"]
