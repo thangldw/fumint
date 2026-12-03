@@ -1,0 +1,21 @@
+[package]
+name = "sumi"
+version = "0.1.0"
+edition = "2024"
+description = "Sumi: Vietnamese and Japanese grammar checker emitting harper-core Lints"
+license = "Apache-2.0"
+
+[dependencies]
+harper-core = { git = "https://github.com/Automattic/harper", rev = "f5ba402" }
+unicode-normalization = "0.1"
+lindera = { version = "7.3", features = ["embed-ipadic"], optional = true }
+regex = { version = "1", optional = true }
+
+[features]
+default = ["ja"]
+# Japanese needs a morphological analyzer (Lindera + embedded IPADIC, ~10 MB of dictionary).
+ja = ["dep:lindera", "dep:regex"]
+
+[[bin]]
+name = "sumi"
+path = "src/bin/sumi.rs"
