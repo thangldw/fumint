@@ -58,6 +58,7 @@ let ja = sumi::ja::Linter::new()?.lint("朝ご飯を食べれる。")?;
 
 - **VS Code**: `editors/vscode` (`npm install`, then `npx @vscode/vsce package` and install the
   `.vsix`). Set `sumi.path` if `sumi-ls` is not on `PATH`.
+- Settings (VS Code `sumi.*`, or LSP `initializationOptions` / `workspace/didChangeConfiguration`): `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new"}`.
 - **Neovim** (0.11+):
   ```lua
   vim.lsp.config('sumi', { cmd = { 'sumi-ls' }, filetypes = { 'text', 'markdown' } })

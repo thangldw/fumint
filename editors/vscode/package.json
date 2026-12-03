@@ -6,9 +6,16 @@
   "publisher": "thangldw",
   "license": "Apache-2.0",
   "repository": "https://github.com/thangldw/sumi",
-  "engines": { "vscode": "^1.82.0" },
-  "categories": ["Linters"],
-  "activationEvents": ["onLanguage:plaintext", "onLanguage:markdown"],
+  "engines": {
+    "vscode": "^1.82.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "activationEvents": [
+    "onLanguage:plaintext",
+    "onLanguage:markdown"
+  ],
   "main": "./extension.js",
   "contributes": {
     "configuration": {
@@ -18,9 +25,29 @@
           "type": "string",
           "default": "sumi-ls",
           "description": "Path to the sumi-ls executable."
+        },
+        "sumi.disabled": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Rule names to turn off (run `sumi --list-rules`)."
+        },
+        "sumi.toneStyle": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "old",
+            "new"
+          ],
+          "default": "auto",
+          "description": "Vietnamese tone placement in oa/oe/uy: hòa (old) or hoà (new); auto follows the document."
         }
       }
     }
   },
-  "dependencies": { "vscode-languageclient": "^9.0.1" }
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  }
 }

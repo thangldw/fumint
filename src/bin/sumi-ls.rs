@@ -1,34 +1,63 @@
 //! `sumi-ls`: a stdio language server publishing Sumi lints as diagnostics, with quick fixes.
 //! Full-document sync; positions use UTF-16 code units as LSP requires.
+//!
+//! Settings (from `initializationOptions` or `workspace/didChangeConfiguration`, either flat or
+//! under a `sumi` key): `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new"}`.
 
 use std::collections::HashMap;
 use std::error::Error;
 
 use lsp_server::{Connection, Message, Notification, Response};
 use lsp_types::notification::{
-    DidChangeTextDocument, DidCloseTextDocument, DidOpenTextDocument, Notification as _,
-    PublishDiagnostics,
+    DidChangeConfiguration, DidChangeTextDocument, DidCloseTextDocument, DidOpenTextDocument,
+    Notification as _, PublishDiagnostics,
 };
 use lsp_types::request::{CodeActionRequest, Request as _};
 use lsp_types::{
     CodeAction, CodeActionKind, CodeActionOrCommand, CodeActionParams,
-    CodeActionProviderCapability, Diagnostic, DiagnosticSeverity, DidChangeTextDocumentParams,
-    DidCloseTextDocumentParams, DidOpenTextDocumentParams, Position, PublishDiagnosticsParams,
-    Range, ServerCapabilities, TextDocumentSyncCapability, TextDocumentSyncKind, TextEdit, Uri,
-    WorkspaceEdit,
+    CodeActionProviderCapability, Diagnostic, DiagnosticSeverity, DidChangeConfigurationParams,
+    DidChangeTextDocumentParams, DidCloseTextDocumentParams, DidOpenTextDocumentParams, Position,
+    PublishDiagnosticsParams, Range, ServerCapabilities, TextDocumentSyncCapability,
+    TextDocumentSyncKind, TextEdit, Uri, WorkspaceEdit,
 };
-use sumi::{Lang, Lint, Suggestion, detect_lang};
+use serde_json::Value;
+use sumi::vi::ToneStyle;
+use sumi::{Checker, Config, Lint, Suggestion};
 
 struct Doc {
+    uri: Uri,
+    text: String,
     chars: Vec<char>,
     lints: Vec<Lint>,
 }
 
 struct Server {
-    vi: sumi::vi::Linter,
-    #[cfg(feature = "ja")]
-    ja: Option<sumi::ja::Linter>,
+    checker: Checker,
     docs: HashMap<String, Doc>,
+}
+
+/// Parse settings; missing or malformed fields keep their defaults.
+fn parse_config(v: &Value) -> Config {
+    let v = v.get("sumi").unwrap_or(v);
+    let disabled = v
+        .get("disabled")
+        .and_then(Value::as_array)
+        .map(|a| {
+            a.iter()
+                .filter_map(Value::as_str)
+                .map(String::from)
+                .collect()
+        })
+        .unwrap_or_default();
+    let tone_style = match v.get("toneStyle").and_then(Value::as_str) {
+        Some("old") => ToneStyle::Old,
+        Some("new") => ToneStyle::New,
+        _ => ToneStyle::Auto,
+    };
+    Config {
+        disabled,
+        tone_style,
+    }
 }
 
 /// Char index -> LSP position (UTF-16 columns).
@@ -57,22 +86,28 @@ fn edit_text(s: &Suggestion, original: &[char]) -> String {
     }
 }
 
-impl Server {
-    fn lint(&self, text: &str) -> Vec<Lint> {
-        match detect_lang(text).unwrap_or(Lang::Vi) {
-            Lang::Vi => self.vi.lint(text),
-            #[cfg(feature = "ja")]
-            Lang::Ja => match &self.ja {
-                Some(l) => l.lint(text).unwrap_or_default(),
-                None => Vec::new(),
-            },
-            #[cfg(not(feature = "ja"))]
-            Lang::Ja => Vec::new(),
-        }
-    }
+fn publish(
+    conn: &Connection,
+    uri: Uri,
+    diagnostics: Vec<Diagnostic>,
+) -> Result<(), Box<dyn Error>> {
+    let params = PublishDiagnosticsParams::new(uri, diagnostics, None);
+    conn.sender.send(Message::Notification(Notification::new(
+        PublishDiagnostics::METHOD.into(),
+        params,
+    )))?;
+    Ok(())
+}
 
+impl Server {
     fn update(&mut self, conn: &Connection, uri: Uri, text: String) -> Result<(), Box<dyn Error>> {
-        let lints = self.lint(&text);
+        let lints = match self.checker.lint(&text, None) {
+            Ok((_, l)) => l,
+            Err(e) => {
+                eprintln!("sumi-ls: {e}");
+                Vec::new()
+            }
+        };
         let chars: Vec<char> = text.chars().collect();
         let diagnostics = lints
             .iter()
@@ -88,13 +123,31 @@ impl Server {
                 ..Default::default()
             })
             .collect();
-        self.docs
-            .insert(uri.as_str().to_string(), Doc { chars, lints });
-        let params = PublishDiagnosticsParams::new(uri, diagnostics, None);
-        conn.sender.send(Message::Notification(Notification::new(
-            PublishDiagnostics::METHOD.into(),
-            params,
-        )))?;
+        self.docs.insert(
+            uri.as_str().to_string(),
+            Doc {
+                uri: uri.clone(),
+                text,
+                chars,
+                lints,
+            },
+        );
+        publish(conn, uri, diagnostics)
+    }
+
+    fn reconfigure(&mut self, conn: &Connection, config: Config) -> Result<(), Box<dyn Error>> {
+        if &config == self.checker.config() {
+            return Ok(());
+        }
+        self.checker = Checker::new(config);
+        let docs: Vec<(Uri, String)> = self
+            .docs
+            .values()
+            .map(|d| (d.uri.clone(), d.text.clone()))
+            .collect();
+        for (uri, text) in docs {
+            self.update(conn, uri, text)?;
+        }
         Ok(())
     }
 
@@ -140,11 +193,13 @@ fn main() -> Result<(), Box<dyn Error>> {
         code_action_provider: Some(CodeActionProviderCapability::Simple(true)),
         ..Default::default()
     };
-    conn.initialize(serde_json::to_value(caps)?)?;
+    let init = conn.initialize(serde_json::to_value(caps)?)?;
+    let config = init
+        .get("initializationOptions")
+        .map(parse_config)
+        .unwrap_or_default();
     let mut server = Server {
-        vi: sumi::vi::Linter::new(),
-        #[cfg(feature = "ja")]
-        ja: sumi::ja::Linter::new().ok(),
+        checker: Checker::new(config),
         docs: HashMap::new(),
     };
     for msg in &conn.receiver {
@@ -176,6 +231,11 @@ fn main() -> Result<(), Box<dyn Error>> {
                 DidCloseTextDocument::METHOD => {
                     let p: DidCloseTextDocumentParams = serde_json::from_value(n.params)?;
                     server.docs.remove(p.text_document.uri.as_str());
+                    publish(&conn, p.text_document.uri, Vec::new())?;
+                }
+                DidChangeConfiguration::METHOD => {
+                    let p: DidChangeConfigurationParams = serde_json::from_value(n.params)?;
+                    server.reconfigure(&conn, parse_config(&p.settings))?;
                 }
                 _ => {}
             },
