@@ -1,0 +1,73 @@
+# Sumi (墨 / mực)
+
+Offline grammar and style checker for **Vietnamese** and **Japanese**, in Rust. Lints use
+[Harper](https://github.com/Automattic/harper)'s `Lint` / `Suggestion` / `Span` types, so the
+output plugs into Harper-style tooling, but tokenization and rules are language-specific:
+Harper's core is English-only (Japanese lexes to `Unlintable`, Vietnamese has no diacritic rules).
+
+## Rules
+
+**Vietnamese** (`sumi::vi`, no external dictionary; syllable structure is validated by rule)
+
+| name | example |
+| --- | --- |
+| `nfc` | decomposed diacritics → NFC |
+| `tone_style` | mixed `hòa` / `hoà` in one document (`ToneStyle::{Auto, Old, New}`) |
+| `tone_placement` | `cuả` → `của` |
+| `invalid_tone` | two tone marks; `têt` (c/ch/p/t coda needs sắc or nặng) |
+| `spelling_agreement` | `cí` → `kí`, `kà` → `cà`, `ghá` → `gá`, `ngê` → `nghê` |
+| `telex_residue` | `Vieetj` → `Việt` |
+| `spacing` | double spaces, `a ,b`, `chưa ?` |
+| `repeated_word` | `và và` |
+| `sentence_capitalization` | lowercase after `.` `!` `?` |
+| `common_misspellings` | `xử dụng` → `sử dụng`, `sát nhập` → `sáp nhập` |
+
+**Japanese** (`sumi::ja`, feature `ja`, default; Lindera + embedded IPADIC)
+
+ら抜き言葉, doubled particles (`がが`), double keigo (`おっしゃられる`), mixed です・ます / である,
+ASCII punctuation in Japanese text, full-width alphanumerics, half-width kana, 表記ゆれ for
+long-vowel variants (`サーバ` / `サーバー`).
+
+## Usage
+
+```sh
+cargo install --path .                    # CLI: sumi
+sumi file.txt                             # language auto-detected; or --lang=vi|ja
+echo "Tôi yêu Vieetj Nam" | sumi
+
+cargo install --path . --features lsp     # language server: sumi-ls (stdio)
+```
+
+```rust
+let lints = sumi::vi::Linter::new().lint("Sách cuả tôi");
+let fixed = sumi::apply_first_suggestions("Sách cuả tôi", &lints); // "Sách của tôi"
+let ja = sumi::ja::Linter::new()?.lint("朝ご飯を食べれる。")?;
+```
+
+### Editors
+
+- **VS Code**: `editors/vscode` (`npm install`, then `npx @vscode/vsce package` and install the
+  `.vsix`). Set `sumi.path` if `sumi-ls` is not on `PATH`.
+- **Neovim** (0.11+):
+  ```lua
+  vim.lsp.config('sumi', { cmd = { 'sumi-ls' }, filetypes = { 'text', 'markdown' } })
+  vim.lsp.enable('sumi')
+  ```
+
+## Features
+
+| feature | default | adds |
+| --- | --- | --- |
+| `ja` | yes | Japanese linter (Lindera, ~10 MB dictionary downloaded at build time) |
+| `lsp` | no | `sumi-ls` binary |
+
+Build Vietnamese only with `--no-default-features`.
+
+## Status
+
+Early. Verified: unit tests; hunspell-vi word list (6,632 syllables) flags 1 entry (`têt`,
+correctly). Not yet measured on real-world prose corpora.
+
+## License
+
+Apache-2.0

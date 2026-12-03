@@ -236,11 +236,12 @@ fn nucleus(base: &[char]) -> Option<(usize, usize)> {
     let lb: Vec<char> = base.iter().map(|&c| lower(c)).collect();
     let mut start = lb.iter().position(|&c| is_vowel(c))?;
     let next_is_vowel = lb.get(start + 1).is_some_and(|&c| is_vowel(c));
-    if start > 0 && next_is_vowel {
-        if (lb[start] == 'u' && lb[start - 1] == 'q') || (lb[start] == 'i' && lb[start - 1] == 'g')
-        {
-            start += 1;
-        }
+    if start > 0
+        && next_is_vowel
+        && ((lb[start] == 'u' && lb[start - 1] == 'q')
+            || (lb[start] == 'i' && lb[start - 1] == 'g'))
+    {
+        start += 1;
     }
     let mut end = start;
     while end < lb.len() && is_vowel(lb[end]) {
@@ -348,10 +349,10 @@ fn rime_ok(onset: &str, rime: &str) -> Option<&'static str> {
         }
     }
     for (nucleus, codas) in RIMES {
-        if let Some(coda) = rime.strip_prefix(nucleus) {
-            if let Some(c) = codas.iter().copied().find(|&c| c == coda) {
-                return Some(c);
-            }
+        if let Some(coda) = rime.strip_prefix(nucleus)
+            && let Some(c) = codas.iter().copied().find(|&c| c == coda)
+        {
+            return Some(c);
         }
     }
     None
@@ -660,11 +661,11 @@ fn restore_case(original: &[char], mut decoded: Vec<char>) -> Vec<char> {
     if original.len() > 1 && original.iter().all(upper) {
         return decoded.iter().flat_map(|c| c.to_uppercase()).collect();
     }
-    if original.first().is_some_and(upper) {
-        if let Some(first) = decoded.first().copied() {
-            let up: Vec<char> = first.to_uppercase().collect();
-            decoded.splice(0..1, up);
-        }
+    if original.first().is_some_and(upper)
+        && let Some(first) = decoded.first().copied()
+    {
+        let up: Vec<char> = first.to_uppercase().collect();
+        decoded.splice(0..1, up);
     }
     decoded
 }
@@ -720,32 +721,34 @@ fn rule_spacing(src: &[char], toks: &[Tok]) -> Vec<Lint> {
                         vec![Suggestion::ReplaceWith(vec![' '])],
                     ));
                 }
-                if let (Some(p), Some(n)) = (prev, next) {
-                    if p.kind == Kind::Word && n.kind == Kind::Punct && n.end - n.start == 1 {
-                        let c = src[n.start];
-                        let after = src.get(n.end).copied();
-                        let after_ok = after.is_none_or(|a| a.is_whitespace());
-                        let time_or_ratio = c == ':' && src[p.end - 1].is_ascii_digit();
-                        if matches!(c, ',' | ';' | '!' | '?' | '.' | ':') && !time_or_ratio {
-                            if after_ok {
-                                out.push(lint(
-                                    Span::new(t.start, t.end),
-                                    LintKind::Punctuation,
-                                    "Không có khoảng trắng trước dấu câu.",
-                                    vec![Suggestion::Remove],
-                                ));
-                            } else if matches!(c, ',' | ';' | '!' | '?')
-                                && after.is_some_and(|a| a.is_alphabetic())
-                                && !url_like_run(src, n.start)
-                            {
-                                // " ,b": the space is on the wrong side of the mark.
-                                out.push(lint(
-                                    Span::new(t.start, n.end),
-                                    LintKind::Punctuation,
-                                    "Khoảng trắng đặt sai chỗ quanh dấu câu.",
-                                    vec![Suggestion::ReplaceWith(vec![c, ' '])],
-                                ));
-                            }
+                if let (Some(p), Some(n)) = (prev, next)
+                    && p.kind == Kind::Word
+                    && n.kind == Kind::Punct
+                    && n.end - n.start == 1
+                {
+                    let c = src[n.start];
+                    let after = src.get(n.end).copied();
+                    let after_ok = after.is_none_or(|a| a.is_whitespace());
+                    let time_or_ratio = c == ':' && src[p.end - 1].is_ascii_digit();
+                    if matches!(c, ',' | ';' | '!' | '?' | '.' | ':') && !time_or_ratio {
+                        if after_ok {
+                            out.push(lint(
+                                Span::new(t.start, t.end),
+                                LintKind::Punctuation,
+                                "Không có khoảng trắng trước dấu câu.",
+                                vec![Suggestion::Remove],
+                            ));
+                        } else if matches!(c, ',' | ';' | '!' | '?')
+                            && after.is_some_and(|a| a.is_alphabetic())
+                            && !url_like_run(src, n.start)
+                        {
+                            // " ,b": the space is on the wrong side of the mark.
+                            out.push(lint(
+                                Span::new(t.start, n.end),
+                                LintKind::Punctuation,
+                                "Khoảng trắng đặt sai chỗ quanh dấu câu.",
+                                vec![Suggestion::ReplaceWith(vec![c, ' '])],
+                            ));
                         }
                     }
                 }

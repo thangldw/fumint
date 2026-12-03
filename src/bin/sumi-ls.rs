@@ -98,6 +98,8 @@ impl Server {
         Ok(())
     }
 
+    // `Uri` has interior caching but its Hash/Eq are stable; the lint is a known false positive.
+    #[allow(clippy::mutable_key_type)]
     fn code_actions(&self, p: CodeActionParams) -> Vec<CodeActionOrCommand> {
         let Some(doc) = self.docs.get(p.text_document.uri.as_str()) else {
             return Vec::new();

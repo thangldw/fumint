@@ -1,0 +1,26 @@
+{
+  "name": "sumi-vscode",
+  "displayName": "Sumi",
+  "description": "Vietnamese and Japanese grammar checking via sumi-ls",
+  "version": "0.1.0",
+  "publisher": "thangldw",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/thangldw/sumi",
+  "engines": { "vscode": "^1.82.0" },
+  "categories": ["Linters"],
+  "activationEvents": ["onLanguage:plaintext", "onLanguage:markdown"],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Sumi",
+      "properties": {
+        "sumi.path": {
+          "type": "string",
+          "default": "sumi-ls",
+          "description": "Path to the sumi-ls executable."
+        }
+      }
+    }
+  },
+  "dependencies": { "vscode-languageclient": "^9.0.1" }
+}
