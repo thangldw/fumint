@@ -19,7 +19,8 @@ Harper's core is English-only (Japanese lexes to `Unlintable`, Vietnamese has no
 | `invalid_tone` | two tone marks; `têt` (c/ch/p/t coda needs sắc or nặng) |
 | `spelling_agreement` | `cí` → `kí`, `kà` → `cà`, `ghá` → `gá`, `ngê` → `nghê` |
 | `telex_residue` | `Vieetj` → `Việt` |
-| `spacing` | double spaces, `a ,b`, `chưa ?` |
+| `spacing` | double spaces, `a ,b`, `cây .Trái`, `chưa ?` |
+| `repeated_punct` | `,,` `!!` `..` (ellipsis `...` allowed) |
 | `repeated_word` | `và và` |
 | `sentence_capitalization` | lowercase after `.` `!` `?` |
 | `common_misspellings` | `xử dụng` → `sử dụng`, `sát nhập` → `sáp nhập` |
@@ -27,7 +28,7 @@ Harper's core is English-only (Japanese lexes to `Unlintable`, Vietnamese has no
 **Japanese** (`sumi::ja`, feature `ja`, default; Lindera + embedded IPADIC)
 
 ら抜き言葉, doubled particles (`がが`), double keigo (`おっしゃられる`), mixed です・ます / である,
-ASCII punctuation in Japanese text, full-width alphanumerics, half-width kana, 表記ゆれ for
+ASCII `, . ! ?` in Japanese text, sentences over 100 characters, 4+ 読点 in one sentence, full-width alphanumerics, half-width kana, 表記ゆれ for
 long-vowel variants (`サーバ` / `サーバー`).
 
 ## Usage
@@ -53,6 +54,14 @@ let lints = sumi::vi::Linter::new().lint("Sách cuả tôi");
 let fixed = sumi::apply_first_suggestions("Sách cuả tôi", &lints); // "Sách của tôi"
 let ja = sumi::ja::Linter::new()?.lint("朝ご飯を食べれる。")?;
 ```
+
+### Browser (WebAssembly)
+
+`web/` builds the checker for the browser (`web/build.sh`, needs `wasm-bindgen-cli`). The
+Vietnamese bundle is about 270 KB (200 KB gzipped) and loads up front; the Japanese bundle
+carries IPADIC (about 11 MB gzipped) and loads on the first Japanese input. Everything runs
+locally; no text leaves the page. API: `new Sumi(disabled?, toneStyle?)`, `.lint(text, lang?)`
+(JSON with UTF-16 offsets `start16`/`end16`), `.fix(text, lang?)`, `Sumi.rules()`.
 
 ### Editors
 

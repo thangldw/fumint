@@ -48,6 +48,10 @@ pub const RULES: &[RuleInfo] = &[
         description: "Flags double spaces, space before punctuation and missing space after it.",
     },
     RuleInfo {
+        name: "repeated_punct",
+        description: "Flags doubled punctuation such as ',,' or '!!' (the ellipsis '...' is allowed).",
+    },
+    RuleInfo {
         name: "repeated_word",
         description: "Flags a repeated function word such as 'và và'.",
     },
@@ -738,8 +742,9 @@ fn rule_spacing(src: &[char], toks: &[Tok]) -> Vec<Lint> {
                                 "Không có khoảng trắng trước dấu câu.",
                                 vec![Suggestion::Remove],
                             ));
-                        } else if matches!(c, ',' | ';' | '!' | '?')
+                        } else if (matches!(c, ',' | ';' | '!' | '?')
                             && after.is_some_and(|a| a.is_alphabetic())
+                            || c == '.' && after.is_some_and(|a| a.is_uppercase()))
                             && !url_like_run(src, n.start)
                         {
                             // " ,b": the space is on the wrong side of the mark.
@@ -793,6 +798,29 @@ fn nfc_lower(w: &[char]) -> String {
         .nfc()
         .collect::<String>()
         .to_lowercase()
+}
+
+fn rule_repeated_punct(src: &[char]) -> Vec<Lint> {
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < src.len() {
+        let c = src[i];
+        let mut j = i + 1;
+        while j < src.len() && src[j] == c {
+            j += 1;
+        }
+        // "..." is an ellipsis; "!!" / "??" are emphasis but still non-standard in prose.
+        if j - i >= 2 && matches!(c, ',' | ';' | ':' | '!' | '?') || c == '.' && j - i == 2 {
+            out.push(lint(
+                Span::new(i, j),
+                LintKind::Punctuation,
+                format!("Dấu \"{c}\" bị lặp."),
+                vec![Suggestion::ReplaceWith(vec![c])],
+            ));
+        }
+        i = j;
+    }
+    out
 }
 
 fn rule_repeated_word(src: &[char], toks: &[Tok]) -> Vec<Lint> {
@@ -993,6 +1021,9 @@ impl Linter {
         if on("spacing") {
             out.extend(rule_spacing(src, &toks));
         }
+        if on("repeated_punct") {
+            out.extend(rule_repeated_punct(src));
+        }
         if on("repeated_word") {
             out.extend(rule_repeated_word(src, &toks));
         }
@@ -1018,6 +1049,15 @@ mod tests {
 
     fn count(text: &str) -> usize {
         Linter::new().lint(text).len()
+    }
+
+    #[test]
+    fn punctuation_spacing_and_repeats() {
+        assert_eq!(fixed("Trái cây .Trái xoài"), "Trái cây. Trái xoài");
+        assert_eq!(fixed("Đẹp quá!! Thật,, vậy"), "Đẹp quá! Thật, vậy");
+        assert_eq!(fixed("Ừ.. thôi"), "Ừ. thôi");
+        // Ellipsis, version numbers and lowercase after " ." are left alone.
+        assert_eq!(count("Ừ... thôi, bản 1.2 nhé"), 0);
     }
 
     #[test]
@@ -1171,7 +1211,7 @@ mod tests {
     fn rules_can_be_disabled() {
         let l = Linter::new().disable("spacing").disable("no_such_rule");
         assert_eq!(l.lint("a ,b").len(), 0);
-        assert_eq!(Linter::rules().len(), 10);
+        assert_eq!(Linter::rules().len(), 11);
     }
 
     #[test]

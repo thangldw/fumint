@@ -33,7 +33,15 @@ pub const RULES: &[RuleInfo] = &[
     },
     RuleInfo {
         name: "ascii_punct",
-        description: "日本語の文中で半角の , . が使われている箇所を検出します。",
+        description: "日本語の文中で半角の , . ! ? が使われている箇所を検出します。",
+    },
+    RuleInfo {
+        name: "sentence_length",
+        description: "100文字を超える長い文を検出します。",
+    },
+    RuleInfo {
+        name: "max_ten",
+        description: "一文中の読点「、」が4つ以上の箇所を検出します。",
     },
     RuleInfo {
         name: "fullwidth_alnum",
@@ -342,13 +350,14 @@ fn is_japanese(c: char) -> bool {
     ('\u{3040}'..='\u{30FF}').contains(&c)
         || ('\u{3400}'..='\u{4DBF}').contains(&c)
         || ('\u{4E00}'..='\u{9FFF}').contains(&c)
+        || ('\u{FF66}'..='\u{FF9F}').contains(&c)
         || c == '々'
 }
 
 fn rule_ascii_punct(src: &[char]) -> Vec<Lint> {
     let mut out = Vec::new();
     for (i, &c) in src.iter().enumerate() {
-        if c != ',' && c != '.' {
+        if !matches!(c, ',' | '.' | '!' | '?') {
             continue;
         }
         let prev = i.checked_sub(1).map(|j| src[j]);
@@ -360,10 +369,11 @@ fn rule_ascii_punct(src: &[char]) -> Vec<Lint> {
         if next == Some(c) || !next.is_none_or(|n| n.is_whitespace() || is_japanese(n)) {
             continue;
         }
-        let (to, name) = if c == ',' {
-            ('、', "読点")
-        } else {
-            ('。', "句点")
+        let (to, name) = match c {
+            ',' => ('、', "読点"),
+            '.' => ('。', "句点"),
+            '!' => ('！', "感嘆符"),
+            _ => ('？', "疑問符"),
         };
         out.push(lint(
             Span::new(i, i + 1),
@@ -371,6 +381,76 @@ fn rule_ascii_punct(src: &[char]) -> Vec<Lint> {
             format!("日本語の文章では全角の{name}「{to}」を使用してください。"),
             vec![Suggestion::ReplaceWith(vec![to])],
         ));
+    }
+    out
+}
+
+const MAX_SENTENCE: usize = 100;
+const MAX_TEN: usize = 3;
+
+/// Sentences split on 。！？ and newlines, without surrounding whitespace.
+fn sentences(src: &[char]) -> Vec<Span<char>> {
+    let mut out: Vec<Span<char>> = Vec::new();
+    let mut start = 0;
+    for (i, &c) in src.iter().enumerate() {
+        let end = match c {
+            '。' | '！' | '？' => i + 1,
+            '\n' => i,
+            _ => continue,
+        };
+        out.push(Span::new(start, end));
+        start = i + 1;
+    }
+    out.push(Span::new(start, src.len()));
+    out.into_iter()
+        .filter_map(|s| {
+            let mut a = s.start;
+            let mut b = s.end;
+            while a < b && src[a].is_whitespace() {
+                a += 1;
+            }
+            while b > a && src[b - 1].is_whitespace() {
+                b -= 1;
+            }
+            (b > a && src[a..b].iter().any(|&c| is_japanese(c))).then(|| Span::new(a, b))
+        })
+        .collect()
+}
+
+fn rule_sentence_length(src: &[char]) -> Vec<Lint> {
+    sentences(src)
+        .into_iter()
+        .filter(|s| s.end - s.start > MAX_SENTENCE)
+        .map(|s| {
+            lint(
+                s,
+                LintKind::Readability,
+                format!(
+                    "一文が{}文字あります（目安は{MAX_SENTENCE}文字以内）。文を分けてください。",
+                    s.end - s.start
+                ),
+                Vec::new(),
+            )
+        })
+        .collect()
+}
+
+fn rule_max_ten(src: &[char]) -> Vec<Lint> {
+    let mut out = Vec::new();
+    for s in sentences(src) {
+        let tens: Vec<usize> = (s.start..s.end).filter(|&i| src[i] == '、').collect();
+        if tens.len() > MAX_TEN {
+            let at = tens[MAX_TEN];
+            out.push(lint(
+                Span::new(at, at + 1),
+                LintKind::Readability,
+                format!(
+                    "一文に読点「、」が{}つあります（目安は{MAX_TEN}つまで）。",
+                    tens.len()
+                ),
+                Vec::new(),
+            ));
+        }
     }
     out
 }
@@ -570,6 +650,12 @@ impl Linter {
         if on("ascii_punct") {
             out.extend(rule_ascii_punct(&src));
         }
+        if on("sentence_length") {
+            out.extend(rule_sentence_length(&src));
+        }
+        if on("max_ten") {
+            out.extend(rule_max_ten(&src));
+        }
         if on("fullwidth_alnum") {
             out.extend(rule_fullwidth_alnum(&src));
         }
@@ -689,8 +775,24 @@ mod tests {
     fn ascii_punct_and_widths() {
         assert_eq!(fixed("今日は晴れ,明日は雨."), "今日は晴れ、明日は雨。");
         assert_eq!(lints("ファイル.txtを開く。v1.2を使う。").len(), 0);
+        assert_eq!(fixed("本当ですか?すごい!"), "本当ですか？すごい！");
+        assert_eq!(lints("Hello! 今日は?! のような英文は対象外。").len(), 0);
         assert_eq!(fixed("ＡＢＣ１２３を使う。"), "ABC123を使う。");
         assert_eq!(fixed("ﾊﾟｿｺﾝを使う。"), "パソコンを使う。");
+    }
+
+    #[test]
+    fn long_sentences_and_many_commas() {
+        let long = "あ".repeat(101) + "。";
+        let l = lints(&long);
+        assert_eq!(l.len(), 1);
+        assert_eq!(l[0].span, Span::new(0, 102));
+        assert_eq!(lints(&("い".repeat(99) + "。")).len(), 0);
+        let ten = "今日は、晴れで、風も、強く、寒い。";
+        let l = lints(ten);
+        assert_eq!(l.len(), 1);
+        assert_eq!(l[0].get_str(&ten.chars().collect::<Vec<_>>()), "、");
+        assert_eq!(lints("今日は、晴れで、風も、強い。").len(), 0);
     }
 
     #[test]
@@ -719,6 +821,6 @@ mod tests {
     fn rules_can_be_disabled() {
         let l = Linter::new().unwrap().disable("ra_nuki").disable("nope");
         assert_eq!(l.lint("食べれる。").unwrap().len(), 0);
-        assert_eq!(Linter::rules().len(), 8);
+        assert_eq!(Linter::rules().len(), 10);
     }
 }

@@ -4,7 +4,7 @@ use std::io::Read;
 use std::process::ExitCode;
 
 use sumi::vi::ToneStyle;
-use sumi::{Checker, Config, Lang, Lint, Suggestion, apply_first_suggestions};
+use sumi::{Checker, Config, Lang, Suggestion, apply_first_suggestions};
 
 const USAGE: &str = "\
 usage: sumi [OPTIONS] [FILE...]          (stdin when no FILE or '-')
@@ -96,62 +96,6 @@ fn describe(s: &Suggestion) -> String {
     }
 }
 
-fn line_col(chars: &[char], idx: usize) -> (usize, usize) {
-    let (mut line, mut col) = (1, 1);
-    for &c in &chars[..idx.min(chars.len())] {
-        if c == '\n' {
-            line += 1;
-            col = 1;
-        } else {
-            col += 1;
-        }
-    }
-    (line, col)
-}
-
-fn json_str(s: &str) -> String {
-    let mut out = String::with_capacity(s.len() + 2);
-    out.push('"');
-    for c in s.chars() {
-        match c {
-            '"' => out.push_str("\\\""),
-            '\\' => out.push_str("\\\\"),
-            '\n' => out.push_str("\\n"),
-            '\r' => out.push_str("\\r"),
-            '\t' => out.push_str("\\t"),
-            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
-            c => out.push(c),
-        }
-    }
-    out.push('"');
-    out
-}
-
-fn suggestion_json(s: &Suggestion) -> String {
-    let (kind, text) = match s {
-        Suggestion::ReplaceWith(c) => ("replace", c.iter().collect()),
-        Suggestion::InsertAfter(c) => ("insert_after", c.iter().collect()),
-        Suggestion::Remove => ("remove", String::new()),
-    };
-    format!("{{\"kind\":\"{kind}\",\"text\":{}}}", json_str(&text))
-}
-
-fn lint_json(file: &str, lang: Lang, chars: &[char], l: &Lint) -> String {
-    let (line, col) = line_col(chars, l.span.start);
-    let sugg: Vec<String> = l.suggestions.iter().map(suggestion_json).collect();
-    format!(
-        "{{\"file\":{},\"lang\":\"{}\",\"line\":{line},\"column\":{col},\"start\":{},\"end\":{},\"kind\":\"{:?}\",\"text\":{},\"message\":{},\"suggestions\":[{}]}}",
-        json_str(file),
-        if lang == Lang::Vi { "vi" } else { "ja" },
-        l.span.start,
-        l.span.end,
-        l.lint_kind,
-        json_str(&l.get_str(chars)),
-        json_str(&l.message),
-        sugg.join(",")
-    )
-}
-
 fn read(file: &str) -> std::io::Result<String> {
     if file == "-" {
         let mut s = String::new();
@@ -207,10 +151,10 @@ fn main() -> ExitCode {
         let chars: Vec<char> = text.chars().collect();
         for l in &lints {
             if o.json {
-                json_items.push(lint_json(file, lang, &chars, l));
+                json_items.push(sumi::json::lint(Some(file), lang, &chars, l));
                 continue;
             }
-            let (line, col) = line_col(&chars, l.span.start);
+            let (line, col) = sumi::json::line_col(&chars, l.span.start);
             let sugg: Vec<String> = l.suggestions.iter().map(describe).collect();
             let tail = if sugg.is_empty() {
                 String::new()

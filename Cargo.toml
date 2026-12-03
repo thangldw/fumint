@@ -14,7 +14,7 @@ include = ["/src/**", "/examples/**", "/tests/**", "/README.md", "/LICENSE", "/C
 name = "sumi"
 
 [dependencies]
-harper-core = "3.2.0"
+harper-core = { version = "3.2.0", default-features = false }
 unicode-normalization = "0.1"
 lindera = { version = "7.3", features = ["embed-ipadic"], optional = true }
 regex = { version = "1", optional = true }

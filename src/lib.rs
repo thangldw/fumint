@@ -7,6 +7,7 @@
 pub use harper_core::Span;
 pub use harper_core::linting::{Lint, LintKind, Suggestion};
 
+pub mod json;
 pub mod vi;
 
 #[cfg(feature = "ja")]
