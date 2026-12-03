@@ -226,8 +226,7 @@ fn is_vn_specific(c: char) -> bool {
 
 /// Whether the word is plausibly meant as Vietnamese (so structural rules may judge it).
 fn looks_vietnamese(st: &Stripped) -> bool {
-    st.iter()
-        .any(|&(b, t)| t.is_some() || is_vn_specific(b))
+    st.iter().any(|&(b, t)| t.is_some() || is_vn_specific(b))
         && st.iter().all(|&(b, _)| b.is_alphabetic())
 }
 
@@ -285,7 +284,12 @@ const ONSETS: &[&str] = &[
 
 // Nucleus -> allowed codas ("" is an open syllable).
 const RIMES: &[(&str, &[&str])] = &[
-    ("a", &["", "c", "ch", "i", "m", "n", "ng", "nh", "o", "p", "t", "u", "y"]),
+    (
+        "a",
+        &[
+            "", "c", "ch", "i", "m", "n", "ng", "nh", "o", "p", "t", "u", "y",
+        ],
+    ),
     ("ă", &["c", "m", "n", "ng", "p", "t"]),
     ("â", &["c", "m", "n", "ng", "p", "t", "u", "y"]),
     ("e", &["", "c", "m", "n", "ng", "o", "p", "t"]),
@@ -309,7 +313,10 @@ const RIMES: &[(&str, &[&str])] = &[
     ("uyê", &["n", "t"]),
     ("ưa", &[""]),
     ("ươ", &["c", "i", "m", "n", "ng", "p", "t", "u"]),
-    ("oa", &["", "c", "ch", "i", "m", "n", "ng", "nh", "p", "t", "y"]),
+    (
+        "oa",
+        &["", "c", "ch", "i", "m", "n", "ng", "nh", "p", "t", "y"],
+    ),
     ("oă", &["c", "m", "n", "ng", "t"]),
     ("oe", &["", "n", "o", "t"]),
     ("oo", &["c", "ng"]),
@@ -414,7 +421,9 @@ fn rule_tone_style(src: &[char], toks: &[Tok], style: ToneStyle) -> Vec<Lint> {
             .collect();
         let [at] = toned.as_slice() else { continue };
         let base = bases(&st);
-        let Some((s, e)) = nucleus(&base) else { continue };
+        let Some((s, e)) = nucleus(&base) else {
+            continue;
+        };
         let lb: Vec<char> = base.iter().map(|&c| lower(c)).collect();
         // The old/new distinction exists only for open syllables with a two-vowel nucleus.
         if e - s != 2 || e != lb.len() {
@@ -510,7 +519,8 @@ fn rule_invalid_tone(src: &[char], toks: &[Tok]) -> Vec<Lint> {
             continue;
         }
         let lb: String = st.iter().map(|&(b, _)| lower(b)).collect();
-        let stop = lb.ends_with('c') || lb.ends_with('p') || lb.ends_with('t') || lb.ends_with("ch");
+        let stop =
+            lb.ends_with('c') || lb.ends_with('p') || lb.ends_with('t') || lb.ends_with("ch");
         if !stop {
             continue;
         }
@@ -741,7 +751,9 @@ fn rule_spacing(src: &[char], toks: &[Tok]) -> Vec<Lint> {
                 }
             }
             Kind::Punct if t.end - t.start == 1 => {
-                let (Some(p), Some(n)) = (prev, next) else { continue };
+                let (Some(p), Some(n)) = (prev, next) else {
+                    continue;
+                };
                 if p.kind != Kind::Word || n.kind != Kind::Word {
                     continue;
                 }
@@ -773,7 +785,11 @@ const FUNCTION_WORDS: &[&str] = &[
 ];
 
 fn nfc_lower(w: &[char]) -> String {
-    w.iter().collect::<String>().nfc().collect::<String>().to_lowercase()
+    w.iter()
+        .collect::<String>()
+        .nfc()
+        .collect::<String>()
+        .to_lowercase()
 }
 
 fn rule_repeated_word(src: &[char], toks: &[Tok]) -> Vec<Lint> {
@@ -799,7 +815,9 @@ fn rule_repeated_word(src: &[char], toks: &[Tok]) -> Vec<Lint> {
 fn rule_sentence_capitalization(src: &[char], toks: &[Tok]) -> Vec<Lint> {
     let mut out = Vec::new();
     for win in toks.windows(4) {
-        let [word, punct, sp, next] = win else { continue };
+        let [word, punct, sp, next] = win else {
+            continue;
+        };
         if word.kind != Kind::Word
             || punct.kind != Kind::Punct
             || punct.end - punct.start != 1
@@ -1001,7 +1019,10 @@ mod tests {
 
     #[test]
     fn misplaced_tone_is_fixed() {
-        assert_eq!(fixed("Sách cuả tôi, tuôỉ trẻ, ngươì ta"), "Sách của tôi, tuổi trẻ, người ta");
+        assert_eq!(
+            fixed("Sách cuả tôi, tuôỉ trẻ, ngươì ta"),
+            "Sách của tôi, tuổi trẻ, người ta"
+        );
     }
 
     #[test]
@@ -1035,7 +1056,10 @@ mod tests {
     #[test]
     fn tone_style_follows_majority_and_can_be_forced() {
         // Two old-style, one new-style: the new-style word is the minority.
-        assert_eq!(fixed("hòa bình, thủy điện, hoà nhập"), "hòa bình, thủy điện, hòa nhập");
+        assert_eq!(
+            fixed("hòa bình, thủy điện, hoà nhập"),
+            "hòa bình, thủy điện, hòa nhập"
+        );
         let l = Linter::new().with_tone_style(ToneStyle::New);
         let t = "hòa bình";
         assert_eq!(apply_first_suggestions(t, &l.lint(t)), "hoà bình");
@@ -1119,11 +1143,17 @@ mod tests {
 
     #[test]
     fn sentence_capitalization() {
-        assert_eq!(fixed("Hôm nay trời đẹp. chúng ta đi"), "Hôm nay trời đẹp. Chúng ta đi");
+        assert_eq!(
+            fixed("Hôm nay trời đẹp. chúng ta đi"),
+            "Hôm nay trời đẹp. Chúng ta đi"
+        );
         assert_eq!(fixed("Thật sao? đúng vậy"), "Thật sao? Đúng vậy");
         assert_eq!(fixed("Đi. đã"), "Đi. đã");
         // Ellipsis, list numbers and etc. do not end a sentence.
-        assert_eq!(count("Nhưng... không sao. 1. mục một, v.v. rồi etc. sau"), 0);
+        assert_eq!(
+            count("Nhưng... không sao. 1. mục một, v.v. rồi etc. sau"),
+            0
+        );
     }
 
     #[test]
@@ -1144,7 +1174,16 @@ mod tests {
     #[test]
     fn valid_syllable_oracle() {
         for ok in [
-            "việt", "đi", "tiếng", "trường", "giết", "quỳnh", "nghiêng", "hoàn", "khuỷu", "nga",
+            "việt",
+            "đi",
+            "tiếng",
+            "trường",
+            "giết",
+            "quỳnh",
+            "nghiêng",
+            "hoàn",
+            "khuỷu",
+            "nga",
             "tiêng",
         ] {
             let c: Vec<char> = ok.chars().collect();

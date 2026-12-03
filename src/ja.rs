@@ -116,10 +116,7 @@ fn rule_ra_nuki(morphs: &[Morph]) -> Vec<Lint> {
                 LintKind::Grammar,
                 format!(
                     "ら抜き言葉です。「{}{}」ではなく「{}ら{}」としてください。",
-                    verb.surface,
-                    suffix.surface,
-                    verb.surface,
-                    suffix.surface
+                    verb.surface, suffix.surface, verb.surface, suffix.surface
                 ),
                 vec![Suggestion::ReplaceWith("られ".chars().collect())],
             ));
@@ -154,7 +151,10 @@ fn rule_double_particle(morphs: &[Morph]) -> Vec<Lint> {
     let mut out = Vec::new();
     for pair in morphs.windows(2) {
         let [a, b] = pair else { continue };
-        if a.pos == "助詞" && b.pos == "助詞" && a.surface == b.surface && a.span.end == b.span.start
+        if a.pos == "助詞"
+            && b.pos == "助詞"
+            && a.surface == b.surface
+            && a.span.end == b.span.start
         {
             out.push(lint(
                 b.span,
@@ -227,14 +227,21 @@ fn rule_desu_masu_mix(morphs: &[Morph]) -> Vec<Lint> {
     }
     let classified: Vec<(Style, Span<char>)> =
         sentences.iter().filter_map(|s| classify(s)).collect();
-    let polite = classified.iter().filter(|(s, _)| *s == Style::Polite).count();
+    let polite = classified
+        .iter()
+        .filter(|(s, _)| *s == Style::Polite)
+        .count();
     let plain = classified.len() - polite;
     if polite == 0 || plain == 0 {
         return Vec::new();
     }
     // Ties go to whichever style the text started with.
     let dominant = if polite != plain {
-        if polite > plain { Style::Polite } else { Style::Plain }
+        if polite > plain {
+            Style::Polite
+        } else {
+            Style::Plain
+        }
     } else {
         classified[0].0
     };
@@ -310,13 +317,19 @@ fn rule_double_keigo(src: &[char], rules: &KeigoRules) -> Vec<Lint> {
         } else {
             keigo_ending(e, "り")
         };
-        push(c.get(0).unwrap(), format!("{}{}にな{}", &c["p"], &c["s"], tail));
+        push(
+            c.get(0).unwrap(),
+            format!("{}{}にな{}", &c["p"], &c["s"], tail),
+        );
     }
     for c in rules.verb.captures_iter(&text) {
         let k = &c["k"];
         // おっしゃいます, いらっしゃいます, なさいます, くださいます are irregular.
         let masu_stem = if k == "召し上が" { "り" } else { "い" };
-        push(c.get(0).unwrap(), format!("{}{}", k, keigo_ending(&c["e"], masu_stem)));
+        push(
+            c.get(0).unwrap(),
+            format!("{}{}", k, keigo_ending(&c["e"], masu_stem)),
+        );
     }
     out
 }
@@ -347,7 +360,11 @@ fn rule_ascii_punct(src: &[char]) -> Vec<Lint> {
         if next == Some(c) || !next.is_none_or(|n| n.is_whitespace() || is_japanese(n)) {
             continue;
         }
-        let (to, name) = if c == ',' { ('、', "読点") } else { ('。', "句点") };
+        let (to, name) = if c == ',' {
+            ('、', "読点")
+        } else {
+            ('。', "句点")
+        };
         out.push(lint(
             Span::new(i, i + 1),
             LintKind::Punctuation,
@@ -611,7 +628,10 @@ mod tests {
             lints("食べれば分かる。忘れる。疲れた。遅れる。見れば分かる。来れば分かる。").len(),
             0
         );
-        assert_eq!(fixed("見れる。見れない。見れて、見れます。"), "見られる。見られない。見られて、見られます。");
+        assert_eq!(
+            fixed("見れる。見れない。見れて、見れます。"),
+            "見られる。見られない。見られて、見られます。"
+        );
         // Godan potential/passive is not ra-nuki.
         assert_eq!(lints("書かれる。読まれる。行ける。").len(), 0);
     }
@@ -625,13 +645,22 @@ mod tests {
     #[test]
     fn double_keigo() {
         assert_eq!(fixed("先生がお読みになられる。"), "先生がお読みになる。");
-        assert_eq!(fixed("部長がお越しになられました。"), "部長がお越しになりました。");
+        assert_eq!(
+            fixed("部長がお越しになられました。"),
+            "部長がお越しになりました。"
+        );
         assert_eq!(fixed("社長がおっしゃられた。"), "社長がおっしゃった。");
         assert_eq!(fixed("おっしゃられます。"), "おっしゃいます。");
         assert_eq!(fixed("召し上がられますか。"), "召し上がりますか。");
         assert_eq!(fixed("ご覧になられる。"), "ご覧になる。");
-        assert_eq!(fixed("お読みになられれば分かる。"), "お読みになれば分かる。");
-        assert_eq!(lints("先生がおっしゃる。お読みになる。召し上がる。").len(), 0);
+        assert_eq!(
+            fixed("お読みになられれば分かる。"),
+            "お読みになれば分かる。"
+        );
+        assert_eq!(
+            lints("先生がおっしゃる。お読みになる。召し上がる。").len(),
+            0
+        );
     }
 
     #[test]
@@ -650,7 +679,10 @@ mod tests {
         assert_eq!(l2[0].get_str(&c2), "です");
         // One style throughout is fine; quoted speech and polite negation do not count.
         assert_eq!(lints("これは本です。ではありません。それでした。").len(), 0);
-        assert_eq!(lints("彼は「行きます。」と言った。それは本である。").len(), 0);
+        assert_eq!(
+            lints("彼は「行きます。」と言った。それは本である。").len(),
+            0
+        );
     }
 
     #[test]

@@ -43,10 +43,7 @@ pub(crate) fn lint(
 /// Guess the language of `text`. Japanese needs at least one kana (Han alone is ambiguous with
 /// Chinese); Vietnamese needs a letter that is specific to its orthography.
 pub fn detect_lang(text: &str) -> Option<Lang> {
-    if text
-        .chars()
-        .any(|c| ('\u{3040}'..='\u{30FF}').contains(&c))
-    {
+    if text.chars().any(|c| ('\u{3040}'..='\u{30FF}').contains(&c)) {
         return Some(Lang::Ja);
     }
     let vi = text.chars().any(|c| {
