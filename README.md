@@ -33,11 +33,19 @@ long-vowel variants (`サーバ` / `サーバー`).
 ## Usage
 
 ```sh
-cargo install --path .                    # CLI: sumi
-sumi file.txt                             # language auto-detected; or --lang=vi|ja
+cargo install sumi-lint                       # CLI: sumi   (or: cargo install --path .)
+sumi file.txt other.md                        # language detected per file; or --lang=vi|ja
 echo "Tôi yêu Vieetj Nam" | sumi
+sumi --format=json docs/*.md                  # machine-readable output
+sumi --fix --write notes.txt                  # apply first suggestion of each lint in place
+sumi --disable=spacing,tone_style --tone-style=new file.txt
+sumi --list-rules
+```
 
-cargo install --path . --features lsp     # language server: sumi-ls (stdio)
+Exit status: `0` no lints, `1` lints found, `2` usage or I/O error, so `sumi` can gate CI.
+
+```sh
+cargo install sumi-lint --features lsp        # language server: sumi-ls (stdio)
 ```
 
 ```rust

@@ -53,6 +53,75 @@ pub fn detect_lang(text: &str) -> Option<Lang> {
     vi.then_some(Lang::Vi)
 }
 
+/// User-facing settings shared by the CLI, the language server and the WASM build.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Config {
+    /// Rule names to turn off (either language; unknown names are ignored).
+    pub disabled: Vec<String>,
+    pub tone_style: vi::ToneStyle,
+}
+
+/// Both linters behind one entry point. The Japanese analyzer loads lazily on first use, so
+/// Vietnamese-only callers never pay for the dictionary.
+pub struct Checker {
+    vi: vi::Linter,
+    #[cfg(feature = "ja")]
+    ja: std::sync::OnceLock<Result<ja::Linter, String>>,
+    config: Config,
+}
+
+impl Checker {
+    pub fn new(config: Config) -> Self {
+        let mut v = vi::Linter::new().with_tone_style(config.tone_style);
+        for name in &config.disabled {
+            v = v.disable(name);
+        }
+        Self {
+            vi: v,
+            #[cfg(feature = "ja")]
+            ja: std::sync::OnceLock::new(),
+            config,
+        }
+    }
+
+    pub fn config(&self) -> &Config {
+        &self.config
+    }
+
+    /// All rule names and descriptions, per language.
+    pub fn rules(lang: Lang) -> &'static [RuleInfo] {
+        match lang {
+            Lang::Vi => vi::Linter::rules(),
+            #[cfg(feature = "ja")]
+            Lang::Ja => ja::Linter::rules(),
+            #[cfg(not(feature = "ja"))]
+            Lang::Ja => &[],
+        }
+    }
+
+    /// Lint `text` in `lang`, or in the detected language (Vietnamese when undetectable).
+    pub fn lint(&self, text: &str, lang: Option<Lang>) -> Result<(Lang, Vec<Lint>), String> {
+        let lang = lang.or_else(|| detect_lang(text)).unwrap_or(Lang::Vi);
+        let lints = match lang {
+            Lang::Vi => self.vi.lint(text),
+            #[cfg(feature = "ja")]
+            Lang::Ja => {
+                let l = self.ja.get_or_init(|| {
+                    let mut l = ja::Linter::new()?;
+                    for name in &self.config.disabled {
+                        l = l.disable(name);
+                    }
+                    Ok(l)
+                });
+                l.as_ref().map_err(Clone::clone)?.lint(text)?
+            }
+            #[cfg(not(feature = "ja"))]
+            Lang::Ja => return Err("built without the `ja` feature".into()),
+        };
+        Ok((lang, lints))
+    }
+}
+
 /// Apply the first suggestion of each lint to `text`, last span first so offsets stay valid.
 /// Overlapping lints are skipped. Useful for tests and batch fixing.
 pub fn apply_first_suggestions(text: &str, lints: &[Lint]) -> String {
