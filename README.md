@@ -1,5 +1,7 @@
 # Sumi (墨 / mực)
 
+Crate: `sumi-lint` (library `sumi`, binaries `sumi`, `sumi-ls`).
+
 Offline grammar and style checker for **Vietnamese** and **Japanese**, in Rust. Lints use
 [Harper](https://github.com/Automattic/harper)'s `Lint` / `Suggestion` / `Span` types, so the
 output plugs into Harper-style tooling, but tokenization and rules are language-specific:

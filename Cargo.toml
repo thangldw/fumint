@@ -1,12 +1,20 @@
 [package]
-name = "sumi"
+name = "sumi-lint"
 version = "0.1.0"
 edition = "2024"
 description = "Sumi: Vietnamese and Japanese grammar checker emitting harper-core Lints"
 license = "Apache-2.0"
+repository = "https://github.com/thangldw/sumi"
+readme = "README.md"
+keywords = ["grammar", "vietnamese", "japanese", "linter", "lsp"]
+categories = ["text-processing", "command-line-utilities"]
+include = ["/src/**", "/examples/**", "/README.md", "/LICENSE", "/Cargo.toml"]
+
+[lib]
+name = "sumi"
 
 [dependencies]
-harper-core = { git = "https://github.com/Automattic/harper", rev = "f5ba402" }
+harper-core = "3.2.0"
 unicode-normalization = "0.1"
 lindera = { version = "7.3", features = ["embed-ipadic"], optional = true }
 regex = { version = "1", optional = true }
