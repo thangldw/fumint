@@ -706,6 +706,21 @@ pub fn paragraphs(src: &[char], mask: &[bool]) -> Vec<(usize, usize, Option<Lang
         .collect()
 }
 
+/// Language units for a format. Prose formats use paragraphs; markup and code rarely have
+/// blank lines between a Vietnamese and a Japanese passage, so there every line is a unit.
+pub fn units(src: &[char], mask: &[bool], format: Format) -> Vec<(usize, usize, Option<Lang>)> {
+    match format {
+        Format::Plain | Format::Markdown => paragraphs(src, mask),
+        _ => lines(src)
+            .into_iter()
+            .map(|(s, e)| {
+                let prose = (s..e).filter(|&i| !mask[i]).map(|i| src[i]);
+                (s, (e + 1).min(src.len()), prose_lang(prose))
+            })
+            .collect(),
+    }
+}
+
 /// What an inline directive turns off on one line.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Off {

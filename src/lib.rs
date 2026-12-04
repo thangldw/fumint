@@ -330,7 +330,7 @@ impl Checker {
             return Ok(Vec::new());
         }
         let default = detected.unwrap_or(Lang::Vi);
-        let paragraphs = doc::paragraphs(&src, &mask);
+        let paragraphs = doc::units(&src, &mask, format);
         let lang_at = |i: usize| match lang {
             Some(l) => l,
             None => paragraphs
@@ -547,6 +547,20 @@ mod tests {
         assert_eq!(
             severities(Config::default().with_preset(Preset::Casual)),
             [("redundant_phrase", Severity::Info)]
+        );
+    }
+
+    #[cfg(feature = "ja")]
+    #[test]
+    fn markup_formats_detect_language_per_line() {
+        let tex = "\\section{Giới thiệu}\nMô hình sữ dụng cơ chế chú ý.\n\\section{日本語の節}\n朝ご飯を食べれる。\n";
+        let found = Checker::new(Config::default())
+            .check(tex, None, doc::Format::Latex)
+            .unwrap();
+        let got: Vec<_> = found.iter().map(|f| (f.lang, f.rule)).collect();
+        assert_eq!(
+            got,
+            [(Lang::Vi, "common_misspellings"), (Lang::Ja, "ra_nuki")]
         );
     }
 

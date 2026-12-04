@@ -1,3 +1,7 @@
 target/
 www/pkg-vi/
 www/pkg-full/
+npm/vi/
+npm/full/
+npm/LICENSE
+npm/*.tgz

@@ -165,6 +165,11 @@ carries IPADIC (about 11 MB gzipped) and loads on the first Japanese input. Ever
 locally; no text leaves the page. API: `new Fumint(disabled?, toneStyle?, words?, explainVi?)`, `.lint(text, lang?, markdown?)`
 (JSON with UTF-16 offsets `start16`/`end16`), `.fix(text, lang?, markdown?)`, `Fumint.rules()`.
 
+### Node.js
+
+`web/build-npm.sh` builds an npm package in `web/npm` (`require("fumint")` for both languages,
+`require("fumint/vi")` for the 360 KB Vietnamese-only build). See `web/npm/README.md`.
+
 ### Editors
 
 - **VS Code**: `editors/vscode` (`npm install`, then `npx @vscode/vsce package` and install the

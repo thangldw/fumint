@@ -30,7 +30,8 @@ Status of every planned feature. "Done" means implemented with tests in this rep
 | vi: restoring diacritics on unaccented text | Needs a language model; not rule-based |
 | vi: capitalisation of organisation names, date formats | Not started |
 | ja: 常用漢字 check, more 表記ゆれ pairs | Not started |
-| npm package, Homebrew formula, browser extension, Obsidian plugin | Not started |
+| npm package (Node.js, both builds) | Built and tested from the packed tarball; not published |
+| Homebrew formula, browser extension, Obsidian plugin | Not started |
 
 ## Paid tier (individual)
 
