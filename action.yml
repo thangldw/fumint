@@ -9,7 +9,7 @@ inputs:
     required: false
     default: "**/*.md"
   args:
-    description: Extra fumint arguments (for example --lang=ja or --disable=max_ten)
+    description: Extra fumint arguments (for example --lang=ja or --preset=strict). Findings are printed as annotations on the pull request.
     required: false
     default: ""
   version:
@@ -34,4 +34,4 @@ runs:
       run: |
         shopt -s globstar nullglob
         # Word splitting is intended: both inputs are space-separated lists.
-        fumint $ARGS $FILES
+        fumint --format=github $ARGS $FILES

@@ -99,6 +99,54 @@ pub struct Config {
     pub explain_vi: bool,
 }
 
+/// A named bundle of settings for a kind of writing.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Preset {
+    /// Formal documents: advisory rules count as warnings.
+    Strict,
+    /// Chat, blogs and other informal writing: colloquial forms are accepted.
+    Casual,
+}
+
+/// Rules that report colloquial forms rather than mistakes.
+pub const COLLOQUIAL_RULES: &[&str] = &[
+    "i_nuki",
+    "ra_nuki",
+    "teencode",
+    "ascii_punct",
+    "desu_masu_mix",
+];
+
+impl Preset {
+    pub fn parse(name: &str) -> Option<Self> {
+        match name {
+            "strict" => Some(Preset::Strict),
+            "casual" => Some(Preset::Casual),
+            _ => None,
+        }
+    }
+}
+
+impl Config {
+    /// Apply a preset underneath the settings already present: explicit severities win.
+    pub fn with_preset(mut self, preset: Preset) -> Self {
+        match preset {
+            Preset::Strict => {
+                let mut base: Vec<(String, Severity)> = ADVISORY_RULES
+                    .iter()
+                    .map(|r| (r.to_string(), Severity::Warning))
+                    .collect();
+                base.append(&mut self.severity);
+                self.severity = base;
+            }
+            Preset::Casual => self
+                .disabled
+                .extend(COLLOQUIAL_RULES.iter().map(|r| r.to_string())),
+        }
+        self
+    }
+}
+
 /// A lint plus where it came from.
 #[derive(Debug, Clone)]
 pub struct Finding {
@@ -275,7 +323,13 @@ impl Checker {
         let src: Vec<char> = text.chars().collect();
         let mask = doc::mask(&src, format);
         let prose = (0..src.len()).filter(|&i| !mask[i]).map(|i| src[i]);
-        let default = lang.or_else(|| doc::prose_lang(prose)).unwrap_or(Lang::Vi);
+        let detected = lang.or_else(|| doc::prose_lang(prose));
+        // Comments in a code base are often English. Unless something in the file is
+        // recognisably Vietnamese or Japanese, there is nothing for these linters to check.
+        if detected.is_none() && matches!(format, doc::Format::Code(_)) {
+            return Ok(Vec::new());
+        }
+        let default = detected.unwrap_or(Lang::Vi);
         let paragraphs = doc::paragraphs(&src, &mask);
         let lang_at = |i: usize| match lang {
             Some(l) => l,
@@ -452,6 +506,48 @@ mod tests {
             ]
         );
         assert!(fix(text, &found).contains("Dùng Kubernetes và Vieetj."));
+    }
+
+    #[test]
+    fn code_comments_and_presets() {
+        let code = "// Hàm này sữ dụng bộ đệm.\nlet cua  = \"cuả\"; // sách cuả tôi\n";
+        let fmt = doc::Format::from_path("a.rs");
+        assert_eq!(
+            rules(code, Config::default(), fmt),
+            ["common_misspellings", "tone_placement"]
+        );
+        // English-only code has nothing to check.
+        assert_eq!(
+            rules(
+                "// the the quick  fox. jumps\nlet x = 1;\n",
+                Config::default(),
+                fmt
+            ),
+            [] as [&str; 0]
+        );
+
+        let text = "Dự án tối ưu nhất. Mình ko đi.";
+        let severities = |c: Config| -> Vec<(&'static str, Severity)> {
+            let found = Checker::new(c)
+                .check(text, None, doc::Format::Plain)
+                .unwrap();
+            found.into_iter().map(|f| (f.rule, f.severity)).collect()
+        };
+        assert_eq!(
+            severities(Config::default()),
+            [
+                ("redundant_phrase", Severity::Info),
+                ("teencode", Severity::Warning)
+            ]
+        );
+        assert_eq!(
+            severities(Config::default().with_preset(Preset::Strict))[0].1,
+            Severity::Warning
+        );
+        assert_eq!(
+            severities(Config::default().with_preset(Preset::Casual)),
+            [("redundant_phrase", Severity::Info)]
+        );
     }
 
     #[test]

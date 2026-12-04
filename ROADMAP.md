@@ -18,10 +18,11 @@ Status of every planned feature. "Done" means implemented with tests in this rep
 | `--stats` summary per rule | Done |
 | GitHub Action, pre-commit hook, release workflow | Written, not yet exercised (needs a tag and the repository rename) |
 | HTML: skip tags, comments, entities, `script`/`style`/`code`/`pre` | Done |
-| LaTeX and source-code comment parsers | Not started |
+| LaTeX; source-code comments (C-like, script, hash, dash and CSS comment styles) | Done |
 | English paragraphs checked by Harper | Not started (large dictionary dependency; needs a size decision) |
 | LSP incremental sync | Not started (full sync is fast enough for documents so far) |
-| Rule presets (technical, official, correspondence) | Not started |
+| Presets `strict` and `casual` | Done |
+| Domain presets (technical, official, correspondence) | Not started |
 | User-defined pattern rules beyond `[[term]]` | Not started |
 | vi: word-list rules (`unknown_syllable`, `stray_syllable`) with a user-supplied list | Done (available lists are GPL, so none is bundled) |
 | vi: context-dependent confusions between real words (`sữa chữa`, `hổ trợ`) | Needs a language model: the dictionary-only approach was measured on UD Vietnamese-VTB and gave 89 findings with one real error |
@@ -52,7 +53,7 @@ These need a context model or hosted service, so they are designs, not code.
 | Shared style guide and terminology | `.fumint.toml` in a shared repository works today; central management needs a server | Partly (file-based) |
 | Industry rule packs (公用文, technical, legal, medical) | Presets plus term lists per domain | Not started |
 | Fully on-premise, including self-hosted model | Core is already offline; model hosting is the open part | Partly (core only) |
-| CI gate with pull-request report | Exit status and JSON output exist; PR annotations not written | Partly |
+| CI gate with pull-request report | Exit status, JSON and `--format=github` annotations | Done in the CLI; the Action itself is not yet exercised |
 | Batch check of Word, Excel, PowerPoint, PDF | Text extraction per format, then the same pipeline | Not started |
 | HTTP API and SDK | Thin server around `Checker` | Not started |
 | SSO, roles, audit log, team statistics | Server product | Not started |

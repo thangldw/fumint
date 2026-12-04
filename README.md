@@ -55,6 +55,8 @@ echo "Tôi yêu Vieetj Nam" | fumint
 fumint --format=json docs/*.md                  # machine-readable output
 fumint --fix --write notes.txt                  # apply first suggestion of each lint in place
 fumint --disable=spacing,tone_style --tone-style=new file.txt
+fumint --preset=strict report.md             # advice counts as warnings; --preset=casual
+fumint --format=github docs/*.md             # annotations for GitHub pull requests
 fumint --list-rules
 fumint --stats docs/*.md                      # counts per rule
 ```
@@ -77,6 +79,10 @@ let ja = fumint::ja::Linter::new()?.lint("朝ご飯を食べれる。")?;
   code, link targets, HTML and table markup are skipped. URLs are skipped in every format.
 - **HTML** (`.html`, `.htm`, or `--html`): tags, comments, character references and the
   contents of `script`, `style`, `code` and `pre` are skipped.
+- **LaTeX** (`.tex`, or `--latex`): commands, math, comments, labels and references are
+  skipped; text arguments such as `\section{…}` are checked.
+- **Source code** (`.rs`, `.py`, `.js`, `.ts`, `.go`, `.java`, `.c`, `.sql`, `.yaml`, …): only
+  comments are checked, and only in files that contain Vietnamese or Japanese.
 - **Mixed languages**: each paragraph is checked in its own language; force one with `--lang`.
 - **Inline directives**, in any comment syntax:
   `fumint-disable [rules]` … `fumint-enable`, `fumint-disable-line`, `fumint-disable-next-line`.
@@ -93,6 +99,7 @@ let ja = fumint::ja::Linter::new()?.lint("朝ご飯を食べれる。")?;
 ```toml
 lang = "auto"                  # "auto" | "vi" | "ja"
 tone_style = "auto"            # "auto" | "old" | "new"
+preset = "strict"              # "strict": advice is a warning; "casual": colloquial forms pass
 disabled = ["max_ten"]
 words = ["FPT", "Kubernetes"]  # never flagged; more in .fumint-words.txt, one per line
 
@@ -127,7 +134,8 @@ alarms on real text, so those stay in the hand-written `common_misspellings` tab
 
 ### CI and hooks
 
-GitHub Actions (builds fumint from source on first use, so cache `~/.cargo` for speed):
+GitHub Actions (builds fumint from source on first use, so cache `~/.cargo` for speed).
+Findings appear as annotations on the changed lines of the pull request:
 
 ```yaml
 - uses: thangldw/fumint@main

@@ -15,6 +15,7 @@ function activate(context) {
         { scheme: "file", language: "plaintext" },
         { scheme: "file", language: "markdown" },
         { scheme: "file", language: "html" },
+        { scheme: "file", language: "latex" },
       ],
       initializationOptions: {
         disabled: config.get("disabled", []),

@@ -3,6 +3,7 @@
 //! ```toml
 //! lang = "auto"                 # "auto" | "vi" | "ja"
 //! tone_style = "auto"           # "auto" | "old" | "new"
+//! preset = "strict"             # "strict" | "casual"
 //! disabled = ["max_ten"]
 //! explain = "vi"                # explain Japanese findings in Vietnamese
 //! words = ["FPT", "Kubernetes"] # never flagged
@@ -82,6 +83,7 @@ fn parse_paths(text: &str) -> Result<(Project, Option<String>, Option<String>), 
     let mut p = Project::default();
     let mut dictionary = None;
     let mut vi_dictionary = None;
+    let mut preset = None;
     for (key, v) in &table {
         match key.as_str() {
             "lang" => {
@@ -106,6 +108,12 @@ fn parse_paths(text: &str) -> Result<(Project, Option<String>, Option<String>), 
                     "none" => false,
                     other => return Err(format!("unknown explain language: {other}")),
                 }
+            }
+            "preset" => {
+                let name = string(key, v)?;
+                preset = Some(
+                    crate::Preset::parse(name).ok_or_else(|| format!("unknown preset: {name}"))?,
+                );
             }
             "disabled" => p.config.disabled.extend(strings(key, v)?),
             "words" => p.config.words.extend(strings(key, v)?),
@@ -141,6 +149,9 @@ fn parse_paths(text: &str) -> Result<(Project, Option<String>, Option<String>), 
             }
             other => return Err(format!("unknown key: {other}")),
         }
+    }
+    if let Some(preset) = preset {
+        p.config = p.config.with_preset(preset);
     }
     Ok((p, dictionary, vi_dictionary))
 }

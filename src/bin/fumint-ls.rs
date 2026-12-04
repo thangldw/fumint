@@ -284,6 +284,7 @@ fn format_of(uri: &Uri, language_id: Option<&str>) -> Format {
     match language_id {
         Some("markdown" | "mdx") => Format::Markdown,
         Some("html") => Format::Html,
+        Some("latex" | "tex") => Format::Latex,
         _ => Format::from_path(uri.path().as_str()),
     }
 }

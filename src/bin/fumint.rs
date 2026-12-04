@@ -14,17 +14,21 @@ usage: fumint [OPTIONS] [FILE...]          (stdin when no FILE or '-')
 
 options:
   --lang=vi|ja           force one language (default: detect per paragraph)
-  --markdown | --html | --plain
-                         input format (default: by extension; stdin is plain)
+  --markdown | --html | --latex | --plain
+                         input format (default: by extension, including source code,
+                         where only comments are checked; stdin is plain)
   --disable=RULE[,RULE]  turn rules off (repeatable)
   --tone-style=auto|old|new
                          Vietnamese tone placement in oa/oe/uy (default: auto)
+  --preset=strict|casual strict: advice counts as warnings; casual: colloquial forms pass
   --explain=vi           explain Japanese findings in Vietnamese (for learners)
   --vi-dict=PATH         Vietnamese word list (one entry per line, or hunspell .dic);
                          enables the unknown_syllable and stray_syllable rules
   --config=PATH          configuration file (default: nearest .fumint.toml)
   --no-config            ignore configuration files
-  --format=text|json     output format (default: text)
+  --format=text|json|github
+                         output format (default: text); github prints workflow
+                         annotations that show up on pull requests
   --stats                print counts per rule instead of each finding
   --fix                  print the input with the first suggestion of each finding applied
   --write                with --fix: rewrite FILEs in place instead of printing
@@ -43,6 +47,8 @@ struct Opts {
     no_config: bool,
     explain_vi: bool,
     vi_dict: Option<String>,
+    preset: Option<fumint::Preset>,
+    github: bool,
     json: bool,
     stats: bool,
     fix: bool,
@@ -73,6 +79,7 @@ fn parse() -> Result<Option<Opts>, String> {
             ("--lang", Some("ja")) => o.lang = Some(Lang::Ja),
             ("--markdown", None) => o.format = Some(Format::Markdown),
             ("--html", None) => o.format = Some(Format::Html),
+            ("--latex", None) => o.format = Some(Format::Latex),
             ("--plain", None) => o.format = Some(Format::Plain),
             ("--disable", Some(v)) => o
                 .disabled
@@ -86,6 +93,11 @@ fn parse() -> Result<Option<Opts>, String> {
                 })
             }
             ("--explain", Some("vi")) => o.explain_vi = true,
+            ("--preset", Some(v)) => {
+                o.preset =
+                    Some(fumint::Preset::parse(v).ok_or_else(|| format!("bad --preset: {v}"))?)
+            }
+            ("--format", Some("github")) => o.github = true,
             ("--vi-dict", Some(v)) => o.vi_dict = Some(v.to_string()),
             ("--config", Some(v)) => o.config = Some(v.to_string()),
             ("--no-config", None) => o.no_config = true,
@@ -124,6 +136,9 @@ fn settings(o: &Opts) -> Result<(Checker, Option<Lang>), String> {
         project.vi_dictionary = Some(Path::new(d).to_path_buf());
     }
     let mut cfg = project.config.clone();
+    if let Some(p) = o.preset {
+        cfg = cfg.with_preset(p);
+    }
     cfg.disabled.extend(o.disabled.iter().cloned());
     if let Some(t) = o.tone_style {
         cfg.tone_style = t;
@@ -138,6 +153,28 @@ fn describe(s: &Suggestion) -> String {
         Suggestion::InsertAfter(c) => format!("insert “{}” after", c.iter().collect::<String>()),
         Suggestion::Remove => "remove".to_string(),
     }
+}
+
+/// A GitHub Actions workflow command; GitHub shows it on the changed line of a pull request.
+fn annotation(file: &str, chars: &[char], f: &fumint::Finding) -> String {
+    let (line, col) = fumint::json::line_col(chars, f.lint.span.start);
+    let level = match f.severity {
+        Severity::Error => "error",
+        Severity::Warning => "warning",
+        Severity::Info => "notice",
+    };
+    let data = |s: &str| {
+        s.replace('%', "%25")
+            .replace('\r', "%0D")
+            .replace('\n', "%0A")
+    };
+    let prop = |s: &str| data(s).replace(':', "%3A").replace(',', "%2C");
+    format!(
+        "::{level} file={},line={line},col={col},title={}::{}",
+        prop(file),
+        prop(&format!("fumint: {}", f.rule)),
+        data(&f.lint.message)
+    )
 }
 
 fn read(file: &str) -> std::io::Result<String> {
@@ -204,6 +241,10 @@ fn main() -> ExitCode {
                 continue;
             }
             if o.stats {
+                continue;
+            }
+            if o.github {
+                println!("{}", annotation(file, &chars, f));
                 continue;
             }
             let l = &f.lint;

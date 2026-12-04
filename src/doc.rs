@@ -9,16 +9,69 @@ pub enum Format {
     Plain,
     Markdown,
     Html,
+    Latex,
+    /// Source code: only comments are prose.
+    Code(Comments),
+}
+
+/// Comment syntax of a programming language.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Comments {
+    /// Line comment marker, e.g. `//`, `#` or `--`.
+    line: Option<&'static str>,
+    /// Block comment delimiters, e.g. `/*` and `*/`.
+    block: Option<(&'static str, &'static str)>,
+    /// Whether `'…'` is a string (JavaScript, Python) rather than a char or lifetime (Rust, C).
+    single_quote_strings: bool,
+}
+
+impl Comments {
+    pub const C_LIKE: Self = Self {
+        line: Some("//"),
+        block: Some(("/*", "*/")),
+        single_quote_strings: false,
+    };
+    pub const SCRIPT: Self = Self {
+        line: Some("//"),
+        block: Some(("/*", "*/")),
+        single_quote_strings: true,
+    };
+    pub const HASH: Self = Self {
+        line: Some("#"),
+        block: None,
+        single_quote_strings: true,
+    };
+    pub const DASH: Self = Self {
+        line: Some("--"),
+        block: Some(("/*", "*/")),
+        single_quote_strings: true,
+    };
+    pub const CSS: Self = Self {
+        line: None,
+        block: Some(("/*", "*/")),
+        single_quote_strings: true,
+    };
 }
 
 impl Format {
-    /// Markdown for `.md`, `.markdown` and `.mdx`, HTML for `.html`, `.htm` and `.xhtml`; plain
-    /// text otherwise.
+    /// Format by file extension: Markdown, HTML, LaTeX or a programming language; plain text
+    /// otherwise.
     pub fn from_path(path: &str) -> Self {
         let ext = path.rsplit('.').next().unwrap_or("").to_ascii_lowercase();
         match ext.as_str() {
             "md" | "markdown" | "mdx" => Format::Markdown,
             "html" | "htm" | "xhtml" => Format::Html,
+            "tex" | "latex" | "sty" => Format::Latex,
+            "rs" | "c" | "h" | "cc" | "cpp" | "hpp" | "java" | "go" | "kt" | "kts" | "swift"
+            | "cs" | "scala" => Format::Code(Comments::C_LIKE),
+            "js" | "jsx" | "ts" | "tsx" | "mjs" | "cjs" | "php" | "dart" => {
+                Format::Code(Comments::SCRIPT)
+            }
+            "py" | "rb" | "sh" | "bash" | "zsh" | "yaml" | "yml" | "toml" | "pl" | "r" | "ps1" => {
+                Format::Code(Comments::HASH)
+            }
+            "sql" | "lua" | "hs" => Format::Code(Comments::DASH),
+            "css" | "scss" => Format::Code(Comments::CSS),
             _ => Format::Plain,
         }
     }
@@ -150,6 +203,222 @@ fn mask_html(src: &[char], mask: &mut [bool]) {
     }
 }
 
+/// Everything except comment text. Comment markers, decoration (`*`, `/`, `!`) at the start
+/// of comment lines and `` `inline code` `` inside comments are masked too.
+fn mask_code(src: &[char], mask: &mut [bool], c: Comments) {
+    let n = src.len();
+    let mut prose = vec![false; n];
+    let mut i = 0;
+    while i < n {
+        let ch = src[i];
+        if let Some(l) = c.line
+            && starts_with(src, i, l)
+        {
+            let end = (i..n).find(|&k| src[k] == '\n').unwrap_or(n);
+            // "#!" shebangs and "#include"-style directives are not comments worth reading.
+            let directive = l == "#"
+                && src
+                    .get(i + 1)
+                    .is_some_and(|x| *x == '!' || x.is_ascii_alphabetic());
+            if !directive {
+                let mut a = i + l.chars().count();
+                while a < end && "/!#-".contains(src[a]) {
+                    a += 1;
+                }
+                prose[a..end].fill(true);
+            }
+            i = end;
+        } else if let Some((open, close)) = c.block
+            && starts_with(src, i, open)
+        {
+            let body = i + open.chars().count();
+            let end = find(src, body, n, close).unwrap_or(n);
+            prose[body..end].fill(true);
+            // Leading "*" decoration on each line of a block comment.
+            let mut at_line_start = false;
+            for k in body..end {
+                match src[k] {
+                    '\n' => at_line_start = true,
+                    '*' | '!' if at_line_start || k == body => prose[k] = false,
+                    ' ' | '\t' => {}
+                    _ => at_line_start = false,
+                }
+            }
+            i = (end + close.chars().count()).min(n);
+        } else if ch == '"' || ch == '`' || ch == '\'' && c.single_quote_strings {
+            // Skip the string so comment markers inside it ("http://") are not comments.
+            let mut k = i + 1;
+            while k < n && src[k] != ch && (ch == '`' || src[k] != '\n') {
+                k += if src[k] == '\\' { 2 } else { 1 };
+            }
+            i = (k + 1).min(n);
+        } else {
+            i += 1;
+        }
+    }
+    // Inline code inside comments.
+    let mut k = 0;
+    while k < n {
+        if prose[k] && src[k] == '`' {
+            let line_end = (k..n).find(|&j| src[j] == '\n').unwrap_or(n);
+            if let Some(close) = (k + 1..line_end).find(|&j| src[j] == '`') {
+                prose[k..=close].fill(false);
+                k = close + 1;
+                continue;
+            }
+        }
+        k += 1;
+    }
+    for (m, p) in mask.iter_mut().zip(prose) {
+        *m |= !p;
+    }
+}
+
+/// LaTeX commands whose arguments are names or paths, not text.
+const LATEX_OPAQUE: &[&str] = &[
+    "label",
+    "ref",
+    "eqref",
+    "pageref",
+    "cite",
+    "citep",
+    "citet",
+    "includegraphics",
+    "input",
+    "include",
+    "usepackage",
+    "documentclass",
+    "bibliography",
+    "bibliographystyle",
+    "url",
+    "begin",
+    "end",
+    "newcommand",
+    "renewcommand",
+    "setlength",
+    "vspace",
+    "hspace",
+    "color",
+    "pagestyle",
+    "lstinputlisting",
+];
+/// Environments whose body is not prose.
+const LATEX_RAW: &[&str] = &[
+    "equation",
+    "equation*",
+    "align",
+    "align*",
+    "eqnarray",
+    "gather",
+    "gather*",
+    "math",
+    "displaymath",
+    "verbatim",
+    "lstlisting",
+    "minted",
+    "tikzpicture",
+    "tabular",
+];
+
+fn mask_latex(src: &[char], mask: &mut [bool]) {
+    let n = src.len();
+    // End of a bracketed group starting at `at` (which holds `open`), nesting-aware.
+    let group = |at: usize, open: char, close: char| {
+        let mut depth = 0;
+        for (k, &ch) in src.iter().enumerate().skip(at) {
+            if ch == open {
+                depth += 1;
+            } else if ch == close {
+                depth -= 1;
+                if depth == 0 {
+                    return k + 1;
+                }
+            }
+        }
+        n
+    };
+    let mut i = 0;
+    while i < n {
+        let ch = src[i];
+        match ch {
+            '%' => {
+                let end = (i..n).find(|&k| src[k] == '\n').unwrap_or(n);
+                fill(mask, i, end);
+                i = end;
+            }
+            '$' => {
+                let delim = if src.get(i + 1) == Some(&'$') {
+                    "$$"
+                } else {
+                    "$"
+                };
+                let body = i + delim.len();
+                let end = find(src, body, n, delim).map_or(n, |k| k + delim.len());
+                fill(mask, i, end);
+                i = end;
+            }
+            '\\' => {
+                let name: String = src[i + 1..]
+                    .iter()
+                    .take_while(|c| c.is_ascii_alphabetic())
+                    .collect();
+                if name.is_empty() {
+                    let (end, next) = match src.get(i + 1) {
+                        Some('[') => {
+                            let e = find(src, i, n, "\\]").map_or(n, |k| k + 2);
+                            (e, e)
+                        }
+                        Some('(') => {
+                            let e = find(src, i, n, "\\)").map_or(n, |k| k + 2);
+                            (e, e)
+                        }
+                        // A line break.
+                        Some('\\') => (i + 2, i + 2),
+                        // An escaped character such as "\%" keeps the character as text.
+                        _ => (i + 1, (i + 2).min(n)),
+                    };
+                    fill(mask, i, end);
+                    i = next;
+                    continue;
+                }
+                let mut end = i + 1 + name.len();
+                if src.get(end) == Some(&'*') {
+                    end += 1;
+                }
+                if LATEX_OPAQUE.contains(&name.as_str()) {
+                    let env_start = end;
+                    while matches!(src.get(end), Some('[' | '{')) {
+                        end = if src[end] == '[' {
+                            group(end, '[', ']')
+                        } else {
+                            group(end, '{', '}')
+                        };
+                    }
+                    if name == "begin" {
+                        let env: String = src[env_start..end]
+                            .iter()
+                            .filter(|c| !"{}".contains(**c))
+                            .collect();
+                        let env = env.split('[').next().unwrap_or("").to_string();
+                        if LATEX_RAW.contains(&env.as_str()) {
+                            let closing = format!("\\end{{{env}}}");
+                            end = find(src, end, n, &closing)
+                                .map_or(n, |k| k + closing.chars().count());
+                        }
+                    }
+                }
+                fill(mask, i, end);
+                i = end;
+            }
+            '{' | '}' | '~' | '&' => {
+                mask[i] = true;
+                i += 1;
+            }
+            _ => i += 1,
+        }
+    }
+}
+
 /// `true` for every char that is not prose. Lints touching such chars are dropped.
 pub fn mask(src: &[char], format: Format) -> Vec<bool> {
     let mut mask = vec![false; src.len()];
@@ -161,6 +430,14 @@ pub fn mask(src: &[char], format: Format) -> Vec<bool> {
         Format::Plain => return mask,
         Format::Html => {
             mask_html(src, &mut mask);
+            return mask;
+        }
+        Format::Latex => {
+            mask_latex(src, &mut mask);
+            return mask;
+        }
+        Format::Code(comments) => {
+            mask_code(src, &mut mask, comments);
             return mask;
         }
         Format::Markdown => {}
@@ -541,6 +818,29 @@ mod tests {
                 Format::Html
             ),
             "░░░░░░░░░░░░░Sách ░░░hay░░░░ ░░░░░ rẻ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ok"
+        );
+    }
+
+    #[test]
+    fn code_keeps_only_comments() {
+        let rust = "/// Sách `cuả  x` tôi.\nlet s = \"http://a  b\"; // ghi chú\n/* khối\n * hai */ let c = 'x';\n";
+        assert_eq!(
+            prose(rust, Format::from_path("a.rs")),
+            "░░░ Sách ░░░░░░░░ tôi.\n░░░░░░░░░░░░░░░░░░░░░░░░░ ghi chú\n░░ khối\n ░ hai ░░░░░░░░░░░░░░░\n"
+        );
+        let py = "#!/usr/bin/env python\nx = '# không phải'  # ghi chú\n";
+        assert_eq!(
+            prose(py, Format::from_path("a.py")),
+            "░░░░░░░░░░░░░░░░░░░░░\n░░░░░░░░░░░░░░░░░░░░░ ghi chú\n"
+        );
+    }
+
+    #[test]
+    fn latex_keeps_text_arguments() {
+        let tex = "\\section{Giới thiệu} % ghi chú\nXem \\ref{fig:a} và $x  = 1$, \\textbf{đậm}.\n\\begin{equation}\na  b\n\\end{equation}\n50\\% ok\n";
+        assert_eq!(
+            prose(tex, Format::Latex),
+            "░░░░░░░░░Giới thiệu░ ░░░░░░░░░\nXem ░░░░░░░░░░░ và ░░░░░░░░, ░░░░░░░░đậm░.\n░░░░░░░░░░░░░░░░\n░░░░\n░░░░░░░░░░░░░░\n50░% ok\n"
         );
     }
 

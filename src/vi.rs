@@ -714,14 +714,27 @@ fn restore_case(original: &[char], mut decoded: Vec<char>) -> Vec<char> {
 }
 
 fn rule_telex_residue(src: &[char], toks: &[Tok]) -> Vec<Lint> {
-    let vn_doc = words(src, toks).any(|(_, w)| looks_vietnamese(&strip(w)));
+    let all: Vec<(Span<char>, &[char])> = words(src, toks).collect();
+    let vietnamese: Vec<bool> = all
+        .iter()
+        .map(|(_, w)| looks_vietnamese(&strip(w)))
+        .collect();
     let mut out = Vec::new();
-    for (span, w) in words(src, toks) {
+    for (k, &(span, w)) in all.iter().enumerate() {
         if w.len() < 2 || !w.iter().all(|c| c.is_ascii_alphabetic()) {
             continue;
         }
+        // English words such as "keeps" also decode ("kếp"). Only a word sitting among
+        // Vietnamese words gets the lenient reading; an English sentence in a Vietnamese
+        // document does not.
+        let same_line = |j: usize| {
+            let (a, b) = (all[j.min(k)].0.end, all[j.max(k)].0.start);
+            a > b || !src[a..b].contains(&'\n')
+        };
+        let near =
+            (k.saturating_sub(3)..(k + 4).min(all.len())).any(|j| vietnamese[j] && same_line(j));
         let lw: String = w.iter().map(|c| c.to_ascii_lowercase()).collect();
-        if let Some(decoded) = telex_decode(&lw, vn_doc) {
+        if let Some(decoded) = telex_decode(&lw, near) {
             out.push(lint(
                 span,
                 LintKind::Typo,
@@ -2068,6 +2081,15 @@ mod tests {
         );
         // Tone placement and capitalised names do not matter.
         assert_eq!(dict_rules("văn hoá Trĩu"), []);
+    }
+
+    #[test]
+    fn english_sentences_in_vietnamese_documents_are_not_telex() {
+        assert_eq!(
+            rules("Tôi viết mã.\nThis keeps the bees and sees feet."),
+            [] as [&str; 0]
+        );
+        assert_eq!(fixed("Tôi yêu Vieetj Nam"), "Tôi yêu Việt Nam");
     }
 
     #[test]

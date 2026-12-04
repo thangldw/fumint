@@ -77,3 +77,35 @@ fn project_config_markdown_and_stats() {
     );
     assert_eq!(run(&["--config=/nonexistent.toml"], "").0, 2);
 }
+
+#[test]
+fn github_annotations_and_code_comments() {
+    let dir = std::env::temp_dir().join(format!("fumint-cli-gh-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let src = dir.join("a,b.py");
+    std::fs::write(&src, "x = 'cuả'  # sách cuả tôi\n").unwrap();
+    let path = src.display().to_string();
+    let (code, out) = run(&["--no-config", "--format=github", &path], "");
+    assert_eq!(code, 1);
+    let want = format!(
+        "::warning file={},line=1,col=19,title=fumint%3A tone_placement::Dấu thanh đặt sai nguyên âm.\n",
+        path.replace(',', "%2C")
+    );
+    assert_eq!(out, want);
+    assert_eq!(
+        run(
+            &["--no-config", "--lang=vi", "--preset=casual"],
+            "Mình ko đi."
+        )
+        .0,
+        0
+    );
+    assert_eq!(
+        run(
+            &["--no-config", "--lang=vi", "--preset=strict"],
+            "Dự án tối ưu nhất."
+        )
+        .0,
+        1
+    );
+}
