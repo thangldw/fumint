@@ -1,11 +1,97 @@
-// Content script: watches the focused text field, asks the service worker to check it and
-// shows a badge with the number of findings. The text never leaves the browser.
+// Content script: watches the focused text field or rich-text editor, asks the background
+// to check it, underlines findings where the browser allows and shows a badge with a fix
+// panel. The text never leaves the browser.
 (() => {
   const MAX_CHARS = 20000;
-  let field = null;
+  const DEFAULTS = { enabled: true, disabledHosts: [] };
+  let settings = DEFAULTS;
+  let target = null; // adapter for the focused field
   let findings = [];
   let timer = 0;
   let seq = 0;
+
+  // --- adapters -----------------------------------------------------------------------------
+
+  const isField = (el) =>
+    el instanceof HTMLTextAreaElement ||
+    (el instanceof HTMLInputElement && ["text", "search", ""].includes(el.type));
+
+  function fieldAdapter(el) {
+    return {
+      el,
+      text: () => el.value,
+      replace(start, end, text) {
+        el.setRangeText(text, start, end, "end");
+        // Let the page's own framework see the change.
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+      },
+      ranges: () => [],
+    };
+  }
+
+  // A contenteditable host (Gmail, comment boxes, rich-text editors). Its text is the text
+  // nodes in order, with a newline at <br> and before each block element, so offsets in that
+  // text can be mapped back to (node, offset) pairs.
+  function editableAdapter(el) {
+    let map = []; // [{ node, start }]
+    function read() {
+      map = [];
+      let text = "";
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        if (n.nodeType === Node.TEXT_NODE) {
+          map.push({ node: n, start: text.length });
+          text += n.data;
+        } else if (n.tagName === "BR") {
+          text += "\n";
+        } else if (text && !text.endsWith("\n")) {
+          const display = getComputedStyle(n).display;
+          if (display !== "inline" && display !== "inline-block" && display !== "contents") text += "\n";
+        }
+      }
+      return text;
+    }
+    function point(offset) {
+      for (let i = map.length - 1; i >= 0; i--) {
+        const { node, start } = map[i];
+        if (offset >= start && offset <= start + node.data.length) return [node, offset - start];
+      }
+      return null;
+    }
+    function range(start, end) {
+      const a = point(start);
+      const b = point(end);
+      if (!a || !b) return null;
+      const r = document.createRange();
+      r.setStart(...a);
+      r.setEnd(...b);
+      return r;
+    }
+    return {
+      el,
+      text: read,
+      replace(start, end, text) {
+        const r = range(start, end);
+        if (!r) return;
+        const sel = getSelection();
+        sel.removeAllRanges();
+        sel.addRange(r);
+        // execCommand keeps the editor's own undo stack and change events working.
+        document.execCommand(text ? "insertText" : "delete", false, text);
+      },
+      ranges: (list) => list.map((f) => range(f.start16, f.end16)).filter(Boolean),
+    };
+  }
+
+  function adapterFor(el) {
+    if (isField(el)) return fieldAdapter(el);
+    if (!(el instanceof HTMLElement) || !el.isContentEditable) return null;
+    let host = el;
+    while (host.parentElement?.isContentEditable) host = host.parentElement;
+    return editableAdapter(host);
+  }
+
+  // --- UI -----------------------------------------------------------------------------------
 
   const host = document.createElement("div");
   host.style.cssText = "position:absolute;z-index:2147483647;top:0;left:0;width:0;height:0";
@@ -20,6 +106,7 @@
                border:1px solid #d9d2c0; border-radius:8px; box-shadow:0 6px 24px #0003;
                font:13px/1.45 system-ui,sans-serif; }
       .item { padding:8px 12px; border-bottom:1px solid #eee6d4; }
+      .item.info .q { color:#8a6d1c; }
       .q { font-weight:700; color:#c8361b; overflow-wrap:anywhere; }
       .m { margin:2px 0 6px; white-space:pre-line; }
       .fix { font:inherit; margin:0 6px 4px 0; padding:3px 8px; border:1px solid #d9d2c0; border-radius:5px;
@@ -31,13 +118,27 @@
   const badge = root.querySelector(".badge");
   const panel = root.querySelector(".panel");
 
-  const isField = (el) =>
-    el instanceof HTMLTextAreaElement ||
-    (el instanceof HTMLInputElement && ["text", "search", ""].includes(el.type));
+  // Underlines use the CSS Custom Highlight API: no change to the page's DOM.
+  const canHighlight = typeof Highlight === "function" && !!CSS.highlights;
+  const style = document.createElement("style");
+  style.textContent =
+    "::highlight(fumint){text-decoration:underline wavy #c8361b;text-decoration-skip-ink:none}" +
+    "::highlight(fumint-info){text-decoration:underline dotted #8a6d1c}";
+
+  function underline() {
+    if (!canHighlight) return;
+    CSS.highlights.delete("fumint");
+    CSS.highlights.delete("fumint-info");
+    if (!target) return;
+    const warn = target.ranges(findings.filter((f) => f.severity !== "info"));
+    const info = target.ranges(findings.filter((f) => f.severity === "info"));
+    if (warn.length) CSS.highlights.set("fumint", new Highlight(...warn));
+    if (info.length) CSS.highlights.set("fumint-info", new Highlight(...info));
+  }
 
   function place() {
-    if (!field) return;
-    const r = field.getBoundingClientRect();
+    if (!target) return;
+    const r = target.el.getBoundingClientRect();
     badge.style.left = `${r.right + scrollX - 30}px`;
     badge.style.top = `${r.bottom + scrollY - 28}px`;
     panel.style.left = `${Math.max(8, r.right + scrollX - 320)}px`;
@@ -45,13 +146,15 @@
   }
 
   function render() {
-    badge.hidden = !field;
-    badge.textContent = findings.length ? String(findings.length) : "✓";
-    badge.classList.toggle("ok", !findings.length);
+    badge.hidden = !target;
+    // Advice (info) is listed but does not count as an error on the badge.
+    const errors = findings.filter((f) => f.severity !== "info").length;
+    badge.textContent = errors ? String(errors) : findings.length ? "·" : "✓";
+    badge.classList.toggle("ok", !errors);
     panel.replaceChildren(
       ...findings.map((f, i) => {
         const item = document.createElement("div");
-        item.className = "item";
+        item.className = `item ${f.severity}`;
         const q = document.createElement("div");
         q.className = "q";
         q.textContent = `“${f.text}”`;
@@ -72,14 +175,27 @@
       }),
     );
     if (!findings.length) panel.hidden = true;
+    underline();
     place();
   }
 
+  // --- checking -----------------------------------------------------------------------------
+
+  const active = () => settings.enabled && !settings.disabledHosts.includes(location.hostname);
+
+  function detach() {
+    target = null;
+    findings = [];
+    seq++;
+    panel.hidden = true;
+    render();
+  }
+
   function check() {
-    if (!field) return;
-    const target = field;
-    const text = target.value;
+    if (!target) return;
     const mine = ++seq;
+    const current = target;
+    const text = current.text();
     if (!text.trim() || text.length > MAX_CHARS) {
       findings = [];
       render();
@@ -87,31 +203,29 @@
     }
     chrome.runtime.sendMessage({ type: "fumint-lint", text }, (res) => {
       // Ignore stale answers and extension reloads.
-      if (chrome.runtime.lastError || mine !== seq || field !== target) return;
+      if (chrome.runtime.lastError || mine !== seq || target !== current) return;
       findings = res?.ok ? res.findings : [];
       render();
     });
   }
 
-  function apply(f, s) {
-    const t = field.value;
-    const original = t.slice(f.start16, f.end16);
-    const text = s.kind === "remove" ? "" : s.kind === "insert_after" ? original + s.text : s.text;
-    field.setRangeText(text, f.start16, f.end16, "end");
-    // Let the page's own framework see the change.
-    field.dispatchEvent(new Event("input", { bubbles: true }));
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(check, 300);
   }
 
   document.addEventListener("focusin", (e) => {
-    if (!isField(e.target)) return;
-    field = e.target;
+    if (!active()) return;
+    const a = adapterFor(e.target);
+    if (!a || a.el === target?.el) return;
+    target = a;
     if (!host.isConnected) document.documentElement.append(host);
+    if (canHighlight && !style.isConnected) document.documentElement.append(style);
+    findings = [];
     check();
   });
   document.addEventListener("input", (e) => {
-    if (e.target !== field) return;
-    clearTimeout(timer);
-    timer = setTimeout(check, 300);
+    if (target && (e.target === target.el || target.el.contains(e.target))) schedule();
   });
   badge.addEventListener("mousedown", (e) => e.preventDefault()); // keep focus in the field
   badge.addEventListener("click", () => {
@@ -121,10 +235,23 @@
   panel.addEventListener("mousedown", (e) => e.preventDefault());
   panel.addEventListener("click", (e) => {
     const b = e.target.closest(".fix");
-    if (!b) return;
+    if (!b || !target) return;
     const f = findings[+b.dataset.i];
-    apply(f, f.suggestions[+b.dataset.j]);
+    const s = f.suggestions[+b.dataset.j];
+    const original = target.text().slice(f.start16, f.end16);
+    const text = s.kind === "remove" ? "" : s.kind === "insert_after" ? original + s.text : s.text;
+    target.replace(f.start16, f.end16, text);
+    schedule();
   });
   addEventListener("scroll", place, true);
   addEventListener("resize", place);
+
+  chrome.storage.sync.get(DEFAULTS, (s) => {
+    settings = s;
+  });
+  chrome.storage.onChanged.addListener((changes) => {
+    for (const [k, v] of Object.entries(changes)) if (k in DEFAULTS) settings[k] = v.newValue;
+    if (!active()) detach();
+    else if (target) check(); // rules or style may have changed
+  });
 })();

@@ -1,25 +1,18 @@
 {
   "manifest_version": 3,
   "name": "Fumint",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Kiểm tra chính tả, ngữ pháp tiếng Việt và 日本語 trong mọi ô nhập văn bản. Chạy hoàn toàn trên máy bạn.",
-  "background": {
-    "service_worker": "background.js",
-    "type": "module"
-  },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Fumint" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "background": { "service_worker": "background.js", "scripts": ["background.js"], "type": "module" },
   "content_scripts": [
-    {
-      "matches": [
-        "<all_urls>"
-      ],
-      "js": [
-        "content.js"
-      ],
-      "run_at": "document_idle",
-      "all_frames": true
-    }
+    { "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle", "all_frames": true }
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
-  }
+  },
+  "permissions": ["storage", "activeTab"],
+  "browser_specific_settings": { "gecko": { "id": "fumint@thangldw.github.io", "strict_min_version": "128.0" } }
 }

@@ -167,11 +167,10 @@ locally; no text leaves the page. API: `new Fumint(disabled?, toneStyle?, words?
 
 ### Browser extension
 
-`extension/` is a Chrome extension (Manifest V3) that checks `<textarea>` and text `<input>`
-fields on any page: a badge shows the number of findings, and its panel applies fixes. Run
-`extension/build.sh`, then load the folder in `chrome://extensions` ("Load unpacked"). The text
-is checked inside the browser. Rich editors (`contenteditable`: Gmail, Google Docs) are not
-covered yet.
+`extension/` is a Manifest V3 extension for Chrome, Edge and Firefox. It checks `<textarea>`,
+text `<input>` and `contenteditable` editors on any page, underlines findings in rich-text
+editors, and has a popup (on/off, per site) and an options page (rules, tone style, Vietnamese
+explanations). It makes no network requests. See [extension/README.md](extension/README.md).
 
 ### Node.js
 

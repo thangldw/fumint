@@ -31,8 +31,8 @@ Status of every planned feature. "Done" means implemented with tests in this rep
 | vi: capitalisation of organisation names, date formats | Not started |
 | ja: 常用漢字 check, more 表記ゆれ pairs | Not started |
 | npm package (Node.js, both builds) | Built and tested from the packed tarball; not published |
-| Chrome extension for `<textarea>` and `<input>` | Done (tested in Chromium; not in the Web Store) |
-| Extension: `contenteditable` editors (Gmail, Google Docs), settings page | Not started |
+| Browser extension: `<textarea>`, `<input>`, `contenteditable`, underlines, popup, options | Done (tested in Chromium, offline; not run in Firefox; not in any store) |
+| Extension: Google Docs (canvas rendering) | Not possible by reading the page; needs the Docs add-on API |
 | Homebrew formula, Obsidian plugin | Not started |
 
 ## Paid tier (individual)

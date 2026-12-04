@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Fumint</title>
+<link rel="stylesheet" href="ui.css">
+<body class="page">
+  <h1>Fumint <span>文</span></h1>
+  <div class="row">
+    <label for="tone">Vị trí dấu (oa, oe, uy)</label>
+    <select id="tone">
+      <option value="auto">Theo văn bản</option>
+      <option value="old">Kiểu cũ: hòa, thủy</option>
+      <option value="new">Kiểu mới: hoà, thuỷ</option>
+    </select>
+  </div>
+  <label><input type="checkbox" id="explain"> Giải thích lỗi tiếng Nhật bằng tiếng Việt</label>
+  <h2>Quy tắc</h2>
+  <div class="rules" id="rules">Đang tải…</div>
+  <h2>Trang đã tắt</h2>
+  <div id="hosts"></div>
+  <p class="note">Văn bản được kiểm tra ngay trong trình duyệt, không gửi đi đâu.</p>
+  <script type="module" src="options.js"></script>
+</body>
