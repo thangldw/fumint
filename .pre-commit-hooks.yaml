@@ -1,0 +1,6 @@
+- id: fumint
+  name: fumint (Vietnamese / Japanese prose)
+  description: Check Vietnamese and Japanese text with fumint.
+  entry: fumint
+  language: rust
+  types_or: [markdown, plain-text]

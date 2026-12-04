@@ -1,0 +1,37 @@
+name: Fumint
+description: Check Vietnamese and Japanese prose with fumint
+branding:
+  icon: edit-3
+  color: red
+inputs:
+  files:
+    description: Files or globs to check, space separated
+    required: false
+    default: "**/*.md"
+  args:
+    description: Extra fumint arguments (for example --lang=ja or --disable=max_ten)
+    required: false
+    default: ""
+  version:
+    description: Git ref of thangldw/fumint to install
+    required: false
+    default: main
+runs:
+  using: composite
+  steps:
+    - name: Install fumint
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        rev=$(git ls-remote https://github.com/thangldw/fumint "$VERSION" | cut -f1 | head -n1)
+        cargo install --locked --git https://github.com/thangldw/fumint --rev "${rev:-$VERSION}" fumint
+    - name: Check prose
+      shell: bash
+      env:
+        FILES: ${{ inputs.files }}
+        ARGS: ${{ inputs.args }}
+      run: |
+        shopt -s globstar nullglob
+        # Word splitting is intended: both inputs are space-separated lists.
+        fumint $ARGS $FILES

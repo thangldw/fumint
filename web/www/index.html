@@ -41,7 +41,7 @@ li{padding:12px 18px;border-left:3px solid transparent;cursor:pointer}
 li:hover,li.on{background:var(--redbg);border-left-color:var(--red)}
 .q{font-weight:700;color:var(--red);overflow-wrap:anywhere}
 .k{color:var(--mute);font-size:13px;margin-left:6px}
-.m{margin:2px 0 8px;font-size:14px}
+.m{margin:2px 0 8px;font-size:14px;white-space:pre-line}
 .sg{display:flex;flex-wrap:wrap;gap:6px}
 .sg button{min-height:34px;padding:6px 10px;font-size:14px}
 .empty{padding:28px 18px;color:var(--ok)}
@@ -97,6 +97,8 @@ footer a{color:inherit}
         <option value="old">Kiểu cũ: hòa, thủy</option>
         <option value="new">Kiểu mới: hoà, thuỷ</option>
       </select>
+      <label><input type="checkbox" id="md"> Văn bản Markdown</label>
+      <label><input type="checkbox" id="explain"> Giải thích lỗi tiếng Nhật bằng tiếng Việt</label>
     </div>
     <div class="rules" id="rules"></div>
   </details>
@@ -107,10 +109,10 @@ footer a{color:inherit}
 <script type="module">
 {
 const $ = id => document.getElementById(id);
-const els = {text:$('text'), hl:$('hl'), list:$('list'), count:$('count'), status:$('status'), fixAll:$('fixAll'), undo:$('undo'), lang:$('lang'), tone:$('tone'), rules:$('rules')};
+const els = {text:$('text'), hl:$('hl'), list:$('list'), count:$('count'), status:$('status'), fixAll:$('fixAll'), undo:$('undo'), lang:$('lang'), tone:$('tone'), rules:$('rules'), md:$('md'), explain:$('explain')};
 const EX = {
-  vi: 'Hôm qua tôi đi chợ  mua nhiều trái cây .Trái xoài này rất ngọt\nNguyễn Trãi là nhà thơ lớn cuả dân tộc. chúng ta cần xử dụng tiếng Việt cho đúng.\nTôi yêu Vieetj Nam và và mong muốn đất nước hòa bình, hoà hợp.\nCon kà nhỏ ngồi trên cành cây, ngê ngóng tiếng gió.',
-  ja: '朝ご飯を食べれる人は少ないです。社長がおっしゃられた通り、会議は明日です。\nこれはペンである。サーバーとサーバの設定を確認しました!ｶﾀｶﾅとＡＢＣも混在しています。\n私がが説明します。'
+  vi: 'Hôm qua tôi đi chợ  mua nhiều trái cây .Trái xoài này rất ngọt\nNguyễn Trãi là nhà thơ lớn cuả dân tộc. chúng ta cần xử dụng tiếng Việt cho đúng.\nTôi yêu Vieetj Nam và và mong muốn đất nước hòa bình, hoà hợp.\nCon kà nhỏ ngồi trên cành cây, ngê ngóng tiếng gió.\nMình ko chia sẽ dc vì lãi xuất ở việt nam tăng 1,234,567 đồng.',
+  ja: '朝ご飯を食べれる人は少ないです。社長がおっしゃられた通り、会議は明日です。\nこれはペンである。サーバーとサーバの設定を確認しました!ｶﾀｶﾅとＡＢＣも混在しています。\n私がが説明します。資料を作ってる。確認する事が大切です。'
 };
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hasKana = s => /[぀-ヿ]/.test(s);
@@ -148,7 +150,7 @@ async function loadFull() {
 }
 
 function makeChecker(m) {
-  return new m.Fumint([...disabled], els.tone.value);
+  return new m.Fumint([...disabled], els.tone.value, [], els.explain.checked);
 }
 
 let viChecker = null, fullChecker = null;
@@ -175,7 +177,7 @@ async function check() {
   if (!checker) return;
   const t0 = performance.now();
   try {
-    lints = JSON.parse(checker.lint(text, els.lang.value));
+    lints = JSON.parse(checker.lint(text, els.lang.value, els.md.checked));
   } catch (e) {
     els.status.textContent = 'Lỗi: ' + e.message; return;
   }
@@ -204,7 +206,7 @@ function render() {
   els.undo.disabled = !history.length;
   els.list.innerHTML = lints.length ? lints.map((l, i) => {
     const sg = l.suggestions.map((s, j) => '<button type="button" data-i="' + i + '" data-j="' + j + '">' + (s.kind === 'remove' ? 'Xoá' : s.kind === 'insert_after' ? 'Thêm “' + esc(s.text) + '”' : '→ ' + esc(s.text.replace(/ /g, '␣') || '∅')) + '</button>').join('');
-    return '<li data-i="' + i + '"' + (i === active ? ' class="on"' : '') + '><span class="q">“' + esc(l.text.replace(/\s/g, '·')) + '”</span><span class="k">dòng ' + l.line + ' · ' + esc(l.kind) + '</span><p class="m">' + esc(l.message) + '</p><div class="sg">' + sg + '</div></li>';
+    return '<li data-i="' + i + '"' + (i === active ? ' class="on"' : '') + '><span class="q">“' + esc(l.text.replace(/\s/g, '·')) + '”</span><span class="k">dòng ' + l.line + ' · ' + esc(l.rule) + '</span><p class="m">' + esc(l.message) + '</p><div class="sg">' + sg + '</div></li>';
   }).join('') : '<p class="empty">Không tìm thấy lỗi nào.</p>';
 }
 
@@ -251,6 +253,8 @@ $('exVi').addEventListener('click', () => { els.lang.value = 'auto'; setText(EX.
 $('exJa').addEventListener('click', () => { els.lang.value = 'auto'; setText(EX.ja); });
 els.lang.addEventListener('change', check);
 els.tone.addEventListener('change', () => { rebuild(); check(); });
+els.explain.addEventListener('change', () => { rebuild(); check(); });
+els.md.addEventListener('change', check);
 
 function renderRules(m) {
   const rules = JSON.parse(m.Fumint.rules());

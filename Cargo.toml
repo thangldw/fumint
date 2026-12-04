@@ -41,3 +41,7 @@ required-features = ["config"]
 name = "fumint-ls"
 path = "src/bin/fumint-ls.rs"
 required-features = ["lsp"]
+
+[[example]]
+name = "ja_morphs"
+required-features = ["ja"]
