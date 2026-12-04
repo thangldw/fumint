@@ -1,5 +1,6 @@
 //! `fumint-ls`: a stdio language server publishing Fumint findings as diagnostics, with quick
-//! fixes. Full-document sync; positions use UTF-16 code units as LSP requires.
+//! fixes. Incremental sync: edits are applied to the stored text, and a burst of edits is
+//! linted once, when the queue is empty. Positions use UTF-16 code units as LSP requires.
 //!
 //! Project settings come from the nearest `.fumint.toml` at or above the workspace root. Editor
 //! settings (from `initializationOptions` or `workspace/didChangeConfiguration`, either flat or
@@ -38,6 +39,8 @@ struct Doc {
     format: Format,
     chars: Vec<char>,
     findings: Vec<Finding>,
+    /// `text` has edits that `chars` and `findings` do not reflect yet.
+    dirty: bool,
 }
 
 /// Settings sent by the editor, layered over the project file.
@@ -133,6 +136,25 @@ fn position(chars: &[char], idx: usize) -> Position {
     Position::new(line, col)
 }
 
+/// LSP position (UTF-16 columns) -> byte offset, clamped to the line and the text.
+fn offset(text: &str, pos: Position) -> usize {
+    let mut start = 0;
+    for _ in 0..pos.line {
+        match text[start..].find('\n') {
+            Some(i) => start += i + 1,
+            None => return text.len(),
+        }
+    }
+    let mut col = 0;
+    for (i, c) in text[start..].char_indices() {
+        if col >= pos.character || c == '\n' {
+            return start + i;
+        }
+        col += c.len_utf16() as u32;
+    }
+    text.len()
+}
+
 fn range(chars: &[char], start: usize, end: usize) -> Range {
     Range::new(position(chars, start), position(chars, end))
 }
@@ -197,9 +219,46 @@ impl Server {
                 format,
                 chars,
                 findings,
+                dirty: false,
             },
         );
         publish(conn, uri, diagnostics)
+    }
+
+    /// Apply edits to the stored text; linting waits for [`Server::flush`].
+    fn edit(&mut self, uri: &Uri, changes: Vec<lsp_types::TextDocumentContentChangeEvent>) {
+        let doc = self.docs.entry(uri.as_str().to_string()).or_insert_with(|| Doc {
+            uri: uri.clone(),
+            text: String::new(),
+            format: format_of(uri, None),
+            chars: Vec::new(),
+            findings: Vec::new(),
+            dirty: false,
+        });
+        for c in changes {
+            match c.range {
+                Some(r) => {
+                    let (s, e) = (offset(&doc.text, r.start), offset(&doc.text, r.end));
+                    doc.text.replace_range(s.min(e)..e, &c.text);
+                }
+                None => doc.text = c.text,
+            }
+        }
+        doc.dirty = true;
+    }
+
+    /// Lint every edited document.
+    fn flush(&mut self, conn: &Connection) -> Result<(), Box<dyn Error>> {
+        let dirty: Vec<(Uri, String, Format)> = self
+            .docs
+            .values()
+            .filter(|d| d.dirty)
+            .map(|d| (d.uri.clone(), d.text.clone(), d.format))
+            .collect();
+        for (uri, text, format) in dirty {
+            self.update(conn, uri, text, format)?;
+        }
+        Ok(())
     }
 
     /// Rebuild the checker from current settings and re-lint every open document.
@@ -292,7 +351,7 @@ fn format_of(uri: &Uri, language_id: Option<&str>) -> Format {
 fn main() -> Result<(), Box<dyn Error>> {
     let (conn, io) = Connection::stdio();
     let caps = ServerCapabilities {
-        text_document_sync: Some(TextDocumentSyncCapability::Kind(TextDocumentSyncKind::FULL)),
+        text_document_sync: Some(TextDocumentSyncCapability::Kind(TextDocumentSyncKind::INCREMENTAL)),
         code_action_provider: Some(CodeActionProviderCapability::Simple(true)),
         execute_command_provider: Some(ExecuteCommandOptions {
             commands: vec![ADD_WORD.into()],
@@ -328,6 +387,10 @@ fn main() -> Result<(), Box<dyn Error>> {
         docs: HashMap::new(),
     };
     for msg in &conn.receiver {
+        // Anything but another edit must see up-to-date findings.
+        if !matches!(&msg, Message::Notification(n) if n.method == DidChangeTextDocument::METHOD) {
+            server.flush(&conn)?;
+        }
         match msg {
             Message::Request(req) => {
                 if conn.handle_shutdown(&req)? {
@@ -361,13 +424,10 @@ fn main() -> Result<(), Box<dyn Error>> {
                 }
                 DidChangeTextDocument::METHOD => {
                     let p: DidChangeTextDocumentParams = serde_json::from_value(n.params)?;
-                    let uri = p.text_document.uri;
-                    let format = server
-                        .docs
-                        .get(uri.as_str())
-                        .map_or_else(|| format_of(&uri, None), |d| d.format);
-                    if let Some(c) = p.content_changes.into_iter().last() {
-                        server.update(&conn, uri, c.text, format)?;
+                    server.edit(&p.text_document.uri, p.content_changes);
+                    // While the user is typing, more edits are already queued: lint once.
+                    if conn.receiver.is_empty() {
+                        server.flush(&conn)?;
                     }
                 }
                 DidCloseTextDocument::METHOD => {

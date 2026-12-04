@@ -125,6 +125,31 @@ fn lifecycle_config_and_quick_fix() {
         "cuả\n"
     );
 
+    // Incremental edits: UTF-16 ranges, several per notification, a multi-line insert.
+    let change = |version: u32, changes: Value| {
+        json!({"jsonrpc":"2.0","method":"textDocument/didChange","params":{
+        "textDocument":{"uri":URI,"version":version},"contentChanges":changes}})
+    };
+    let edit = |l1: u32, c1: u32, l2: u32, c2: u32, text: &str| {
+        json!({"range":{"start":{"line":l1,"character":c1},"end":{"line":l2,"character":c2}},"text":text})
+    };
+    // "😀 Sách cuả tôi  đẹp." -> fix the double space (cols 15..17, the emoji counts 2).
+    c.send(change(2, json!([edit(0, 15, 0, 17, " ")])));
+    assert!(c.diagnostics().is_empty(), "cuả is in the word list now");
+    // Append a second line, then break it in the same notification.
+    c.send(change(
+        3,
+        json!([edit(0, 20, 0, 20, "\nTôi ko biết."), edit(1, 6, 1, 7, "\n")]),
+    ));
+    let v = c.recv();
+    let d = &v["params"]["diagnostics"];
+    assert_eq!(d.as_array().unwrap().len(), 1, "{d}");
+    assert_eq!(d[0]["code"], "teencode");
+    assert_eq!(d[0]["range"]["start"], json!({"line":1,"character":4}));
+    // A change without a range still replaces the whole text.
+    c.send(change(4, json!([{"text":"Sách của tôi."}])));
+    assert!(c.diagnostics().is_empty());
+
     c.send(json!({"jsonrpc":"2.0","method":"textDocument/didClose","params":{"textDocument":{"uri":URI}}}));
     assert!(c.diagnostics().is_empty());
 
