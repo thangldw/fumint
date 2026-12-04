@@ -7,6 +7,9 @@
 pub use harper_core::Span;
 pub use harper_core::linting::{Lint, LintKind, Suggestion};
 
+#[cfg(feature = "config")]
+pub mod config;
+pub mod doc;
 pub mod json;
 pub mod vi;
 
@@ -54,12 +57,110 @@ pub fn detect_lang(text: &str) -> Option<Lang> {
     vi.then_some(Lang::Vi)
 }
 
+/// How much a finding matters. Only `Warning` and `Error` make the CLI exit non-zero.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Default)]
+pub enum Severity {
+    Info,
+    #[default]
+    Warning,
+    Error,
+}
+
+impl Severity {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Severity::Info => "info",
+            Severity::Warning => "warning",
+            Severity::Error => "error",
+        }
+    }
+}
+
+/// A terminology entry: any of `patterns` should be written as `expected`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Term {
+    pub expected: String,
+    pub patterns: Vec<String>,
+}
+
 /// User-facing settings shared by the CLI, the language server and the WASM build.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Config {
     /// Rule names to turn off (either language; unknown names are ignored).
     pub disabled: Vec<String>,
     pub tone_style: vi::ToneStyle,
+    /// Words that are never flagged (names, jargon). Any lint touching one is dropped.
+    pub words: Vec<String>,
+    /// Project terminology, reported by the `term` rule.
+    pub terms: Vec<Term>,
+    /// Per-rule severity overrides.
+    pub severity: Vec<(String, Severity)>,
+}
+
+/// A lint plus where it came from.
+#[derive(Debug, Clone)]
+pub struct Finding {
+    pub rule: &'static str,
+    pub lang: Lang,
+    pub severity: Severity,
+    pub lint: Lint,
+}
+
+pub(crate) fn tag(
+    rule: &'static str,
+    lints: Vec<Lint>,
+) -> impl Iterator<Item = (&'static str, Lint)> {
+    lints.into_iter().map(move |l| (rule, l))
+}
+
+/// Name of the rule that reports [`Config::terms`].
+pub const TERM_RULE: &str = "term";
+
+fn occurrences(src: &[char], needle: &[char]) -> Vec<usize> {
+    if needle.is_empty() || needle.len() > src.len() {
+        return Vec::new();
+    }
+    let word = |c: char| c.is_alphanumeric() && c.is_ascii();
+    (0..=src.len() - needle.len())
+        .filter(|&i| src[i..i + needle.len()] == *needle)
+        // ASCII words must match whole words: "API" is not found inside "APIs".
+        .filter(|&i| {
+            let end = i + needle.len();
+            !(word(needle[0]) && i > 0 && word(src[i - 1]))
+                && !(word(needle[needle.len() - 1]) && end < src.len() && word(src[end]))
+        })
+        .collect()
+}
+
+fn term_lints(src: &[char], terms: &[Term]) -> Vec<Lint> {
+    let mut out = Vec::new();
+    for t in terms {
+        let expected: Vec<char> = t.expected.chars().collect();
+        let good = occurrences(src, &expected);
+        for p in &t.patterns {
+            let pat: Vec<char> = p.chars().collect();
+            if pat == expected {
+                continue;
+            }
+            for at in occurrences(src, &pat) {
+                let end = at + pat.len();
+                // "サーバ" inside an already correct "サーバー" is fine.
+                if good.iter().any(|&g| g <= at && g + expected.len() >= end) {
+                    continue;
+                }
+                out.push(lint(
+                    Span::new(at, end),
+                    LintKind::WordChoice,
+                    format!(
+                        "“{p}” → “{}” (thuật ngữ dự án / プロジェクト用語).",
+                        t.expected
+                    ),
+                    vec![Suggestion::ReplaceWith(expected.clone())],
+                ));
+            }
+        }
+    }
+    out
 }
 
 /// Both linters behind one entry point. The Japanese analyzer loads lazily on first use, so
@@ -100,11 +201,14 @@ impl Checker {
         }
     }
 
-    /// Lint `text` in `lang`, or in the detected language (Vietnamese when undetectable).
-    pub fn lint(&self, text: &str, lang: Option<Lang>) -> Result<(Lang, Vec<Lint>), String> {
-        let lang = lang.or_else(|| detect_lang(text)).unwrap_or(Lang::Vi);
-        let lints = match lang {
-            Lang::Vi => self.vi.lint(text),
+    fn run(
+        &self,
+        lang: Lang,
+        text: &str,
+        src: &[char],
+    ) -> Result<Vec<(&'static str, Lint)>, String> {
+        match lang {
+            Lang::Vi => Ok(self.vi.lint_tagged(src)),
             #[cfg(feature = "ja")]
             Lang::Ja => {
                 let l = self.ja.get_or_init(|| {
@@ -114,13 +218,127 @@ impl Checker {
                     }
                     Ok(l)
                 });
-                l.as_ref().map_err(Clone::clone)?.lint(text)?
+                l.as_ref().map_err(Clone::clone)?.lint_tagged(text)
             }
             #[cfg(not(feature = "ja"))]
-            Lang::Ja => return Err("built without the `ja` feature".into()),
-        };
-        Ok((lang, lints))
+            Lang::Ja => {
+                let _ = text;
+                Err("built without the `ja` feature".into())
+            }
+        }
     }
+
+    /// Lint a document.
+    ///
+    /// With `lang: None` each paragraph is checked in its own language (paragraphs with no
+    /// telltale characters use the document's). Markup, code and URLs are skipped according to
+    /// `format`, then inline directives, the word list and severities are applied.
+    pub fn check(
+        &self,
+        text: &str,
+        lang: Option<Lang>,
+        format: doc::Format,
+    ) -> Result<Vec<Finding>, String> {
+        let src: Vec<char> = text.chars().collect();
+        let mask = doc::mask(&src, format);
+        let prose = (0..src.len()).filter(|&i| !mask[i]).map(|i| src[i]);
+        let default = lang.or_else(|| doc::prose_lang(prose)).unwrap_or(Lang::Vi);
+        let paragraphs = doc::paragraphs(&src, &mask);
+        let lang_at = |i: usize| match lang {
+            Some(l) => l,
+            None => paragraphs
+                .iter()
+                .find(|p| p.0 <= i && i < p.1.max(p.0 + 1))
+                .and_then(|p| p.2)
+                .unwrap_or(default),
+        };
+        let needed = |l: Lang| match lang {
+            Some(forced) => forced == l,
+            None => {
+                paragraphs.is_empty() && default == l
+                    || paragraphs.iter().any(|p| p.2.unwrap_or(default) == l)
+            }
+        };
+
+        let mut found: Vec<(&'static str, Lang, Lint)> = Vec::new();
+        for l in [Lang::Vi, Lang::Ja] {
+            if !needed(l) {
+                continue;
+            }
+            // In auto mode a build without Japanese support skips Japanese paragraphs.
+            if lang.is_none() && l == Lang::Ja && cfg!(not(feature = "ja")) {
+                continue;
+            }
+            for (rule, lint) in self.run(l, text, &src)? {
+                if lang_at(lint.span.start) == l {
+                    found.push((rule, l, lint));
+                }
+            }
+        }
+        if !self.config.disabled.iter().any(|d| d == TERM_RULE) {
+            for lint in term_lints(&src, &self.config.terms) {
+                found.push((TERM_RULE, lang_at(lint.span.start), lint));
+            }
+        }
+
+        let lines = doc::lines(&src);
+        let off = doc::directives(&src);
+        let line_of = |i: usize| lines.partition_point(|l| l.0 <= i).saturating_sub(1);
+        let protected: Vec<(usize, usize)> = self
+            .config
+            .words
+            .iter()
+            .flat_map(|w| {
+                let w: Vec<char> = w.chars().collect();
+                occurrences(&src, &w)
+                    .into_iter()
+                    .map(move |i| (i, i + w.len()))
+            })
+            .collect();
+
+        let mut out: Vec<Finding> = found
+            .into_iter()
+            .filter(|(rule, _, l)| {
+                let (s, e) = (
+                    l.span.start,
+                    l.span.end.max(l.span.start + 1).min(src.len()),
+                );
+                !mask[s.min(src.len().saturating_sub(1))..e]
+                    .iter()
+                    .any(|m| *m)
+                    && !off[line_of(s)].covers(rule)
+                    && !protected.iter().any(|&(a, b)| a < e && s < b)
+            })
+            .map(|(rule, lang, lint)| Finding {
+                rule,
+                lang,
+                severity: self
+                    .config
+                    .severity
+                    .iter()
+                    .rev()
+                    .find(|(r, _)| r == rule)
+                    .map(|(_, s)| *s)
+                    .unwrap_or_default(),
+                lint,
+            })
+            .collect();
+        out.sort_by_key(|f| (f.lint.span.start, f.lint.span.end));
+        Ok(out)
+    }
+
+    /// Plain-text lints in `lang` or the detected document language.
+    pub fn lint(&self, text: &str, lang: Option<Lang>) -> Result<(Lang, Vec<Lint>), String> {
+        let lang = lang.or_else(|| detect_lang(text)).unwrap_or(Lang::Vi);
+        let found = self.check(text, Some(lang), doc::Format::Plain)?;
+        Ok((lang, found.into_iter().map(|f| f.lint).collect()))
+    }
+}
+
+/// `text` with the first suggestion of every finding applied.
+pub fn fix(text: &str, findings: &[Finding]) -> String {
+    let lints: Vec<Lint> = findings.iter().map(|f| f.lint.clone()).collect();
+    apply_first_suggestions(text, &lints)
 }
 
 /// Apply the first suggestion of each lint to `text`, last span first so offsets stay valid.
@@ -150,5 +368,71 @@ mod tests {
         assert_eq!(detect_lang("Tôi đang học tiếng Việt"), Some(Lang::Vi));
         assert_eq!(detect_lang("plain english"), None);
         assert_eq!(detect_lang("café"), None);
+    }
+
+    fn rules(text: &str, config: Config, format: doc::Format) -> Vec<&'static str> {
+        let found = Checker::new(config).check(text, None, format).unwrap();
+        found.into_iter().map(|f| f.rule).collect()
+    }
+
+    #[test]
+    fn markdown_code_and_links_are_not_linted() {
+        let md = "# Hướng dẫn\n\n- Chạy `cargo  build` rồi xem [tài liệu](https://a.vn/x  y).\n\n```\nsai  cuả\n```\n\nSách cuả tôi.\n";
+        assert_eq!(
+            rules(md, Config::default(), doc::Format::Markdown),
+            ["tone_placement"]
+        );
+        assert!(rules(md, Config::default(), doc::Format::Plain).len() > 1);
+    }
+
+    #[test]
+    fn directives_words_terms_and_severity() {
+        let text = "Sách cuả tôi.\n<!-- fumint-disable-next-line tone_placement -->\nSách cuả anh.\nDùng k8s và Vieetj.\n";
+        let config = Config {
+            words: vec!["Vieetj".into()],
+            terms: vec![Term {
+                expected: "Kubernetes".into(),
+                patterns: vec!["k8s".into()],
+            }],
+            severity: vec![("term".into(), Severity::Error)],
+            ..Config::default()
+        };
+        let checker = Checker::new(config);
+        let found = checker.check(text, None, doc::Format::Markdown).unwrap();
+        let got: Vec<_> = found
+            .iter()
+            .map(|f| (f.rule, f.severity, f.lint.span.start))
+            .collect();
+        assert_eq!(
+            got,
+            [
+                ("tone_placement", Severity::Warning, 5),
+                ("term", Severity::Error, 82)
+            ]
+        );
+        assert!(fix(text, &found).contains("Dùng Kubernetes và Vieetj."));
+    }
+
+    #[test]
+    fn term_is_not_reported_inside_the_expected_form() {
+        let terms = vec![Term {
+            expected: "サーバー".into(),
+            patterns: vec!["サーバ".into()],
+        }];
+        let src: Vec<char> = "サーバーとサーバ".chars().collect();
+        let l = term_lints(&src, &terms);
+        assert_eq!(l.len(), 1);
+        assert_eq!(l[0].span, Span::new(5, 8));
+    }
+
+    #[cfg(feature = "ja")]
+    #[test]
+    fn each_paragraph_is_checked_in_its_own_language() {
+        let text = "Sách cuả tôi.\n\n朝ご飯を食べれる。\n";
+        let found = Checker::new(Config::default())
+            .check(text, None, doc::Format::Plain)
+            .unwrap();
+        let got: Vec<_> = found.iter().map(|f| (f.lang, f.rule)).collect();
+        assert_eq!(got, [(Lang::Vi, "tone_placement"), (Lang::Ja, "ra_nuki")]);
     }
 }

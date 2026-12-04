@@ -41,9 +41,10 @@ fumint --format=json docs/*.md                  # machine-readable output
 fumint --fix --write notes.txt                  # apply first suggestion of each lint in place
 fumint --disable=spacing,tone_style --tone-style=new file.txt
 fumint --list-rules
+fumint --stats docs/*.md                      # counts per rule
 ```
 
-Exit status: `0` no lints, `1` lints found, `2` usage or I/O error, so `fumint` can gate CI.
+Exit status: `0` nothing at warning level or above, `1` findings, `2` usage or I/O error, so `fumint` can gate CI.
 
 ```sh
 cargo install fumint --features lsp        # language server: fumint-ls (stdio)
@@ -55,13 +56,46 @@ let fixed = fumint::apply_first_suggestions("Sách cuả tôi", &lints); // "Sá
 let ja = fumint::ja::Linter::new()?.lint("朝ご飯を食べれる。")?;
 ```
 
+### Documents
+
+- **Markdown** (`.md`, `.markdown`, `.mdx`, or `--markdown`): front matter, code blocks, inline
+  code, link targets, HTML and table markup are skipped. URLs are skipped in every format.
+- **Mixed languages**: each paragraph is checked in its own language; force one with `--lang`.
+- **Inline directives**, in any comment syntax:
+  `fumint-disable [rules]` … `fumint-enable`, `fumint-disable-line`, `fumint-disable-next-line`.
+
+  ```markdown
+  <!-- fumint-disable-next-line tone_style -->
+  Dòng này không bị kiểm tra kiểu đặt dấu.
+  ```
+
+### Project configuration
+
+`fumint` and `fumint-ls` read the nearest `.fumint.toml` (unknown keys are errors):
+
+```toml
+lang = "auto"                  # "auto" | "vi" | "ja"
+tone_style = "auto"            # "auto" | "old" | "new"
+disabled = ["max_ten"]
+words = ["FPT", "Kubernetes"]  # never flagged; more in .fumint-words.txt, one per line
+
+[severity]                     # "error" | "warning" | "info" | "off"
+term = "error"                 # info-level findings do not fail the exit status
+
+[[term]]                       # project terminology, reported by the `term` rule
+expected = "サーバー"
+patterns = ["サーバ"]
+```
+
+In editors, the "add to dictionary" quick fix appends to `.fumint-words.txt`.
+
 ### Browser (WebAssembly)
 
 `web/` builds the checker for the browser (`web/build.sh`, needs `wasm-bindgen-cli`). The
 Vietnamese bundle is about 270 KB (200 KB gzipped) and loads up front; the Japanese bundle
 carries IPADIC (about 11 MB gzipped) and loads on the first Japanese input. Everything runs
-locally; no text leaves the page. API: `new Fumint(disabled?, toneStyle?)`, `.lint(text, lang?)`
-(JSON with UTF-16 offsets `start16`/`end16`), `.fix(text, lang?)`, `Fumint.rules()`.
+locally; no text leaves the page. API: `new Fumint(disabled?, toneStyle?, words?)`, `.lint(text, lang?, markdown?)`
+(JSON with UTF-16 offsets `start16`/`end16`), `.fix(text, lang?, markdown?)`, `Fumint.rules()`.
 
 ### Editors
 

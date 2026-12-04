@@ -1,6 +1,6 @@
 //! Dependency-free JSON encoding of lints, shared by the CLI and the WASM build.
 
-use crate::{Lang, Lint, Suggestion};
+use crate::{Finding, Lang, Suggestion};
 
 pub fn string(s: &str) -> String {
     let mut out = String::with_capacity(s.len() + 2);
@@ -50,17 +50,18 @@ fn utf16_offset(chars: &[char], idx: usize) -> usize {
         .sum()
 }
 
-/// One lint as a JSON object. `start`/`end` are char offsets; `start16`/`end16` are UTF-16
+/// One finding as a JSON object. `start`/`end` are char offsets; `start16`/`end16` are UTF-16
 /// offsets (JavaScript string indices).
-pub fn lint(file: Option<&str>, lang: Lang, chars: &[char], l: &Lint) -> String {
+pub fn finding(file: Option<&str>, chars: &[char], f: &Finding) -> String {
+    let l = &f.lint;
     let (line, col) = line_col(chars, l.span.start);
     let sugg: Vec<String> = l.suggestions.iter().map(suggestion).collect();
     let file = file
         .map(|f| format!("\"file\":{},", string(f)))
         .unwrap_or_default();
     format!(
-        "{{{file}\"lang\":\"{}\",\"line\":{line},\"column\":{col},\"start\":{},\"end\":{},\"start16\":{},\"end16\":{},\"kind\":\"{:?}\",\"text\":{},\"message\":{},\"suggestions\":[{}]}}",
-        match lang {
+        "{{{file}\"lang\":\"{}\",\"line\":{line},\"column\":{col},\"start\":{},\"end\":{},\"start16\":{},\"end16\":{},\"rule\":\"{}\",\"severity\":\"{}\",\"kind\":\"{:?}\",\"text\":{},\"message\":{},\"suggestions\":[{}]}}",
+        match f.lang {
             Lang::Vi => "vi",
             Lang::Ja => "ja",
         },
@@ -68,6 +69,8 @@ pub fn lint(file: Option<&str>, lang: Lang, chars: &[char], l: &Lint) -> String 
         l.span.end,
         utf16_offset(chars, l.span.start),
         utf16_offset(chars, l.span.end),
+        f.rule,
+        f.severity.as_str(),
         l.lint_kind,
         string(&l.get_str(chars)),
         string(&l.message),

@@ -1,0 +1,483 @@
+//! Document layer: which characters are prose (as opposed to markup, code or URLs), which
+//! language each paragraph is written in, and inline `fumint-disable` directives.
+
+use crate::Lang;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Format {
+    #[default]
+    Plain,
+    Markdown,
+}
+
+impl Format {
+    /// Markdown for `.md`, `.markdown` and `.mdx`; plain text otherwise.
+    pub fn from_path(path: &str) -> Self {
+        let ext = path.rsplit('.').next().unwrap_or("").to_ascii_lowercase();
+        match ext.as_str() {
+            "md" | "markdown" | "mdx" => Format::Markdown,
+            _ => Format::Plain,
+        }
+    }
+}
+
+/// `(start, end)` of every line, without the trailing newline.
+pub fn lines(src: &[char]) -> Vec<(usize, usize)> {
+    let mut out = Vec::new();
+    let mut start = 0;
+    for (i, &c) in src.iter().enumerate() {
+        if c == '\n' {
+            out.push((start, i));
+            start = i + 1;
+        }
+    }
+    out.push((start, src.len()));
+    out
+}
+
+fn starts_with(src: &[char], at: usize, pat: &str) -> bool {
+    (at..).zip(pat.chars()).all(|(i, p)| src.get(i) == Some(&p))
+}
+
+fn find(src: &[char], from: usize, to: usize, pat: &str) -> Option<usize> {
+    (from..to).find(|&i| starts_with(src, i, pat))
+}
+
+fn fill(mask: &mut [bool], from: usize, to: usize) {
+    for m in &mut mask[from..to] {
+        *m = true;
+    }
+}
+
+fn mask_urls(src: &[char], mask: &mut [bool], start: usize, end: usize) {
+    let mut i = start;
+    while i < end {
+        if starts_with(src, i, "http://") || starts_with(src, i, "https://") {
+            let mut j = i;
+            while j < end
+                && src[j].is_ascii()
+                && !src[j].is_whitespace()
+                && !"<>\"".contains(src[j])
+            {
+                j += 1;
+            }
+            // Closing punctuation belongs to the sentence, not the URL.
+            while j > i && ".,;:!?)]'".contains(src[j - 1]) {
+                j -= 1;
+            }
+            fill(mask, i, j);
+            i = j.max(i + 1);
+        } else {
+            i += 1;
+        }
+    }
+}
+
+/// `true` for every char that is not prose. Lints touching such chars are dropped.
+pub fn mask(src: &[char], format: Format) -> Vec<bool> {
+    let mut mask = vec![false; src.len()];
+    let lines = lines(src);
+    for &(s, e) in &lines {
+        mask_urls(src, &mut mask, s, e);
+    }
+    if format == Format::Plain {
+        return mask;
+    }
+
+    let line_is =
+        |&(s, e): &(usize, usize), t: &str| src[s..e].iter().collect::<String>().trim_end() == t;
+    let mut first = 0;
+    if lines.first().is_some_and(|l| line_is(l, "---"))
+        && let Some(close) =
+            (1..lines.len()).find(|&k| line_is(&lines[k], "---") || line_is(&lines[k], "..."))
+    {
+        fill(&mut mask, 0, lines[close].1);
+        first = close + 1;
+    }
+
+    let mut fence: Option<(char, usize)> = None;
+    let mut in_comment = false;
+    for &(s, e) in &lines[first..] {
+        let indent = src[s..e].iter().take_while(|c| **c == ' ').count();
+        let body = s + indent;
+        let run = |c: char| src[body..e].iter().take_while(|x| **x == c).count();
+        if let Some((ch, n)) = fence {
+            fill(&mut mask, s, e);
+            let r = run(ch);
+            if indent <= 3 && r >= n && src[body + r..e].iter().all(|c| c.is_whitespace()) {
+                fence = None;
+            }
+            continue;
+        }
+        if indent <= 3 && body < e && (src[body] == '`' || src[body] == '~') && run(src[body]) >= 3
+        {
+            fence = Some((src[body], run(src[body])));
+            fill(&mut mask, s, e);
+            continue;
+        }
+        // Rules, setext underlines and table separator rows carry no prose.
+        if e - body >= 3 && src[body..e].iter().all(|c| "-|:*_= ".contains(*c)) {
+            fill(&mut mask, s, e);
+            continue;
+        }
+
+        // Block prefixes: quotes, headings, list markers, task boxes.
+        let mut i = body;
+        loop {
+            while i < e && src[i] == ' ' {
+                i += 1;
+            }
+            if i < e && src[i] == '>' {
+                mask[i] = true;
+                i += 1;
+            } else {
+                break;
+            }
+        }
+        let hashes = src[i..e].iter().take_while(|c| **c == '#').count();
+        if (1..=6).contains(&hashes) && src.get(i + hashes).is_none_or(|c| *c == ' ') {
+            fill(&mut mask, i, i + hashes);
+            i += hashes;
+        } else if i + 1 < e && "-*+".contains(src[i]) && src[i + 1] == ' ' {
+            mask[i] = true;
+            i += 2;
+        } else {
+            let digits = src[i..e].iter().take_while(|c| c.is_ascii_digit()).count();
+            if digits > 0
+                && i + digits + 1 < e
+                && ".)".contains(src[i + digits])
+                && src[i + digits + 1] == ' '
+            {
+                fill(&mut mask, i, i + digits + 1);
+                i += digits + 2;
+            }
+        }
+        if starts_with(src, i, "[ ]") || starts_with(src, i, "[x]") || starts_with(src, i, "[X]") {
+            fill(&mut mask, i, i + 3);
+            i += 3;
+        }
+        // Link reference definition: "[id]: target".
+        if i < e && src[i] == '[' && find(src, i, e, "]:").is_some() {
+            fill(&mut mask, i, e);
+            continue;
+        }
+
+        let mut open_brackets: Vec<usize> = Vec::new();
+        while i < e {
+            if in_comment {
+                match find(src, i, e, "-->") {
+                    Some(k) => {
+                        fill(&mut mask, i, k + 3);
+                        i = k + 3;
+                        in_comment = false;
+                    }
+                    None => {
+                        fill(&mut mask, i, e);
+                        i = e;
+                    }
+                }
+                continue;
+            }
+            let c = src[i];
+            match c {
+                '\\' => {
+                    mask[i] = true;
+                    i += 2;
+                }
+                '`' => {
+                    let n = src[i..e].iter().take_while(|x| **x == '`').count();
+                    let mut k = i + n;
+                    let mut close = None;
+                    while k < e {
+                        if src[k] == '`' {
+                            let m = src[k..e].iter().take_while(|x| **x == '`').count();
+                            if m == n {
+                                close = Some(k + m);
+                                break;
+                            }
+                            k += m;
+                        } else {
+                            k += 1;
+                        }
+                    }
+                    match close {
+                        Some(end) => {
+                            fill(&mut mask, i, end);
+                            i = end;
+                        }
+                        None => i += n,
+                    }
+                }
+                '<' if starts_with(src, i, "<!--") => in_comment = true,
+                '<' => {
+                    let tag_like = src
+                        .get(i + 1)
+                        .is_some_and(|n| n.is_ascii_alphabetic() || *n == '/');
+                    match find(src, i, e, ">") {
+                        Some(k) if tag_like => {
+                            fill(&mut mask, i, k + 1);
+                            i = k + 1;
+                        }
+                        _ => i += 1,
+                    }
+                }
+                '!' if src.get(i + 1) == Some(&'[') => {
+                    mask[i] = true;
+                    i += 1;
+                }
+                '[' => {
+                    open_brackets.push(i);
+                    i += 1;
+                }
+                ']' => {
+                    let open = open_brackets.pop();
+                    let closer = match src.get(i + 1) {
+                        Some('(') => Some(')'),
+                        Some('[') => Some(']'),
+                        _ => None,
+                    };
+                    if let (Some(open), Some(closer)) = (open, closer)
+                        && let Some(k) = (i + 2..e).find(|&k| src[k] == closer)
+                    {
+                        mask[open] = true;
+                        fill(&mut mask, i, k + 1);
+                        i = k + 1;
+                    } else {
+                        i += 1;
+                    }
+                }
+                '*' | '|' => {
+                    mask[i] = true;
+                    i += 1;
+                }
+                '~' if src.get(i + 1) == Some(&'~') => {
+                    fill(&mut mask, i, i + 2);
+                    i += 2;
+                }
+                '_' => {
+                    let n = src[i..e].iter().take_while(|x| **x == '_').count();
+                    let before = i.checked_sub(1).map(|k| src[k]);
+                    let after = src.get(i + n).copied();
+                    // Underscores inside a word (snake_case) are not emphasis.
+                    if !(before.is_some_and(char::is_alphanumeric)
+                        && after.is_some_and(char::is_alphanumeric))
+                    {
+                        fill(&mut mask, i, i + n);
+                    }
+                    i += n;
+                }
+                _ => i += 1,
+            }
+        }
+        // Table rows pad cells with spaces.
+        if src[s..e].contains(&'|') {
+            for k in s..e {
+                let near = |j: Option<usize>| j.and_then(|j| src.get(j)).is_some_and(|c| *c == ' ');
+                if src[k] == ' ' && (near(k.checked_sub(1)) || near(Some(k + 1))) {
+                    mask[k] = true;
+                }
+            }
+        }
+    }
+    mask
+}
+
+fn is_kana(c: char) -> bool {
+    ('\u{3040}'..='\u{30FF}').contains(&c) || ('\u{FF66}'..='\u{FF9F}').contains(&c)
+}
+
+fn is_han(c: char) -> bool {
+    ('\u{4E00}'..='\u{9FFF}').contains(&c)
+}
+
+fn is_vi_specific(c: char) -> bool {
+    matches!(c, 'đ' | 'Đ' | 'ơ' | 'Ơ' | 'ư' | 'Ư' | 'ă' | 'Ă')
+        || ('\u{1EA0}'..='\u{1EF9}').contains(&c)
+}
+
+/// Language of a run of prose, or `None` when nothing in it is specific to either language.
+/// A paragraph is Japanese when it has kana and is not mostly Latin-script words, so a
+/// Vietnamese sentence quoting a Japanese word stays Vietnamese.
+pub fn prose_lang(chars: impl Iterator<Item = char>) -> Option<Lang> {
+    let (mut kana, mut cjk, mut latin, mut vi) = (0usize, 0usize, 0usize, false);
+    for c in chars {
+        if is_kana(c) {
+            kana += 1;
+            cjk += 1;
+        } else if is_han(c) {
+            cjk += 1;
+        } else if c.is_alphabetic() {
+            latin += 1;
+            vi |= is_vi_specific(c);
+        }
+    }
+    // Japanese packs a word into one or two chars, so weigh it against Latin letters.
+    if kana > 0 && cjk * 4 >= latin {
+        Some(Lang::Ja)
+    } else if vi {
+        Some(Lang::Vi)
+    } else {
+        None
+    }
+}
+
+/// Paragraphs (runs of non-blank lines) as `(start, end, language)`.
+pub fn paragraphs(src: &[char], mask: &[bool]) -> Vec<(usize, usize, Option<Lang>)> {
+    let mut out: Vec<(usize, usize)> = Vec::new();
+    let mut open: Option<usize> = None;
+    for (s, e) in lines(src) {
+        let blank = src[s..e].iter().all(|c| c.is_whitespace());
+        match (blank, open) {
+            (false, None) => open = Some(s),
+            (true, Some(p)) => {
+                out.push((p, s));
+                open = None;
+            }
+            _ => {}
+        }
+    }
+    if let Some(p) = open {
+        out.push((p, src.len()));
+    }
+    out.into_iter()
+        .map(|(s, e)| {
+            let prose = (s..e).filter(|&i| !mask[i]).map(|i| src[i]);
+            (s, e, prose_lang(prose))
+        })
+        .collect()
+}
+
+/// What an inline directive turns off on one line.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Off {
+    pub all: bool,
+    pub rules: Vec<String>,
+}
+
+impl Off {
+    pub fn covers(&self, rule: &str) -> bool {
+        self.all || self.rules.iter().any(|r| r == rule)
+    }
+
+    fn add(&mut self, rules: &[String]) {
+        if rules.is_empty() {
+            self.all = true;
+        }
+        self.rules.extend(rules.iter().cloned());
+    }
+}
+
+/// Per-line suppression from `fumint-disable [rules]`, `fumint-enable [rules]`,
+/// `fumint-disable-line [rules]` and `fumint-disable-next-line [rules]`, written in any comment
+/// syntax. Rules are comma or space separated; none means every rule. A line carrying a
+/// directive is itself never linted.
+pub fn directives(src: &[char]) -> Vec<Off> {
+    const KEYS: [&str; 4] = ["disable-next-line", "disable-line", "disable", "enable"];
+    let lines = lines(src);
+    let mut out = vec![Off::default(); lines.len()];
+    let mut block = Off::default();
+    let mut next: Option<Vec<String>> = None;
+    for (n, &(s, e)) in lines.iter().enumerate() {
+        out[n] = block.clone();
+        if let Some(rules) = next.take() {
+            out[n].add(&rules);
+        }
+        let Some(at) = find(src, s, e, "fumint-") else {
+            continue;
+        };
+        let rest: String = src[at + 7..e].iter().collect();
+        let Some(key) = KEYS.iter().find(|k| rest.starts_with(**k)) else {
+            continue;
+        };
+        let rules: Vec<String> = rest[key.len()..]
+            .split(|c: char| c == ',' || c.is_whitespace())
+            .take_while(|t| !t.starts_with("--") && !t.starts_with("*/"))
+            .filter(|t| !t.is_empty() && t.chars().all(|c| c.is_ascii_alphanumeric() || c == '_'))
+            .map(String::from)
+            .collect();
+        match *key {
+            "disable-next-line" => next = Some(rules),
+            "disable-line" => {}
+            "disable" => block.add(&rules),
+            _ => {
+                if rules.is_empty() {
+                    block = Off::default();
+                } else {
+                    block.rules.retain(|r| !rules.contains(r));
+                    // "disable" (all) followed by "enable x" cannot be expressed per rule; keep all off.
+                }
+            }
+        }
+        out[n].all = true;
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn prose(text: &str, format: Format) -> String {
+        let src: Vec<char> = text.chars().collect();
+        let m = mask(&src, format);
+        src.iter()
+            .zip(m)
+            .map(|(c, m)| if m && *c != '\n' { '░' } else { *c })
+            .collect()
+    }
+
+    #[test]
+    fn markdown_masks_markup_and_code() {
+        assert_eq!(
+            prose(
+                "# Tiêu đề\n\n- Dùng `cargo  build` và [tài liệu](https://x.vn/a_b) nhé.\n",
+                Format::Markdown
+            ),
+            "░ Tiêu đề\n\n░ Dùng ░░░░░░░░░░░░░░ và ░tài liệu░░░░░░░░░░░░░░░░░░░ nhé.\n"
+        );
+        assert_eq!(
+            prose(
+                "a\n```rust\nlet x  = 1;\n```\n**đậm** snake_case _nghiêng_\n",
+                Format::Markdown
+            ),
+            "a\n░░░░░░░\n░░░░░░░░░░░\n░░░\n░░đậm░░ snake_case ░nghiêng░\n"
+        );
+        assert_eq!(
+            prose(
+                "---\ntitle: x\n---\nVăn bản <br> <!-- ghi\nchú --> tiếp\n| a | b |\n|---|---|\n",
+                Format::Markdown
+            ),
+            "░░░\n░░░░░░░░\n░░░\nVăn bản ░░░░ ░░░░░░░░\n░░░░░░░ tiếp\n░ a ░ b ░\n░░░░░░░░░\n"
+        );
+    }
+
+    #[test]
+    fn plain_text_masks_only_urls() {
+        assert_eq!(
+            prose("Xem https://fpt.com/a?b=1. `code` *sao*", Format::Plain),
+            "Xem ░░░░░░░░░░░░░░░░░░░░░. `code` *sao*"
+        );
+    }
+
+    #[test]
+    fn paragraph_languages() {
+        let text = "Tôi học tiếng Nhật, từ 食べれる là sai.\n\n朝ご飯を食べる。API を使う。\n\nPlain English here.\n";
+        let src: Vec<char> = text.chars().collect();
+        let m = mask(&src, Format::Plain);
+        let langs: Vec<_> = paragraphs(&src, &m).into_iter().map(|p| p.2).collect();
+        assert_eq!(langs, [Some(Lang::Vi), Some(Lang::Ja), None]);
+    }
+
+    #[test]
+    fn directive_scopes() {
+        let text = "a\n<!-- fumint-disable-next-line spacing, nfc -->\nb\nc\n// fumint-disable\nd\n/* fumint-enable */\ne";
+        let src: Vec<char> = text.chars().collect();
+        let d = directives(&src);
+        assert!(!d[0].covers("spacing"));
+        assert!(d[1].all);
+        assert!(d[2].covers("spacing") && d[2].covers("nfc") && !d[2].covers("x"));
+        assert!(!d[3].covers("spacing"));
+        assert!(d[4].all && d[5].all && d[6].all);
+        assert!(!d[7].covers("spacing"));
+    }
+}

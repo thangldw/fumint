@@ -2,6 +2,7 @@
 //! dependency; offsets `start16`/`end16` index JavaScript strings directly.
 
 use fumint::vi::ToneStyle;
+use fumint::doc::Format;
 use fumint::{Checker, Config, Lang};
 use wasm_bindgen::prelude::*;
 
@@ -19,11 +20,24 @@ fn parse_lang(lang: Option<String>) -> Result<Option<Lang>, JsError> {
     }
 }
 
+fn format(markdown: Option<bool>) -> Format {
+    if markdown == Some(true) {
+        Format::Markdown
+    } else {
+        Format::Plain
+    }
+}
+
 #[wasm_bindgen]
 impl Fumint {
     /// `disabled`: rule names to turn off. `tone_style`: "auto" | "old" | "new".
+    /// `words`: never flagged.
     #[wasm_bindgen(constructor)]
-    pub fn new(disabled: Option<Vec<String>>, tone_style: Option<String>) -> Fumint {
+    pub fn new(
+        disabled: Option<Vec<String>>,
+        tone_style: Option<String>,
+        words: Option<Vec<String>>,
+    ) -> Fumint {
         let tone_style = match tone_style.as_deref() {
             Some("old") => ToneStyle::Old,
             Some("new") => ToneStyle::New,
@@ -33,31 +47,43 @@ impl Fumint {
             checker: Checker::new(Config {
                 disabled: disabled.unwrap_or_default(),
                 tone_style,
+                words: words.unwrap_or_default(),
+                ..Config::default()
             }),
         }
     }
 
-    /// JSON array of lints. `lang`: "vi" | "ja" | "auto" (default).
-    pub fn lint(&self, text: &str, lang: Option<String>) -> Result<String, JsError> {
-        let (lang, lints) = self
+    /// JSON array of findings. `lang`: "vi" | "ja" | "auto" (default, per paragraph).
+    pub fn lint(
+        &self,
+        text: &str,
+        lang: Option<String>,
+        markdown: Option<bool>,
+    ) -> Result<String, JsError> {
+        let found = self
             .checker
-            .lint(text, parse_lang(lang)?)
+            .check(text, parse_lang(lang)?, format(markdown))
             .map_err(|e| JsError::new(&e))?;
         let chars: Vec<char> = text.chars().collect();
-        let items: Vec<String> = lints
+        let items: Vec<String> = found
             .iter()
-            .map(|l| fumint::json::lint(None, lang, &chars, l))
+            .map(|f| fumint::json::finding(None, &chars, f))
             .collect();
         Ok(format!("[{}]", items.join(",")))
     }
 
-    /// `text` with the first suggestion of every lint applied.
-    pub fn fix(&self, text: &str, lang: Option<String>) -> Result<String, JsError> {
-        let (_, lints) = self
+    /// `text` with the first suggestion of every finding applied.
+    pub fn fix(
+        &self,
+        text: &str,
+        lang: Option<String>,
+        markdown: Option<bool>,
+    ) -> Result<String, JsError> {
+        let found = self
             .checker
-            .lint(text, parse_lang(lang)?)
+            .check(text, parse_lang(lang)?, format(markdown))
             .map_err(|e| JsError::new(&e))?;
-        Ok(fumint::apply_first_suggestions(text, &lints))
+        Ok(fumint::fix(text, &found))
     }
 
     /// JSON array of `{lang, name, description}` for every rule.

@@ -997,43 +997,61 @@ impl Linter {
     }
 
     pub fn lint_chars(&self, src: &[char]) -> Vec<Lint> {
+        self.lint_tagged(src).into_iter().map(|(_, l)| l).collect()
+    }
+
+    /// Lints paired with the name of the rule that produced them.
+    pub fn lint_tagged(&self, src: &[char]) -> Vec<(&'static str, Lint)> {
+        let tag = crate::tag;
         let toks = tokenize(src);
         let on = |n: &str| !self.disabled.contains(n);
         let mut out = Vec::new();
         if on("nfc") {
-            out.extend(rule_nfc(src, &toks));
+            out.extend(tag("nfc", rule_nfc(src, &toks)));
         }
         if on("tone_style") {
-            out.extend(rule_tone_style(src, &toks, self.tone_style));
+            out.extend(tag(
+                "tone_style",
+                rule_tone_style(src, &toks, self.tone_style),
+            ));
         }
         if on("tone_placement") {
-            out.extend(rule_tone_placement(src, &toks));
+            out.extend(tag("tone_placement", rule_tone_placement(src, &toks)));
         }
         if on("invalid_tone") {
-            out.extend(rule_invalid_tone(src, &toks));
+            out.extend(tag("invalid_tone", rule_invalid_tone(src, &toks)));
         }
         if on("spelling_agreement") {
-            out.extend(rule_spelling_agreement(src, &toks));
+            out.extend(tag(
+                "spelling_agreement",
+                rule_spelling_agreement(src, &toks),
+            ));
         }
         if on("telex_residue") {
-            out.extend(rule_telex_residue(src, &toks));
+            out.extend(tag("telex_residue", rule_telex_residue(src, &toks)));
         }
         if on("spacing") {
-            out.extend(rule_spacing(src, &toks));
+            out.extend(tag("spacing", rule_spacing(src, &toks)));
         }
         if on("repeated_punct") {
-            out.extend(rule_repeated_punct(src));
+            out.extend(tag("repeated_punct", rule_repeated_punct(src)));
         }
         if on("repeated_word") {
-            out.extend(rule_repeated_word(src, &toks));
+            out.extend(tag("repeated_word", rule_repeated_word(src, &toks)));
         }
         if on("sentence_capitalization") {
-            out.extend(rule_sentence_capitalization(src, &toks));
+            out.extend(tag(
+                "sentence_capitalization",
+                rule_sentence_capitalization(src, &toks),
+            ));
         }
         if on("common_misspellings") {
-            out.extend(rule_common_misspellings(src, &toks));
+            out.extend(tag(
+                "common_misspellings",
+                rule_common_misspellings(src, &toks),
+            ));
         }
-        out.sort_by_key(|l| (l.span.start, l.span.end));
+        out.sort_by_key(|(_, l)| (l.span.start, l.span.end));
         out
     }
 }

@@ -68,10 +68,12 @@ const URI: &str = "file:///t.txt";
 
 #[test]
 fn lifecycle_config_and_quick_fix() {
+    let root = std::env::temp_dir().join(format!("fumint-lsp-{}", std::process::id()));
+    std::fs::create_dir_all(&root).unwrap();
     let mut c = Client::start();
     c.send(
         json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{
-        "capabilities":{}, "initializationOptions":{"disabled":["spacing"]}}}),
+        "capabilities":{}, "rootUri": format!("file://{}", root.display()), "initializationOptions":{"disabled":["spacing"]}}}),
     );
     assert_eq!(
         c.recv()["result"]["capabilities"]["codeActionProvider"],
@@ -103,6 +105,25 @@ fn lifecycle_config_and_quick_fix() {
     );
     let actions = c.recv()["result"].clone();
     assert_eq!(actions[0]["edit"]["changes"][URI][0]["newText"], "của");
+
+    // "Add to dictionary" writes the word list under the workspace root and re-lints.
+    let add = actions
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|a| a["command"]["command"] == "fumint.addWord")
+        .unwrap();
+    assert_eq!(add["command"]["arguments"][0], "cuả");
+    c.send(
+        json!({"jsonrpc":"2.0","id":4,"method":"workspace/executeCommand","params":{
+        "command":"fumint.addWord","arguments":["cuả"]}}),
+    );
+    assert_eq!(c.diagnostics().len(), 1);
+    c.recv();
+    assert_eq!(
+        std::fs::read_to_string(root.join(".fumint-words.txt")).unwrap(),
+        "cuả\n"
+    );
 
     c.send(json!({"jsonrpc":"2.0","method":"textDocument/didClose","params":{"textDocument":{"uri":URI}}}));
     assert!(c.diagnostics().is_empty());

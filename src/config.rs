@@ -1,0 +1,224 @@
+//! `.fumint.toml` project configuration.
+//!
+//! ```toml
+//! lang = "auto"                 # "auto" | "vi" | "ja"
+//! tone_style = "auto"           # "auto" | "old" | "new"
+//! disabled = ["max_ten"]
+//! words = ["FPT", "Kubernetes"] # never flagged
+//! dictionary = "words.txt"      # one word per line; default ".fumint-words.txt"
+//!
+//! [severity]
+//! term = "error"                # "error" | "warning" | "info" | "off"
+//!
+//! [[term]]
+//! expected = "サーバー"
+//! patterns = ["サーバ"]
+//! ```
+
+use std::path::{Path, PathBuf};
+
+use toml::{Table, Value};
+
+use crate::vi::ToneStyle;
+use crate::{Config, Lang, Severity, Term};
+
+pub const FILE: &str = ".fumint.toml";
+pub const WORDS_FILE: &str = ".fumint-words.txt";
+
+/// A parsed configuration file.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Project {
+    pub config: Config,
+    /// Forced language; `None` means detect per paragraph.
+    pub lang: Option<Lang>,
+    /// Where "add to dictionary" appends, and where extra words were read from.
+    pub dictionary: Option<PathBuf>,
+}
+
+fn strings(key: &str, v: &Value) -> Result<Vec<String>, String> {
+    let bad = || format!("`{key}` must be an array of strings");
+    v.as_array()
+        .ok_or_else(bad)?
+        .iter()
+        .map(|x| x.as_str().map(String::from).ok_or_else(bad))
+        .collect()
+}
+
+fn string<'a>(key: &str, v: &'a Value) -> Result<&'a str, String> {
+    v.as_str()
+        .ok_or_else(|| format!("`{key}` must be a string"))
+}
+
+/// Parse configuration text. Unknown keys are errors so typos do not pass silently.
+/// Returns the settings and the `dictionary` path exactly as written.
+pub fn parse(text: &str) -> Result<(Project, Option<String>), String> {
+    let table: Table = text
+        .parse()
+        .map_err(|e: toml::de::Error| e.message().to_string())?;
+    let mut p = Project::default();
+    let mut dictionary = None;
+    for (key, v) in &table {
+        match key.as_str() {
+            "lang" => {
+                p.lang = match string(key, v)? {
+                    "auto" => None,
+                    "vi" => Some(Lang::Vi),
+                    "ja" => Some(Lang::Ja),
+                    other => return Err(format!("unknown lang: {other}")),
+                }
+            }
+            "tone_style" => {
+                p.config.tone_style = match string(key, v)? {
+                    "auto" => ToneStyle::Auto,
+                    "old" => ToneStyle::Old,
+                    "new" => ToneStyle::New,
+                    other => return Err(format!("unknown tone_style: {other}")),
+                }
+            }
+            "disabled" => p.config.disabled.extend(strings(key, v)?),
+            "words" => p.config.words.extend(strings(key, v)?),
+            "dictionary" => dictionary = Some(string(key, v)?.to_string()),
+            "severity" => {
+                let t = v.as_table().ok_or("`severity` must be a table")?;
+                for (rule, level) in t {
+                    match string(rule, level)? {
+                        "off" => p.config.disabled.push(rule.clone()),
+                        "info" => p.config.severity.push((rule.clone(), Severity::Info)),
+                        "warning" => p.config.severity.push((rule.clone(), Severity::Warning)),
+                        "error" => p.config.severity.push((rule.clone(), Severity::Error)),
+                        other => return Err(format!("unknown severity for {rule}: {other}")),
+                    }
+                }
+            }
+            "term" => {
+                let bad = "`term` must be an array of tables with `expected` and `patterns`";
+                for t in v.as_array().ok_or(bad)? {
+                    let t = t.as_table().ok_or(bad)?;
+                    if let Some(k) = t
+                        .keys()
+                        .find(|k| !matches!(k.as_str(), "expected" | "patterns"))
+                    {
+                        return Err(format!("unknown key in [[term]]: {k}"));
+                    }
+                    p.config.terms.push(Term {
+                        expected: string("expected", t.get("expected").ok_or(bad)?)?.to_string(),
+                        patterns: strings("patterns", t.get("patterns").ok_or(bad)?)?,
+                    });
+                }
+            }
+            other => return Err(format!("unknown key: {other}")),
+        }
+    }
+    Ok((p, dictionary))
+}
+
+/// Nearest [`FILE`] in `start` or one of its ancestors.
+pub fn discover(start: &Path) -> Option<PathBuf> {
+    start
+        .ancestors()
+        .map(|d| d.join(FILE))
+        .find(|p| p.is_file())
+}
+
+fn read_words(path: &Path) -> Vec<String> {
+    std::fs::read_to_string(path)
+        .unwrap_or_default()
+        .lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+        .map(String::from)
+        .collect()
+}
+
+/// Load a configuration file and the word list next to it.
+pub fn load(path: &Path) -> Result<Project, String> {
+    let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let (mut p, dictionary) = parse(&text).map_err(|e| format!("{}: {e}", path.display()))?;
+    let dir = path.parent().unwrap_or(Path::new("."));
+    let words = dir.join(dictionary.as_deref().unwrap_or(WORDS_FILE));
+    if dictionary.is_some() && !words.is_file() {
+        return Err(format!(
+            "{}: dictionary not found: {}",
+            path.display(),
+            words.display()
+        ));
+    }
+    p.config.words.extend(read_words(&words));
+    p.dictionary = Some(words);
+    Ok(p)
+}
+
+/// Append `word` to the word list at `path`, creating the file if needed.
+pub fn add_word(path: &Path, word: &str) -> Result<(), String> {
+    use std::io::Write;
+    let existing = std::fs::read_to_string(path).unwrap_or_default();
+    if existing.lines().any(|l| l.trim() == word) {
+        return Ok(());
+    }
+    let sep = if existing.is_empty() || existing.ends_with('\n') {
+        ""
+    } else {
+        "\n"
+    };
+    std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(path)
+        .and_then(|mut f| writeln!(f, "{sep}{word}"))
+        .map_err(|e| format!("{}: {e}", path.display()))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_every_key() {
+        let (p, dict) = parse(
+            r#"
+lang = "ja"
+tone_style = "new"
+disabled = ["max_ten"]
+words = ["FPT"]
+dictionary = "w.txt"
+[severity]
+term = "error"
+spacing = "off"
+[[term]]
+expected = "サーバー"
+patterns = ["サーバ"]
+"#,
+        )
+        .unwrap();
+        assert_eq!(p.lang, Some(Lang::Ja));
+        assert_eq!(p.config.tone_style, ToneStyle::New);
+        assert_eq!(p.config.disabled, ["max_ten", "spacing"]);
+        assert_eq!(p.config.words, ["FPT"]);
+        assert_eq!(p.config.severity, [("term".to_string(), Severity::Error)]);
+        assert_eq!(p.config.terms[0].expected, "サーバー");
+        assert_eq!(dict.as_deref(), Some("w.txt"));
+    }
+
+    #[test]
+    fn rejects_typos() {
+        assert_eq!(parse("disable = []").unwrap_err(), "unknown key: disable");
+        assert!(parse("lang = \"en\"").is_err());
+        assert!(parse("[[term]]\nexpected = \"a\"").is_err());
+    }
+
+    #[test]
+    fn loads_word_list_and_appends() {
+        let dir = std::env::temp_dir().join(format!("fumint-config-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("docs")).unwrap();
+        std::fs::write(dir.join(FILE), "words = [\"A\"]\n").unwrap();
+        std::fs::write(dir.join(WORDS_FILE), "# names\nB\n").unwrap();
+        let found = discover(&dir.join("docs")).unwrap();
+        let p = load(&found).unwrap();
+        assert_eq!(p.config.words, ["A", "B"]);
+        let words = p.dictionary.unwrap();
+        add_word(&words, "C").unwrap();
+        add_word(&words, "C").unwrap();
+        assert_eq!(std::fs::read_to_string(&words).unwrap(), "# names\nB\nC\n");
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+}

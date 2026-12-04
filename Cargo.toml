@@ -21,17 +21,21 @@ regex = { version = "1", optional = true }
 lsp-server = { version = "0.10.0", optional = true }
 lsp-types = { version = "0.97.0", optional = true }
 serde_json = { version = "1.0.154", optional = true }
+toml = { version = "0.8", default-features = false, features = ["parse"], optional = true }
 
 [features]
-default = ["ja"]
+default = ["ja", "config"]
 # Japanese needs a morphological analyzer (Lindera + embedded IPADIC, ~10 MB of dictionary).
 ja = ["dep:lindera", "dep:regex"]
+# `.fumint.toml` project configuration (used by both binaries).
+config = ["dep:toml"]
 # Language server binary `fumint-ls`.
-lsp = ["dep:lsp-server", "dep:lsp-types", "dep:serde_json"]
+lsp = ["config", "dep:lsp-server", "dep:lsp-types", "dep:serde_json"]
 
 [[bin]]
 name = "fumint"
 path = "src/bin/fumint.rs"
+required-features = ["config"]
 
 [[bin]]
 name = "fumint-ls"

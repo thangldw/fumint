@@ -24,7 +24,7 @@ fn run(args: &[&str], stdin: &str) -> (i32, String) {
 
 #[test]
 fn exit_codes_and_fix() {
-    assert_eq!(run(&["--lang=vi"], "Sách của tôi.").0, 0);
+    assert_eq!(run(&["--no-config", "--lang=vi"], "Sách của tôi.").0, 0);
     assert_eq!(run(&["--lang=vi"], "Sách cuả tôi.").0, 1);
     assert_eq!(run(&["--bogus"], "").0, 2);
     assert_eq!(
@@ -49,4 +49,30 @@ fn json_output() {
         out.contains("\"suggestions\":[{\"kind\":\"replace\",\"text\":\"của\"}]"),
         "{out}"
     );
+}
+
+#[test]
+fn project_config_markdown_and_stats() {
+    let dir = std::env::temp_dir().join(format!("fumint-cli-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let cfg = dir.join("c.toml");
+    std::fs::write(&cfg, "disabled = [\"spacing\"]\n[severity]\ntone_placement = \"info\"\n[[term]]\nexpected = \"Kubernetes\"\npatterns = [\"k8s\"]\n").unwrap();
+    let doc = dir.join("a.md");
+    std::fs::write(&doc, "# Sách cuả tôi\n\n`cuả  cuả` ok.\n").unwrap();
+    let (cfg, doc) = (
+        format!("--config={}", cfg.display()),
+        doc.display().to_string(),
+    );
+    // Only an info-level finding: listed, but the exit status stays 0.
+    let (code, out) = run(&[&cfg, "--stats", &doc], "");
+    assert_eq!(
+        (code, out.as_str()),
+        (0, "1\ttone_placement\n1\ttotal (1 file(s))\n")
+    );
+    assert_eq!(run(&[&cfg, "--lang=vi"], "Dùng k8s nhé.").0, 1);
+    assert_eq!(
+        run(&[&cfg, "--lang=vi", "--fix"], "Dùng k8s nhé.").1,
+        "Dùng Kubernetes nhé."
+    );
+    assert_eq!(run(&["--config=/nonexistent.toml"], "").0, 2);
 }

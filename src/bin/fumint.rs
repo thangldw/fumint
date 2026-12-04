@@ -1,45 +1,51 @@
 //! `fumint`: lint Vietnamese / Japanese text from files or stdin.
 
+use std::collections::BTreeMap;
 use std::io::Read;
+use std::path::Path;
 use std::process::ExitCode;
 
+use fumint::doc::Format;
 use fumint::vi::ToneStyle;
-use fumint::{Checker, Config, Lang, Suggestion, apply_first_suggestions};
+use fumint::{Checker, Config, Lang, Severity, Suggestion, config};
 
 const USAGE: &str = "\
 usage: fumint [OPTIONS] [FILE...]          (stdin when no FILE or '-')
 
 options:
-  --lang=vi|ja           force the language (default: detect per input)
+  --lang=vi|ja           force one language (default: detect per paragraph)
+  --markdown | --plain   input format (default: by extension; stdin is plain)
   --disable=RULE[,RULE]  turn rules off (repeatable)
   --tone-style=auto|old|new
                          Vietnamese tone placement in oa/oe/uy (default: auto)
+  --config=PATH          configuration file (default: nearest .fumint.toml)
+  --no-config            ignore configuration files
   --format=text|json     output format (default: text)
-  --fix                  print the input with the first suggestion of each lint applied
+  --stats                print counts per rule instead of each finding
+  --fix                  print the input with the first suggestion of each finding applied
   --write                with --fix: rewrite FILEs in place instead of printing
   --list-rules           print rule names and descriptions
   -h, --help
 
-exit status: 0 no lints (or --fix), 1 lints found, 2 usage or I/O error";
+exit status: 0 nothing at warning level or above (or --fix), 1 findings, 2 usage or I/O error";
 
+#[derive(Default)]
 struct Opts {
     lang: Option<Lang>,
-    config: Config,
+    format: Option<Format>,
+    disabled: Vec<String>,
+    tone_style: Option<ToneStyle>,
+    config: Option<String>,
+    no_config: bool,
     json: bool,
+    stats: bool,
     fix: bool,
     write: bool,
     files: Vec<String>,
 }
 
 fn parse() -> Result<Option<Opts>, String> {
-    let mut o = Opts {
-        lang: None,
-        config: Config::default(),
-        json: false,
-        fix: false,
-        write: false,
-        files: Vec::new(),
-    };
+    let mut o = Opts::default();
     for a in std::env::args().skip(1) {
         let (k, v) = a
             .split_once('=')
@@ -59,20 +65,24 @@ fn parse() -> Result<Option<Opts>, String> {
             }
             ("--lang", Some("vi")) => o.lang = Some(Lang::Vi),
             ("--lang", Some("ja")) => o.lang = Some(Lang::Ja),
+            ("--markdown", None) => o.format = Some(Format::Markdown),
+            ("--plain", None) => o.format = Some(Format::Plain),
             ("--disable", Some(v)) => o
-                .config
                 .disabled
                 .extend(v.split(',').filter(|s| !s.is_empty()).map(String::from)),
             ("--tone-style", Some(v)) => {
-                o.config.tone_style = match v {
+                o.tone_style = Some(match v {
                     "auto" => ToneStyle::Auto,
                     "old" => ToneStyle::Old,
                     "new" => ToneStyle::New,
                     _ => return Err(format!("bad --tone-style: {v}")),
-                }
+                })
             }
+            ("--config", Some(v)) => o.config = Some(v.to_string()),
+            ("--no-config", None) => o.no_config = true,
             ("--format", Some("text")) => o.json = false,
             ("--format", Some("json")) => o.json = true,
+            ("--stats", None) => o.stats = true,
             ("--fix", None) => o.fix = true,
             ("--write", None) => o.write = true,
             _ if a.starts_with("--") => return Err(format!("unknown option: {a}")),
@@ -86,6 +96,27 @@ fn parse() -> Result<Option<Opts>, String> {
         o.files.push("-".into());
     }
     Ok(Some(o))
+}
+
+/// Project settings with command-line options applied on top.
+fn settings(o: &Opts) -> Result<(Config, Option<Lang>), String> {
+    let path = match (&o.config, o.no_config) {
+        (_, true) => None,
+        (Some(p), _) => Some(Path::new(p).to_path_buf()),
+        (None, _) => std::env::current_dir()
+            .ok()
+            .and_then(|d| config::discover(&d)),
+    };
+    let project = match path {
+        Some(p) => config::load(&p)?,
+        None => config::Project::default(),
+    };
+    let mut cfg = project.config;
+    cfg.disabled.extend(o.disabled.iter().cloned());
+    if let Some(t) = o.tone_style {
+        cfg.tone_style = t;
+    }
+    Ok((cfg, o.lang.or(project.lang)))
 }
 
 fn describe(s: &Suggestion) -> String {
@@ -106,42 +137,47 @@ fn read(file: &str) -> std::io::Result<String> {
     }
 }
 
+fn fail(msg: impl std::fmt::Display) -> ExitCode {
+    eprintln!("fumint: {msg}");
+    ExitCode::from(2)
+}
+
 fn main() -> ExitCode {
     let o = match parse() {
         Ok(Some(o)) => o,
         Ok(None) => return ExitCode::SUCCESS,
-        Err(e) => {
-            eprintln!("fumint: {e}\n\n{USAGE}");
-            return ExitCode::from(2);
-        }
+        Err(e) => return fail(format!("{e}\n\n{USAGE}")),
     };
-    let checker = Checker::new(o.config.clone());
+    let (cfg, lang) = match settings(&o) {
+        Ok(s) => s,
+        Err(e) => return fail(e),
+    };
+    let checker = Checker::new(cfg);
     let multi = o.files.len() > 1;
-    let (mut total, mut json_items) = (0usize, Vec::new());
+    let (mut total, mut failing, mut json_items) = (0usize, 0usize, Vec::new());
+    let mut per_rule: BTreeMap<&'static str, usize> = BTreeMap::new();
     for file in &o.files {
         let text = match read(file) {
             Ok(t) => t,
-            Err(e) => {
-                eprintln!("fumint: {file}: {e}");
-                return ExitCode::from(2);
-            }
+            Err(e) => return fail(format!("{file}: {e}")),
         };
-        let (lang, lints) = match checker.lint(&text, o.lang) {
+        let format = o.format.unwrap_or_else(|| Format::from_path(file));
+        let found = match checker.check(&text, lang, format) {
             Ok(r) => r,
-            Err(e) => {
-                eprintln!("fumint: {file}: {e}");
-                return ExitCode::from(2);
-            }
+            Err(e) => return fail(format!("{file}: {e}")),
         };
-        total += lints.len();
+        total += found.len();
+        failing += found
+            .iter()
+            .filter(|f| f.severity >= Severity::Warning)
+            .count();
         if o.fix {
-            let fixed = apply_first_suggestions(&text, &lints);
+            let fixed = fumint::fix(&text, &found);
             if o.write {
                 if fixed != text
                     && let Err(e) = std::fs::write(file, &fixed)
                 {
-                    eprintln!("fumint: {file}: {e}");
-                    return ExitCode::from(2);
+                    return fail(format!("{file}: {e}"));
                 }
             } else {
                 print!("{fixed}");
@@ -149,11 +185,16 @@ fn main() -> ExitCode {
             continue;
         }
         let chars: Vec<char> = text.chars().collect();
-        for l in &lints {
+        for f in &found {
+            *per_rule.entry(f.rule).or_default() += 1;
             if o.json {
-                json_items.push(fumint::json::lint(Some(file), lang, &chars, l));
+                json_items.push(fumint::json::finding(Some(file), &chars, f));
                 continue;
             }
+            if o.stats {
+                continue;
+            }
+            let l = &f.lint;
             let (line, col) = fumint::json::line_col(&chars, l.span.start);
             let sugg: Vec<String> = l.suggestions.iter().map(describe).collect();
             let tail = if sugg.is_empty() {
@@ -167,8 +208,9 @@ fn main() -> ExitCode {
                 String::new()
             };
             println!(
-                "{prefix}{line}:{col}\t{:?}\t“{}”\t{}{tail}",
-                l.lint_kind,
+                "{prefix}{line}:{col}\t{}\t{}\t“{}”\t{}{tail}",
+                f.severity.as_str(),
+                f.rule,
                 l.get_str(&chars),
                 l.message
             );
@@ -176,10 +218,15 @@ fn main() -> ExitCode {
     }
     if o.json {
         println!("[{}]", json_items.join(","));
+    } else if o.stats && !o.fix {
+        for (rule, n) in &per_rule {
+            println!("{n}\t{rule}");
+        }
+        println!("{total}\ttotal ({} file(s))", o.files.len());
     } else if !o.fix {
-        eprintln!("{total} lint(s)");
+        eprintln!("{total} finding(s)");
     }
-    if o.fix || total == 0 {
+    if o.fix || failing == 0 {
         ExitCode::SUCCESS
     } else {
         ExitCode::from(1)

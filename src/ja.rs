@@ -626,6 +626,16 @@ impl Linter {
     }
 
     pub fn lint(&self, text: &str) -> Result<Vec<Lint>, String> {
+        Ok(self
+            .lint_tagged(text)?
+            .into_iter()
+            .map(|(_, l)| l)
+            .collect())
+    }
+
+    /// Lints paired with the name of the rule that produced them.
+    pub fn lint_tagged(&self, text: &str) -> Result<Vec<(&'static str, Lint)>, String> {
+        let tag = crate::tag;
         let src: Vec<char> = text.chars().collect();
         let on = |n: &str| !self.disabled.contains(n);
         let needs_morphs = on("ra_nuki") || on("double_particle") || on("desu_masu_mix");
@@ -636,36 +646,36 @@ impl Linter {
         };
         let mut out = Vec::new();
         if on("ra_nuki") {
-            out.extend(rule_ra_nuki(&morphs));
+            out.extend(tag("ra_nuki", rule_ra_nuki(&morphs)));
         }
         if on("double_particle") {
-            out.extend(rule_double_particle(&morphs));
+            out.extend(tag("double_particle", rule_double_particle(&morphs)));
         }
         if on("double_keigo") {
-            out.extend(rule_double_keigo(&src, &self.keigo));
+            out.extend(tag("double_keigo", rule_double_keigo(&src, &self.keigo)));
         }
         if on("desu_masu_mix") {
-            out.extend(rule_desu_masu_mix(&morphs));
+            out.extend(tag("desu_masu_mix", rule_desu_masu_mix(&morphs)));
         }
         if on("ascii_punct") {
-            out.extend(rule_ascii_punct(&src));
+            out.extend(tag("ascii_punct", rule_ascii_punct(&src)));
         }
         if on("sentence_length") {
-            out.extend(rule_sentence_length(&src));
+            out.extend(tag("sentence_length", rule_sentence_length(&src)));
         }
         if on("max_ten") {
-            out.extend(rule_max_ten(&src));
+            out.extend(tag("max_ten", rule_max_ten(&src)));
         }
         if on("fullwidth_alnum") {
-            out.extend(rule_fullwidth_alnum(&src));
+            out.extend(tag("fullwidth_alnum", rule_fullwidth_alnum(&src)));
         }
         if on("halfwidth_kana") {
-            out.extend(rule_halfwidth_kana(&src));
+            out.extend(tag("halfwidth_kana", rule_halfwidth_kana(&src)));
         }
         if on("variant_spelling") {
-            out.extend(rule_variant_spelling(&src));
+            out.extend(tag("variant_spelling", rule_variant_spelling(&src)));
         }
-        out.sort_by_key(|l| (l.span.start, l.span.end));
+        out.sort_by_key(|(_, l)| (l.span.start, l.span.end));
         Ok(out)
     }
 }

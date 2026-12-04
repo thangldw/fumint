@@ -1,43 +1,62 @@
-//! `fumint-ls`: a stdio language server publishing Fumint lints as diagnostics, with quick fixes.
-//! Full-document sync; positions use UTF-16 code units as LSP requires.
+//! `fumint-ls`: a stdio language server publishing Fumint findings as diagnostics, with quick
+//! fixes. Full-document sync; positions use UTF-16 code units as LSP requires.
 //!
-//! Settings (from `initializationOptions` or `workspace/didChangeConfiguration`, either flat or
-//! under a `fumint` key): `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new"}`.
+//! Project settings come from the nearest `.fumint.toml` at or above the workspace root. Editor
+//! settings (from `initializationOptions` or `workspace/didChangeConfiguration`, either flat or
+//! under a `fumint` key) are applied on top:
+//! `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new"}`.
 
 use std::collections::HashMap;
 use std::error::Error;
+use std::path::PathBuf;
 
+use fumint::config::{self, Project};
+use fumint::doc::Format;
 use fumint::vi::ToneStyle;
-use fumint::{Checker, Config, Lint, Suggestion};
+use fumint::{Checker, Finding, Severity, Suggestion};
 use lsp_server::{Connection, Message, Notification, Response};
 use lsp_types::notification::{
     DidChangeConfiguration, DidChangeTextDocument, DidCloseTextDocument, DidOpenTextDocument,
     Notification as _, PublishDiagnostics,
 };
-use lsp_types::request::{CodeActionRequest, Request as _};
+use lsp_types::request::{CodeActionRequest, ExecuteCommand, Request as _};
 use lsp_types::{
     CodeAction, CodeActionKind, CodeActionOrCommand, CodeActionParams,
-    CodeActionProviderCapability, Diagnostic, DiagnosticSeverity, DidChangeConfigurationParams,
-    DidChangeTextDocumentParams, DidCloseTextDocumentParams, DidOpenTextDocumentParams, Position,
+    CodeActionProviderCapability, Command, Diagnostic, DiagnosticSeverity,
+    DidChangeConfigurationParams, DidChangeTextDocumentParams, DidCloseTextDocumentParams,
+    DidOpenTextDocumentParams, ExecuteCommandOptions, ExecuteCommandParams, Position,
     PublishDiagnosticsParams, Range, ServerCapabilities, TextDocumentSyncCapability,
     TextDocumentSyncKind, TextEdit, Uri, WorkspaceEdit,
 };
 use serde_json::Value;
 
+const ADD_WORD: &str = "fumint.addWord";
+
 struct Doc {
     uri: Uri,
     text: String,
+    format: Format,
     chars: Vec<char>,
-    lints: Vec<Lint>,
+    findings: Vec<Finding>,
+}
+
+/// Settings sent by the editor, layered over the project file.
+#[derive(Default, PartialEq)]
+struct Editor {
+    disabled: Vec<String>,
+    tone_style: Option<ToneStyle>,
 }
 
 struct Server {
+    root: PathBuf,
+    project: Project,
+    editor: Editor,
     checker: Checker,
     docs: HashMap<String, Doc>,
 }
 
-/// Parse settings; missing or malformed fields keep their defaults.
-fn parse_config(v: &Value) -> Config {
+/// Parse editor settings; missing or malformed fields are ignored.
+fn parse_editor(v: &Value) -> Editor {
     let v = v.get("fumint").unwrap_or(v);
     let disabled = v
         .get("disabled")
@@ -50,14 +69,48 @@ fn parse_config(v: &Value) -> Config {
         })
         .unwrap_or_default();
     let tone_style = match v.get("toneStyle").and_then(Value::as_str) {
-        Some("old") => ToneStyle::Old,
-        Some("new") => ToneStyle::New,
-        _ => ToneStyle::Auto,
+        Some("old") => Some(ToneStyle::Old),
+        Some("new") => Some(ToneStyle::New),
+        _ => None,
     };
-    Config {
+    Editor {
         disabled,
         tone_style,
     }
+}
+
+/// `file://` URI to a path (percent-decoded); `None` for other schemes.
+fn uri_path(uri: &str) -> Option<PathBuf> {
+    let rest = uri.strip_prefix("file://")?;
+    let bytes = rest.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        let hex = (bytes[i] == b'%')
+            .then(|| rest.get(i + 1..i + 3))
+            .flatten()
+            .and_then(|h| u8::from_str_radix(h, 16).ok());
+        match hex {
+            Some(b) => {
+                out.push(b);
+                i += 3;
+            }
+            None => {
+                out.push(bytes[i]);
+                i += 1;
+            }
+        }
+    }
+    Some(PathBuf::from(String::from_utf8(out).ok()?))
+}
+
+fn checker(project: &Project, editor: &Editor) -> Checker {
+    let mut cfg = project.config.clone();
+    cfg.disabled.extend(editor.disabled.iter().cloned());
+    if let Some(t) = editor.tone_style {
+        cfg.tone_style = t;
+    }
+    Checker::new(cfg)
 }
 
 /// Char index -> LSP position (UTF-16 columns).
@@ -100,26 +153,33 @@ fn publish(
 }
 
 impl Server {
-    fn update(&mut self, conn: &Connection, uri: Uri, text: String) -> Result<(), Box<dyn Error>> {
-        let lints = match self.checker.lint(&text, None) {
-            Ok((_, l)) => l,
+    fn update(
+        &mut self,
+        conn: &Connection,
+        uri: Uri,
+        text: String,
+        format: Format,
+    ) -> Result<(), Box<dyn Error>> {
+        let findings = match self.checker.check(&text, self.project.lang, format) {
+            Ok(f) => f,
             Err(e) => {
                 eprintln!("fumint-ls: {e}");
                 Vec::new()
             }
         };
         let chars: Vec<char> = text.chars().collect();
-        let diagnostics = lints
+        let diagnostics = findings
             .iter()
-            .map(|l| Diagnostic {
-                range: range(&chars, l.span.start, l.span.end),
-                severity: Some(DiagnosticSeverity::WARNING),
+            .map(|f| Diagnostic {
+                range: range(&chars, f.lint.span.start, f.lint.span.end),
+                severity: Some(match f.severity {
+                    Severity::Error => DiagnosticSeverity::ERROR,
+                    Severity::Warning => DiagnosticSeverity::WARNING,
+                    Severity::Info => DiagnosticSeverity::INFORMATION,
+                }),
                 source: Some("fumint".into()),
-                code: Some(lsp_types::NumberOrString::String(format!(
-                    "{:?}",
-                    l.lint_kind
-                ))),
-                message: l.message.clone(),
+                code: Some(lsp_types::NumberOrString::String(f.rule.to_string())),
+                message: f.lint.message.clone(),
                 ..Default::default()
             })
             .collect();
@@ -128,27 +188,40 @@ impl Server {
             Doc {
                 uri: uri.clone(),
                 text,
+                format,
                 chars,
-                lints,
+                findings,
             },
         );
         publish(conn, uri, diagnostics)
     }
 
-    fn reconfigure(&mut self, conn: &Connection, config: Config) -> Result<(), Box<dyn Error>> {
-        if &config == self.checker.config() {
-            return Ok(());
-        }
-        self.checker = Checker::new(config);
-        let docs: Vec<(Uri, String)> = self
+    /// Rebuild the checker from current settings and re-lint every open document.
+    fn refresh(&mut self, conn: &Connection) -> Result<(), Box<dyn Error>> {
+        self.checker = checker(&self.project, &self.editor);
+        let docs: Vec<(Uri, String, Format)> = self
             .docs
             .values()
-            .map(|d| (d.uri.clone(), d.text.clone()))
+            .map(|d| (d.uri.clone(), d.text.clone(), d.format))
             .collect();
-        for (uri, text) in docs {
-            self.update(conn, uri, text)?;
+        for (uri, text, format) in docs {
+            self.update(conn, uri, text, format)?;
         }
         Ok(())
+    }
+
+    fn add_word(&mut self, conn: &Connection, word: &str) -> Result<(), Box<dyn Error>> {
+        let path = self
+            .project
+            .dictionary
+            .clone()
+            .unwrap_or_else(|| self.root.join(config::WORDS_FILE));
+        config::add_word(&path, word)?;
+        self.project.dictionary = Some(path);
+        if !self.project.config.words.iter().any(|w| w == word) {
+            self.project.config.words.push(word.to_string());
+        }
+        self.refresh(conn)
     }
 
     // `Uri` has interior caching but its Hash/Eq are stable; the lint is a known false positive.
@@ -158,7 +231,8 @@ impl Server {
             return Vec::new();
         };
         let mut out = Vec::new();
-        for l in &doc.lints {
+        for f in &doc.findings {
+            let l = &f.lint;
             let r = range(&doc.chars, l.span.start, l.span.end);
             if r.end < p.range.start || p.range.end < r.start {
                 continue;
@@ -181,8 +255,29 @@ impl Server {
                     ..Default::default()
                 }));
             }
+            let word: String = original.iter().collect();
+            if !word.is_empty() && word.chars().count() <= 40 && !word.contains(char::is_whitespace)
+            {
+                out.push(CodeActionOrCommand::CodeAction(CodeAction {
+                    title: format!("Thêm “{word}” vào từ điển / 辞書に追加"),
+                    kind: Some(CodeActionKind::QUICKFIX),
+                    command: Some(Command::new(
+                        "Add to dictionary".into(),
+                        ADD_WORD.into(),
+                        Some(vec![Value::String(word)]),
+                    )),
+                    ..Default::default()
+                }));
+            }
         }
         out
+    }
+}
+
+fn format_of(uri: &Uri, language_id: Option<&str>) -> Format {
+    match language_id {
+        Some("markdown" | "mdx") => Format::Markdown,
+        _ => Format::from_path(uri.path().as_str()),
     }
 }
 
@@ -191,15 +286,37 @@ fn main() -> Result<(), Box<dyn Error>> {
     let caps = ServerCapabilities {
         text_document_sync: Some(TextDocumentSyncCapability::Kind(TextDocumentSyncKind::FULL)),
         code_action_provider: Some(CodeActionProviderCapability::Simple(true)),
+        execute_command_provider: Some(ExecuteCommandOptions {
+            commands: vec![ADD_WORD.into()],
+            ..Default::default()
+        }),
         ..Default::default()
     };
     let init = conn.initialize(serde_json::to_value(caps)?)?;
-    let config = init
+    let root = init
+        .pointer("/workspaceFolders/0/uri")
+        .or_else(|| init.get("rootUri"))
+        .and_then(Value::as_str)
+        .and_then(uri_path)
+        .or_else(|| std::env::current_dir().ok())
+        .unwrap_or_default();
+    let project = match config::discover(&root).map(|p| config::load(&p)) {
+        Some(Ok(p)) => p,
+        Some(Err(e)) => {
+            eprintln!("fumint-ls: {e}");
+            Project::default()
+        }
+        None => Project::default(),
+    };
+    let editor = init
         .get("initializationOptions")
-        .map(parse_config)
+        .map(parse_editor)
         .unwrap_or_default();
     let mut server = Server {
-        checker: Checker::new(config),
+        checker: checker(&project, &editor),
+        root,
+        project,
+        editor,
         docs: HashMap::new(),
     };
     for msg in &conn.receiver {
@@ -211,8 +328,18 @@ fn main() -> Result<(), Box<dyn Error>> {
                 let result = if req.method == CodeActionRequest::METHOD {
                     let p: CodeActionParams = serde_json::from_value(req.params)?;
                     serde_json::to_value(server.code_actions(p))?
+                } else if req.method == ExecuteCommand::METHOD {
+                    let p: ExecuteCommandParams = serde_json::from_value(req.params)?;
+                    if let (ADD_WORD, Some(word)) = (
+                        p.command.as_str(),
+                        p.arguments.first().and_then(Value::as_str),
+                    ) && let Err(e) = server.add_word(&conn, word)
+                    {
+                        eprintln!("fumint-ls: {e}");
+                    }
+                    Value::Null
                 } else {
-                    serde_json::Value::Null
+                    Value::Null
                 };
                 conn.sender
                     .send(Message::Response(Response::new_ok(req.id, result)))?;
@@ -220,12 +347,19 @@ fn main() -> Result<(), Box<dyn Error>> {
             Message::Notification(n) => match n.method.as_str() {
                 DidOpenTextDocument::METHOD => {
                     let p: DidOpenTextDocumentParams = serde_json::from_value(n.params)?;
-                    server.update(&conn, p.text_document.uri, p.text_document.text)?;
+                    let d = p.text_document;
+                    let format = format_of(&d.uri, Some(&d.language_id));
+                    server.update(&conn, d.uri, d.text, format)?;
                 }
                 DidChangeTextDocument::METHOD => {
                     let p: DidChangeTextDocumentParams = serde_json::from_value(n.params)?;
+                    let uri = p.text_document.uri;
+                    let format = server
+                        .docs
+                        .get(uri.as_str())
+                        .map_or_else(|| format_of(&uri, None), |d| d.format);
                     if let Some(c) = p.content_changes.into_iter().last() {
-                        server.update(&conn, p.text_document.uri, c.text)?;
+                        server.update(&conn, uri, c.text, format)?;
                     }
                 }
                 DidCloseTextDocument::METHOD => {
@@ -235,7 +369,11 @@ fn main() -> Result<(), Box<dyn Error>> {
                 }
                 DidChangeConfiguration::METHOD => {
                     let p: DidChangeConfigurationParams = serde_json::from_value(n.params)?;
-                    server.reconfigure(&conn, parse_config(&p.settings))?;
+                    let editor = parse_editor(&p.settings);
+                    if editor != server.editor {
+                        server.editor = editor;
+                        server.refresh(&conn)?;
+                    }
                 }
                 _ => {}
             },
