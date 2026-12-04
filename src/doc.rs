@@ -680,6 +680,116 @@ pub fn prose_lang(chars: impl Iterator<Item = char>) -> Option<Lang> {
     }
 }
 
+fn is_word_char(c: char) -> bool {
+    c.is_alphabetic() && !is_kana(c) && !is_han(c)
+}
+
+/// Latin-script words of `run` as `(start, end)`; an apostrophe inside a word belongs to it.
+fn latin_words(run: &[char]) -> Vec<(usize, usize)> {
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < run.len() {
+        if !is_word_char(run[i]) {
+            i += 1;
+            continue;
+        }
+        let start = i;
+        while i < run.len()
+            && (is_word_char(run[i])
+                || matches!(run[i], '\'' | '’') && i + 1 < run.len() && is_word_char(run[i + 1]))
+        {
+            i += 1;
+        }
+        out.push((start, i));
+    }
+    out
+}
+
+#[cfg(feature = "en")]
+fn english_word(w: &[char]) -> bool {
+    w.iter().all(|c| c.is_ascii() || *c == '’') && crate::en::is_word(w)
+}
+
+#[cfg(not(feature = "en"))]
+fn english_word(_: &[char]) -> bool {
+    false
+}
+
+/// Whether the words `(dictionary, vietnamese_like)` of a run read as English.
+///
+/// Most of them must be in the English dictionary. That alone would accept Vietnamese typed
+/// without tone marks ("ban hang tot" are three English words), so some must also be
+/// impossible as Vietnamese syllables. `strong` is for a run inside Vietnamese or Japanese
+/// text, where loanwords and product names are common: it needs four words and more evidence.
+fn english_words(words: &[(bool, bool)], strong: bool) -> bool {
+    let n = words.len();
+    let known = words.iter().filter(|w| w.0).count();
+    let foreign = words.iter().filter(|w| !w.1).count();
+    if strong {
+        n >= 4 && known * 10 >= n * 8 && foreign * 3 >= n
+    } else {
+        n >= 1 && known * 10 >= n * 7 && foreign >= 1
+    }
+}
+
+fn classify(run: &[char]) -> Vec<(bool, bool)> {
+    latin_words(run)
+        .into_iter()
+        .map(|(s, e)| {
+            let w = &run[s..e];
+            (english_word(w), crate::vi::could_be_syllable(w))
+        })
+        .collect()
+}
+
+/// Whether `prose` reads as English (always `false` without the `en` feature).
+pub fn english(prose: &[char], strong: bool) -> bool {
+    cfg!(feature = "en") && english_words(&classify(prose), strong)
+}
+
+/// [`prose_lang`], or English when nothing is specific to Vietnamese or Japanese.
+pub fn text_lang(prose: &[char]) -> Option<Lang> {
+    prose_lang(prose.iter().copied()).or_else(|| english(prose, false).then_some(Lang::En))
+}
+
+/// What [`only`] writes over inline code.
+pub const PLACEHOLDER: char = 'Z';
+
+/// `src` with everything blanked except unmasked text for which `keep` holds. Line breaks
+/// stay, so offsets and sentence boundaries do. Inline code or a bare URL in a kept sentence
+/// becomes a placeholder word ("ZZZ") rather than a hole, so the sentence around it still
+/// parses: `` `x` builds the archive `` keeps its subject.
+pub fn only(src: &[char], mask: &[bool], keep: impl Fn(usize) -> bool) -> Vec<char> {
+    let mut out: Vec<char> = (0..src.len())
+        .map(|i| {
+            if src[i] == '\n' || (!mask[i] && keep(i)) {
+                src[i]
+            } else {
+                ' '
+            }
+        })
+        .collect();
+    for (s, e) in lines(src) {
+        let mut i = s;
+        while i < e {
+            if !mask[i] {
+                i += 1;
+                continue;
+            }
+            let start = i;
+            while i < e && mask[i] {
+                i += 1;
+            }
+            let text = |a: usize, b: usize| out[a..b].iter().any(|c| !c.is_whitespace());
+            let named = src[start] == '`' || src[start].is_ascii_alphabetic();
+            if named && (text(s, start) || text(i, e)) && keep(start) {
+                out[start..i].fill(PLACEHOLDER);
+            }
+        }
+    }
+    out
+}
+
 /// Paragraphs (runs of non-blank lines) as `(start, end, language)`.
 pub fn paragraphs(src: &[char], mask: &[bool]) -> Vec<(usize, usize, Option<Lang>)> {
     let mut out: Vec<(usize, usize)> = Vec::new();
@@ -700,8 +810,8 @@ pub fn paragraphs(src: &[char], mask: &[bool]) -> Vec<(usize, usize, Option<Lang
     }
     out.into_iter()
         .map(|(s, e)| {
-            let prose = (s..e).filter(|&i| !mask[i]).map(|i| src[i]);
-            (s, e, prose_lang(prose))
+            let prose: Vec<char> = (s..e).map(|i| if mask[i] { ' ' } else { src[i] }).collect();
+            (s, e, text_lang(&prose))
         })
         .collect()
 }
@@ -717,25 +827,95 @@ pub fn units(src: &[char], mask: &[bool], format: Format) -> Vec<(usize, usize, 
     lines(src)
         .into_iter()
         .map(|(s, e)| {
-            let prose = (s..e).filter(|&i| !mask[i]).map(|i| src[i]);
-            let inherited = || {
-                paragraphs
-                    .iter()
-                    .find(|p| p.0 <= s && s < p.1)
-                    .and_then(|p| p.2)
-            };
-            (
-                s,
-                (e + 1).min(src.len()),
-                prose_lang(prose).or_else(inherited),
-            )
+            let prose: Vec<char> = (s..e).map(|i| if mask[i] { ' ' } else { src[i] }).collect();
+            let inherited = paragraphs
+                .iter()
+                .find(|p| p.0 <= s && s < p.1)
+                .and_then(|p| p.2);
+            // An English line inside a Vietnamese or Japanese paragraph needs to be clearly
+            // English; a wrapped line of loanwords stays with its paragraph.
+            let strong = matches!(inherited, Some(Lang::Vi | Lang::Ja));
+            let own = prose_lang(prose.iter().copied())
+                .or_else(|| english(&prose, strong).then_some(Lang::En));
+            (s, (e + 1).min(src.len()), own.or(inherited))
         })
         .collect()
 }
 
-/// Phrases of the other language inside the lines of `units`: a quoted Japanese sentence in
-/// a Vietnamese line, or Vietnamese words in a Japanese one. A Japanese phrase needs kana and
-/// three characters; a Vietnamese one needs a Vietnamese letter and two words.
+/// English phrases inside a Vietnamese or Japanese line `s..e`: runs of ASCII words that pass
+/// [`english`] in its strong form, without the non-English words at their edges.
+fn embedded_english(
+    src: &[char],
+    mask: &[bool],
+    s: usize,
+    e: usize,
+    out: &mut Vec<(usize, usize, Lang)>,
+) {
+    if !cfg!(feature = "en") {
+        return;
+    }
+    let inside = |j: usize| {
+        !mask[j]
+            && (src[j].is_ascii_alphabetic()
+                || matches!(
+                    src[j],
+                    ' ' | ',' | '.' | '\'' | '’' | '-' | ';' | ':' | '!' | '?'
+                ))
+    };
+    let mut i = s;
+    while i < e {
+        if !inside(i) {
+            i += 1;
+            continue;
+        }
+        let mut start = i;
+        while i < e && inside(i) {
+            i += 1;
+        }
+        // The run may begin or end inside a word with a non-ASCII letter ("c" of "cá").
+        let mut end = i;
+        if start > s && src[start - 1].is_alphabetic() {
+            while start < end && src[start].is_ascii_alphabetic() {
+                start += 1;
+            }
+        }
+        if end < e && src[end].is_alphabetic() {
+            while end > start && src[end - 1].is_ascii_alphabetic() {
+                end -= 1;
+            }
+        }
+        // A phrase the Vietnamese pass already claimed (it may contain ASCII words) stays.
+        if out.iter().any(|p| p.0 <= start && end <= p.1) {
+            continue;
+        }
+        let run = &src[start..end];
+        let spans = latin_words(run);
+        let mut words = classify(run);
+        let (mut a, mut b) = (0, words.len());
+        // An unknown word at the edge is Vietnamese ("xong") unless it cannot be: a
+        // misspelled English word ("tomorow") stays in the phrase to be reported.
+        while a < b && !words[a].0 && words[a].1 {
+            a += 1;
+        }
+        while b > a && !words[b - 1].0 && words[b - 1].1 {
+            b -= 1;
+        }
+        words.truncate(b);
+        if english_words(&words[a..], true) {
+            let mut last = start + spans[b - 1].1;
+            // Keep the sentence's closing punctuation with it.
+            if last < end && matches!(src[last], '.' | '!' | '?') {
+                last += 1;
+            }
+            out.push((start + spans[a].0, last, Lang::En));
+        }
+    }
+}
+
+/// Phrases of another language inside the lines of `units`: a quoted Japanese sentence in a
+/// Vietnamese line, Vietnamese words in a Japanese one, or an English sentence in either. A
+/// Japanese phrase needs kana and three characters; a Vietnamese one needs a Vietnamese
+/// letter and two words; an English one needs four words (see [`english`]).
 pub fn embedded(
     src: &[char],
     mask: &[bool],
@@ -756,7 +936,7 @@ pub fn embedded(
             let inside = |j: usize| {
                 !mask[j]
                     && match main {
-                        Lang::Vi => ja_char(src[j]),
+                        Lang::Vi | Lang::En => ja_char(src[j]),
                         Lang::Ja => vi_char(src[j]),
                     }
             };
@@ -770,7 +950,7 @@ pub fn embedded(
             }
             let run = &src[start..i];
             let keep = match main {
-                Lang::Vi => {
+                Lang::Vi | Lang::En => {
                     run.iter().any(|&c| is_kana(c))
                         && run.iter().filter(|&&c| is_kana(c) || is_han(c)).count() >= 3
                 }
@@ -785,11 +965,14 @@ pub fn embedded(
             };
             if keep {
                 let other = match main {
-                    Lang::Vi => Lang::Ja,
+                    Lang::Vi | Lang::En => Lang::Ja,
                     Lang::Ja => Lang::Vi,
                 };
                 out.push((start, i, other));
             }
+        }
+        if main != Lang::En {
+            embedded_english(src, mask, s, e, &mut out);
         }
     }
     out
@@ -950,7 +1133,8 @@ mod tests {
         let src: Vec<char> = text.chars().collect();
         let m = mask(&src, Format::Plain);
         let langs: Vec<_> = paragraphs(&src, &m).into_iter().map(|p| p.2).collect();
-        assert_eq!(langs, [Some(Lang::Vi), Some(Lang::Ja), None]);
+        let english = cfg!(feature = "en").then_some(Lang::En);
+        assert_eq!(langs, [Some(Lang::Vi), Some(Lang::Ja), english]);
     }
 
     #[test]

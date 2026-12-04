@@ -107,10 +107,15 @@ fn parse_paths(text: &str) -> Result<(Project, Option<String>, Option<String>), 
             "lang" => {
                 p.lang = match string(key, v)? {
                     "auto" => None,
-                    "vi" => Some(Lang::Vi),
-                    "ja" => Some(Lang::Ja),
-                    other => return Err(format!("unknown lang: {other}")),
+                    other => {
+                        Some(Lang::parse(other).ok_or_else(|| format!("unknown lang: {other}"))?)
+                    }
                 }
+            }
+            "dialect" => {
+                let name = string(key, v)?;
+                p.config.dialect = crate::Dialect::parse(name)
+                    .ok_or_else(|| format!("unknown dialect: {name}"))?;
             }
             "tone_style" => {
                 p.config.tone_style = match string(key, v)? {
@@ -290,7 +295,16 @@ patterns = ["サーバ"]
     #[test]
     fn rejects_typos() {
         assert_eq!(parse("disable = []").unwrap_err(), "unknown key: disable");
-        assert!(parse("lang = \"en\"").is_err());
+        assert!(parse("lang = \"xx\"").is_err());
+        assert!(parse("dialect = \"klingon\"").is_err());
+        assert_eq!(
+            parse("lang = \"en\"\ndialect = \"british\"")
+                .unwrap()
+                .0
+                .config
+                .dialect,
+            crate::Dialect::British
+        );
         assert!(parse("[[term]]\nexpected = \"a\"").is_err());
     }
 

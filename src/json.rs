@@ -1,6 +1,6 @@
 //! Dependency-free JSON encoding of lints, shared by the CLI and the WASM build.
 
-use crate::{Finding, Lang, Suggestion};
+use crate::{Finding, Suggestion};
 
 pub fn string(s: &str) -> String {
     let mut out = String::with_capacity(s.len() + 2);
@@ -61,10 +61,7 @@ pub fn finding(file: Option<&str>, chars: &[char], f: &Finding) -> String {
         .unwrap_or_default();
     format!(
         "{{{file}\"lang\":\"{}\",\"line\":{line},\"column\":{col},\"start\":{},\"end\":{},\"start16\":{},\"end16\":{},\"rule\":\"{}\",\"severity\":\"{}\",\"kind\":\"{:?}\",\"text\":{},\"message\":{},\"suggestions\":[{}]}}",
-        match f.lang {
-            Lang::Vi => "vi",
-            Lang::Ja => "ja",
-        },
+        f.lang.code(),
         l.span.start,
         l.span.end,
         utf16_offset(chars, l.span.start),

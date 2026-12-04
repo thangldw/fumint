@@ -147,6 +147,12 @@ fn lifecycle_config_and_quick_fix() {
     // A change without a range still replaces the whole text.
     c.send(change(4, json!([{"text":"Sách của tôi."}])));
     assert!(c.diagnostics().is_empty());
+    // English is checked by the same server.
+    if cfg!(feature = "en") {
+        c.send(change(5, json!([{"text":"This is the the test."}])));
+        let v = c.recv();
+        assert_eq!(v["params"]["diagnostics"][0]["code"], "RepeatedWords");
+    }
 
     c.send(json!({"jsonrpc":"2.0","method":"textDocument/didClose","params":{"textDocument":{"uri":URI}}}));
     assert!(c.diagnostics().is_empty());

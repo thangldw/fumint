@@ -11,11 +11,8 @@
 
 use std::time::Duration;
 
-use harper_core::Span;
-use harper_core::linting::{Lint, LintKind, Suggestion};
-
 use crate::doc::{self, Format};
-use crate::{Lang, lint};
+use crate::{Lang, Lint, LintKind, Span, Suggestion, lint};
 
 /// Name of the rule the model's findings are reported under.
 pub const RULE: &str = "ai";
@@ -176,6 +173,11 @@ fn proofread_prompt(lang: Lang) -> String {
              wrong kanji chosen by kana-kanji conversion (同音異義語, for example 「以外と」 must \
              be 「意外と」), and a clearly wrong particle (助詞)."
         }
+        Lang::En => {
+            "You are a careful English proofreader. Fix only clear mistakes: misspelled words, \
+             a wrong word chosen among words that sound alike (for example \"their\" for \
+             \"there\"), and clear grammatical errors such as subject-verb agreement."
+        }
     };
     format!(
         "{what} Do not rephrase, do not change style, word order or punctuation, and do not \
@@ -215,7 +217,22 @@ fn rewrite_prompt(lang: Lang, style: Style) -> String {
             "The Vietnamese text was typed without diacritics. Restore the diacritics. Do not \
              change, add or remove any word."
         }
-        (Lang::Ja, Style::Diacritics) => "Return the text unchanged.",
+        (Lang::En, Style::Polite) => {
+            "Rewrite the English text in a polite, courteous tone suitable for a customer or a \
+             superior."
+        }
+        (Lang::En, Style::Plain) => {
+            "Rewrite the English text in plain language: short sentences, common words, active \
+             voice."
+        }
+        (Lang::En, Style::Formal) => {
+            "Rewrite the English text in a formal written register suitable for an official \
+             document, without contractions or slang."
+        }
+        (Lang::En, Style::Concise) => {
+            "Rewrite the English text more concisely, keeping every fact and the same tone."
+        }
+        (Lang::Ja | Lang::En, Style::Diacritics) => "Return the text unchanged.",
     };
     format!("{what} Do not add or remove information. {ONLY}")
 }
@@ -411,6 +428,14 @@ pub fn findings(
                     Suggestion::ReplaceWith(edit.with),
                 ),
                 (Lang::Ja, true) => (format!("モデルの提案:「{from}」を削除"), Suggestion::Remove),
+                (Lang::En, false) => (
+                    format!("Suggested by the model: “{from}” → “{to}”."),
+                    Suggestion::ReplaceWith(edit.with),
+                ),
+                (Lang::En, true) => (
+                    format!("Suggested by the model: remove “{from}”."),
+                    Suggestion::Remove,
+                ),
             };
             out.push((
                 RULE,

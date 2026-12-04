@@ -13,11 +13,13 @@ const USAGE: &str = "\
 usage: fumint [OPTIONS] [FILE...]          (stdin when no FILE or '-')
 
 options:
-  --lang=vi|ja           force one language (default: detect per paragraph)
+  --lang=vi|ja|en        force one language (default: detect per paragraph)
   --markdown | --html | --latex | --plain
                          input format (default: by extension, including source code,
                          where only comments are checked; stdin is plain)
-  --disable=RULE[,RULE]  turn rules off (repeatable)
+  --disable=RULE[,RULE]  turn rules off (repeatable); vi, ja or en turns a language off
+  --dialect=american|british|australian|canadian|indian
+                         English spelling to expect (default: american)
   --tone-style=auto|old|new
                          Vietnamese tone placement in oa/oe/uy (default: auto)
   --preset=strict|casual|technical|official|business
@@ -60,6 +62,7 @@ struct Opts {
     explain_vi: bool,
     vi_dict: Option<String>,
     preset: Option<fumint::Preset>,
+    dialect: Option<fumint::Dialect>,
     ai: bool,
     rewrite: Option<String>,
     ai_model: Option<String>,
@@ -84,15 +87,14 @@ fn parse() -> Result<Option<Opts>, String> {
                 return Ok(None);
             }
             ("--list-rules", None) => {
-                for (lang, tag) in [(Lang::Vi, "vi"), (Lang::Ja, "ja")] {
+                for lang in Lang::ALL {
                     for r in Checker::rules(lang) {
-                        println!("{tag}\t{}\t{}", r.name, r.description);
+                        println!("{}\t{}\t{}", lang.code(), r.name, r.description);
                     }
                 }
                 return Ok(None);
             }
-            ("--lang", Some("vi")) => o.lang = Some(Lang::Vi),
-            ("--lang", Some("ja")) => o.lang = Some(Lang::Ja),
+            ("--lang", Some(v)) if Lang::parse(v).is_some() => o.lang = Lang::parse(v),
             ("--markdown", None) => o.format = Some(Format::Markdown),
             ("--html", None) => o.format = Some(Format::Html),
             ("--latex", None) => o.format = Some(Format::Latex),
@@ -109,6 +111,10 @@ fn parse() -> Result<Option<Opts>, String> {
                 })
             }
             ("--explain", Some("vi")) => o.explain_vi = true,
+            ("--dialect", Some(v)) => {
+                o.dialect =
+                    Some(fumint::Dialect::parse(v).ok_or_else(|| format!("bad --dialect: {v}"))?)
+            }
             ("--preset", Some(v)) => {
                 o.preset =
                     Some(fumint::Preset::parse(v).ok_or_else(|| format!("bad --preset: {v}"))?)
@@ -184,6 +190,9 @@ fn settings(o: &Opts) -> Result<(Checker, Option<Lang>, config::Ai), String> {
         cfg.tone_style = t;
     }
     cfg.explain_vi |= o.explain_vi;
+    if let Some(d) = o.dialect {
+        cfg.dialect = d;
+    }
     Ok((project.checker(cfg)?, o.lang.or(project.lang), project.ai))
 }
 

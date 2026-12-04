@@ -182,7 +182,7 @@ pub fn explain_vi(rule: &str) -> Option<&'static str> {
 /// One morpheme with char-based span and the IPADIC fields the rules need.
 #[derive(Debug, Clone)]
 pub struct Morph {
-    pub span: Span<char>,
+    pub span: Span,
     pub surface: String,
     pub pos: String,
     pub pos1: String,
@@ -304,7 +304,7 @@ enum Style {
 }
 
 /// Classify a sentence by its ending. Only unambiguous endings count: です/ます versus だ/である.
-fn classify(sentence: &[&Morph]) -> Option<(Style, Span<char>)> {
+fn classify(sentence: &[&Morph]) -> Option<(Style, Span)> {
     let mut end = sentence.len();
     while end > 0 {
         let m = sentence[end - 1];
@@ -355,8 +355,7 @@ fn rule_desu_masu_mix(morphs: &[Morph]) -> Vec<Lint> {
             sentences.push(Vec::new());
         }
     }
-    let classified: Vec<(Style, Span<char>)> =
-        sentences.iter().filter_map(|s| classify(s)).collect();
+    let classified: Vec<(Style, Span)> = sentences.iter().filter_map(|s| classify(s)).collect();
     let polite = classified
         .iter()
         .filter(|(s, _)| *s == Style::Polite)
@@ -573,7 +572,7 @@ fn rule_doubled_joshi(morphs: &[Morph]) -> Vec<Lint> {
     let mut out = Vec::new();
     for s in morph_sentences(morphs) {
         // Adjacent particles form one unit ("には", "では"), as does copula "で" + particle.
-        let mut units: Vec<(String, Span<char>, bool)> = Vec::new();
+        let mut units: Vec<(String, Span, bool)> = Vec::new();
         let mut i = 0;
         while i < s.len() {
             let m = &s[i];
@@ -710,7 +709,7 @@ impl Phrases {
     }
 }
 
-fn char_span(text: &str, start: usize, end: usize) -> Span<char> {
+fn char_span(text: &str, start: usize, end: usize) -> Span {
     let s = text[..start].chars().count();
     Span::new(s, s + text[start..end].chars().count())
 }
@@ -834,7 +833,7 @@ const KANA_WORDS: &[(&str, &str)] = &[
 
 fn rule_kana_preferred(morphs: &[Morph]) -> Vec<Lint> {
     let mut out = Vec::new();
-    let mut push = |span: Span<char>, from: &str, to: &str| {
+    let mut push = |span: Span, from: &str, to: &str| {
         out.push(lint(
             span,
             LintKind::Style,
@@ -1098,8 +1097,8 @@ const MAX_SENTENCE: usize = 100;
 const MAX_TEN: usize = 3;
 
 /// Sentences split on 。！？ and newlines, without surrounding whitespace.
-fn sentences(src: &[char]) -> Vec<Span<char>> {
-    let mut out: Vec<Span<char>> = Vec::new();
+fn sentences(src: &[char]) -> Vec<Span> {
+    let mut out: Vec<Span> = Vec::new();
     let mut start = 0;
     for (i, &c) in src.iter().enumerate() {
         let end = match c {
@@ -1164,7 +1163,7 @@ fn rule_max_ten(src: &[char]) -> Vec<Lint> {
     out
 }
 
-fn runs(src: &[char], pred: impl Fn(char) -> bool) -> Vec<Span<char>> {
+fn runs(src: &[char], pred: impl Fn(char) -> bool) -> Vec<Span> {
     let mut out = Vec::new();
     let mut i = 0;
     while i < src.len() {
@@ -1246,7 +1245,7 @@ fn is_katakana(c: char) -> bool {
     ('\u{30A0}'..='\u{30FF}').contains(&c)
 }
 
-fn find_all(src: &[char], needle: &[char], reject_next: impl Fn(char) -> bool) -> Vec<Span<char>> {
+fn find_all(src: &[char], needle: &[char], reject_next: impl Fn(char) -> bool) -> Vec<Span> {
     let mut out = Vec::new();
     if needle.is_empty() || src.len() < needle.len() {
         return out;

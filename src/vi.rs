@@ -178,7 +178,7 @@ fn tokenize(src: &[char]) -> Vec<Tok> {
 }
 
 /// NFC words only. Words that are not NFC are left to the `nfc` rule so fixes never overlap.
-fn words<'a>(src: &'a [char], toks: &'a [Tok]) -> impl Iterator<Item = (Span<char>, &'a [char])> {
+fn words<'a>(src: &'a [char], toks: &'a [Tok]) -> impl Iterator<Item = (Span, &'a [char])> {
     toks.iter()
         .filter(|t| t.kind == Kind::Word)
         .filter_map(move |t| {
@@ -395,6 +395,15 @@ fn rime_ok(onset: &str, rime: &str) -> Option<&'static str> {
 }
 
 fn is_valid_syllable(chars: &[char]) -> bool {
+    syllable(chars, true)
+}
+
+/// Whether `chars` could be a Vietnamese syllable typed without its tone mark ("mot", "viet").
+pub(crate) fn could_be_syllable(chars: &[char]) -> bool {
+    syllable(chars, false)
+}
+
+fn syllable(chars: &[char], check_tone: bool) -> bool {
     let st = strip(chars);
     let tones: Vec<char> = st.iter().filter_map(|&(_, t)| t).collect();
     if tones.len() > 1 {
@@ -415,7 +424,9 @@ fn is_valid_syllable(chars: &[char]) -> bool {
         let Some(coda) = rime_ok(onset, rime) else {
             return false;
         };
-        !(matches!(coda, "c" | "ch" | "p" | "t") && !matches!(tone, Some(ACUTE | DOT_BELOW)))
+        !(check_tone
+            && matches!(coda, "c" | "ch" | "p" | "t")
+            && !matches!(tone, Some(ACUTE | DOT_BELOW)))
     })
 }
 
@@ -442,7 +453,7 @@ fn rule_nfc(src: &[char], toks: &[Tok]) -> Vec<Lint> {
 
 fn rule_tone_style(src: &[char], toks: &[Tok], style: ToneStyle) -> Vec<Lint> {
     struct Hit {
-        span: Span<char>,
+        span: Span,
         written_new: bool,
         as_old: Vec<char>,
         as_new: Vec<char>,
@@ -714,7 +725,7 @@ fn restore_case(original: &[char], mut decoded: Vec<char>) -> Vec<char> {
 }
 
 fn rule_telex_residue(src: &[char], toks: &[Tok]) -> Vec<Lint> {
-    let all: Vec<(Span<char>, &[char])> = words(src, toks).collect();
+    let all: Vec<(Span, &[char])> = words(src, toks).collect();
     let vietnamese: Vec<bool> = all
         .iter()
         .map(|(_, w)| looks_vietnamese(&strip(w)))
@@ -1392,7 +1403,7 @@ fn sound_alikes(word: &[char]) -> Vec<(String, Vec<char>)> {
 }
 
 /// Lowercase Vietnamese-looking words with their keys, in order, for dictionary rules.
-fn keyed_words(src: &[char], toks: &[Tok]) -> Vec<(usize, Span<char>, String)> {
+fn keyed_words(src: &[char], toks: &[Tok]) -> Vec<(usize, Span, String)> {
     toks.iter()
         .enumerate()
         .filter(|(_, t)| t.kind == Kind::Word)
@@ -1503,11 +1514,7 @@ fn rule_stray_syllable(src: &[char], toks: &[Tok], dict: &Dictionary) -> Vec<Lin
 
 /// Occurrences of table phrases: words separated by single spaces, compared case-insensitively
 /// in NFC. Yields the matched span and the table entry.
-fn phrase_matches<'t>(
-    src: &[char],
-    toks: &[Tok],
-    table: &'t [Phrase],
-) -> Vec<(Span<char>, &'t Phrase)> {
+fn phrase_matches<'t>(src: &[char], toks: &[Tok], table: &'t [Phrase]) -> Vec<(Span, &'t Phrase)> {
     let mut out = Vec::new();
     let word_toks: Vec<(usize, &Tok)> = toks
         .iter()
@@ -1648,7 +1655,7 @@ const IY_ONSETS: &[&str] = &["h", "k", "l", "m", "s", "qu"];
 fn rule_iy_consistency(src: &[char], toks: &[Tok]) -> Vec<Lint> {
     // (onset, tone) -> occurrences written with i / with y. Toneless syllables are skipped:
     // "ti vi" and "công ty" are different words, not variants.
-    type Seen = ((String, char), Vec<Span<char>>, Vec<Span<char>>);
+    type Seen = ((String, char), Vec<Span>, Vec<Span>);
     let mut seen: Vec<Seen> = Vec::new();
     for (span, w) in words(src, toks) {
         let st = strip(w);

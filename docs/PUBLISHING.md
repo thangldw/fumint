@@ -20,7 +20,7 @@ git tag v0.1.0 && git push origin v0.1.0
 
 `.github/workflows/release.yml` builds `fumint` and `fumint-ls` for Linux, macOS (Apple
 silicon) and Windows, plus `fumint-extension.zip` and the Obsidian files, and attaches them
-to the release. A tag with a hyphen (`v0.1.0-rc.1`) becomes a pre-release.
+to the release. A tag with a hyphen (`v0.1.0-rc.1`) becomes a prerelease.
 
 ## 2. crates.io
 
@@ -35,7 +35,7 @@ to the release. A tag with a hyphen (`v0.1.0-rc.1`) becomes a pre-release.
    cargo publish
    ```
 
-Notes: a published version can be yanked but never deleted or replaced. The docs.rs build runs
+Notes: a published version can be yanked but never deleted or replaced. The `docs.rs` build runs
 without network access, so `Cargo.toml` tells it to skip the `ja` feature (the dictionary is
 downloaded at build time). The name `fumint` was free on 2026-12-04.
 
@@ -53,7 +53,7 @@ downloaded at build time). The name `fumint` was free on 2026-12-04.
    ```
 
 The package carries both builds (about 50 MB unpacked because of the Japanese dictionary).
-The name `fumint` was free on 2026-12-04. A version cannot be re-published after it is
+The name `fumint` was free on 2026-12-04. A version cannot be published again after it is
 unpublished.
 
 ## 4. VS Code Marketplace (and Open VSX)
@@ -81,8 +81,8 @@ Open VSX (VSCodium, Cursor and others): create an account at <https://open-vsx.o
 publisher agreement, create a token, then
 `npx ovsx create-namespace thangldw -p TOKEN && npx ovsx publish fumint-vscode-0.1.0.vsix -p TOKEN`.
 
-The extension only starts `fumint-ls`; users install that binary themselves (`cargo install
-fumint --features lsp` or a release archive). Say so in the listing.
+The extension only starts `fumint-ls`; users install that binary themselves
+(`cargo install fumint --features lsp` or a release archive). Say so in the listing.
 
 ## 5. Chrome Web Store
 
@@ -110,8 +110,8 @@ The same zip can be submitted to Microsoft Edge Add-ons through
 3. **Submit a New Add-on** → "On this site" → upload `fumint-extension.zip`.
 4. The package contains compiled WebAssembly, so AMO asks for the source: upload a source
    archive of the repository (`git archive --format=zip -o fumint-src.zip HEAD`) and give the
-   build steps: `rustup target add wasm32-unknown-unknown`, `cargo install wasm-bindgen-cli
-   --version 0.2.130`, `./extension/build.sh`.
+   build steps: `rustup target add wasm32-unknown-unknown`,
+   `cargo install wasm-bindgen-cli --version 0.2.130`, `./extension/build.sh`.
 5. The manifest already declares `data_collection_permissions: none`, which AMO requires of
    new extensions, and a minimum of Firefox 140.
 

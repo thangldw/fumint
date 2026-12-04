@@ -6,7 +6,7 @@
 //! settings (from `initializationOptions` or `workspace/didChangeConfiguration`, either flat or
 //! under a `fumint` key) are applied on top:
 //! `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new", "explain": "vi",
-//! "preset": "business"}`.
+//! "preset": "business", "dialect": "british"}`.
 
 use std::collections::HashMap;
 use std::error::Error;
@@ -51,6 +51,7 @@ struct Editor {
     tone_style: Option<ToneStyle>,
     explain_vi: bool,
     preset: Option<fumint::Preset>,
+    dialect: Option<fumint::Dialect>,
 }
 
 struct Server {
@@ -87,6 +88,10 @@ fn parse_editor(v: &Value) -> Editor {
             .get("preset")
             .and_then(Value::as_str)
             .and_then(fumint::Preset::parse),
+        dialect: v
+            .get("dialect")
+            .and_then(Value::as_str)
+            .and_then(fumint::Dialect::parse),
     }
 }
 
@@ -125,6 +130,9 @@ fn checker(project: &Project, editor: &Editor) -> Checker {
         cfg.tone_style = t;
     }
     cfg.explain_vi |= editor.explain_vi;
+    if let Some(d) = editor.dialect {
+        cfg.dialect = d;
+    }
     project.checker(cfg.clone()).unwrap_or_else(|e| {
         eprintln!("fumint-ls: {e}");
         Checker::new(cfg)

@@ -2,24 +2,24 @@
 name = "fumint"
 version = "0.1.0"
 edition = "2024"
-description = "Fumint: Vietnamese and Japanese grammar checker emitting harper-core Lints"
+description = "Fumint: grammar checker for Vietnamese, Japanese and English"
 license = "Apache-2.0"
 repository = "https://github.com/thangldw/fumint"
 readme = "README.md"
-keywords = ["grammar", "vietnamese", "japanese", "linter", "lsp"]
+keywords = ["grammar", "vietnamese", "japanese", "english", "linter"]
 categories = ["text-processing", "command-line-utilities"]
 include = ["/src/**", "/examples/**", "/tests/**", "/README.md", "/LICENSE", "/Cargo.toml"]
 
 # docs.rs builds without network access, and the Japanese dictionary is downloaded at build time.
 [package.metadata.docs.rs]
 no-default-features = true
-features = ["config", "ai"]
+features = ["en", "config", "ai"]
 
 [lib]
 name = "fumint"
 
 [dependencies]
-harper-core = { version = "3.2.0", default-features = false }
+harper-core = { version = "3.2.0", default-features = false, features = ["concurrent"], optional = true }
 unicode-normalization = "0.1"
 lindera = { version = "7.3", features = ["embed-ipadic"], optional = true }
 regex = { version = "1", optional = true }
@@ -30,9 +30,11 @@ ureq = { version = "2", default-features = false, optional = true }
 toml = { version = "0.8", default-features = false, features = ["parse"], optional = true }
 
 [features]
-default = ["ja", "config", "ai"]
+default = ["ja", "en", "config", "ai"]
 # Japanese needs a morphological analyzer (Lindera + embedded IPADIC, ~10 MB of dictionary).
 ja = ["dep:lindera", "dep:regex"]
+# English is checked by Harper's linters (https://writewithharper.com), ~10 MB of dictionary and rules.
+en = ["dep:harper-core"]
 # `.fumint.toml` project configuration (used by both binaries).
 config = ["dep:toml"]
 # Optional pass by a language model served on this machine (Ollama, llama.cpp, LM Studio).

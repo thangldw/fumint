@@ -14,9 +14,9 @@ pub struct Fumint {
 fn parse_lang(lang: Option<String>) -> Result<Option<Lang>, JsError> {
     match lang.as_deref() {
         None | Some("") | Some("auto") => Ok(None),
-        Some("vi") => Ok(Some(Lang::Vi)),
-        Some("ja") => Ok(Some(Lang::Ja)),
-        Some(other) => Err(JsError::new(&format!("unknown language: {other}"))),
+        Some(other) => Lang::parse(other)
+            .map(Some)
+            .ok_or_else(|| JsError::new(&format!("unknown language: {other}"))),
     }
 }
 
@@ -33,6 +33,8 @@ impl Fumint {
     /// `disabled`: rule names to turn off. `tone_style`: "auto" | "old" | "new".
     /// `words`: never flagged. `explain_vi`: explain Japanese findings in Vietnamese.
     /// `preset`: "strict" | "casual" | "technical" | "official" | "business".
+    /// `dialect`: English spelling, "american" (default) | "british" | "australian" |
+    /// "canadian" | "indian".
     #[wasm_bindgen(constructor)]
     pub fn new(
         disabled: Option<Vec<String>>,
@@ -40,6 +42,7 @@ impl Fumint {
         words: Option<Vec<String>>,
         explain_vi: Option<bool>,
         preset: Option<String>,
+        dialect: Option<String>,
     ) -> Fumint {
         let tone_style = match tone_style.as_deref() {
             Some("old") => ToneStyle::Old,
@@ -51,6 +54,10 @@ impl Fumint {
             tone_style,
             words: words.unwrap_or_default(),
             explain_vi: explain_vi.unwrap_or(false),
+            dialect: dialect
+                .as_deref()
+                .and_then(fumint::Dialect::parse)
+                .unwrap_or_default(),
             ..Config::default()
         };
         // An unknown preset name is ignored, like an unknown rule name.
@@ -99,7 +106,8 @@ impl Fumint {
     /// JSON array of `{lang, name, description}` for every rule.
     pub fn rules() -> String {
         let mut items = Vec::new();
-        for (lang, tag) in [(Lang::Vi, "vi"), (Lang::Ja, "ja")] {
+        for lang in Lang::ALL {
+            let tag = lang.code();
             for r in Checker::rules(lang) {
                 items.push(format!(
                     "{{\"lang\":\"{tag}\",\"name\":{},\"description\":{}}}",

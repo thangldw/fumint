@@ -1,11 +1,10 @@
-//! Vietnamese and Japanese linters that emit [`harper_core`] lints.
+//! Grammar checking for Vietnamese, Japanese and English.
 //!
-//! Harper's `Document`/`Linter` pipeline is tied to English (Brill tagger, English dictionary,
-//! whitespace-only words; Japanese text lexes to `Unlintable`), so each language here has its own
-//! tokenizer and rule set. Only the output types are shared, which keeps LSP/WASM glue reusable.
+//! Vietnamese and Japanese have their own tokenizers and rule sets here. English is checked by
+//! [Harper](https://writewithharper.com) (feature `en`), whose pipeline is tied to English.
+//! All three report with the same [`Lint`] type, and a document may mix them line by line.
 
-pub use harper_core::Span;
-pub use harper_core::linting::{Lint, LintKind, Suggestion};
+pub use lint::{Lint, LintKind, Span, Suggestion};
 
 #[cfg(feature = "ai")]
 pub mod ai;
@@ -13,8 +12,11 @@ pub mod ai;
 pub mod config;
 pub mod doc;
 pub mod json;
+mod lint;
 pub mod vi;
 
+#[cfg(feature = "en")]
+pub mod en;
 #[cfg(feature = "ja")]
 pub mod ja;
 
@@ -22,6 +24,52 @@ pub mod ja;
 pub enum Lang {
     Vi,
     Ja,
+    En,
+}
+
+impl Lang {
+    pub const ALL: [Lang; 3] = [Lang::Vi, Lang::Ja, Lang::En];
+
+    pub fn parse(code: &str) -> Option<Self> {
+        match code {
+            "vi" => Some(Lang::Vi),
+            "ja" => Some(Lang::Ja),
+            "en" => Some(Lang::En),
+            _ => None,
+        }
+    }
+
+    pub fn code(self) -> &'static str {
+        match self {
+            Lang::Vi => "vi",
+            Lang::Ja => "ja",
+            Lang::En => "en",
+        }
+    }
+}
+
+/// Which English spelling the `en` rules expect.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Dialect {
+    #[default]
+    American,
+    British,
+    Australian,
+    Canadian,
+    Indian,
+}
+
+impl Dialect {
+    pub fn parse(name: &str) -> Option<Self> {
+        match name {
+            "american" | "us" => Some(Dialect::American),
+            "british" | "uk" => Some(Dialect::British),
+            "australian" | "au" => Some(Dialect::Australian),
+            "canadian" | "ca" => Some(Dialect::Canadian),
+            "indian" | "in" => Some(Dialect::Indian),
+            _ => None,
+        }
+    }
 }
 
 /// Name and description of a rule, for settings UIs.
@@ -32,7 +80,7 @@ pub struct RuleInfo {
 }
 
 pub(crate) fn lint(
-    span: Span<char>,
+    span: Span,
     kind: LintKind,
     message: impl Into<String>,
     suggestions: Vec<Suggestion>,
@@ -47,7 +95,8 @@ pub(crate) fn lint(
 }
 
 /// Guess the language of `text`. Japanese needs at least one kana (Han alone is ambiguous with
-/// Chinese); Vietnamese needs a letter that is specific to its orthography.
+/// Chinese); Vietnamese needs a letter that is specific to its orthography; English (feature
+/// `en`) needs most of its words to be in the English dictionary.
 pub fn detect_lang(text: &str) -> Option<Lang> {
     if text.chars().any(|c| ('\u{3040}'..='\u{30FF}').contains(&c)) {
         return Some(Lang::Ja);
@@ -56,7 +105,11 @@ pub fn detect_lang(text: &str) -> Option<Lang> {
         matches!(c, 'đ' | 'Đ' | 'ơ' | 'Ơ' | 'ư' | 'Ư' | 'ă' | 'Ă')
             || ('\u{1EA0}'..='\u{1EF9}').contains(&c)
     });
-    vi.then_some(Lang::Vi)
+    if vi {
+        return Some(Lang::Vi);
+    }
+    let src: Vec<char> = text.chars().collect();
+    doc::english(&src, false).then_some(Lang::En)
 }
 
 /// How much a finding matters. Only `Warning` and `Error` make the CLI exit non-zero.
@@ -90,7 +143,8 @@ pub struct Term {
 /// User-facing settings shared by the CLI, the language server and the WASM build.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Config {
-    /// Rule names to turn off (either language; unknown names are ignored).
+    /// Rule names to turn off (any language; unknown names are ignored). A language code
+    /// (`vi`, `ja`, `en`) turns off every rule of that language.
     pub disabled: Vec<String>,
     pub tone_style: vi::ToneStyle,
     /// Words that are never flagged (names, jargon). Any lint touching one is dropped.
@@ -101,6 +155,8 @@ pub struct Config {
     pub severity: Vec<(String, Severity)>,
     /// Append a Vietnamese explanation to Japanese findings (for learners of Japanese).
     pub explain_vi: bool,
+    /// English spelling to expect.
+    pub dialect: Dialect,
 }
 
 /// A named bundle of settings for a kind of writing.
@@ -307,6 +363,9 @@ pub const SENTENCE_RULES: &[&str] = &[
     "desu_masu_mix",
     "latin_spacing",
     "ascii_punct",
+    "SentenceCapitalization",
+    "LongSentences",
+    "UnclosedQuotes",
 ];
 
 /// Severity of a rule when the configuration does not set one.
@@ -377,12 +436,44 @@ fn term_lints(src: &[char], terms: &[Term]) -> Vec<Lint> {
     out
 }
 
-/// Both linters behind one entry point. The Japanese analyzer loads lazily on first use, so
-/// Vietnamese-only callers never pay for the dictionary.
+/// Whether an English lint comes from how the text was prepared rather than from the text:
+/// `input` is `src` with markup and other languages blanked (see [`doc::only`]).
+fn en_artifact(rule: &str, lint: &Lint, src: &[char], input: &[char]) -> bool {
+    let (s, e) = (lint.span.start, lint.span.end.min(src.len()));
+    let placeholder = |i: usize| input[i] != src[i] && input[i] == doc::PLACEHOLDER;
+    let line_start = |i: usize| i == 0 || src[i - 1] == '\n';
+    // Covers blanked text, or sits next to a placeholder ("a `v`" is not "a ZZZ").
+    (s..e).any(|i| input[i] != src[i])
+        || (s.saturating_sub(2)..s).any(placeholder)
+        || (e..(e + 2).min(src.len())).any(placeholder)
+        // Indentation.
+        || rule == "Spaces" && line_start(s)
+        // A table cell is not a sentence.
+        || rule == "SentenceCapitalization"
+            && src[..s]
+                .iter()
+                .rev()
+                .take_while(|c| **c != '\n')
+                .find(|c| !c.is_whitespace())
+                == Some(&'|')
+        // A Vietnamese word in an English sentence ("hòa") is not a misspelled English one.
+        || matches!(lint.lint_kind, LintKind::Spelling | LintKind::Typo)
+            && src[s..e].iter().any(|c| c.is_alphabetic() && !c.is_ascii())
+        // A suggestion that changes nothing.
+        || !lint.suggestions.is_empty()
+            && lint.suggestions.iter().all(
+                |x| matches!(x, Suggestion::ReplaceWith(to) if to[..] == src[s..e]),
+            )
+}
+
+/// All linters behind one entry point. The Japanese analyzer and the English rules load
+/// lazily on first use, so Vietnamese-only callers never pay for them.
 pub struct Checker {
     vi: vi::Linter,
     #[cfg(feature = "ja")]
     ja: std::sync::OnceLock<Result<ja::Linter, String>>,
+    #[cfg(feature = "en")]
+    en: std::sync::OnceLock<en::Linter>,
     config: Config,
 }
 
@@ -396,6 +487,8 @@ impl Checker {
             vi: v,
             #[cfg(feature = "ja")]
             ja: std::sync::OnceLock::new(),
+            #[cfg(feature = "en")]
+            en: std::sync::OnceLock::new(),
             config,
         }
     }
@@ -418,6 +511,10 @@ impl Checker {
             Lang::Ja => ja::Linter::rules(),
             #[cfg(not(feature = "ja"))]
             Lang::Ja => &[],
+            #[cfg(feature = "en")]
+            Lang::En => en::Linter::rules(),
+            #[cfg(not(feature = "en"))]
+            Lang::En => &[],
         }
     }
 
@@ -445,6 +542,19 @@ impl Checker {
                 let _ = text;
                 Err("built without the `ja` feature".into())
             }
+            #[cfg(feature = "en")]
+            Lang::En => {
+                let l = self.en.get_or_init(|| {
+                    let mut l = en::Linter::new(self.config.dialect);
+                    for name in &self.config.disabled {
+                        l = l.disable(name);
+                    }
+                    l
+                });
+                Ok(l.lint_tagged(src))
+            }
+            #[cfg(not(feature = "en"))]
+            Lang::En => Err("built without the `en` feature".into()),
         }
     }
 
@@ -475,9 +585,9 @@ impl Checker {
         let src: Vec<char> = text.chars().collect();
         let mask = doc::mask(&src, format);
         let prose = (0..src.len()).filter(|&i| !mask[i]).map(|i| src[i]);
-        let detected = lang.or_else(|| doc::prose_lang(prose));
-        // Comments in a code base are often English. Unless something in the file is
-        // recognisably Vietnamese or Japanese, there is nothing for these linters to check.
+        let detected = lang.or_else(|| doc::text_lang(&prose.collect::<Vec<char>>()));
+        // Unless something in a source file is recognisably one of the languages, there is
+        // nothing for these linters to check.
         if detected.is_none() && matches!(format, doc::Format::Code(_)) {
             return Ok(Vec::new());
         }
@@ -499,6 +609,7 @@ impl Checker {
         let phrase_at =
             |s: usize, e: usize| embedded.iter().find(|p| p.0 <= s && e <= p.1).map(|p| p.2);
         let needed = |l: Lang| match lang {
+            _ if self.config.disabled.iter().any(|d| d == l.code()) => false,
             Some(forced) => forced == l,
             None => {
                 paragraphs.is_empty() && default == l
@@ -508,7 +619,7 @@ impl Checker {
         };
 
         let mut found: Vec<(&'static str, Lang, Lint)> = Vec::new();
-        for l in [Lang::Vi, Lang::Ja] {
+        for l in Lang::ALL {
             if !needed(l) {
                 continue;
             }
@@ -516,8 +627,26 @@ impl Checker {
             if lang.is_none() && l == Lang::Ja && cfg!(not(feature = "ja")) {
                 continue;
             }
+            // Harper would spell-check every Vietnamese word, so it only sees the English
+            // parts; everything else is blanked, which keeps the offsets.
+            let english;
+            let input: &[char] = if l == Lang::En {
+                english = doc::only(&src, &mask, |i| match lang {
+                    Some(_) => true,
+                    None => match phrase_at(i, i + 1) {
+                        Some(phrase) => phrase == Lang::En,
+                        None => lang_at(i) == Lang::En,
+                    },
+                });
+                &english
+            } else {
+                &src
+            };
             #[cfg_attr(not(feature = "ja"), allow(unused_mut))]
-            for (rule, mut lint) in self.run(l, text, &src)? {
+            for (rule, mut lint) in self.run(l, text, input)? {
+                if l == Lang::En && en_artifact(rule, &lint, &src, input) {
+                    continue;
+                }
                 #[cfg(feature = "ja")]
                 if self.config.explain_vi
                     && l == Lang::Ja
@@ -635,8 +764,110 @@ mod tests {
     fn detects_languages() {
         assert_eq!(detect_lang("私は日本語を話します"), Some(Lang::Ja));
         assert_eq!(detect_lang("Tôi đang học tiếng Việt"), Some(Lang::Vi));
-        assert_eq!(detect_lang("plain english"), None);
         assert_eq!(detect_lang("café"), None);
+        // Vietnamese typed without tone marks is not English, though each word is one.
+        assert_eq!(detect_lang("ban hang tot"), None);
+        #[cfg(feature = "en")]
+        assert_eq!(detect_lang("plain english"), Some(Lang::En));
+        #[cfg(not(feature = "en"))]
+        assert_eq!(detect_lang("plain english"), None);
+    }
+
+    #[cfg(feature = "en")]
+    fn rules_at(text: &str, format: doc::Format) -> Vec<(&'static str, Lang, String)> {
+        let src: Vec<char> = text.chars().collect();
+        Checker::new(Config::default())
+            .check(text, None, format)
+            .unwrap()
+            .into_iter()
+            .map(|f| (f.rule, f.lang, f.lint.get_str(&src)))
+            .collect()
+    }
+
+    #[cfg(feature = "en")]
+    #[test]
+    fn checks_english_lines_and_phrases() {
+        let text = "This is an test of the sistem.\n\n\
+                    Anh ấy nói \"I will send the the report tomorow\" rồi đi về xong.\n\n\
+                    Tôi dùng Docker Compose và Kubernetes để deploy lên server.\n";
+        let found = rules_at(text, doc::Format::Plain);
+        let has = |rule: &str, lang: Lang, at: &str| {
+            found
+                .iter()
+                .any(|f| f.0 == rule && f.1 == lang && f.2 == at)
+        };
+        assert!(has("AnA", Lang::En, "an"), "{found:?}");
+        assert!(has("SpellCheck", Lang::En, "sistem"), "{found:?}");
+        // An English sentence quoted in a Vietnamese line, up to its misspelled last word.
+        assert!(has("RepeatedWords", Lang::En, "the the"), "{found:?}");
+        assert!(has("SpellCheck", Lang::En, "tomorow"), "{found:?}");
+        // Loanwords and product names in Vietnamese prose are left alone, and so is the
+        // Vietnamese around the quotation.
+        assert_eq!(
+            found.iter().filter(|f| f.1 == Lang::En).count(),
+            4,
+            "{found:?}"
+        );
+        assert!(found.iter().all(|f| f.1 == Lang::En), "{found:?}");
+
+        let fixed = fix(
+            text,
+            &Checker::new(Config::default())
+                .check(text, None, doc::Format::Plain)
+                .unwrap(),
+        );
+        assert!(fixed.starts_with("This is a test of the "), "{fixed}");
+        assert!(fixed.contains("send the report tomorrow\""), "{fixed}");
+    }
+
+    #[cfg(feature = "en")]
+    #[test]
+    fn english_in_japanese_and_in_markup() {
+        let found = rules_at(
+            "資料を見れます。He said that it are fine today.\n",
+            doc::Format::Plain,
+        );
+        assert!(found.iter().any(|f| f.0 == "ra_nuki" && f.1 == Lang::Ja));
+        assert!(found.iter().any(|f| f.1 == Lang::En), "{found:?}");
+
+        // Inline code is a word of the sentence, not a hole in it; a table cell is not a
+        // sentence; indentation is not doubled spaces.
+        let md = "`build.sh` writes the archive and takes a `v` tag.\n\n\
+                  | Name | Meaning |\n| --- | --- |\n| `x` | mixed forms in one document |\n\n\
+                  - One item\n  that continues on the next line.\n";
+        assert_eq!(rules_at(md, doc::Format::Markdown), vec![]);
+    }
+
+    #[cfg(feature = "en")]
+    #[test]
+    fn english_settings() {
+        let text = "The colour of the organisation.\n";
+        let check = |config: Config| {
+            Checker::new(config)
+                .check(text, None, doc::Format::Plain)
+                .unwrap()
+                .len()
+        };
+        assert!(check(Config::default()) > 0);
+        let british = Config {
+            dialect: Dialect::British,
+            ..Config::default()
+        };
+        assert_eq!(check(british), 0);
+        let off = Config {
+            disabled: vec!["SpellCheck".into()],
+            ..Config::default()
+        };
+        assert_eq!(check(off), 0);
+        let none = Config {
+            disabled: vec!["en".into()],
+            ..Config::default()
+        };
+        assert_eq!(check(none), 0);
+        // Forced to another language, nothing is English.
+        let c = Checker::new(Config::default());
+        let vi = c.check(text, Some(Lang::Vi), doc::Format::Plain).unwrap();
+        assert!(vi.iter().all(|f| f.lang == Lang::Vi));
     }
 
     fn rules(text: &str, config: Config, format: doc::Format) -> Vec<&'static str> {
@@ -691,15 +922,18 @@ mod tests {
             rules(code, Config::default(), fmt),
             ["common_misspellings", "tone_placement"]
         );
-        // English-only code has nothing to check.
-        assert_eq!(
-            rules(
-                "// the the quick  fox. jumps\nlet x = 1;\n",
-                Config::default(),
-                fmt
-            ),
-            [] as [&str; 0]
+        // English comments are checked by the English rules, when they are built in.
+        let english = rules(
+            "// the the quick  fox. jumps\nlet x = 1;\n",
+            Config::default(),
+            fmt,
         );
+        assert_eq!(
+            english.contains(&"RepeatedWords"),
+            cfg!(feature = "en"),
+            "{english:?}"
+        );
+        assert!(!english.contains(&"sentence_capitalization"), "{english:?}");
 
         let text = "Dự án tối ưu nhất. Mình ko đi.";
         let severities = |c: Config| -> Vec<(&'static str, Severity)> {
