@@ -73,5 +73,14 @@
   },
   "dependencies": {
     "vscode-languageclient": "^9.0.1"
-  }
+  },
+  "icon": "icon.png",
+  "keywords": [
+    "vietnamese",
+    "japanese",
+    "grammar",
+    "spell check",
+    "tiếng Việt",
+    "日本語"
+  ]
 }

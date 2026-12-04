@@ -10,6 +10,11 @@ keywords = ["grammar", "vietnamese", "japanese", "linter", "lsp"]
 categories = ["text-processing", "command-line-utilities"]
 include = ["/src/**", "/examples/**", "/tests/**", "/README.md", "/LICENSE", "/Cargo.toml"]
 
+# docs.rs builds without network access, and the Japanese dictionary is downloaded at build time.
+[package.metadata.docs.rs]
+no-default-features = true
+features = ["config", "ai"]
+
 [lib]
 name = "fumint"
 

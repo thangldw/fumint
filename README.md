@@ -294,6 +294,7 @@ Early. What has been measured:
 
 Neither corpus is a labelled error corpus, so these numbers bound false alarms, not recall.
 See [ROADMAP.md](ROADMAP.md) for what is done and what is planned.
+Publishing steps for every channel are in [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
 ## License
 
