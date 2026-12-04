@@ -7,6 +7,8 @@
 pub use harper_core::Span;
 pub use harper_core::linting::{Lint, LintKind, Suggestion};
 
+#[cfg(feature = "ai")]
+pub mod ai;
 #[cfg(feature = "config")]
 pub mod config;
 pub mod doc;
@@ -309,6 +311,10 @@ pub const SENTENCE_RULES: &[&str] = &[
 
 /// Severity of a rule when the configuration does not set one.
 pub fn default_severity(rule: &str) -> Severity {
+    #[cfg(feature = "ai")]
+    if rule == ai::RULE {
+        return Severity::Info;
+    }
     if ADVISORY_RULES.contains(&rule) {
         Severity::Info
     } else {
@@ -453,6 +459,19 @@ impl Checker {
         lang: Option<Lang>,
         format: doc::Format,
     ) -> Result<Vec<Finding>, String> {
+        self.check_with(text, lang, format, Vec::new())
+    }
+
+    /// [`Checker::check`] plus lints from another source (see `ai::findings`). They go
+    /// through the same masking, directives, word list and severities; one that overlaps a
+    /// rule's finding is dropped, since the rule explains the problem better.
+    pub fn check_with(
+        &self,
+        text: &str,
+        lang: Option<Lang>,
+        format: doc::Format,
+        extra: Vec<(&'static str, Lang, Lint)>,
+    ) -> Result<Vec<Finding>, String> {
         let src: Vec<char> = text.chars().collect();
         let mask = doc::mask(&src, format);
         let prose = (0..src.len()).filter(|&i| !mask[i]).map(|i| src[i]);
@@ -513,6 +532,16 @@ impl Checker {
                 if own {
                     found.push((rule, l, lint));
                 }
+            }
+        }
+        let own = found.len();
+        for (rule, l, lint) in extra {
+            let (s, e) = (lint.span.start, lint.span.end);
+            let taken = found[..own]
+                .iter()
+                .any(|(_, _, f)| f.span.start < e && s < f.span.end);
+            if !taken && !self.config.disabled.iter().any(|d| d == rule) {
+                found.push((rule, l, lint));
             }
         }
         if !self.config.disabled.iter().any(|d| d == TERM_RULE) {

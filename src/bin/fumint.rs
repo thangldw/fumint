@@ -25,6 +25,15 @@ options:
                          technical: katakana long vowels (サーバー); official: strict, and
                          colloquial forms are errors; business: wording for correspondence
   --explain=vi           explain Japanese findings in Vietnamese (for learners)
+  --ai                   also ask a model running on this machine (Ollama, llama.cpp,
+                         LM Studio) for mistakes the rules cannot judge; reported as
+                         rule `ai` at info level. Slow: one request per line
+  --rewrite=polite|plain|formal|concise|diacritics
+                         print the input rewritten by the local model (polite: 敬語 /
+                         lịch sự; plain: 常体; diacritics: restore Vietnamese diacritics);
+                         combine with --write to rewrite FILEs in place
+  --ai-model=NAME        model to ask (or `model` under [ai] in .fumint.toml)
+  --ai-endpoint=URL      OpenAI-compatible base URL (default http://127.0.0.1:11434/v1)
   --vi-dict=PATH         Vietnamese word list (one entry per line, or hunspell .dic);
                          enables the unknown_syllable and stray_syllable rules
   --config=PATH          configuration file (default: nearest .fumint.toml)
@@ -51,6 +60,10 @@ struct Opts {
     explain_vi: bool,
     vi_dict: Option<String>,
     preset: Option<fumint::Preset>,
+    ai: bool,
+    rewrite: Option<String>,
+    ai_model: Option<String>,
+    ai_endpoint: Option<String>,
     github: bool,
     json: bool,
     stats: bool,
@@ -100,6 +113,10 @@ fn parse() -> Result<Option<Opts>, String> {
                 o.preset =
                     Some(fumint::Preset::parse(v).ok_or_else(|| format!("bad --preset: {v}"))?)
             }
+            ("--ai", None) => o.ai = true,
+            ("--rewrite", Some(v)) => o.rewrite = Some(v.to_string()),
+            ("--ai-model", Some(v)) => o.ai_model = Some(v.to_string()),
+            ("--ai-endpoint", Some(v)) => o.ai_endpoint = Some(v.to_string()),
             ("--format", Some("github")) => o.github = true,
             ("--vi-dict", Some(v)) => o.vi_dict = Some(v.to_string()),
             ("--config", Some(v)) => o.config = Some(v.to_string()),
@@ -113,8 +130,12 @@ fn parse() -> Result<Option<Opts>, String> {
             _ => o.files.push(a),
         }
     }
-    if o.write && (!o.fix || o.files.is_empty() || o.files.iter().any(|f| f == "-")) {
-        return Err("--write needs --fix and FILE arguments".into());
+    if o.write
+        && (!(o.fix || o.rewrite.is_some())
+            || o.files.is_empty()
+            || o.files.iter().any(|f| f == "-"))
+    {
+        return Err("--write needs --fix or --rewrite, and FILE arguments".into());
     }
     if o.files.is_empty() {
         o.files.push("-".into());
@@ -122,8 +143,24 @@ fn parse() -> Result<Option<Opts>, String> {
     Ok(Some(o))
 }
 
+/// The local model named by the options and the `[ai]` table.
+#[cfg(feature = "ai")]
+fn model(o: &Opts, ai: &config::Ai) -> Result<fumint::ai::Client, String> {
+    let endpoint = o
+        .ai_endpoint
+        .as_deref()
+        .or(ai.endpoint.as_deref())
+        .unwrap_or(fumint::ai::DEFAULT_ENDPOINT);
+    let name = o.ai_model.as_deref().or(ai.model.as_deref()).unwrap_or("");
+    let client = fumint::ai::Client::new(endpoint, name, ai.remote)?;
+    Ok(match ai.timeout {
+        Some(t) => client.with_timeout(std::time::Duration::from_secs(t)),
+        None => client,
+    })
+}
+
 /// Project settings with command-line options applied on top.
-fn settings(o: &Opts) -> Result<(Checker, Option<Lang>), String> {
+fn settings(o: &Opts) -> Result<(Checker, Option<Lang>, config::Ai), String> {
     let path = match (&o.config, o.no_config) {
         (_, true) => None,
         (Some(p), _) => Some(Path::new(p).to_path_buf()),
@@ -147,7 +184,7 @@ fn settings(o: &Opts) -> Result<(Checker, Option<Lang>), String> {
         cfg.tone_style = t;
     }
     cfg.explain_vi |= o.explain_vi;
-    Ok((project.checker(cfg)?, o.lang.or(project.lang)))
+    Ok((project.checker(cfg)?, o.lang.or(project.lang), project.ai))
 }
 
 fn describe(s: &Suggestion) -> String {
@@ -201,9 +238,30 @@ fn main() -> ExitCode {
         Ok(None) => return ExitCode::SUCCESS,
         Err(e) => return fail(format!("{e}\n\n{USAGE}")),
     };
-    let (checker, lang) = match settings(&o) {
+    let (checker, lang, ai) = match settings(&o) {
         Ok(s) => s,
         Err(e) => return fail(e),
+    };
+    #[cfg(not(feature = "ai"))]
+    if o.ai || o.rewrite.is_some() {
+        let _ = (&ai, &o.ai_model, &o.ai_endpoint);
+        return fail("--ai and --rewrite need a build with the `ai` feature");
+    }
+    #[cfg(feature = "ai")]
+    let (client, style) = {
+        let style = match o.rewrite.as_deref().map(fumint::ai::Style::parse) {
+            Some(None) => return fail(format!("bad --rewrite: {}", o.rewrite.as_deref().unwrap())),
+            Some(s) => s,
+            None => None,
+        };
+        let client = match (o.ai || style.is_some())
+            .then(|| model(&o, &ai))
+            .transpose()
+        {
+            Ok(c) => c,
+            Err(e) => return fail(e),
+        };
+        (client, style)
     };
     let multi = o.files.len() > 1;
     let (mut total, mut failing, mut json_items) = (0usize, 0usize, Vec::new());
@@ -214,7 +272,32 @@ fn main() -> ExitCode {
             Err(e) => return fail(format!("{file}: {e}")),
         };
         let format = o.format.unwrap_or_else(|| Format::from_path(file));
-        let found = match checker.check(&text, lang, format) {
+        #[cfg(feature = "ai")]
+        if let (Some(client), Some(style)) = (&client, style) {
+            let new = match fumint::ai::rewrite_document(client, &text, lang, format, style) {
+                Ok(t) => t,
+                Err(e) => return fail(format!("{file}: {e}")),
+            };
+            if !o.write {
+                print!("{new}");
+            } else if new != text
+                && let Err(e) = std::fs::write(file, &new)
+            {
+                return fail(format!("{file}: {e}"));
+            }
+            continue;
+        }
+        #[cfg(feature = "ai")]
+        let extra = match &client {
+            Some(c) => match fumint::ai::findings(c, &text, lang, format) {
+                Ok(x) => x,
+                Err(e) => return fail(format!("{file}: {e}")),
+            },
+            None => Vec::new(),
+        };
+        #[cfg(not(feature = "ai"))]
+        let extra = Vec::new();
+        let found = match checker.check_with(&text, lang, format, extra) {
             Ok(r) => r,
             Err(e) => return fail(format!("{file}: {e}")),
         };
@@ -279,10 +362,10 @@ fn main() -> ExitCode {
             println!("{n}\t{rule}");
         }
         println!("{total}\ttotal ({} file(s))", o.files.len());
-    } else if !o.fix {
+    } else if !o.fix && o.rewrite.is_none() {
         eprintln!("{total} finding(s)");
     }
-    if o.fix || failing == 0 {
+    if o.fix || o.rewrite.is_some() || failing == 0 {
         ExitCode::SUCCESS
     } else {
         ExitCode::from(1)

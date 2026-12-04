@@ -17,6 +17,12 @@
 //! expected = "サーバー"
 //! patterns = ["サーバ"]
 //! note = "社内表記ルール"       # optional reason shown with the finding
+//!
+//! [ai]                          # local model for --ai and --rewrite
+//! endpoint = "http://127.0.0.1:11434/v1"  # OpenAI-compatible; default is Ollama's
+//! model = "qwen2.5:7b"
+//! remote = false                # true allows an endpoint that is not on this machine
+//! timeout = 120                 # seconds per request
 //! ```
 
 use std::path::{Path, PathBuf};
@@ -39,6 +45,17 @@ pub struct Project {
     pub dictionary: Option<PathBuf>,
     /// Vietnamese word list enabling the dictionary rules (see [`crate::vi::Dictionary`]).
     pub vi_dictionary: Option<PathBuf>,
+    /// Local model settings for the optional AI pass.
+    pub ai: Ai,
+}
+
+/// The `[ai]` table. Kept as plain data so it parses in builds without the `ai` feature.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Ai {
+    pub endpoint: Option<String>,
+    pub model: Option<String>,
+    pub remote: bool,
+    pub timeout: Option<u64>,
 }
 
 impl Project {
@@ -150,6 +167,26 @@ fn parse_paths(text: &str) -> Result<(Project, Option<String>, Option<String>), 
                             None => None,
                         },
                     });
+                }
+            }
+            "ai" => {
+                let t = v.as_table().ok_or("`ai` must be a table")?;
+                for (k, v) in t {
+                    match k.as_str() {
+                        "endpoint" => p.ai.endpoint = Some(string(k, v)?.to_string()),
+                        "model" => p.ai.model = Some(string(k, v)?.to_string()),
+                        "remote" => {
+                            p.ai.remote = v.as_bool().ok_or("`remote` must be true or false")?
+                        }
+                        "timeout" => {
+                            p.ai.timeout = Some(
+                                v.as_integer()
+                                    .and_then(|n| u64::try_from(n).ok())
+                                    .ok_or("`timeout` must be a number of seconds")?,
+                            )
+                        }
+                        other => return Err(format!("unknown key in [ai]: {other}")),
+                    }
                 }
             }
             other => return Err(format!("unknown key: {other}")),
