@@ -52,12 +52,10 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
     (async () => {
       try {
         await checker("full");
-        // English has hundreds of rules (Harper's); the options page gets one switch for them.
-        const all = JSON.parse(Full.rules());
-        const rules = all.filter((r) => r.lang !== "en");
-        const en = all.length - rules.length;
-        if (en) {
-          rules.push({ lang: "en", name: "en", description: `English: ${en} quy tắc của Harper (bật/tắt cả nhóm)` });
+        // One switch for English as a whole, ahead of its rules.
+        const rules = JSON.parse(Full.rules());
+        if (rules.some((r) => r.lang === "en")) {
+          rules.push({ lang: "en", name: "en", description: "English: bật/tắt toàn bộ kiểm tra tiếng Anh" });
         }
         reply({ ok: true, rules });
       } catch (e) {

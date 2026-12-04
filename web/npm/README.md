@@ -4,7 +4,7 @@ Offline grammar and style checker for Vietnamese, Japanese and English, compiled
 Node.js. Source and rule list: <https://github.com/thangldw/fumint>.
 
 ```js
-const { Fumint } = require("fumint");        // all three languages (about 56 MB: IPADIC and Harper inside)
+const { Fumint } = require("fumint");        // all three languages (about 52 MB: the IPADIC dictionary inside)
 // const { Fumint } = require("fumint/vi");  // Vietnamese only (about 350 KB)
 
 const checker = new Fumint();                // (disabled?, toneStyle?, words?, explainVi?, preset?, dialect?)

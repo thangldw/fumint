@@ -16,7 +16,7 @@ wasm-bindgen --target no-modules --no-typescript --out-dir build/full \
 gzip -9 -c build/full/fumint_wasm_bg.wasm > dist/fumint-ja.gz.wasm
 python3 - <<'PY'
 import base64, pathlib
-# The generated glue differs between the builds (the full one imports crypto for Harper).
+# The generated glue may differ between the builds, so each is embedded with its own.
 glue_vi = pathlib.Path("build/vi/fumint_wasm.js").read_text()
 glue_full = pathlib.Path("build/full/fumint_wasm.js").read_text()
 vi = base64.b64encode(pathlib.Path("build/vi/fumint_wasm_bg.wasm").read_bytes()).decode()

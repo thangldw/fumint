@@ -3,9 +3,9 @@
 Crate: `fumint` (library `fumint`, binaries `fumint`, `fumint-ls`).
 
 Offline grammar and style checker for **Vietnamese**, **Japanese** and **English**, in Rust.
-Vietnamese and Japanese have their own tokenizers and rules here. English is checked by
-[Harper](https://github.com/Automattic/harper) (optional feature `en`), and all three report
-with the same `Lint` / `Suggestion` / `Span` types, so one document may mix them freely.
+Each language has its own tokenizer and rules here, with no other grammar checker underneath,
+and all three report with the same `Lint` / `Suggestion` / `Span` types, so one document may
+mix them freely.
 
 ![Web checker with Vietnamese text](docs/images/fumint-web-vi-light.png)
 
@@ -54,10 +54,22 @@ only in some contexts (`cũng cố` in `cũng cố gắng`) are left out, so rec
 `--explain=vi` (or `explain = "vi"` in the configuration) adds a Vietnamese explanation to
 every Japanese finding, for learners of Japanese.
 
-**English** (`fumint::en`, feature `en`): Harper's rules under their own names (`SpellCheck`,
-`AnA`, `RepeatedWords`, …; `fumint --list-rules` prints all of them). Set the spelling with
-`dialect = "british"` or `--dialect`; turn the whole language off with `disabled = ["en"]`.
-`--fix` leaves an English misspelling alone when Harper offers several candidates.
+**English** (`fumint::en`, feature `en`): spelling against an embedded word list of 158,000
+forms, and rules for the mistakes that writers of English as a second language make most.
+
+| group | rules |
+| --- | --- |
+| spelling | `spelling` (sistem → system), `dialect` (colour under `dialect = "american"`), `contraction` (dont), `split_word` (my self, every thing) |
+| capitals | `capitalization` (monday, i), `sentence_capitalization` |
+| grammar | `a_an`, `agreement` (he go, they was, the students is), `verb_form` (can went, didn't went, have went, am agree), `noun_number` (many reason, an advice, much people), `comparison` (more better) |
+| word choice | `confusion` (its/it's, then/than, there/their, could of, depend of), `repeated_word` |
+| punctuation, style | `introductory_comma` (For example we …), `spacing`, `sentence_length` |
+
+Set the spelling with `dialect = "british"` or `--dialect`; turn the whole language off with
+`disabled = ["en"]`. A capitalized word that is not in the list is taken for a name unless a
+common word is one slip away, and `--fix` leaves a misspelling alone when there are several
+candidates. The word list comes from the [English Speller Database](https://github.com/en-wl/wordlist)
+(SCOWL; licence in `src/en/LICENSE-wordlist`) and is rebuilt with `tools/en_lexicon.py`.
 
 ## Usage
 
@@ -245,7 +257,7 @@ brew install --HEAD fumint
 
 `web/` builds the checker for the browser (`web/build.sh`, needs `wasm-bindgen-cli`). The
 Vietnamese bundle is about 350 KB (150 KB gzipped) and loads up front; the full bundle
-carries IPADIC and Harper (about 13 MB gzipped) and loads on the first Japanese or English input. Everything runs
+carries IPADIC and the English word list (about 12 MB gzipped) and loads on the first Japanese or English input. Everything runs
 locally; no text leaves the page. API: `new Fumint(disabled?, toneStyle?, words?, explainVi?, preset?, dialect?)`, `.lint(text, lang?, markdown?)`
 (JSON with UTF-16 offsets `start16`/`end16`), `.fix(text, lang?, markdown?)`, `Fumint.rules()`.
 
@@ -280,13 +292,12 @@ explanations, kind of writing). It makes no network requests. See [extension/REA
 | feature | default | adds |
 | --- | --- | --- |
 | `ja` | yes | Japanese linter (Lindera, ~10 MB dictionary downloaded at build time) |
-| `en` | yes | English through `harper-core` (its dictionary and rules; more than doubles the dependency tree) |
+| `en` | yes | English linter (a 2 MB word list in the binary; no dependencies) |
 | `config` | yes | `.fumint.toml` support; required by the `fumint` binary |
 | `ai` | yes | `--ai` and `--rewrite` through a model served on this machine (adds `ureq`, no TLS) |
 | `lsp` | no | `fumint-ls` binary |
 
-Build Vietnamese only with `--no-default-features`. Without `en` the crate does not depend on
-Harper at all.
+Build Vietnamese only with `--no-default-features`.
 
 ## Status
 
@@ -304,14 +315,30 @@ Early. What has been measured:
   single `たり`, comma style). Advice-type rules fire on about 11% of sentences and are therefore
   `info` by default.
 
-- English: on the two treebanks above the English rules add 6 and 2 findings (an English book
-  title and two English names quoted in the text; one is a real misspelling, `Communitiy`).
-  On [UD English-EWT](https://github.com/UniversalDependencies/UD_English-EWT) test (2,077
-  lines of web text) 91% of lines are recognised as English on their own; the rest are URLs,
-  names and one-word lines, which take the language of the document. Harper's own accuracy is
-  not measured here; on technical prose its spell checker needs a `words` list.
+- English, measured with `tools/en_bench.py` on test sets that were not used while writing
+  the rules, next to [Harper](https://github.com/Automattic/harper) 3.2 (which earlier
+  versions of Fumint used for English) on the same input:
 
-Neither corpus is a labelled error corpus, so these numbers bound false alarms, not recall.
+  | | Fumint | Harper 3.2 |
+  | --- | --- | --- |
+  | [JFLEG](https://github.com/keisks/jfleg) test, 747 learner sentences: precision | 0.995 | 0.959 |
+  | JFLEG test: recall | 0.330 | 0.341 |
+  | JFLEG test: F0.5 | 0.710 | 0.703 |
+  | JFLEG test: sentences that `--fix` moves towards / away from a human rewrite | 278 / 20 | 227 / 61 |
+  | [UD English-EWT](https://github.com/UniversalDependencies/UD_English-EWT) test, 169 tokens marked `Typo`: flagged | 96 | 112 |
+  | EWT test: first suggestion is the annotated correction, when one is offered | 84% | 69% |
+  | EWT test: findings on other tokens, per 1,000 | 22.8 | 61.7 |
+  | [UD English-GUM](https://github.com/UniversalDependencies/UD_English-GUM) test (edited text): findings per 1,000 tokens | 8.4 | 25.8 |
+
+  A flagged token counts as correct when at least one of the four JFLEG rewrites changes it,
+  and recall is over the tokens that three of four change; most of what is missed are commas
+  and articles. Fumint flags fewer of the EWT typos because it takes unknown capitalized
+  words for names, and half of those typos are misspelled names. In mixed text, 91% of the
+  EWT lines are recognised as English on their own; the rest are URLs, names and one-word
+  lines, which take the language of the document.
+
+The Vietnamese and Japanese corpora are not labelled error corpora, so those numbers bound
+false alarms, not recall.
 See [ROADMAP.md](ROADMAP.md) for what is done and what is planned.
 Publishing steps for every channel are in [docs/PUBLISHING.md](docs/PUBLISHING.md).
 

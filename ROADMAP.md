@@ -19,7 +19,8 @@ Status of every planned feature. "Done" means implemented with tests in this rep
 | GitHub Action, pre-commit hook, release workflow | Action is run by CI on every push; pre-commit hook and release workflow written, not yet exercised |
 | HTML: skip tags, comments, entities, `script`/`style`/`code`/`pre` | Done |
 | LaTeX; source-code comments (C-like, script, hash, dash and CSS comment styles) | Done |
-| English paragraphs checked by Harper | Done: feature `en` (default); lines and quoted sentences; `dialect`; +2.4 MB gzipped in the full WebAssembly bundle. Harper is no longer needed for Vietnamese and Japanese builds |
+| English: own word list and rules, no other checker underneath | Done: feature `en` (default); 16 rules; lines and quoted sentences; `dialect`; measured against JFLEG and UD English (README, Status) |
+| English: articles and commas, the bulk of what is still missed on JFLEG | Not started |
 | LSP incremental sync, one lint per burst of edits | Done (the lint itself still covers the whole document) |
 | Presets `strict` and `casual` | Done |
 | Domain presets `technical`, `official`, `business` | Done (small built-in term lists: 15 and 10 entries) |
@@ -28,7 +29,7 @@ Status of every planned feature. "Done" means implemented with tests in this rep
 | vi: context-dependent confusions between real words (`quyển xách`, `hổ trợ`) | Through the optional local model (`--ai`); the dictionary-only approach was measured on UD Vietnamese-VTB and gave 89 findings with one real error |
 | Advisory rules default to `info`; rules tuned on UD Vietnamese-VTB and UD Japanese-GSD | Done |
 | vi: restoring diacritics on unaccented text | `--rewrite=diacritics` through the local model; the answer is used only if it differs from the input in diacritics alone |
-| vi: capitalisation of organisation names, date formats | Not started |
+| vi: capitalization of organization names, date formats | Not started |
 | ja: 常用漢字 check, more 表記ゆれ pairs | Not started |
 | npm package (Node.js, both builds) | Built and tested from the packed tarball; not published |
 | Browser extension: `<textarea>`, `<input>`, `contenteditable`, underlines, popup, options | Done (tested in Chromium, offline; not run in Firefox; not in any store) |

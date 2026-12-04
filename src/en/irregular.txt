@@ -1,0 +1,1915 @@
+v	_triage	triaged	triaged
+v	abide	abode	abode
+v	alight	alit	alit
+v	arise	arose	arisen
+v	awake	awoke	awoken
+v	babysit	babysit	babysat
+v	backbite	backbit	backbitten
+v	backslide	backslid	backslid
+v	be	was	been
+v	bear	bore	borne
+v	beat	beat	beaten
+v	become	became	become
+v	befall	befell	befallen
+v	beget	begot	begotten
+v	begin	began	begun
+v	behold	beheld	beheld
+v	bend	bent	bent
+v	beseech	besought	besought
+v	beset	beset	beset
+v	bespeak	bespoke	bespoken
+v	bespread	bespread	bespread
+v	bestride	bestrode	bestridden
+v	bet	bet	bet
+v	betake	betook	betaken
+v	bethink	bethought	bethought
+v	bid	bade	bidden
+v	bide	bode	bode
+v	bind	bound	bound
+v	bite	bit	bitten
+v	bivouac	bivouacked	bivouacked
+v	bleed	bled	bled
+v	blow	blew	blown
+v	break	broke	broken
+v	breastfeed	breastfed	breastfed
+v	breed	bred	bred
+v	bring	brought	brought
+v	broadcast	broadcast	broadcast
+v	browbeat	browbeat	browbeaten
+v	build	built	built
+v	burst	burst	burst
+v	buy	bought	bought
+v	cablecast	cablecast	cablecast
+v	can	could	could
+v	cast	cast	cast
+v	catch	caught	caught
+v	cheerlead	cheerled	cheerled
+v	choose	chose	chosen
+v	clearcut	clearcut	clearcut
+v	cling	clung	clung
+v	colorcast	colorcast	colorcast
+v	colourcast	colourcast	colourcast
+v	come	came	come
+v	copyread	copyread	copyread
+v	countersink	countersunk	countersunk
+v	creep	crept	crept
+v	crossbreed	crossbred	crossbred
+v	crosscut	crosscut	crosscut
+v	cum	came	came
+v	cut	cut	cut
+v	deal	dealt	dealt
+v	dig	dug	dug
+v	dispread	dispread	dispread
+v	do	did	done
+v	draw	drew	drawn
+v	drink	drank	drunk
+v	drive	drove	driven
+v	dwell	dwelt	dwelt
+v	eat	ate	eaten
+v	fall	fell	fallen
+v	feed	fed	fed
+v	feel	felt	felt
+v	fight	fought	fought
+v	find	found	found
+v	flee	fled	fled
+v	fling	flung	flung
+v	floodlight	floodlit	floodlit
+v	flyblow	flyblew	flyblown
+v	forbear	forbore	forborne
+v	forbid	forbade	forbidden
+v	forecast	forecast	forecast
+v	forego	forewent	foregone
+v	foreknow	foreknew	foreknown
+v	forerun	foreran	forerun
+v	foresee	foresaw	foreseen
+v	forespeak	forespoke	forespoke
+v	foretell	foretold	foretold
+v	forget	forgot	forgotten
+v	forgive	forgave	forgiven
+v	forgo	forwent	forgone
+v	forsake	forsook	forsaken
+v	forswear	forswore	forsworn
+v	freeze	froze	frozen
+v	frolic	frolicked	frolicked
+v	frostbite	frostbit	frostbitten
+v	gainsay	gainsaid	gainsaid
+v	get	got	got
+v	ghostwrite	ghostwrote	ghostwritten
+v	give	gave	given
+v	go	went	gone
+v	grave	graved	graven
+v	grind	ground	ground
+v	grow	grew	grown
+v	hagride	hagrode	hagridden
+v	hamstring	hamstrung	hamstrung
+v	handhold	handheld	handheld
+v	have	had	had
+v	hide	hid	hidden
+v	hit	hit	hit
+v	hold	held	held
+v	housebreak	housebroke	housebroken
+v	hurt	hurt	hurt
+v	inbreed	inbred	inbred
+v	indwell	indwelt	indwelt
+v	inlay	inlaid	inlaid
+v	inset	inset	inset
+v	interbreed	interbred	interbred
+v	intercut	intercut	intercut
+v	interlay	interlaid	interlaid
+v	interweave	interwove	interwoven
+v	inweave	inweaved	inwoven
+v	jailbreak	jailbroke	jailbroken
+v	joyride	joyrode	joyridden
+v	keep	kept	kept
+v	kneel	knelt	knelt
+v	know	knew	known
+v	lade	laded	laden
+v	landslide	landslid	landslid
+v	lay	laid	laid
+v	lead	led	led
+v	leave	left	left
+v	lend	lent	lent
+v	let	let	let
+v	light	lit	lit
+v	lipread	lipread	lipread
+v	lose	lost	lost
+v	magic	magicked	magicked
+v	make	made	made
+v	may	might	might
+v	mean	meant	meant
+v	meet	met	met
+v	methinks	methought	methought
+v	mimic	mimicked	mimicked
+v	misbecome	misbecame	misbecome
+v	miscast	miscast	miscast
+v	misdeal	misdealt	misdealt
+v	misdo	misdid	misdone
+v	misgive	misgave	misgiven
+v	mishit	mishit	mishit
+v	mislay	mislaid	mislaid
+v	mislead	misled	misled
+v	misread	misread	misread
+v	missend	missent	missent
+v	misspeak	misspoke	misspoken
+v	misspend	misspent	misspent
+v	mistake	mistook	mistaken
+v	misteach	mistaught	mistaught
+v	misthrow	misthrew	misthrown
+v	misunderstand	misunderstood	misunderstood
+v	miswrite	miswrote	miswrit
+v	narrowcast	narrowcast	narrowcast
+v	offset	offset	offset
+v	outbid	outbid	outbid
+v	outbreed	outbred	outbred
+v	outdo	outdid	outdone
+v	outdraw	outdrew	outdrawn
+v	outfight	outfought	outfought
+v	outgrow	outgrew	outgrown
+v	outhit	outhit	outhit
+v	outlay	outlaid	outlaid
+v	outride	outrode	outridden
+v	outrun	outran	outrun
+v	outsell	outsold	outsold
+v	outshine	outshone	outshone
+v	outshoot	outshot	outshot
+v	outspeak	outspoke	outspoke
+v	outspend	outspent	outspent
+v	outspread	outspread	outspread
+v	outstand	outstood	outstood
+v	outthink	outthought	outthought
+v	outwear	outwore	outworn
+v	overbear	overbore	overborne
+v	overbid	overbid	overbid
+v	overbuild	overbuilt	overbuilt
+v	overbuy	overbought	overbought
+v	overcast	overcast	overcast
+v	overcome	overcame	overcome
+v	overdo	overdid	overdone
+v	overdraw	overdrew	overdrawn
+v	overeat	overate	overeaten
+v	overfeed	overfed	overfed
+v	overfly	overflew	overflown
+v	overgrow	overgrew	overgrown
+v	overhang	overhung	overhung
+v	overlay	overlaid	overlaid
+v	overlie	overlay	overlain
+v	overpay	overpaid	overpaid
+v	override	overrode	overridden
+v	overrun	overran	overrun
+v	oversee	oversaw	overseen
+v	oversell	oversold	oversold
+v	overset	overset	overset
+v	overshoot	overshot	overshot
+v	oversleep	overslept	overslept
+v	overspend	overspent	overspent
+v	overspread	overspread	overspread
+v	overtake	overtook	overtaken
+v	overthink	overthought	overthought
+v	overthrow	overthrew	overthrown
+v	overwrite	overwrote	overwritten
+v	panic	panicked	panicked
+v	partake	partook	partaken
+v	pay	paid	paid
+v	phoney	-	-
+v	physic	physicked	physicked
+v	picnic	picnicked	picnicked
+v	podcast	podcast	podcast
+v	precut	precut	precut
+v	prepay	prepaid	prepaid
+v	presell	presold	presold
+v	preset	preset	preset
+v	preshrink	preshrank	preshrunk
+v	proofread	proofread	proofread
+v	put	put	put
+v	quit	quit	quit
+v	read	read	read
+v	rebid	rebid	rebid
+v	rebind	rebound	rebound
+v	rebroadcast	rebroadcast	rebroadcast
+v	rebuild	rebuilt	rebuilt
+v	recast	recast	recast
+v	reclothe	reclad	reclad
+v	recut	recut	recut
+v	redo	redid	redone
+v	redraw	redrew	redrawn
+v	reeve	rove	rove
+v	refight	refought	refought
+v	refreeze	refroze	refrozen
+v	regive	regave	regiven
+v	regrind	reground	reground
+v	regrow	regrew	regrown
+v	relay	relaid	relaid
+v	relight	relit	relit
+v	remake	remade	remade
+v	rend	rent	rent
+v	repay	repaid	repaid
+v	reread	reread	reread
+v	rerun	reran	rerun
+v	resell	resold	resold
+v	reset	reset	reset
+v	resew	resewed	resewn
+v	reshoot	reshot	reshot
+v	resit	resat	resat
+v	resow	resowed	resown
+v	restrike	restruck	restricken
+v	restring	restrung	restrung
+v	retake	retook	retaken
+v	reteach	retaught	retaught
+v	retell	retold	retold
+v	rethink	rethought	rethought
+v	reweave	rewove	rewoven
+v	rewind	rewound	rewound
+v	rewrite	rewrote	rewritten
+v	rid	rid	rid
+v	ride	rode	ridden
+v	rise	rose	risen
+v	roughcast	roughcast	roughcast
+v	run	ran	run
+v	say	said	said
+v	see	saw	seen
+v	seek	sought	sought
+v	sell	sold	sold
+v	send	sent	sent
+v	set	set	set
+v	sew	sewed	sewn
+v	shake	shook	shaken
+v	shall	should	should
+v	shed	shed	shed
+v	shellac	shellacked	shellacked
+v	shew	shewed	shewn
+v	shine	shone	shone
+v	shit	shit	shit
+v	shoe	shod	shod
+v	shoot	shot	shot
+v	show	showed	shown
+v	shrink	shrank	shrunk
+v	shrive	shrived	shriven
+v	shut	shut	shut
+v	sic	sicked	sicked
+v	sightsee	sightsaw	sightseen
+v	simulcast	simulcast	simulcast
+v	sing	sang	sung
+v	sink	sank	sunk
+v	sit	sat	sat
+v	slay	slew	slain
+v	sleep	slept	slept
+v	slide	slid	slid
+v	sling	slung	slung
+v	slink	slunk	slunk
+v	slit	slit	slit
+v	smite	smote	smitten
+v	soothsay	soothsaid	soothsaid
+v	sow	sowed	sown
+v	speak	spoke	spoken
+v	spec	spec'd	spec'd
+v	speed	sped	sped
+v	spellbind	spellbound	spellbound
+v	spend	spent	spent
+v	spin	spun	spun
+v	split	split	split
+v	spotlight	spotlit	spotlit
+v	spread	spread	spread
+v	spring	sprang	sprung
+v	stand	stood	stood
+v	steal	stole	stolen
+v	stick	stuck	stuck
+v	sting	stung	stung
+v	stink	stank	stunk
+v	stride	strode	stridden
+v	strike	struck	struck
+v	string	strung	strung
+v	strive	strove	striven
+v	sublet	sublet	sublet
+v	swear	swore	sworn
+v	sweat	sweat	sweat
+v	sweep	swept	swept
+v	swell	swelled	swollen
+v	swim	swam	swum
+v	swing	swung	swung
+v	take	took	taken
+v	tarmac	tarmacked	tarmacked
+v	teach	taught	taught
+v	telecast	telecast	telecast
+v	tell	told	told
+v	think	thought	thought
+v	throw	threw	thrown
+v	thrust	thrust	thrust
+v	traffic	trafficked	trafficked
+v	tread	trod	trodden
+v	troubleshoot	troubleshot	troubleshot
+v	typecast	typecast	typecast
+v	typeset	typeset	typeset
+v	typewrite	typewrote	typewritten
+v	unbend	unbent	unbent
+v	unbind	unbound	unbound
+v	unbuild	unbuilt	unbuilt
+v	underbid	underbid	underbid
+v	underbite	underbit	underbitten
+v	undercut	undercut	undercut
+v	underfeed	underfed	underfed
+v	undergo	underwent	undergone
+v	underlet	underlet	underlet
+v	underlie	underlay	underlain
+v	underpay	underpaid	underpaid
+v	undersell	undersold	undersold
+v	underset	underset	underset
+v	undershoot	undershot	undershot
+v	underspend	underspent	underspent
+v	understand	understood	understood
+v	undertake	undertook	undertaken
+v	underthrust	underthrust	underthrust
+v	underwrite	underwrote	underwritten
+v	undo	undid	undone
+v	unfreeze	unfroze	unfrozen
+v	unlay	unlaid	unlaid
+v	unmake	unmade	unmade
+v	unsay	unsaid	unsaid
+v	unset	unset	unset
+v	unsling	unslung	unslung
+v	unstick	unstuck	unstuck
+v	unstring	unstrung	unstrung
+v	unswear	unswore	unsworn
+v	unteach	untaught	untaught
+v	untread	untrod	untrod
+v	unweave	unwoven	unwoven
+v	unwind	unwound	unwound
+v	upbear	upbore	upborne
+v	upbuild	upbuilt	upbuilt
+v	uphold	upheld	upheld
+v	uppercut	uppercut	uppercut
+v	uprise	uprose	uprisen
+v	upset	upset	upset
+v	upspring	upsprang	upsprung
+v	upsweep	upswept	upswept
+v	upthrust	upthrust	upthrust
+v	wake	woke	waked
+v	waylay	waylaid	waylaid
+v	wear	wore	worn
+v	weave	wove	woven
+v	webcast	webcast	webcast
+v	weep	wept	wept
+v	wet	wet	wet
+v	win	won	won
+v	winterfeed	winterfed	winterfed
+v	wiredraw	wiredrew	wiredrawn
+v	wit	wist	wist
+v	withdraw	withdrew	withdrawn
+v	withhold	withheld	withheld
+v	withstand	withstood	withstood
+v	wring	wrung	wrung
+v	write	wrote	written
+v	zinc	zincked	zincked
+n	Ashkenazi	Ashkenazim
+n	Bloody Mary	Bloody Marys
+n	Comnenus	Comneni
+n	Dutchman	Dutchmen
+n	Dutchwoman	Dutchwomen
+n	Emmy	Emmys
+n	Englishman	Englishmen
+n	Englishwoman	Englishwomen
+n	Frenchman	Frenchmen
+n	Frenchwoman	Frenchwomen
+n	Hail Mary	Hail Marys
+n	Hindus	Hindi
+n	Irishman	Irishmen
+n	Irishwoman	Irishwomen
+n	Manxman	Manxmen
+n	Manxwoman	Manxwomen
+n	Scotsman	Scotsmen
+n	Scotswoman	Scotswomen
+n	Stanley knife	Stanley knives
+n	Welshman	Welshmen
+n	Welshwoman	Welshwomen
+n	_triage	triages
+n	aardwolf	aardwolves
+n	abiogenesis	abiogeneses
+n	abiosis	abioses
+n	abomasum	abomasa
+n	acariasis	acariases
+n	acarus	acari
+n	acetabulum	acetabula
+n	acinus	acini
+n	acromion	acromia
+n	acroterion	acroteria
+n	actinomycosis	actinomycoses
+n	aculeus	aculei
+n	addendum	addenda
+n	adman	admen
+n	adytum	adyta
+n	aecium	aecia
+n	aerobiosis	aerobioses
+n	aeroneurosis	aeroneuroses
+n	afterlife	afterlives
+n	agamogenesis	agamogeneses
+n	agranulocytosis	agranulocytoses
+n	agribusinessman	agribusinessmen
+n	aircraftman	aircraftmen
+n	airman	airmen
+n	airwoman	airwomen
+n	alderman	aldermen
+n	alderwoman	alderwomen
+n	alewife	alewives
+n	alga	algae
+n	alkalosis	alkaloses
+n	all by yourself	all by yourselves
+n	almsman	almsmen
+n	almswoman	almswomen
+n	alto-rilievo	alto-rilievi
+n	altocumulus	altocumuli
+n	altostratus	altostrati
+n	alula	alulae
+n	alumna	alumnae
+n	alumnus	alumni
+n	alveolus	alveoli
+n	amanuensis	amanuenses
+n	amaurosis	amauroses
+n	ambulacrum	ambulacra
+n	ambulanceman	ambulancemen
+n	ambulancewoman	ambulancewomen
+n	amitosis	amitoses
+n	amniocentesis	amniocenteses
+n	amoretto	amoretti
+n	amorino	amorini
+n	ampelopsis	ampelopses
+n	amphiarthrosis	amphiarthroses
+n	amphimixis	amphimixes
+n	amphithecium	amphithecia
+n	amphora	amphorae
+n	ampulla	ampullae
+n	amylolysis	amylolyses
+n	anabasis	anabases
+n	anabiosis	anabioses
+n	anacoluthon	anacolutha
+n	anacrusis	anacruses
+n	anadiplosis	anadiploses
+n	anagnorisis	anagnorises
+n	analysis	analyses
+n	anamnesis	anamneses
+n	anamorphosis	anamorphoses
+n	anaphylaxis	anaphylaxes
+n	anaptyxis	anaptyxes
+n	anastomosis	anastomoses
+n	anchorman	anchormen
+n	anchorwoman	anchorwomen
+n	ancylostomiasis	ancylostomiases
+n	androecium	androecia
+n	angiogenesis	angiogeneses
+n	ankylosis	ankyloses
+n	ankylostomiasis	ankylostomiases
+n	annulus	annuli
+n	anta	antae
+n	anthelion	anthelia
+n	anthemion	anthemia
+n	antheridium	antheridia
+n	anthesis	antheses
+n	anthodium	anthodia
+n	anthracosis	anthracoses
+n	anthropogenesis	anthropogeneses
+n	antibiosis	antibioses
+n	antihelix	antihelices
+n	antiperistalsis	antiperistalses
+n	antiphrasis	antiphrases
+n	antipyresis	antipyreses
+n	antithesis	antitheses
+n	antitragus	antitragi
+n	antlia	antliae
+n	apeman	apemen
+n	aphaeresis	aphaereses
+n	aphelion	aphelia
+n	apheresis	aphereses
+n	aphesis	apheses
+n	apodosis	apodoses
+n	aponeurosis	aponeuroses
+n	apophasis	apophases
+n	apophysis	apophyses
+n	aposiopesis	aposiopeses
+n	apothecium	apothecia
+n	apotheosis	apotheoses
+n	appendix	appendices
+n	archegonium	archegonia
+n	argumentum	argumenta
+n	artilleryman	artillerymen
+n	aruspex	aruspices
+n	ascariasis	ascariases
+n	ascesis	asceses
+n	ascidium	ascidia
+n	ascogonium	ascogonia
+n	ascus	asci
+n	asepsis	asepses
+n	aspergillosis	aspergilloses
+n	aspergillus	aspergilli
+n	assemblyman	assemblymen
+n	assemblywoman	assemblywomen
+n	astragalus	astragali
+n	atelectasis	atelectases
+n	atmolysis	atmolyses
+n	atrium	atria
+n	autogenesis	autogeneses
+n	autohypnosis	autohypnoses
+n	auxesis	auxeses
+n	axilla	axillae
+n	axis	axes
+n	axman	axmen
+n	bacchius	bacchii
+n	bacillus	bacilli
+n	backwoodsman	backwoodsmen
+n	bacteriolysis	bacteriolyses
+n	bacteriostasis	bacteriostases
+n	bacterium	bacteria
+n	badman	badmen
+n	bagman	bagmen
+n	bailsman	bailsmen
+n	ballista	ballistae
+n	ban	bani
+n	bandeau	bandeaux
+n	bandsman	bandsmen
+n	bargeman	bargemen
+n	barman	barmen
+n	baseman	basemen
+n	basidium	basidia
+n	basis	bases
+n	bateau	bateaux
+n	batman	batmen
+n	batsman	batsmen
+n	bay leaf	bay leaves
+n	beadsman	beadsmen
+n	beef	beeves
+n	behalf	behalves
+n	bellman	bellmen
+n	better half	better halves
+n	bijou	bijoux
+n	bilharziasis	bilharziases
+n	binman	binmen
+n	biogenesis	biogeneses
+n	biolysis	biolyses
+n	birdman	birdmen
+n	biscotto	biscotti
+n	blastogenesis	blastogeneses
+n	blepharitis	blepharitides
+n	blin	blini
+n	bluesman	bluesmen
+n	boatman	boatmen
+n	boatsman	boatsmen
+n	bogeyman	bogeymen
+n	bogon	boga
+n	bogyman	bogymen
+n	bondman	bondmen
+n	bondsman	bondsmen
+n	bondswoman	bondswomen
+n	bondwoman	bondwomen
+n	boogeyman	boogeymen
+n	boogieman	boogiemen
+n	bookman	bookmen
+n	bookshelf	bookshelves
+n	borborygmus	borborygmi
+n	bordereau	bordereaux
+n	bowman	bowmen
+n	brachium	brachia
+n	brainchild	brainchildren
+n	brakeman	brakemen
+n	branchia	branchiae
+n	bregma	bregmata
+n	bronchiectasis	bronchiectases
+n	bronchus	bronchi
+n	brucellosis	brucelloses
+n	bucktooth	buckteeth
+n	bulla	bullae
+n	bursa	bursae
+n	bushelman	bushelmen
+n	bushman	bushmen
+n	businessman	businessmen
+n	businesswoman	businesswomen
+n	busman	busmen
+n	by	byes
+n	by yourself	by yourselves
+n	byssinosis	byssinoses
+n	cabman	cabmen
+n	cactus	cacti
+n	caduceus	caducei
+n	caecum	caeca
+n	calamus	calami
+n	calathus	calathi
+n	calcaneus	calcanei
+n	calculus	calculi
+n	caldarium	caldaria
+n	calf	calves
+n	cameraman	cameramen
+n	camerawoman	camerawomen
+n	canaliculus	canaliculi
+n	candelabrum	candelabra
+n	canthus	canthi
+n	capitulum	capitula
+n	carcinogenesis	carcinogeneses
+n	carcinomatosis	carcinomatoses
+n	carman	carmen
+n	carpogonium	carpogonia
+n	carpus	carpi
+n	carving knife	carving knives
+n	caryopsis	caryopses
+n	castrato	castrati
+n	catabasis	catabases
+n	catachresis	catachreses
+n	cataphoresis	cataphoreses
+n	catharsis	catharses
+n	cathexis	cathexes
+n	cattleman	cattlemen
+n	caulis	caules
+n	cavalryman	cavalrymen
+n	caveman	cavemen
+n	cavetto	cavetti
+n	cecum	ceca
+n	cella	cellae
+n	celoma	celomata
+n	cenogenesis	cenogeneses
+n	cephalothorax	cephalothoraces
+n	cercus	cerci
+n	cervix	cervices
+n	chaeta	chaetae
+n	chainman	chainmen
+n	chairman	chairmen
+n	chairwoman	chairwomen
+n	chapman	chapmen
+n	charwoman	charwomen
+n	chemoprophylaxis	chemoprophylaxes
+n	chemosmosis	chemosmoses
+n	chemosynthesis	chemosyntheses
+n	chemotaxis	chemotaxes
+n	chessman	chessmen
+n	chiasmus	chiasmi
+n	child	children
+n	chlamydia	chlamydiae
+n	chlorosis	chloroses
+n	chon	cha
+n	chromatolysis	chromatolyses
+n	chromonema	chromonemata
+n	churchman	churchmen
+n	churchwoman	churchwomen
+n	château	châteaux
+n	ciborium	ciboria
+n	cicatrix	cicatrices
+n	cicerone	ciceroni
+n	cicisbeo	cicisbei
+n	cilium	cilia
+n	cimex	cimices
+n	cinerarium	cineraria
+n	cingulum	cingula
+n	cirrocumulus	cirrocumuli
+n	cirrostratus	cirrostrati
+n	cirrus	cirri
+n	cisterna	cisternae
+n	clansman	clansmen
+n	clanswoman	clanswomen
+n	clavus	clavi
+n	clergyman	clergymen
+n	clergywoman	clergywomen
+n	clinandrium	clinandria
+n	cloaca	cloacae
+n	clostridium	clostridia
+n	clubfoot	clubfeet
+n	clubman	clubmen
+n	clubwoman	clubwomen
+n	clypeus	clypei
+n	coachman	coachmen
+n	coadjutrix	coadjutrices
+n	coalman	coalmen
+n	coastguardsman	coastguardsmen
+n	coccidioidomycosis	coccidioidomycoses
+n	coccidiosis	coccidioses
+n	coccus	cocci
+n	coccyx	coccyges
+n	cochlea	cochleae
+n	codex	codices
+n	coelenteron	coelentera
+n	coeloma	coelomata
+n	coenurus	coenuri
+n	cognoscente	cognoscenti
+n	coleorhiza	coleorhizae
+n	colloquy	colloquies
+n	colossus	colossi
+n	columbarium	columbaria
+n	columella	columellae
+n	committeeman	committeemen
+n	committeewoman	committeewomen
+n	compound leaf	compound leaves
+n	congius	congii
+n	congressman	congressmen
+n	congresswoman	congresswomen
+n	conidium	conidia
+n	conman	conmen
+n	consortium	consortia
+n	contagium	contagia
+n	continental shelf	continental shelves
+n	continuum	continua
+n	cony	-
+n	corbicula	corbiculae
+n	corf	corves
+n	corium	coria
+n	cornetto	cornetti
+n	coronary thrombosis	coronary thromboses
+n	corpsman	corpsmen
+n	corpus	corpora
+n	corrigendum	corrigenda
+n	cortex	cortices
+n	coryphaeus	coryphaei
+n	cothurnus	cothurni
+n	cottage loaf	cottage loaves
+n	councilman	councilmen
+n	councilwoman	councilwomen
+n	counterman	countermen
+n	countryman	countrymen
+n	countrywoman	countrywomen
+n	couteau	couteaux
+n	cowman	cowmen
+n	coxa	coxae
+n	coz	cozzes
+n	cracksman	cracksmen
+n	craftsman	craftsmen
+n	craftsperson	craftspeople
+n	craftswoman	craftswomen
+n	cragsman	cragsmen
+n	crasis	crases
+n	credendum	credenda
+n	crewman	crewmen
+n	crisis	crises
+n	crissum	crissa
+n	crista	cristae
+n	criterion	criteria
+n	crossbowman	crossbowmen
+n	cryptosporidium	cryptosporidia
+n	ctenidium	ctenidia
+n	cubiculum	cubicula
+n	culpa	culpae
+n	cumulonimbus	cumulonimbi
+n	cumulus	cumuli
+n	curia	curiae
+n	curriculum	curricula
+n	cuticula	cuticulae
+n	cyanosis	cyanoses
+n	cyclosis	cycloses
+n	cylix	cylices
+n	cymatium	cymatia
+n	cypsela	cypselae
+n	cysticercus	cysticerci
+n	cytogenesis	cytogeneses
+n	cytokinesis	cytokineses
+n	cytolysis	cytolyses
+n	dairyman	dairymen
+n	dairywoman	dairywomen
+n	dalesman	dalesmen
+n	datum	data
+n	defenceman	defencemen
+n	defenseman	defensemen
+n	definiendum	definienda
+n	deliveryman	deliverymen
+n	denarius	denarii
+n	dermatosis	dermatoses
+n	desideratum	desiderata
+n	diaeresis	diaereses
+n	diagenesis	diageneses
+n	diagnosis	diagnoses
+n	diakinesis	diakineses
+n	dialysis	dialyses
+n	diapedesis	diapedeses
+n	diaphoresis	diaphoreses
+n	diaphysis	diaphyses
+n	diapophysis	diapophyses
+n	diarthrosis	diarthroses
+n	diastema	diastemata
+n	diathesis	diatheses
+n	dichasium	dichasia
+n	dictum	dicta
+n	die	dice
+n	dieresis	diereses
+n	diesis	dieses
+n	differentia	differentiae
+n	diplococcus	diplococci
+n	diplosis	diploses
+n	discobolus	discoboli
+n	diuresis	diureses
+n	diverticulosis	diverticuloses
+n	diverticulum	diverticula
+n	dogtooth	dogteeth
+n	dominatrix	dominatrices
+n	doorman	doormen
+n	dormouse	dormice
+n	dorsum	dorsa
+n	double life	double lives
+n	draftsman	draftsmen
+n	draftswoman	draftswomen
+n	draughtsman	draughtsmen
+n	draughtswoman	draughtswomen
+n	drawknife	drawknives
+n	drayman	draymen
+n	drive-by	drive-bys
+n	dry	drys
+n	dulosis	duloses
+n	duodenum	duodena
+n	dustman	dustmen
+n	dybbuk	dybbukim
+n	earthman	earthmen
+n	ecchymosis	ecchymoses
+n	ecclesia	ecclesiae
+n	ecdysis	ecdyses
+n	echinus	echini
+n	ecphonesis	ecphoneses
+n	ecthyma	ecthymata
+n	effluvium	effluvia
+n	eidolon	eidola
+n	eisegesis	eisegeses
+n	electroanalysis	electroanalyses
+n	electrophoresis	electrophoreses
+n	electrophorus	electrophori
+n	elenchus	elenchi
+n	elf	elves
+n	ellipsis	ellipses
+n	elytron	elytra
+n	embolus	emboli
+n	emesis	emeses
+n	emphasis	emphases
+n	empirical formula	empirical formulae
+n	enarthrosis	enarthroses
+n	encephalomyelitis	encephalomyelitides
+n	encephalon	encephala
+n	endocardium	endocardia
+n	endocranium	endocrania
+n	endosteum	endostea
+n	endothecium	endothecia
+n	endothelium	endothelia
+n	entasis	entases
+n	enteron	entera
+n	entozoon	entozoa
+n	epanorthosis	epanorthoses
+n	epenthesis	epentheses
+n	epexegesis	epexegeses
+n	epicanthus	epicanthi
+n	epicardium	epicardia
+n	epicedium	epicedia
+n	epiclesis	epicleses
+n	epigastrium	epigastria
+n	epigenesis	epigeneses
+n	epiphenomenon	epiphenomena
+n	epiphysis	epiphyses
+n	epistasis	epistases
+n	epistaxis	epistaxes
+n	episternum	episterna
+n	epitasis	epitases
+n	epithalamion	epithalamia
+n	epithelium	epithelia
+n	epizoon	epizoa
+n	erratum	errata
+n	erythroblastosis	erythroblastoses
+n	erythropoiesis	erythropoieses
+n	euripus	euripi
+n	everyman	everymen
+n	ex-serviceman	ex-servicemen
+n	ex-servicewoman	ex-servicewomen
+n	exciseman	excisemen
+n	executrix	executrices
+n	exedra	exedrae
+n	exegesis	exegeses
+n	exemplum	exempla
+n	exostosis	exostoses
+n	expressman	expressmen
+n	eyetooth	eyeteeth
+n	facula	faculae
+n	famulus	famuli
+n	fasciculus	fasciculi
+n	faux	fauces
+n	fecula	feculae
+n	fellowman	fellowmen
+n	fenestra	fenestrae
+n	ferryman	ferrymen
+n	fez	fezzes
+n	fibrilla	fibrillae
+n	fibrinolysis	fibrinolyses
+n	fibula	fibulae
+n	fieldsman	fieldsmen
+n	fig leaf	fig leaves
+n	filaria	filariae
+n	filariasis	filariases
+n	filum	fila
+n	fimbria	fimbriae
+n	fireman	firemen
+n	fish knife	fish knives
+n	fisherman	fishermen
+n	fisherwoman	fisherwomen
+n	fishwife	fishwives
+n	flabellum	flabella
+n	flagellum	flagella
+n	flagman	flagmen
+n	flick knife	flick knives
+n	flocculus	flocculi
+n	floccus	flocci
+n	floorman	floormen
+n	florilegium	florilegia
+n	fluorosis	fluoroses
+n	fly-by	fly-bys
+n	flyby	flybys
+n	flyleaf	flyleaves
+n	flyman	flymen
+n	foeman	foemen
+n	foilsman	foilsmen
+n	folium	folia
+n	foot	feet
+n	footman	footmen
+n	forefoot	forefeet
+n	foreman	foremen
+n	foretooth	foreteeth
+n	forewoman	forewomen
+n	fornix	fornices
+n	fovea	foveae
+n	fraenulum	fraenula
+n	freedman	freedmen
+n	freedwoman	freedwomen
+n	freeman	freemen
+n	frenulum	frenula
+n	freshman	freshmen
+n	frigidarium	frigidaria
+n	frogman	frogmen
+n	frontiersman	frontiersmen
+n	frontierswoman	frontierswomen
+n	frontman	frontmen
+n	frontogenesis	frontogeneses
+n	frontolysis	frontolyses
+n	fugleman	fuglemen
+n	fundus	fundi
+n	fungus	fungi
+n	funiculus	funiculi
+n	funnyman	funnymen
+n	furculum	furcula
+n	furunculosis	furunculoses
+n	gagman	gagmen
+n	gametangium	gametangia
+n	gametogenesis	gametogeneses
+n	gammadion	gammadia
+n	gamogenesis	gamogeneses
+n	ganglion	ganglia
+n	garbageman	garbagemen
+n	gasman	gasmen
+n	gastrocnemius	gastrocnemii
+n	gateau	gateaux
+n	gemma	gemmae
+n	generatrix	generatrices
+n	genesis	geneses
+n	gentleman	gentlemen
+n	gentlewoman	gentlewomen
+n	genus	genera
+n	geotaxis	geotaxes
+n	ginglymus	ginglymi
+n	glabella	glabellae
+n	gladiolus	gladioli
+n	glans	glandes
+n	glassman	glassmen
+n	gleeman	gleemen
+n	glissando	glissandi
+n	glochidium	glochidia
+n	glomerulonephritis	glomerulonephritides
+n	glomerulus	glomeruli
+n	glucinum	glucina
+n	gluconeogenesis	gluconeogeneses
+n	glycogenesis	glycogeneses
+n	glycolysis	glycolyses
+n	gnosis	gnoses
+n	godchild	godchildren
+n	gomphosis	gomphoses
+n	gonidium	gonidia
+n	gonococcus	gonococci
+n	goodman	goodmen
+n	goodwife	goodwives
+n	goose	geese
+n	gorgoneion	gorgoneia
+n	gownsman	gownsmen
+n	graffito	graffiti
+n	grandchild	grandchildren
+n	groomsman	groomsmen
+n	groundsman	groundsmen
+n	guardsman	guardsmen
+n	guildsman	guildsmen
+n	gummosis	gummoses
+n	gunman	gunmen
+n	gutta	guttae
+n	gynaeceum	gynaecea
+n	gynecium	gynecia
+n	gynoecium	gynoecia
+n	gyrus	gyri
+n	hackman	hackmen
+n	haematogenesis	haematogeneses
+n	haematopoiesis	haematopoieses
+n	haematozoon	haematozoa
+n	haemodialysis	haemodialyses
+n	haemostasis	haemostases
+n	half	halves
+n	half-life	half-lives
+n	halfpenny	halfpence
+n	hallucinosis	hallucinoses
+n	hallux	halluces
+n	hamulus	hamuli
+n	handicraftsman	handicraftsmen
+n	handyman	handymen
+n	hangman	hangmen
+n	haplosis	haploses
+n	haruspex	haruspices
+n	harvestman	harvestmen
+n	haustellum	haustella
+n	haustorium	haustoria
+n	headman	headmen
+n	headscarf	headscarves
+n	headsman	headsmen
+n	hectocotylus	hectocotyli
+n	heliotaxis	heliotaxes
+n	helix	helices
+n	helminthiasis	helminthiases
+n	helmsman	helmsmen
+n	hematogenesis	hematogeneses
+n	hematopoiesis	hematopoieses
+n	hematozoon	hematozoa
+n	hemelytron	hemelytra
+n	hemodialysis	hemodialyses
+n	hemolysis	hemolyses
+n	hemostasis	hemostases
+n	henchman	henchmen
+n	herdsman	herdsmen
+n	hesperidium	hesperidia
+n	hetaera	hetaerae
+n	heterogenesis	heterogeneses
+n	heterolysis	heterolyses
+n	heterosis	heteroses
+n	heterotaxis	heterotaxes
+n	hibernaculum	hibernacula
+n	hidrosis	hidroses
+n	highwayman	highwaymen
+n	hilum	hila
+n	hippocampus	hippocampi
+n	histogenesis	histogeneses
+n	histolysis	histolyses
+n	histoplasmosis	histoplasmoses
+n	hitman	hitmen
+n	hodman	hodmen
+n	homotaxis	homotaxes
+n	homunculus	homunculi
+n	homy	-
+n	horseman	horsemen
+n	horsewoman	horsewomen
+n	hospitium	hospitia
+n	houseman	housemen
+n	housewife	housewives
+n	humerus	humeri
+n	huntsman	huntsmen
+n	husbandman	husbandmen
+n	hydrogenolysis	hydrogenolyses
+n	hydromedusa	hydromedusae
+n	hydrotaxis	hydrotaxes
+n	hydrothorax	hydrothoraces
+n	hypanthium	hypanthia
+n	hyperkeratosis	hyperkeratoses
+n	hyperostosis	hyperostoses
+n	hypervitaminosis	hypervitaminoses
+n	hypha	hyphae
+n	hypnoanalysis	hypnoanalyses
+n	hypnogenesis	hypnogeneses
+n	hypochondriasis	hypochondriases
+n	hypogaeum	hypogaea
+n	hypogastrium	hypogastria
+n	hypogeum	hypogea
+n	hypophysis	hypophyses
+n	hypostasis	hypostases
+n	hypotaxis	hypotaxes
+n	hypothalamus	hypothalami
+n	hypothesis	hypotheses
+n	hysteresis	hystereses
+n	ice shelf	ice shelves
+n	iceman	icemen
+n	ichthyosis	ichthyoses
+n	iconostasis	iconostases
+n	icosahedron	icosahedra
+n	ileum	ilea
+n	ilium	ilia
+n	illuminato	illuminati
+n	imperium	imperia
+n	incunabulum	incunabula
+n	indusium	indusia
+n	infantryman	infantrymen
+n	infundibulum	infundibula
+n	inion	inia
+n	involucrum	involucra
+n	ischium	ischia
+n	jackknife	jackknives
+n	jambeau	jambeaux
+n	jazzman	jazzmen
+n	jejunum	jejuna
+n	journeyman	journeymen
+n	jugum	juga
+n	junkman	junkmen
+n	juryman	jurymen
+n	jurywoman	jurywomen
+n	karyokinesis	karyokineses
+n	katabasis	katabases
+n	katharsis	katharses
+n	keratosis	keratoses
+n	ketosis	ketoses
+n	kibbutz	kibbutzim
+n	kinesis	kineses
+n	kinsman	kinsmen
+n	kinswoman	kinswomen
+n	kirkman	kirkmen
+n	knife	knives
+n	krone	kroner
+n	kurtosis	kurtoses
+n	kylix	kylices
+n	kyloe	-
+n	kyphosis	kyphoses
+n	labellum	labella
+n	labium	labia
+n	labrum	labra
+n	lactobacillus	lactobacilli
+n	lacuna	lacunae
+n	lamella	lamellae
+n	lamina	laminae
+n	landman	landmen
+n	landsman	landsmen
+n	lapillus	lapilli
+n	laris	lares
+n	larva	larvae
+n	larynx	larynges
+n	lassus	lassi
+n	latifundium	latifundia
+n	laundryman	laundrymen
+n	laundrywoman	laundrywomen
+n	lawman	lawmen
+n	lay-by	lay-bys
+n	layman	laymen
+n	laywoman	laywomen
+n	leadsman	leadsmen
+n	leaf	leaves
+n	leatherleaf	leatherleaves
+n	lecythus	lecythi
+n	legman	legmen
+n	leishmaniasis	leishmaniases
+n	lemniscus	lemnisci
+n	lenis	lenes
+n	lensman	lensmen
+n	lepton	lepta
+n	leptospirosis	leptospiroses
+n	leucocytosis	leucocytoses
+n	leucopoiesis	leucopoieses
+n	libra	librae
+n	lied	lieder
+n	liegeman	liegemen
+n	life	lives
+n	lighterman	lightermen
+n	limulus	limuli
+n	lineman	linemen
+n	linesman	linesmen
+n	lingua	linguae
+n	linkman	linkmen
+n	lipolysis	lipolyses
+n	lira	lire
+n	lithiasis	lithiases
+n	liveryman	liverymen
+n	loaf	loaves
+n	loculus	loculi
+n	locus	loci
+n	logion	logia
+n	lone wolf	lone wolves
+n	longshoreman	longshoremen
+n	lordosis	lordoses
+n	lorica	loricae
+n	louse	lice
+n	love life	love lives
+n	lovechild	lovechildren
+n	lumberman	lumbermen
+n	lymphocytosis	lymphocytoses
+n	lysis	lyses
+n	macronucleus	macronuclei
+n	madame	mesdames
+n	madman	madmen
+n	madwoman	madwomen
+n	mafioso	mafiosi
+n	magus	magi
+n	mailman	mailmen
+n	malleolus	malleoli
+n	malleus	mallei
+n	mamma	mammae
+n	mammilla	mammillae
+n	man	men
+n	manservant	menservants
+n	mantelshelf	mantelshelves
+n	manubrium	manubria
+n	markka	markkaa
+n	marksman	marksmen
+n	markswoman	markswomen
+n	marsupium	marsupia
+n	mastoiditis	mastoiditides
+n	matrix	matrices
+n	matzo	matzoth
+n	matzoh	matzoth
+n	maxilla	maxillae
+n	meat loaf	meat loaves
+n	meatloaf	meatloaves
+n	meatman	meatmen
+n	medium	media
+n	medius	medii
+n	medusa	medusae
+n	megafauna	megafaunae
+n	megaron	megara
+n	megasporangium	megasporangia
+n	melanosis	melanoses
+n	meninx	meninges
+n	meniscus	menisci
+n	merchantman	merchantmen
+n	merman	mermen
+n	mesothelium	mesothelia
+n	metacarpus	metacarpi
+n	metagenesis	metageneses
+n	metalepsis	metalepses
+n	metamorphosis	metamorphoses
+n	metastasis	metastases
+n	metatarsus	metatarsi
+n	metathesis	metatheses
+n	metis	metisses
+n	microanalysis	microanalyses
+n	micrococcus	micrococci
+n	micronucleus	micronuclei
+n	microsporangium	microsporangia
+n	middleman	middlemen
+n	midlife crisis	midlife crises
+n	midshipman	midshipmen
+n	midwife	midwives
+n	military policeman	military policemen
+n	militiaman	militiamen
+n	milium	milia
+n	milkman	milkmen
+n	mimesis	mimeses
+n	minimus	minimi
+n	minuteman	minutemen
+n	minutia	minutiae
+n	miosis	mioses
+n	miracidium	miracidia
+n	misdiagnosis	misdiagnoses
+n	mitochondrion	mitochondria
+n	mitzvah	mitzvot
+n	modiolus	modioli
+n	modulus	moduli
+n	modus	modi
+n	moneyman	moneymen
+n	monochasium	monochasia
+n	monogenesis	monogeneses
+n	monseigneur	messeigneurs
+n	monsieur	messieurs
+n	mooncalf	mooncalves
+n	morceau	morceaux
+n	morphogenesis	morphogeneses
+n	morphosis	morphoses
+n	motorman	motormen
+n	mouse	mice
+n	mucoviscidosis	mucoviscidoses
+n	multipara	multiparae
+n	muscleman	musclemen
+n	muskox	muskoxen
+n	mutagenesis	mutageneses
+n	mycelium	mycelia
+n	mycobacterium	mycobacteria
+n	mycosis	mycoses
+n	mydriasis	mydriases
+n	myiasis	myiases
+n	naevus	naevi
+n	narcissus	narcissi
+n	narcoanalysis	narcoanalyses
+n	narcosynthesis	narcosyntheses
+n	naris	nares
+n	nauplius	nauplii
+n	nebula	nebulae
+n	needlewoman	needlewomen
+n	nemesis	nemeses
+n	nephridium	nephridia
+n	nephrosis	nephroses
+n	neurosis	neuroses
+n	nevus	nevi
+n	newsman	newsmen
+n	newspaperman	newspapermen
+n	newspaperwoman	newspaperwomen
+n	newsperson	newspeople
+n	newswoman	newswomen
+n	nidus	nidi
+n	nimbostratus	nimbostrati
+n	nimbus	nimbi
+n	nitrobacterium	nitrobacteria
+n	nobleman	noblemen
+n	noblewoman	noblewomen
+n	noctiluca	noctilucae
+n	nodus	nodi
+n	nonself	nonselves
+n	notum	nota
+n	noumenon	noumena
+n	nucellus	nucelli
+n	nucleolus	nucleoli
+n	nucleus	nuclei
+n	nurseryman	nurserymen
+n	nympha	nymphae
+n	oarsman	oarsmen
+n	oarswoman	oarswomen
+n	oasis	oases
+n	obelus	obeli
+n	obiter dictum	obiter dicta
+n	obolus	oboli
+n	obsequy	obsequies
+n	ochrea	ochreae
+n	ocrea	ocreae
+n	oculus	oculi
+n	oesophagus	oesophagi
+n	oidium	oidia
+n	oilman	oilmen
+n	oldwife	oldwives
+n	omasum	omasa
+n	ombudsman	ombudsmen
+n	omentum	omenta
+n	ommatidium	ommatidia
+n	oncogenesis	oncogeneses
+n	oogenesis	oogeneses
+n	oogonium	oogonia
+n	operculum	opercula
+n	optimum	optima
+n	opus	opera
+n	organogenesis	organogeneses
+n	organon	organa
+n	ornithosis	ornithoses
+n	orogenesis	orogeneses
+n	orthogenesis	orthogeneses
+n	orthosis	orthoses
+n	osculum	oscula
+n	osteitis	osteitides
+n	ostensorium	ostensoria
+n	osteoclasis	osteoclases
+n	osteogenesis	osteogeneses
+n	osteomyelitis	osteomyelitides
+n	ostium	ostia
+n	ostosis	ostoses
+n	ostracon	ostraca
+n	otitis	otitides
+n	ourself	ourselves
+n	outdoorsman	outdoorsmen
+n	outdoorswoman	outdoorswomen
+n	ovaritis	ovaritides
+n	ovolo	ovoli
+n	ovotestis	ovotestes
+n	ovum	ova
+n	ox	oxen
+n	oxymoron	oxymora
+n	oysterman	oystermen
+n	paedogenesis	paedogeneses
+n	palazzo	palazzi
+n	palette knife	palette knives
+n	palingenesis	palingeneses
+n	pallium	pallia
+n	pangenesis	pangeneses
+n	panino	panini
+n	paper knife	paper knives
+n	paperknife	paperknives
+n	papilla	papillae
+n	pappus	pappi
+n	papyrus	papyri
+n	parabasis	parabases
+n	paralysis	paralyses
+n	paramecium	paramecia
+n	parapodium	parapodia
+n	parasynthesis	parasyntheses
+n	parataxis	parataxes
+n	parenthesis	parentheses
+n	parhelion	parhelia
+n	paring knife	paring knives
+n	passerby	passersby
+n	patagium	patagia
+n	paterfamilias	patresfamilias
+n	pathogenesis	pathogeneses
+n	patrolman	patrolmen
+n	patrolwoman	patrolwomen
+n	peculium	peculia
+n	pediculosis	pediculoses
+n	pedogenesis	pedogeneses
+n	penknife	penknives
+n	penman	penmen
+n	penna	pennae
+n	pentimento	pentimenti
+n	penumbra	penumbrae
+n	pericardium	pericardia
+n	perichondrium	perichondria
+n	pericranium	pericrania
+n	peridium	peridia
+n	perihelion	perihelia
+n	perinephrium	perinephria
+n	perineum	perinea
+n	perineurium	perineuria
+n	perionychium	perionychia
+n	periosteum	periostea
+n	periphrasis	periphrases
+n	perithecium	perithecia
+n	persona	personae
+n	petechia	petechiae
+n	phagocytosis	phagocytoses
+n	phallus	phalli
+n	pharynx	pharynges
+n	phlebosclerosis	phleboscleroses
+n	phlyctaena	phlyctaenae
+n	phlyctena	phlyctenae
+n	phony	-
+n	photokinesis	photokineses
+n	photolysis	photolyses
+n	photostat	protostats
+n	phototaxis	phototaxes
+n	phthisis	phthises
+n	phyllotaxis	phyllotaxes
+n	phylum	phyla
+n	phytogenesis	phytogeneses
+n	pikeman	pikemen
+n	pileum	pilea
+n	pileus	pilei
+n	pinetum	pineta
+n	pinna	pinnae
+n	pitchman	pitchmen
+n	pitchwoman	pitchwomen
+n	pithecanthropus	pithecanthropi
+n	pivotman	pivotmen
+n	pizzicato	pizzicati
+n	placeman	placemen
+n	plainclothesman	plainclothesmen
+n	plainsman	plainsmen
+n	plantsman	plantsmen
+n	planula	planulae
+n	plasmodium	plasmodia
+n	plasmolysis	plasmolyses
+n	plectrum	plectra
+n	pleura	pleurae
+n	pleuron	pleura
+n	plica	plicae
+n	ploughman	ploughmen
+n	plowman	plowmen
+n	pneumococcus	pneumococci
+n	pneumoconiosis	pneumoconioses
+n	pocketknife	pocketknives
+n	pointsman	pointsmen
+n	policeman	policemen
+n	policewoman	policewomen
+n	pollinosis	pollinoses
+n	poly	polys
+n	polygenesis	polygeneses
+n	polyneuritis	polyneuritides
+n	polypus	polypi
+n	polyzoarium	polyzoaria
+n	pontifex	pontifices
+n	pop quiz	pop quizzes
+n	portamento	portamenti
+n	postman	postmen
+n	postwoman	postwomen
+n	potman	potmen
+n	poultryman	poultrymen
+n	prairie wolf	prairie wolves
+n	praxis	praxes
+n	precalculus	precalculi
+n	premaxilla	premaxillae
+n	pressman	pressmen
+n	prez	prezzes
+n	primipara	primiparae
+n	primordium	primordia
+n	principium	principia
+n	privateersman	privateersmen
+n	procambium	procambia
+n	proglottis	proglottides
+n	prognosis	prognoses
+n	prolegomenon	prolegomena
+n	prolepsis	prolepses
+n	pronucleus	pronuclei
+n	propman	propmen
+n	propositus	propositi
+n	proptosis	proptoses
+n	propylaeum	propylaea
+n	prosthesis	prostheses
+n	prostomium	prostomia
+n	protasis	protases
+n	proteobacterium	proteobacteria
+n	proteolysis	proteolyses
+n	prothalamion	prothalamia
+n	prothalamium	prothalamia
+n	prothallus	prothalli
+n	prothesis	protheses
+n	prothorax	prothoraces
+n	protonema	protonemata
+n	protozoon	protozoa
+n	prytaneum	prytanea
+n	psalterium	psalteria
+n	pseudaxis	pseudaxes
+n	pseudepigraphon	pseudepigrapha
+n	psychogenesis	psychogeneses
+n	psychosis	psychoses
+n	pteryla	pterylae
+n	ptosis	ptoses
+n	pubis	pubes
+n	pudendum	pudenda
+n	puerperium	puerperia
+n	pulvinus	pulvini
+n	pupa	pupae
+n	puparium	puparia
+n	putto	putti
+n	pycnidium	pycnidia
+n	pygidium	pygidia
+n	pylorus	pylori
+n	pyosis	pyoses
+n	pyxidium	pyxidia
+n	quadriga	quadrigae
+n	quantum	quanta
+n	quarterstaff	quarterstaves
+n	quinquennium	quinquennia
+n	quiz	quizzes
+n	rachitis	rachitides
+n	radioman	radiomen
+n	radius	radii
+n	ragman	ragmen
+n	railwayman	railwaymen
+n	ramentum	ramenta
+n	ranchman	ranchmen
+n	reanalysis	reanalyses
+n	rectrix	rectrices
+n	rectus	recti
+n	redux	reduces
+n	reemphasis	reemphases
+n	repairman	repairmen
+n	repairwoman	repairwomen
+n	residuum	residua
+n	responsum	responsa
+n	resynthesis	resyntheses
+n	retiarius	retiarii
+n	reticulum	reticula
+n	retinitis	retinitides
+n	rheotaxis	rheotaxes
+n	rhizobium	rhizobia
+n	rhonchus	rhonchi
+n	rhyton	rhyta
+n	rifleman	riflemen
+n	rilievo	rilievi
+n	rondeau	rondeaux
+n	roundsman	roundsmen
+n	routeman	routemen
+n	sacculus	sacculi
+n	sacellum	sacella
+n	sacrarium	sacraria
+n	sacrum	sacra
+n	salaryman	salarymen
+n	salesman	salesmen
+n	saleswoman	saleswomen
+n	salmonella	salmonellae
+n	salmonellosis	salmonelloses
+n	sandman	sandmen
+n	saphena	saphenae
+n	sarcomatosis	sarcomatoses
+n	sarcophagus	sarcophagi
+n	sarmentum	sarmenta
+n	sartorius	sartorii
+n	sawtooth	sawteeth
+n	scalenus	scaleni
+n	scapula	scapulae
+n	scarf	scarves
+n	schema	schemata
+n	schizogenesis	schizogeneses
+n	scholium	scholia
+n	schoolchild	schoolchildren
+n	schoolman	schoolmen
+n	scolex	scolices
+n	scoria	scoriae
+n	scriptorium	scriptoria
+n	scrotum	scrota
+n	scrubwoman	scrubwomen
+n	scrumhalf	scrumhalves
+n	scudo	scudi
+n	scutum	scuta
+n	scyphus	scyphi
+n	seaman	seamen
+n	seedsman	seedsmen
+n	selectman	selectmen
+n	selectwoman	selectwomen
+n	self	selves
+n	sensillum	sensilla
+n	septarium	septaria
+n	septum	septa
+n	sequela	sequelae
+n	serviceman	servicemen
+n	servicewoman	servicewomen
+n	sestertium	sestertia
+n	seta	setae
+n	sex life	sex lives
+n	sgraffito	sgraffiti
+n	sheaf	sheaves
+n	sheath knife	sheath knives
+n	shelf	shelves
+n	shelf life	shelf lives
+n	shipman	shipmen
+n	showman	showmen
+n	shrewmouse	shrewmice
+n	sideman	sidemen
+n	siderosis	sideroses
+n	sidesman	sidesmen
+n	signalman	signalmen
+n	signorino	signorini
+n	silenus	sileni
+n	siriasis	siriases
+n	situla	situlae
+n	snowman	snowmen
+n	socman	socmen
+n	solarium	solaria
+n	solatium	solatia
+n	soldo	soldi
+n	solidus	solidi
+n	soliloquy	soliloquies
+n	solvolysis	solvolyses
+n	sordino	sordini
+n	soredium	soredia
+n	sorosis	soroses
+n	sorus	sori
+n	spaceman	spacemen
+n	spacewoman	spacewomen
+n	spadix	spadices
+n	spaz	spazzes
+n	spearman	spearmen
+n	spectrum	spectra
+n	spermatium	spermatia
+n	spermatogonium	spermatogonia
+n	spermatozoon	spermatozoa
+n	spermiogenesis	spermiogeneses
+n	spermogonium	spermogonia
+n	spiculum	spicula
+n	spirillum	spirilla
+n	spirochaetosis	spirochaetoses
+n	spirochetosis	spirochetoses
+n	splayfoot	splayfeet
+n	splenius	splenii
+n	spoilsman	spoilsmen
+n	spokesman	spokesmen
+n	spokeswoman	spokeswomen
+n	sporangium	sporangia
+n	sporogenesis	sporogeneses
+n	sporogonium	sporogonia
+n	sportsman	sportsmen
+n	sportsperson	sportspeople
+n	sportswoman	sportswomen
+n	stableman	stablemen
+n	standby	standbys
+n	staphylococcus	staphylococci
+n	statesman	statesmen
+n	statesperson	statespeople
+n	stateswoman	stateswomen
+n	steersman	steersmen
+n	stepchild	stepchildren
+n	stereotaxis	stereotaxes
+n	stimulus	stimuli
+n	stockman	stockmen
+n	stratocumulus	stratocumuli
+n	stratum	strata
+n	stratus	strati
+n	streptococcus	streptococci
+n	stretto	stretti
+n	stria	striae
+n	strobila	strobilae
+n	strongman	strongmen
+n	structural formula	structural formulae
+n	struma	strumae
+n	stuntman	stuntmen
+n	stuntwoman	stuntwomen
+n	stylopodium	stylopodia
+n	subcortex	subcortices
+n	subdelirium	subdeliria
+n	subgenus	subgenera
+n	subphylum	subphyla
+n	subsellium	subsellia
+n	substratum	substrata
+n	succedaneum	succedanea
+n	succubus	succubi
+n	sudarium	sudaria
+n	sulcus	sulci
+n	summa	summae
+n	superman	supermen
+n	superphylum	superphyla
+n	supersalesman	supersalesmen
+n	superstratum	superstrata
+n	superwoman	superwomen
+n	swagman	swagmen
+n	swagsman	swagsmen
+n	swingman	swingmen
+n	switchman	switchmen
+n	swordsman	swordsmen
+n	syconium	syconia
+n	sycosis	sycoses
+n	syllepsis	syllepses
+n	symbiosis	symbioses
+n	symphysis	symphyses
+n	synaeresis	synaereses
+n	syncytium	syncytia
+n	syndesis	syndeses
+n	syndesmosis	syndesmoses
+n	syneresis	synereses
+n	synopsis	synopses
+n	synthesis	syntheses
+n	tableau	tableaux
+n	taeniasis	taeniases
+n	talesman	talesmen
+n	tallyman	tallymen
+n	talus	tali
+n	tanto	tanti
+n	tapetum	tapeta
+n	tarsometatarsus	tarsometatarsi
+n	tarsus	tarsi
+n	taxman	taxmen
+n	taxon	taxa
+n	tea leaf	tea leaves
+n	tectrix	tectrices
+n	telangiectasis	telangiectases
+n	telesis	teleses
+n	telium	telia
+n	tenaculum	tenacula
+n	teniasis	teniases
+n	tenuis	tenues
+n	tergum	terga
+n	terminus	termini
+n	termitarium	termitaria
+n	tessera	tesserae
+n	testatrix	testatrices
+n	testis	testes
+n	thalamus	thalami
+n	theca	thecae
+n	themself	themselves
+n	thermogenesis	thermogeneses
+n	thermolysis	thermolyses
+n	thermotaxis	thermotaxes
+n	thesis	theses
+n	thief	thieves
+n	thigmotaxis	thigmotaxes
+n	thrombophlebitis	thrombophlebitides
+n	thrombosis	thromboses
+n	thrombus	thrombi
+n	thyrotoxicosis	thyrotoxicoses
+n	thyrsus	thyrsi
+n	tibia	tibiae
+n	tibiotarsus	tibiotarsi
+n	tintinnabulum	tintinnabula
+n	titmouse	titmice
+n	tmesis	tmeses
+n	tooth	teeth
+n	tophus	tophi
+n	torus	tori
+n	townsman	townsmen
+n	townswoman	townswomen
+n	toxicosis	toxicoses
+n	toxoplasmosis	toxoplasmoses
+n	trabecula	trabeculae
+n	trachea	tracheae
+n	trackman	trackmen
+n	tradesman	tradesmen
+n	tradeswoman	tradeswomen
+n	tragus	tragi
+n	trainman	trainmen
+n	trashman	trashmen
+n	trencherman	trenchermen
+n	tribesman	tribesmen
+n	tribeswoman	tribeswomen
+n	trichiasis	trichiases
+n	trichina	trichinae
+n	trichomoniasis	trichomoniases
+n	trichosis	trichoses
+n	triclinium	triclinia
+n	triforium	triforia
+n	triskelion	triskelia
+n	trochilus	trochili
+n	trombidiasis	trombidiases
+n	trophy wife	trophy wives
+n	trousseau	trousseaux
+n	tryma	trymata
+n	trypanosomiasis	trypanosomiases
+n	tty	ttys
+n	tuba	tubae
+n	tumulus	tumuli
+n	turfman	turfmen
+n	tylosis	tyloses
+n	ulna	ulnae
+n	umbilicus	umbilici
+n	uncinariasis	uncinariases
+n	uncinus	uncini
+n	underclassman	underclassmen
+n	underemphasis	underemphases
+n	unguentum	unguenta
+n	ungula	ungulae
+n	upperclassman	upperclassmen
+n	uredium	uredia
+n	urethra	urethrae
+n	urinalysis	urinalyses
+n	uterus	uteri
+n	vagina	vaginae
+n	vallecula	valleculae
+n	varix	varices
+n	velarium	velaria
+n	velum	vela
+n	vena	venae
+n	venireman	veniremen
+n	ventriculus	ventriculi
+n	vermis	vermes
+n	verruca	verrucae
+n	vertebra	vertebrae
+n	vesica	vesicae
+n	vestryman	vestrymen
+n	vexillum	vexilla
+n	vibraculum	vibracula
+n	vibrissa	vibrissae
+n	villus	villi
+n	vinculum	vincula
+n	virtuoso	virtuosi
+n	viscus	viscera
+n	vita	vitae
+n	vitellus	vitelli
+n	vitta	vittae
+n	vorticella	vorticellae
+n	vulva	vulvae
+n	warehouseman	warehousemen
+n	washerman	washermen
+n	washerwoman	washerwomen
+n	washwoman	washwomen
+n	watchman	watchmen
+n	waterman	watermen
+n	weatherman	weathermen
+n	webfoot	webfeet
+n	werewolf	werewolves
+n	wharf	wharves
+n	wheelman	wheelmen
+n	wheelsman	wheelsmen
+n	whiz	whizzes
+n	why	whys
+n	wife	wives
+n	wingman	wingmen
+n	wireman	wiremen
+n	woman	women
+n	woodman	woodmen
+n	woodsman	woodsmen
+n	working hypothesis	working hypotheses
+n	workingman	workingmen
+n	workingwoman	workingwomen
+n	workman	workmen
+n	workwoman	workwomen
+n	xbailiff	bailiffs
+n	xenogenesis	xenogeneses
+n	xerosis	xeroses
+n	xiphisternum	xiphisterna
+n	yachtsman	yachtsmen
+n	yachtswoman	yachtswomen
+n	yardman	yardmen
+n	yeoman	yeomen
+n	zingaro	zingari
+n	zloty	zlotys
+n	zoonosis	zoonoses
+n	zoosporangium	zoosporangia
+n	zygapophysis	zygapophyses
+n	zygosis	zygoses
+n	zymogenesis	zymogeneses
+n	zymolysis	zymolyses
+n	zymosis	zymoses
+j	cosey	-	-
+j	cosie	-	-
+j	ill	worse	worst
+j	less	lesser	least
+j	many	more	most
+j	much	more	most
+j	woolie	-	-

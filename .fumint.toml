@@ -1,8 +1,5 @@
 # Checks this repository's own documentation (see the `action` job in CI).
 words = [
     "Fumint", "fumint", "CodeMirror", "VSX", "VSCodium", "AMO", "wasm", "bindgen", "cli",
-    "lsp", "ons", "teencode", "Lindera", "IPADIC", "webmail", "npm", "vsix",
+    "lsp", "ons", "teencode", "Lindera", "IPADIC", "webmail", "npm", "vsix", "okurigana",
 ]
-# Harper rules that do not suit this text: "50 MB" is fine, "finding" is countable here, and
-# the documentation does not use the serial comma.
-disabled = ["ExpandMemoryShorthands", "MassNouns", "OxfordComma"]

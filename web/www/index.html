@@ -272,11 +272,9 @@ els.preset.addEventListener('change', () => { rebuild(); check(); });
 els.md.addEventListener('change', check);
 
 function renderRules(m) {
-  // English has hundreds of rules (Harper's); the list shows one switch for all of them.
-  const all = JSON.parse(m.Fumint.rules());
-  const rules = all.filter(r => r.lang !== 'en');
-  const en = all.length - rules.length;
-  if (en) rules.push({lang: 'en', name: 'en', description: 'English: ' + en + ' quy tắc của Harper (bật/tắt cả nhóm)'});
+  // One switch for English as a whole, after its rules.
+  const rules = JSON.parse(m.Fumint.rules());
+  if (rules.some(r => r.lang === 'en')) rules.push({lang: 'en', name: 'en', description: 'English: bật/tắt toàn bộ kiểm tra tiếng Anh'});
   els.rules.innerHTML = rules.map(r => '<label><input type="checkbox" data-r="' + esc(r.name) + '"' + (disabled.has(r.name) ? '' : ' checked') + '><span><code>' + esc(r.lang) + ' · ' + esc(r.name) + '</code><small>' + esc(r.description) + '</small></span></label>').join('');
 }
 els.rules.addEventListener('change', e => {

@@ -1,6 +1,5 @@
-//! The types every linter reports with. They mirror the shape of Harper's `Lint`, `Span` and
-//! `Suggestion`, so findings from the English linter (feature `en`) convert one to one, but
-//! the crate does not need Harper for Vietnamese or Japanese.
+//! The types every linter reports with: a [`Span`] of the text, what kind of problem it is,
+//! and the [`Suggestion`]s that would fix it.
 
 /// A half-open range of `char` indices into the checked text.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]

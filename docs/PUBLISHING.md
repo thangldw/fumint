@@ -52,7 +52,7 @@ downloaded at build time). The name `fumint` was free on 2026-12-04.
    npm publish
    ```
 
-The package carries both builds (about 56 MB unpacked, 15 MB packed: the Japanese dictionary and the English rules).
+The package carries both builds (about 52 MB unpacked, 13 MB packed, nearly all of it the Japanese dictionary).
 The name `fumint` was free on 2026-12-04. A version cannot be published again after it is
 unpublished.
 

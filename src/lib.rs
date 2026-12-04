@@ -1,8 +1,7 @@
 //! Grammar checking for Vietnamese, Japanese and English.
 //!
-//! Vietnamese and Japanese have their own tokenizers and rule sets here. English is checked by
-//! [Harper](https://writewithharper.com) (feature `en`), whose pipeline is tied to English.
-//! All three report with the same [`Lint`] type, and a document may mix them line by line.
+//! Each language has its own tokenizer and rule set here. All three report with the same
+//! [`Lint`] type, and a document may mix them line by line.
 
 pub use lint::{Lint, LintKind, Span, Suggestion};
 
@@ -363,9 +362,7 @@ pub const SENTENCE_RULES: &[&str] = &[
     "desu_masu_mix",
     "latin_spacing",
     "ascii_punct",
-    "SentenceCapitalization",
-    "LongSentences",
-    "UnclosedQuotes",
+    "introductory_comma",
 ];
 
 /// Severity of a rule when the configuration does not set one.
@@ -447,9 +444,9 @@ fn en_artifact(rule: &str, lint: &Lint, src: &[char], input: &[char]) -> bool {
         || (s.saturating_sub(2)..s).any(placeholder)
         || (e..(e + 2).min(src.len())).any(placeholder)
         // Indentation.
-        || rule == "Spaces" && line_start(s)
+        || rule == "spacing" && line_start(s)
         // A table cell is not a sentence.
-        || rule == "SentenceCapitalization"
+        || rule == "sentence_capitalization"
             && src[..s]
                 .iter()
                 .rev()
@@ -627,8 +624,8 @@ impl Checker {
             if lang.is_none() && l == Lang::Ja && cfg!(not(feature = "ja")) {
                 continue;
             }
-            // Harper would spell-check every Vietnamese word, so it only sees the English
-            // parts; everything else is blanked, which keeps the offsets.
+            // The English rules would spell-check every Vietnamese word, so they only see the
+            // English parts; everything else is blanked, which keeps the offsets.
             let english;
             let input: &[char] = if l == Lang::En {
                 english = doc::only(&src, &mask, |i| match lang {
@@ -645,6 +642,13 @@ impl Checker {
             #[cfg_attr(not(feature = "ja"), allow(unused_mut))]
             for (rule, mut lint) in self.run(l, text, input)? {
                 if l == Lang::En && en_artifact(rule, &lint, &src, input) {
+                    continue;
+                }
+                // Comments in code start in lower case by convention.
+                if l == Lang::En
+                    && rule == "sentence_capitalization"
+                    && matches!(format, doc::Format::Code(_))
+                {
                     continue;
                 }
                 #[cfg(feature = "ja")]
@@ -810,11 +814,11 @@ mod tests {
                 .iter()
                 .any(|f| f.0 == rule && f.1 == lang && f.2 == at)
         };
-        assert!(has("AnA", Lang::En, "an"), "{found:?}");
-        assert!(has("SpellCheck", Lang::En, "sistem"), "{found:?}");
+        assert!(has("a_an", Lang::En, "an"), "{found:?}");
+        assert!(has("spelling", Lang::En, "sistem"), "{found:?}");
         // An English sentence quoted in a Vietnamese line, up to its misspelled last word.
-        assert!(has("RepeatedWords", Lang::En, "the the"), "{found:?}");
-        assert!(has("SpellCheck", Lang::En, "tomorow"), "{found:?}");
+        assert!(has("repeated_word", Lang::En, "the the"), "{found:?}");
+        assert!(has("spelling", Lang::En, "tomorow"), "{found:?}");
         // Loanwords and product names in Vietnamese prose are left alone, and so is the
         // Vietnamese around the quotation.
         assert_eq!(
@@ -873,7 +877,7 @@ mod tests {
         };
         assert_eq!(check(british), 0);
         let off = Config {
-            disabled: vec!["SpellCheck".into()],
+            disabled: vec!["dialect".into()],
             ..Config::default()
         };
         assert_eq!(check(off), 0);
@@ -947,7 +951,7 @@ mod tests {
             fmt,
         );
         assert_eq!(
-            english.contains(&"RepeatedWords"),
+            english.contains(&"repeated_word"),
             cfg!(feature = "en"),
             "{english:?}"
         );

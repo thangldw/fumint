@@ -192,7 +192,7 @@ pub struct Morph {
 }
 
 fn analyze(tokenizer: &Tokenizer, text: &str) -> Result<Vec<Morph>, String> {
-    // Lindera reports byte offsets; Harper spans are char offsets.
+    // Lindera reports byte offsets; spans are char offsets.
     let mut byte_to_char = vec![0usize; text.len() + 1];
     let mut n = 0;
     for (bi, ch) in text.char_indices() {

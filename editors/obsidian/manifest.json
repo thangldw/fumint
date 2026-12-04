@@ -1,7 +1,7 @@
 {
   "id": "fumint",
   "name": "Fumint",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "minAppVersion": "1.4.0",
   "description": "Offline grammar and style checking for Vietnamese, Japanese and English.",
   "author": "thangldw",

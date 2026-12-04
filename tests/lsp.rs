@@ -151,7 +151,7 @@ fn lifecycle_config_and_quick_fix() {
     if cfg!(feature = "en") {
         c.send(change(5, json!([{"text":"This is the the test."}])));
         let v = c.recv();
-        assert_eq!(v["params"]["diagnostics"][0]["code"], "RepeatedWords");
+        assert_eq!(v["params"]["diagnostics"][0]["code"], "repeated_word");
     }
 
     c.send(json!({"jsonrpc":"2.0","method":"textDocument/didClose","params":{"textDocument":{"uri":URI}}}));
