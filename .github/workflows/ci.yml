@@ -45,7 +45,7 @@ jobs:
       - uses: ./
         with:
           version: ${{ github.sha }}
-          files: README.md ROADMAP.md
+          files: docs/PUBLISHING.md editors/obsidian/README.md
           args: --stats
   wasm:
     runs-on: ubuntu-latest
