@@ -3,5 +3,6 @@ words = [
     "Fumint", "fumint", "CodeMirror", "VSX", "VSCodium", "AMO", "wasm", "bindgen", "cli",
     "lsp", "ons", "teencode", "Lindera", "IPADIC", "webmail", "npm", "vsix",
 ]
-# Harper rules that misfire on this text: "50 MB" is fine, and "finding" is countable here.
-disabled = ["ExpandMemoryShorthands", "MassNouns"]
+# Harper rules that do not suit this text: "50 MB" is fine, "finding" is countable here, and
+# the documentation does not use the serial comma.
+disabled = ["ExpandMemoryShorthands", "MassNouns", "OxfordComma"]
