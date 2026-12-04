@@ -59,17 +59,17 @@ forms, and rules for the mistakes that writers of English as a second language m
 
 | group | rules |
 | --- | --- |
-| spelling | `spelling` (sistem → system), `dialect` (colour under `dialect = "american"`), `contraction` (dont), `split_word` (my self, every thing) |
+| spelling | `spelling` (sistem → system), `dialect` (colour under `dialect = "american"`), `contraction` (dont, my cats name), `split_word` (my self, every thing, dis agreed) |
 | capitals | `capitalization` (monday, i), `sentence_capitalization` |
 | grammar | `a_an`, `agreement` (he go, they was, the students is), `verb_form` (can went, didn't went, have went, am agree), `noun_number` (many reason, an advice, much people), `comparison` (more better) |
-| word choice | `confusion` (its/it's, then/than, there/their, could of, depend of), `repeated_word` |
-| punctuation, style | `introductory_comma` (For example we …), `spacing`, `sentence_length` |
+| word choice | `confusion` (its/it's, your/you're, then/than, there/their, were/where, could of, depend of), `repeated_word`, `informal` (gonna, thru) |
+| punctuation, style | `introductory_comma` (For example we …), `comma` (before "but", after an opening clause), `spacing`, `sentence_length` |
 
 Set the spelling with `dialect = "british"` or `--dialect`; turn the whole language off with
 `disabled = ["en"]`. A capitalized word that is not in the list is taken for a name unless a
 common word is one slip away, and `--fix` leaves a misspelling alone when there are several
 candidates. The word list comes from the [English Speller Database](https://github.com/en-wl/wordlist)
-(SCOWL; licence in `src/en/LICENSE-wordlist`) and is rebuilt with `tools/en_lexicon.py`.
+(SCOWL; license in `src/en/LICENSE-wordlist`) and is rebuilt with `tools/en_lexicon.py`.
 
 ## Usage
 
@@ -107,7 +107,7 @@ let ja = fumint::ja::Linter::new()?.lint("朝ご飯を食べれる。")?;
 - **HTML** (`.html`, `.htm`, or `--html`): tags, comments, character references and the
   contents of `script`, `style`, `code` and `pre` are skipped.
 - **LaTeX** (`.tex`, or `--latex`): commands, math, comments, labels and references are
-  skipped; text arguments such as `\section{…}` are checked.
+  skipped; text arguments, such as `\section{…}`, are checked.
 - **Source code** (`.rs`, `.py`, `.js`, `.ts`, `.go`, `.java`, `.c`, `.sql`, `.yaml`, …): only
   comments are checked.
 - **Mixed languages**: each line is checked in its own language, and a phrase of another
@@ -321,19 +321,23 @@ Early. What has been measured:
 
   | | Fumint | Harper 3.2 |
   | --- | --- | --- |
-  | [JFLEG](https://github.com/keisks/jfleg) test, 747 learner sentences: precision | 0.995 | 0.959 |
-  | JFLEG test: recall | 0.330 | 0.341 |
-  | JFLEG test: F0.5 | 0.710 | 0.703 |
-  | JFLEG test: sentences that `--fix` moves towards / away from a human rewrite | 278 / 20 | 227 / 61 |
-  | [UD English-EWT](https://github.com/UniversalDependencies/UD_English-EWT) test, 169 tokens marked `Typo`: flagged | 96 | 112 |
-  | EWT test: first suggestion is the annotated correction, when one is offered | 84% | 69% |
-  | EWT test: findings on other tokens, per 1,000 | 22.8 | 61.7 |
-  | [UD English-GUM](https://github.com/UniversalDependencies/UD_English-GUM) test (edited text): findings per 1,000 tokens | 8.4 | 25.8 |
+  | [JFLEG](https://github.com/keisks/jfleg) test, 747 learner sentences: precision | 0.993 | 0.959 |
+  | JFLEG test: recall | 0.341 (732 of 2,146) | 0.341 (731) |
+  | JFLEG test: F0.5 | 0.718 | 0.703 |
+  | JFLEG test: sentences that `--fix` moves towards / away from a human rewrite | 288 / 28 | 227 / 61 |
+  | JFLEG dev, 754 sentences (used while writing the rules): recall | 0.362 | 0.348 |
+  | [UD English-EWT](https://github.com/UniversalDependencies/UD_English-EWT) test, 169 tokens marked `Typo`: flagged | 101 | 112 |
+  | EWT test, 105 typos with an annotated correction: first suggestion is that correction | 45 | 43 |
+  | EWT test: the same, as a share of the suggestions offered | 85% | 69% |
+  | EWT train and dev, 1,259 typos (used while writing the rules): flagged | 776 | 765 |
+  | EWT test: findings on other tokens, per 1,000 | 24.5 | 61.7 |
+  | [UD English-GUM](https://github.com/UniversalDependencies/UD_English-GUM) test (edited text): findings per 1,000 tokens | 9.7 | 25.8 |
 
   A flagged token counts as correct when at least one of the four JFLEG rewrites changes it,
-  and recall is over the tokens that three of four change; most of what is missed are commas
-  and articles. Fumint flags fewer of the EWT typos because it takes unknown capitalized
-  words for names, and half of those typos are misspelled names. In mixed text, 91% of the
+  and recall is over the tokens that three of four change; most of what is missed are
+  articles and the commas no rule covers yet. On the EWT test set Fumint still flags fewer
+  typos than Harper: it takes an unknown capitalized word for a name unless a known word is
+  one slip away, where Harper reports every unknown word, misspelled name or not. In mixed text, 91% of the
   EWT lines are recognised as English on their own; the rest are URLs, names and one-word
   lines, which take the language of the document.
 

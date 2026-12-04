@@ -341,6 +341,8 @@ pub(crate) fn tag(
 /// not fail the exit status.
 pub const ADVISORY_RULES: &[&str] = &[
     "sentence_length",
+    "informal",
+    "comma",
     "max_ten",
     "doubled_joshi",
     "no_chain",
@@ -363,6 +365,7 @@ pub const SENTENCE_RULES: &[&str] = &[
     "latin_spacing",
     "ascii_punct",
     "introductory_comma",
+    "comma",
 ];
 
 /// Severity of a rule when the configuration does not set one.

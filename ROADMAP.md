@@ -19,8 +19,9 @@ Status of every planned feature. "Done" means implemented with tests in this rep
 | GitHub Action, pre-commit hook, release workflow | Action is run by CI on every push; pre-commit hook and release workflow written, not yet exercised |
 | HTML: skip tags, comments, entities, `script`/`style`/`code`/`pre` | Done |
 | LaTeX; source-code comments (C-like, script, hash, dash and CSS comment styles) | Done |
-| English: own word list and rules, no other checker underneath | Done: feature `en` (default); 16 rules; lines and quoted sentences; `dialect`; measured against JFLEG and UD English (README, Status) |
-| English: articles and commas, the bulk of what is still missed on JFLEG | Not started |
+| English: own word list and rules, no other checker underneath | Done: feature `en` (default); 18 rules; lines and quoted sentences; `dialect`; measured against JFLEG and UD English (README, Status) |
+| English: articles, and commas beyond `comma` and `introductory_comma`, the bulk of what is still missed on JFLEG | Not started |
+| English: misspelled names (flagged only when a known name is one slip away) | Not started |
 | LSP incremental sync, one lint per burst of edits | Done (the lint itself still covers the whole document) |
 | Presets `strict` and `casual` | Done |
 | Domain presets `technical`, `official`, `business` | Done (small built-in term lists: 15 and 10 entries) |

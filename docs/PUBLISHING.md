@@ -35,7 +35,7 @@ to the release. A tag with a hyphen (`v0.1.0-rc.1`) becomes a prerelease.
    cargo publish
    ```
 
-Notes: a published version can be yanked but never deleted or replaced. The `docs.rs` build runs
+Notes: a published version can be yanked, but never deleted or replaced. The `docs.rs` build runs
 without network access, so `Cargo.toml` tells it to skip the `ja` feature (the dictionary is
 downloaded at build time). The name `fumint` was free on 2026-12-04.
 

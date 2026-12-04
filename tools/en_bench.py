@@ -132,7 +132,7 @@ def jfleg(binary, prefix, extra):
     p = tp / max(tp + fp, 1)
     r = hit / max(gold, 1)
     f05 = 1.25 * p * r / max(0.25 * p + r, 1e-9)
-    print(f"sentences {len(src)}  findings {tp + fp}  precision {p:.3f}  recall {r:.3f}  F0.5 {f05:.3f}")
+    print(f"sentences {len(src)}  findings {tp + fp}  precision {p:.3f}  recall {r:.3f} ({hit}/{gold})  F0.5 {f05:.3f}")
     print(f"fix: {better} sentences closer to a rewrite, {worse} further")
     rules = sorted({k[0] for k in by_rule}, key=lambda k: -(by_rule[(k, True)] + by_rule[(k, False)]))
     for k in rules[:40]:
