@@ -733,6 +733,62 @@ pub fn units(src: &[char], mask: &[bool], format: Format) -> Vec<(usize, usize, 
         .collect()
 }
 
+/// Phrases of the other language inside the lines of `units`: a quoted Japanese sentence in
+/// a Vietnamese line, or Vietnamese words in a Japanese one. A Japanese phrase needs kana and
+/// three characters; a Vietnamese one needs a Vietnamese letter and two words.
+pub fn embedded(
+    src: &[char],
+    mask: &[bool],
+    units: &[(usize, usize, Option<Lang>)],
+) -> Vec<(usize, usize, Lang)> {
+    let ja_char = |c: char| {
+        is_kana(c) || is_han(c) || matches!(c, '、' | '。' | '・' | '々' | '！' | '？' | '「' | '」')
+    };
+    let vi_char =
+        |c: char| c == ' ' || matches!(c, ',' | '.' | '-') || (c.is_alphabetic() && !ja_char(c));
+    let mut out = Vec::new();
+    for &(s, e, lang) in units {
+        let Some(main) = lang else { continue };
+        let mut i = s;
+        while i < e {
+            let inside = |j: usize| {
+                !mask[j]
+                    && match main {
+                        Lang::Vi => ja_char(src[j]),
+                        Lang::Ja => vi_char(src[j]),
+                    }
+            };
+            if !inside(i) {
+                i += 1;
+                continue;
+            }
+            let start = i;
+            while i < e && inside(i) {
+                i += 1;
+            }
+            let run = &src[start..i];
+            let keep = match main {
+                Lang::Vi => {
+                    run.iter().any(|&c| is_kana(c))
+                        && run.iter().filter(|&&c| is_kana(c) || is_han(c)).count() >= 3
+                }
+                Lang::Ja => {
+                    run.iter().any(|&c| is_vi_specific(c))
+                        && run.split(|c| !c.is_alphabetic()).filter(|w| !w.is_empty()).count() >= 2
+                }
+            };
+            if keep {
+                let other = match main {
+                    Lang::Vi => Lang::Ja,
+                    Lang::Ja => Lang::Vi,
+                };
+                out.push((start, i, other));
+            }
+        }
+    }
+    out
+}
+
 /// What an inline directive turns off on one line.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Off {

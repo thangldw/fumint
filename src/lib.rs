@@ -179,6 +179,18 @@ pub const ADVISORY_RULES: &[&str] = &[
     "okurigana",
 ];
 
+/// Rules that judge a whole sentence or its surroundings. They are not applied to a phrase
+/// quoted inside a line of the other language.
+pub const SENTENCE_RULES: &[&str] = &[
+    "sentence_capitalization",
+    "sentence_length",
+    "spacing",
+    "max_ten",
+    "desu_masu_mix",
+    "latin_spacing",
+    "ascii_punct",
+];
+
 /// Severity of a rule when the configuration does not set one.
 pub fn default_severity(rule: &str) -> Severity {
     if ADVISORY_RULES.contains(&rule) {
@@ -339,11 +351,23 @@ impl Checker {
                 .and_then(|p| p.2)
                 .unwrap_or(default),
         };
+        // Phrases of the other language inside a line, checked with that language's rules.
+        let embedded = match lang {
+            Some(_) => Vec::new(),
+            None => doc::embedded(&src, &mask, &paragraphs),
+        };
+        let phrase_at = |s: usize, e: usize| {
+            embedded
+                .iter()
+                .find(|p| p.0 <= s && e <= p.1)
+                .map(|p| p.2)
+        };
         let needed = |l: Lang| match lang {
             Some(forced) => forced == l,
             None => {
                 paragraphs.is_empty() && default == l
                     || paragraphs.iter().any(|p| p.2.unwrap_or(default) == l)
+                    || embedded.iter().any(|p| p.2 == l)
             }
         };
 
@@ -365,7 +389,11 @@ impl Checker {
                 {
                     lint.message = format!("{}\n{why}", lint.message);
                 }
-                if lang_at(lint.span.start) == l {
+                let own = match phrase_at(lint.span.start, lint.span.end) {
+                    Some(phrase) => phrase == l && !SENTENCE_RULES.contains(&rule),
+                    None => lang_at(lint.span.start) == l,
+                };
+                if own {
                     found.push((rule, l, lint));
                 }
             }
@@ -601,4 +629,29 @@ mod tests {
         let got: Vec<_> = found.iter().map(|f| (f.lang, f.rule)).collect();
         assert_eq!(got, [(Lang::Vi, "tone_placement"), (Lang::Ja, "ra_nuki")]);
     }
+    #[cfg(feature = "ja")]
+    #[test]
+    fn checks_phrases_of_the_other_language_inside_a_line() {
+        let rules = |text: &str| -> Vec<(&'static str, Lang)> {
+            Checker::new(Config::default())
+                .check(text, None, doc::Format::Plain)
+                .unwrap()
+                .into_iter()
+                .map(|f| (f.rule, f.lang))
+                .collect()
+        };
+        // A Japanese quotation in a Vietnamese sentence.
+        assert_eq!(
+            rules("Anh ấy nói 「資料を見れます」 nhưng tôi không biết ngành đó có kịp hay không.\n"),
+            [("ra_nuki", Lang::Ja)]
+        );
+        // Vietnamese words in a Japanese sentence; its ASCII is not Japanese punctuation.
+        assert_eq!(
+            rules("田中さんは「tôi ko biết, thật đấy」と言って、資料を見ましたと答えた。\n"),
+            [("teencode", Lang::Vi)]
+        );
+        // A single quoted word is left alone.
+        assert!(rules("Tôi rất thích món すし của quán này.\n").is_empty());
+    }
+
 }
