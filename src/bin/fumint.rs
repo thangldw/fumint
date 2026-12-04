@@ -7,18 +7,21 @@ use std::process::ExitCode;
 
 use fumint::doc::Format;
 use fumint::vi::ToneStyle;
-use fumint::{Checker, Config, Lang, Severity, Suggestion, config};
+use fumint::{Checker, Lang, Severity, Suggestion, config};
 
 const USAGE: &str = "\
 usage: fumint [OPTIONS] [FILE...]          (stdin when no FILE or '-')
 
 options:
   --lang=vi|ja           force one language (default: detect per paragraph)
-  --markdown | --plain   input format (default: by extension; stdin is plain)
+  --markdown | --html | --plain
+                         input format (default: by extension; stdin is plain)
   --disable=RULE[,RULE]  turn rules off (repeatable)
   --tone-style=auto|old|new
                          Vietnamese tone placement in oa/oe/uy (default: auto)
   --explain=vi           explain Japanese findings in Vietnamese (for learners)
+  --vi-dict=PATH         Vietnamese word list (one entry per line, or hunspell .dic);
+                         enables the unknown_syllable and stray_syllable rules
   --config=PATH          configuration file (default: nearest .fumint.toml)
   --no-config            ignore configuration files
   --format=text|json     output format (default: text)
@@ -39,6 +42,7 @@ struct Opts {
     config: Option<String>,
     no_config: bool,
     explain_vi: bool,
+    vi_dict: Option<String>,
     json: bool,
     stats: bool,
     fix: bool,
@@ -68,6 +72,7 @@ fn parse() -> Result<Option<Opts>, String> {
             ("--lang", Some("vi")) => o.lang = Some(Lang::Vi),
             ("--lang", Some("ja")) => o.lang = Some(Lang::Ja),
             ("--markdown", None) => o.format = Some(Format::Markdown),
+            ("--html", None) => o.format = Some(Format::Html),
             ("--plain", None) => o.format = Some(Format::Plain),
             ("--disable", Some(v)) => o
                 .disabled
@@ -81,6 +86,7 @@ fn parse() -> Result<Option<Opts>, String> {
                 })
             }
             ("--explain", Some("vi")) => o.explain_vi = true,
+            ("--vi-dict", Some(v)) => o.vi_dict = Some(v.to_string()),
             ("--config", Some(v)) => o.config = Some(v.to_string()),
             ("--no-config", None) => o.no_config = true,
             ("--format", Some("text")) => o.json = false,
@@ -102,7 +108,7 @@ fn parse() -> Result<Option<Opts>, String> {
 }
 
 /// Project settings with command-line options applied on top.
-fn settings(o: &Opts) -> Result<(Config, Option<Lang>), String> {
+fn settings(o: &Opts) -> Result<(Checker, Option<Lang>), String> {
     let path = match (&o.config, o.no_config) {
         (_, true) => None,
         (Some(p), _) => Some(Path::new(p).to_path_buf()),
@@ -110,17 +116,20 @@ fn settings(o: &Opts) -> Result<(Config, Option<Lang>), String> {
             .ok()
             .and_then(|d| config::discover(&d)),
     };
-    let project = match path {
+    let mut project = match path {
         Some(p) => config::load(&p)?,
         None => config::Project::default(),
     };
-    let mut cfg = project.config;
+    if let Some(d) = &o.vi_dict {
+        project.vi_dictionary = Some(Path::new(d).to_path_buf());
+    }
+    let mut cfg = project.config.clone();
     cfg.disabled.extend(o.disabled.iter().cloned());
     if let Some(t) = o.tone_style {
         cfg.tone_style = t;
     }
     cfg.explain_vi |= o.explain_vi;
-    Ok((cfg, o.lang.or(project.lang)))
+    Ok((project.checker(cfg)?, o.lang.or(project.lang)))
 }
 
 fn describe(s: &Suggestion) -> String {
@@ -152,11 +161,10 @@ fn main() -> ExitCode {
         Ok(None) => return ExitCode::SUCCESS,
         Err(e) => return fail(format!("{e}\n\n{USAGE}")),
     };
-    let (cfg, lang) = match settings(&o) {
+    let (checker, lang) = match settings(&o) {
         Ok(s) => s,
         Err(e) => return fail(e),
     };
-    let checker = Checker::new(cfg);
     let multi = o.files.len() > 1;
     let (mut total, mut failing, mut json_items) = (0usize, 0usize, Vec::new());
     let mut per_rule: BTreeMap<&'static str, usize> = BTreeMap::new();

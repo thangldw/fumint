@@ -84,6 +84,14 @@ pub const RULES: &[RuleInfo] = &[
         description: "Flags sentences longer than 70 syllables.",
     },
     RuleInfo {
+        name: "unknown_syllable",
+        description: "Flags syllables that are in no dictionary entry ('triễn'). Needs a word list (vi_dictionary).",
+    },
+    RuleInfo {
+        name: "stray_syllable",
+        description: "Flags syllables that only exist inside compound words, used outside them ('giãi quyết'). Needs a word list (vi_dictionary).",
+    },
+    RuleInfo {
         name: "common_misspellings",
         description: "Flags a curated list of frequent misspellings such as 'xử dụng'.",
     },
@@ -494,11 +502,18 @@ fn rule_tone_style(src: &[char], toks: &[Tok], style: ToneStyle) -> Vec<Lint> {
         .collect()
 }
 
+/// Whether the letters form a Vietnamese syllable once the tone is set aside. Loanwords such
+/// as "kilômet" or "Genève" do not, and tone rules must leave them alone.
+fn plausible_syllable(st: &Stripped) -> bool {
+    let base = bases(st);
+    tone_index(&base, false).is_some_and(|at| is_valid_syllable(&put_tone(st, ACUTE, at)))
+}
+
 fn rule_tone_placement(src: &[char], toks: &[Tok]) -> Vec<Lint> {
     let mut out = Vec::new();
     for (span, w) in words(src, toks) {
         let st = strip(w);
-        if !looks_vietnamese(&st) {
+        if !looks_vietnamese(&st) || !plausible_syllable(&st) {
             continue;
         }
         let toned: Vec<usize> = st
@@ -530,7 +545,7 @@ fn rule_invalid_tone(src: &[char], toks: &[Tok]) -> Vec<Lint> {
     let mut out = Vec::new();
     for (span, w) in words(src, toks) {
         let st = strip(w);
-        if !looks_vietnamese(&st) {
+        if !looks_vietnamese(&st) || !plausible_syllable(&st) {
             continue;
         }
         let toned: Vec<(usize, char)> = st
@@ -1177,7 +1192,6 @@ const REDUNDANT: &[Phrase] = &[
 const TEENCODE: &[(&str, &str)] = &[
     ("ko", "không"),
     ("hok", "không"),
-    ("khum", "không"),
     ("dc", "được"),
     ("đc", "được"),
     ("ntn", "như thế nào"),
@@ -1228,6 +1242,252 @@ const PROPER_NOUNS: &[Phrase] = &[
     ("người Nhật", "", &[]),
 ];
 
+/// Key of a syllable that ignores case, normalisation form and where the tone mark sits
+/// ("hòa" and "hoà" share a key): toneless letters, then the tone.
+fn syllable_key(word: &[char]) -> String {
+    let nfc: Vec<char> = word.iter().collect::<String>().nfc().collect();
+    let st = strip(&nfc);
+    let mut key: String = st.iter().map(|&(b, _)| lower(b)).collect();
+    if let Some(t) = st.iter().find_map(|&(_, t)| t) {
+        key.push(t);
+    }
+    key
+}
+
+/// A user-supplied Vietnamese word list. Fumint ships none: the freely available lists
+/// (hunspell-vi, Hồ Ngọc Đức's Viet74K) are GPL and cannot be embedded in this crate.
+#[derive(Debug, Default)]
+pub struct Dictionary {
+    /// Every syllable of every entry.
+    syllables: HashSet<String>,
+    /// One-syllable entries: syllables that are words on their own.
+    single: HashSet<String>,
+    /// Entries of two or more syllables.
+    words: HashSet<String>,
+}
+
+impl Dictionary {
+    /// Parse a list with one word or phrase per line. Hunspell `.dic` files work too: the
+    /// leading count line and `/FLAGS` suffixes are ignored, as are `#` comments.
+    pub fn parse(text: &str) -> Self {
+        let mut d = Self::default();
+        for line in text.lines() {
+            let entry = line.split('/').next().unwrap_or("").trim();
+            if entry.is_empty()
+                || entry.starts_with('#')
+                || entry.chars().all(|c| c.is_ascii_digit())
+            {
+                continue;
+            }
+            let keys: Vec<String> = entry
+                .split(|c: char| c.is_whitespace() || c == '-')
+                .filter(|p| !p.is_empty())
+                .map(|p| syllable_key(&p.chars().collect::<Vec<_>>()))
+                .collect();
+            match keys.as_slice() {
+                [one] => {
+                    d.single.insert(one.clone());
+                }
+                _ => {
+                    d.words.insert(keys.join(" "));
+                }
+            }
+            d.syllables.extend(keys);
+        }
+        d
+    }
+
+    pub fn len(&self) -> usize {
+        self.syllables.len() + self.words.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+}
+
+/// Onset pairs that are pronounced alike in some dialects.
+const ONSET_CONFUSIONS: &[&[&str]] = &[&["s", "x"], &["ch", "tr"], &["d", "gi", "r"], &["l", "n"]];
+/// Final consonant pairs that are pronounced alike in some dialects.
+const CODA_CONFUSIONS: &[(&str, &str)] = &[("ng", "n"), ("n", "ng"), ("c", "t"), ("t", "c")];
+
+/// Spellings that sound like `word` to many speakers: hỏi/ngã swapped, a confusable onset or
+/// final consonant, i/y. Returned as [`syllable_key`]s paired with the respelled syllable.
+fn sound_alikes(word: &[char]) -> Vec<(String, Vec<char>)> {
+    let nfc: Vec<char> = word.iter().collect::<String>().nfc().collect();
+    let st = strip(&nfc);
+    let base: String = st.iter().map(|&(b, _)| lower(b)).collect();
+    let tone = st.iter().find_map(|&(_, t)| t);
+    let Some(onset) = ONSETS
+        .iter()
+        .filter(|o| base.starts_with(**o) && base.len() > o.len())
+        .max_by_key(|o| o.len())
+    else {
+        return Vec::new();
+    };
+    let rime = &base[onset.len()..];
+
+    let mut forms: Vec<(String, Option<char>)> = Vec::new();
+    match tone {
+        Some(HOOK) => forms.push((base.clone(), Some(TILDE))),
+        Some(TILDE) => forms.push((base.clone(), Some(HOOK))),
+        _ => {}
+    }
+    for group in ONSET_CONFUSIONS {
+        if group.contains(onset) {
+            for other in group.iter().filter(|o| *o != onset) {
+                // "gi" absorbs a following "i": gì, not giì.
+                let r = if *other == "gi" && rime.starts_with('i') && rime.len() > 1 {
+                    &rime[1..]
+                } else {
+                    rime
+                };
+                forms.push((format!("{other}{r}"), tone));
+            }
+        }
+    }
+    for (from, to) in CODA_CONFUSIONS {
+        // The stem must end in a vowel, so "n" never matches the tail of "ng" or "nh".
+        if let Some(stem) = rime.strip_suffix(from)
+            && !stem.is_empty()
+            && stem
+                .chars()
+                .next_back()
+                .is_some_and(|c| is_vowel(c) || is_modified_vowel(c))
+        {
+            forms.push((format!("{onset}{stem}{to}"), tone));
+        }
+    }
+    if let Some(stem) = base.strip_suffix('i') {
+        forms.push((format!("{stem}y"), tone));
+    } else if let Some(stem) = base.strip_suffix('y') {
+        forms.push((format!("{stem}i"), tone));
+    }
+
+    forms
+        .into_iter()
+        .filter_map(|(b, t)| {
+            let chars: Vec<char> = b.chars().collect();
+            let st: Stripped = chars.iter().map(|&c| (c, None)).collect();
+            let spelled = match t {
+                Some(t) => put_tone(&st, t, tone_index(&chars, false)?),
+                None => chars,
+            };
+            is_valid_syllable(&spelled).then(|| (syllable_key(&spelled), spelled))
+        })
+        .collect()
+}
+
+/// Lowercase Vietnamese-looking words with their keys, in order, for dictionary rules.
+fn keyed_words(src: &[char], toks: &[Tok]) -> Vec<(usize, Span<char>, String)> {
+    toks.iter()
+        .enumerate()
+        .filter(|(_, t)| t.kind == Kind::Word)
+        .map(|(i, t)| {
+            (
+                i,
+                Span::new(t.start, t.end),
+                syllable_key(&src[t.start..t.end]),
+            )
+        })
+        .collect()
+}
+
+fn rule_unknown_syllable(src: &[char], toks: &[Tok], dict: &Dictionary) -> Vec<Lint> {
+    let mut out = Vec::new();
+    for (span, w) in words(src, toks) {
+        // Names, abbreviations, foreign words and unaccented text are not judged.
+        if !w.iter().all(|c| c.is_lowercase() || is_combining(*c))
+            || !looks_vietnamese(&strip(w))
+            || !is_valid_syllable(w)
+            || dict.syllables.contains(&syllable_key(w))
+        {
+            continue;
+        }
+        let suggestions: Vec<Suggestion> = sound_alikes(w)
+            .into_iter()
+            .filter(|(key, _)| dict.syllables.contains(key))
+            .map(|(_, spelled)| Suggestion::ReplaceWith(spelled))
+            .collect();
+        out.push(lint(
+            span,
+            LintKind::Spelling,
+            format!(
+                "Không có âm tiết \"{}\" trong từ điển.",
+                w.iter().collect::<String>()
+            ),
+            suggestions,
+        ));
+    }
+    out
+}
+
+/// A syllable that the dictionary only knows inside longer words ("giãi" in "giãi bày"), used
+/// here outside all of them. Free-standing words ("hai", "ra") are never judged this way: on
+/// the UD treebank, swapping sound-alikes into those produced only false alarms.
+fn rule_stray_syllable(src: &[char], toks: &[Tok], dict: &Dictionary) -> Vec<Lint> {
+    let ws = keyed_words(src, toks);
+    let adjacent = |a: usize, b: usize| {
+        ws[b].0 == ws[a].0 + 2 && {
+            let sep = toks[ws[a].0 + 1];
+            sep.kind == Kind::Space && sep.end - sep.start == 1
+        }
+    };
+    // Whether words[from..to] is a dictionary word of 2 to 4 syllables.
+    let is_word = |from: usize, to: usize| {
+        (from..to - 1).all(|i| adjacent(i, i + 1)) && {
+            let keys: Vec<&str> = ws[from..to].iter().map(|w| w.2.as_str()).collect();
+            dict.words.contains(&keys.join(" "))
+        }
+    };
+    let mut out = Vec::new();
+    for k in 0..ws.len() {
+        let (span, key) = (ws[k].1, &ws[k].2);
+        let w = &src[span.start..span.end];
+        // Unaccented tokens are too often foreign words ("jean", "com") to judge.
+        if !w.iter().all(|c| c.is_lowercase() || is_combining(*c))
+            || !looks_vietnamese(&strip(w))
+            || !dict.syllables.contains(key)
+            || dict.single.contains(key)
+        {
+            continue;
+        }
+        let in_a_word = (2..=4usize).any(|n| {
+            (k.saturating_sub(n - 1)..=k)
+                .any(|from| from + n <= ws.len() && is_word(from, from + n))
+        });
+        // A misspelled neighbour is reported on its own; it is why no word matched here.
+        let unknown = |n: usize| !dict.syllables.contains(&ws[n].2);
+        let beside_unknown = k > 0 && adjacent(k - 1, k) && unknown(k - 1)
+            || k + 1 < ws.len() && adjacent(k, k + 1) && unknown(k + 1);
+        if in_a_word || beside_unknown {
+            continue;
+        }
+        // Prefer a sound-alike that makes a word with a neighbour.
+        let fits = |alt: &str| {
+            k > 0 && adjacent(k - 1, k) && dict.words.contains(&format!("{} {alt}", ws[k - 1].2))
+                || k + 1 < ws.len()
+                    && adjacent(k, k + 1)
+                    && dict.words.contains(&format!("{alt} {}", ws[k + 1].2))
+        };
+        let suggestions: Vec<Suggestion> = sound_alikes(w)
+            .into_iter()
+            .filter(|(alt, _)| fits(alt))
+            .map(|(_, spelled)| Suggestion::ReplaceWith(spelled))
+            .collect();
+        out.push(lint(
+            span,
+            LintKind::Spelling,
+            format!(
+                "\"{}\" chỉ xuất hiện trong từ ghép, nhưng ở đây không tạo thành từ nào trong từ điển.",
+                w.iter().collect::<String>()
+            ),
+            suggestions,
+        ));
+    }
+    out
+}
+
 /// Occurrences of table phrases: words separated by single spaces, compared case-insensitively
 /// in NFC. Yields the matched span and the table entry.
 fn phrase_matches<'t>(
@@ -1245,9 +1505,22 @@ fn phrase_matches<'t>(
         .iter()
         .map(|(_, t)| nfc_lower(&src[t.start..t.end]))
         .collect();
+    // Entries indexed by their first word, so each token only tries the phrases it can start.
+    let split: Vec<Vec<String>> = table
+        .iter()
+        .map(|e| e.0.split(' ').map(str::to_lowercase).collect())
+        .collect();
+    let mut by_first: std::collections::HashMap<&str, Vec<usize>> =
+        std::collections::HashMap::new();
+    for (n, parts) in split.iter().enumerate() {
+        by_first.entry(parts[0].as_str()).or_default().push(n);
+    }
     for (k, &(i, first)) in word_toks.iter().enumerate() {
-        for entry in table {
-            let parts: Vec<String> = entry.0.split(' ').map(str::to_lowercase).collect();
+        for &e in by_first
+            .get(lowered[k].as_str())
+            .map_or(&[][..], Vec::as_slice)
+        {
+            let (entry, parts) = (&table[e], &split[e]);
             let fits = parts.iter().enumerate().all(|(n, part)| {
                 word_toks.get(k + n).is_some_and(|&(j, _)| {
                     // Consecutive words must be separated by exactly one space.
@@ -1530,6 +1803,7 @@ fn rule_sentence_length(src: &[char], toks: &[Tok]) -> Vec<Lint> {
 pub struct Linter {
     pub tone_style: ToneStyle,
     disabled: HashSet<&'static str>,
+    dictionary: Option<std::sync::Arc<Dictionary>>,
 }
 
 impl Linter {
@@ -1539,6 +1813,12 @@ impl Linter {
 
     pub fn with_tone_style(mut self, style: ToneStyle) -> Self {
         self.tone_style = style;
+        self
+    }
+
+    /// Enable the dictionary rules (`unknown_syllable`, `stray_syllable`).
+    pub fn with_dictionary(mut self, dictionary: std::sync::Arc<Dictionary>) -> Self {
+        self.dictionary = Some(dictionary);
         self
     }
 
@@ -1625,6 +1905,17 @@ impl Linter {
         }
         if on("sentence_length") {
             out.extend(tag("sentence_length", rule_sentence_length(src, &toks)));
+        }
+        if let Some(dict) = &self.dictionary {
+            if on("unknown_syllable") {
+                out.extend(tag(
+                    "unknown_syllable",
+                    rule_unknown_syllable(src, &toks, dict),
+                ));
+            }
+            if on("stray_syllable") {
+                out.extend(tag("stray_syllable", rule_stray_syllable(src, &toks, dict)));
+            }
         }
         if on("common_misspellings") {
             out.extend(tag(
@@ -1746,6 +2037,47 @@ mod tests {
         let long = format!("Tôi {} đi.", "rất ".repeat(70).trim_end());
         assert_eq!(rules(&long), ["sentence_length"]);
         assert_eq!(rules("Tôi rất vui."), [] as [&str; 0]);
+    }
+
+    fn dict_rules(text: &str) -> Vec<(&'static str, String)> {
+        let dict = Dictionary::parse(
+            "4\ngiải\nquyết\ngiải quyết\ngiãi bày\ntôi\nsẽ\nhóa\nvăn hóa\ntriển lãm/AB\n# comment\nbày\n",
+        );
+        let linter = Linter::new().with_dictionary(std::sync::Arc::new(dict));
+        let src: Vec<char> = text.chars().collect();
+        linter
+            .lint_tagged(&src)
+            .into_iter()
+            .filter(|(r, _)| matches!(*r, "unknown_syllable" | "stray_syllable"))
+            .map(|(r, l)| (r, apply_first_suggestions(text, &[l])))
+            .collect()
+    }
+
+    #[test]
+    fn dictionary_rules() {
+        // "giãi" exists only in "giãi bày"; next to "quyết" the sound-alike "giải" makes a word.
+        assert_eq!(
+            dict_rules("tôi sẽ giãi quyết"),
+            [("stray_syllable", "tôi sẽ giải quyết".to_string())]
+        );
+        assert_eq!(dict_rules("tôi sẽ giãi bày, giải quyết"), []);
+        // "triễn" is in no entry; "triển" is.
+        assert_eq!(
+            dict_rules("triễn lãm"),
+            [("unknown_syllable", "triển lãm".to_string())]
+        );
+        // Tone placement and capitalised names do not matter.
+        assert_eq!(dict_rules("văn hoá Trĩu"), []);
+    }
+
+    #[test]
+    fn loanwords_are_not_judged_as_syllables() {
+        // Found on the UD Vietnamese treebank.
+        assert_eq!(
+            rules("Đoàn êkip đi 5 kilômet đến Genève, đèn néon sáng, khum tay lại."),
+            [] as [&str; 0]
+        );
+        assert_eq!(rules("Con chuôt chạy."), ["invalid_tone"]);
     }
 
     #[test]
@@ -1899,7 +2231,7 @@ mod tests {
     fn rules_can_be_disabled() {
         let l = Linter::new().disable("spacing").disable("no_such_rule");
         assert_eq!(l.lint("a ,b").len(), 0);
-        assert_eq!(Linter::rules().len(), 17);
+        assert_eq!(Linter::rules().len(), 19);
     }
 
     #[test]

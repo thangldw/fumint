@@ -115,6 +115,31 @@ pub(crate) fn tag(
     lints.into_iter().map(move |l| (rule, l))
 }
 
+/// Rules that give advice rather than report mistakes. On real text (the UD treebanks) they
+/// fire on many well-formed sentences, so they are `Info` unless configured otherwise and do
+/// not fail the exit status.
+pub const ADVISORY_RULES: &[&str] = &[
+    "sentence_length",
+    "max_ten",
+    "doubled_joshi",
+    "no_chain",
+    "doubled_conjunction",
+    "double_negative",
+    "redundant",
+    "redundant_phrase",
+    "kana_preferred",
+    "okurigana",
+];
+
+/// Severity of a rule when the configuration does not set one.
+pub fn default_severity(rule: &str) -> Severity {
+    if ADVISORY_RULES.contains(&rule) {
+        Severity::Info
+    } else {
+        Severity::Warning
+    }
+}
+
 /// Name of the rule that reports [`Config::terms`].
 pub const TERM_RULE: &str = "term";
 
@@ -186,6 +211,12 @@ impl Checker {
             ja: std::sync::OnceLock::new(),
             config,
         }
+    }
+
+    /// Enable the Vietnamese dictionary rules with a user-supplied word list.
+    pub fn with_vi_dictionary(mut self, dictionary: std::sync::Arc<vi::Dictionary>) -> Self {
+        self.vi = self.vi.with_dictionary(dictionary);
+        self
     }
 
     pub fn config(&self) -> &Config {
@@ -329,7 +360,7 @@ impl Checker {
                     .rev()
                     .find(|(r, _)| r == rule)
                     .map(|(_, s)| *s)
-                    .unwrap_or_default(),
+                    .unwrap_or_else(|| default_severity(rule)),
                 lint,
             })
             .collect();

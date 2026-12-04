@@ -403,7 +403,8 @@ impl KeigoRules {
     fn new() -> Self {
         Self {
             ni_nar: Regex::new(
-                r"(?P<p>[おご])(?P<s>[\p{Han}\p{Hiragana}]{1,6}?)になられ(?P<e>る|ます|ました|ません|た|て|ない|れば)",
+                // The stem is a verb stem (読み, 取り, 利用), never a phrase with particles in it.
+                r"(?P<p>[おご])(?P<s>\p{Han}{1,2}[\p{Hiragana}--[はをがのにでともへ]]{0,2}|[\p{Hiragana}--[はをがのにでともへ]]{2,4})になられ(?P<e>る|ます|ました|ません|た|て|ない|れば)",
             )
             .expect("valid regex"),
             verb: Regex::new(
@@ -539,14 +540,25 @@ fn rule_sa_ire(morphs: &[Morph]) -> Vec<Lint> {
 
 fn rule_tari_tari(morphs: &[Morph]) -> Vec<Lint> {
     let mut out = Vec::new();
+    let is_tari = |m: &Morph| m.pos1 == "並立助詞" && matches!(m.surface.as_str(), "たり" | "だり");
     for s in morph_sentences(morphs) {
-        let tari: Vec<&Morph> = s
+        let tari: Vec<usize> = (0..s.len()).filter(|&i| is_tari(&s[i])).collect();
+        let [at] = tari.as_slice() else { continue };
+        // 「〜たりする」「〜たりもする」 with a single たり gives one example and is fine. The
+        // error is a second action listed without its own たり: 「見たり、本を読む」.
+        let rest = &s[at + 1..];
+        let closes = rest
             .iter()
-            .filter(|m| m.pos1 == "並立助詞" && matches!(m.surface.as_str(), "たり" | "だり"))
-            .collect();
-        if let [only] = tari.as_slice() {
+            .find(|m| !matches!(m.pos.as_str(), "助詞" | "記号"))
+            .is_none_or(|m| {
+                m.base == "する" || m.pos != "動詞" && rest.iter().all(|r| r.pos != "動詞")
+            });
+        let another_verb = rest
+            .iter()
+            .any(|m| m.pos == "動詞" && m.pos1 == "自立" && m.base != "する");
+        if !closes && another_verb {
             out.push(lint(
-                only.span,
+                s[*at].span,
                 LintKind::Grammar,
                 "「〜たり」は「〜たり〜たりする」のように繰り返して使います。",
                 Vec::new(),
@@ -588,7 +600,8 @@ fn rule_doubled_joshi(morphs: &[Morph]) -> Vec<Lint> {
                 units.push((key, Span::new(m.span.start, s[j - 1].span.end), checked));
                 i = j;
             } else {
-                if m.pos1 == "読点" || m.pos1 == "括弧開" || m.pos1 == "括弧閉" {
+                if m.pos1 == "読点" || m.pos1 == "括弧開" || m.pos1 == "括弧閉" || m.surface == ","
+                {
                     units.push((String::new(), m.span, false));
                 }
                 i += 1;
@@ -883,21 +896,17 @@ const OKURIGANA: &[(&str, &str)] = &[
     ("恥かし", "恥ずかし"),
 ];
 
-fn rule_okurigana(src: &[char]) -> Vec<Lint> {
+fn rule_okurigana(morphs: &[Morph]) -> Vec<Lint> {
     let mut out = Vec::new();
-    for (bad, good) in OKURIGANA {
-        let needle: Vec<char> = bad.chars().collect();
-        for span in find_all(src, &needle, |_| false) {
-            // 「少い」 inside 「少ない」 etc. cannot happen, but 「行な」 must be followed by kana.
-            if !src
-                .get(span.end)
-                .is_some_and(|c| ('\u{3040}'..='\u{309F}').contains(c))
-                && bad != &"少い"
-            {
-                continue;
-            }
+    for m in morphs {
+        // Matching inside one inflecting word keeps 「銀行など」 from looking like 「行な…」.
+        if !matches!(m.pos.as_str(), "動詞" | "形容詞" | "副詞") {
+            continue;
+        }
+        if let Some((bad, good)) = OKURIGANA.iter().find(|(bad, _)| m.surface.starts_with(bad)) {
+            let n = bad.chars().count();
             out.push(lint(
-                span,
+                Span::new(m.span.start, m.span.start + n),
                 LintKind::Spelling,
                 format!("送り仮名は「{good}」が本則です。"),
                 vec![Suggestion::ReplaceWith(good.chars().collect())],
@@ -1041,7 +1050,7 @@ fn is_japanese(c: char) -> bool {
 }
 
 fn rule_ascii_punct(src: &[char]) -> Vec<Lint> {
-    let mut out = Vec::new();
+    let mut found: Vec<(usize, char)> = Vec::new();
     for (i, &c) in src.iter().enumerate() {
         if !matches!(c, ',' | '.' | '!' | '?') {
             continue;
@@ -1055,20 +1064,34 @@ fn rule_ascii_punct(src: &[char]) -> Vec<Lint> {
         if next == Some(c) || !next.is_none_or(|n| n.is_whitespace() || is_japanese(n)) {
             continue;
         }
-        let (to, name) = match c {
-            ',' => ('、', "読点"),
-            '.' => ('。', "句点"),
-            '!' => ('！', "感嘆符"),
-            _ => ('？', "疑問符"),
-        };
-        out.push(lint(
-            Span::new(i, i + 1),
-            LintKind::Punctuation,
-            format!("日本語の文章では全角の{name}「{to}」を使用してください。"),
-            vec![Suggestion::ReplaceWith(vec![to])],
-        ));
+        found.push((i, c));
     }
-    out
+    // Some publications use "," as their comma throughout. That is a style, so commas are
+    // only reported when they are the minority, or too few to be a deliberate choice.
+    let ascii_commas = found.iter().filter(|f| f.1 == ',').count();
+    let wide_commas = src.iter().filter(|c| **c == '、').count();
+    let comma = ascii_commas <= wide_commas || ascii_commas < 3;
+    found
+        .into_iter()
+        .filter(|&(_, c)| match c {
+            ',' => comma,
+            _ => true,
+        })
+        .map(|(i, c)| {
+            let (to, name) = match c {
+                ',' => ('、', "読点"),
+                '.' => ('。', "句点"),
+                '!' => ('！', "感嘆符"),
+                _ => ('？', "疑問符"),
+            };
+            lint(
+                Span::new(i, i + 1),
+                LintKind::Punctuation,
+                format!("日本語の文章では全角の{name}「{to}」を使用してください。"),
+                vec![Suggestion::ReplaceWith(vec![to])],
+            )
+        })
+        .collect()
 }
 
 const MAX_SENTENCE: usize = 100;
@@ -1377,7 +1400,7 @@ impl Linter {
             out.extend(tag("kana_preferred", rule_kana_preferred(&morphs)));
         }
         if on("okurigana") {
-            out.extend(tag("okurigana", rule_okurigana(&src)));
+            out.extend(tag("okurigana", rule_okurigana(&morphs)));
         }
         if on("bracket_pairs") {
             out.extend(tag("bracket_pairs", rule_bracket_pairs(&src)));
@@ -1553,6 +1576,23 @@ mod tests {
     }
 
     #[test]
+    fn findings_from_the_ud_japanese_treebank() {
+        // The keigo stem must not swallow a preceding phrase.
+        let l = lints("トロ刺身のお皿はお取りになられましたか。");
+        assert_eq!(l.len(), 1);
+        assert_eq!(l[0].span, Span::new(8, 18));
+        // A document written with "," throughout is a style, not an error; a stray one is.
+        assert_eq!(
+            rules("5月11日,あいにくの雨でしたが,予定どおり開催し,多くの人が集まった。"),
+            [] as [&str; 0]
+        );
+        assert_eq!(
+            rules("今日は、晴れです。明日は,雨です、たぶん。"),
+            ["ascii_punct"]
+        );
+    }
+
+    #[test]
     fn colloquial_verb_forms() {
         assert_eq!(
             fixed("資料を作ってる。本を読んでます。"),
@@ -1569,6 +1609,11 @@ mod tests {
     #[test]
     fn sentence_structure_rules() {
         assert_eq!(rules("休日は映画を見たり本を読みます。"), ["tari_tari"]);
+        // A single たり closed by する is an accepted way to give one example.
+        assert_eq!(
+            rules("後で分かったりする。音楽をかけたりもする。混乱させたりしないこと。"),
+            [] as [&str; 0]
+        );
         assert_eq!(rules("映画を見たり、本を読んだりします。"), [] as [&str; 0]);
         assert_eq!(rules("東京で駅で会った。"), ["doubled_joshi"]);
         assert_eq!(
@@ -1610,7 +1655,10 @@ mod tests {
             fixed("会議を行なう。気持ちを表わす。"),
             "会議を行う。気持ちを表す。"
         );
-        assert_eq!(rules("銀行に行く。行う予定だ。"), [] as [&str; 0]);
+        assert_eq!(
+            rules("銀行に行く。行う予定だ。学習塾、銀行など多様な店舗がある。"),
+            [] as [&str; 0]
+        );
     }
 
     #[test]

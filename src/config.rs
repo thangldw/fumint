@@ -7,6 +7,7 @@
 //! explain = "vi"                # explain Japanese findings in Vietnamese
 //! words = ["FPT", "Kubernetes"] # never flagged
 //! dictionary = "words.txt"      # one word per line; default ".fumint-words.txt"
+//! vi_dictionary = "Viet74K.txt" # Vietnamese word list enabling the dictionary rules
 //!
 //! [severity]
 //! term = "error"                # "error" | "warning" | "info" | "off"
@@ -34,6 +35,24 @@ pub struct Project {
     pub lang: Option<Lang>,
     /// Where "add to dictionary" appends, and where extra words were read from.
     pub dictionary: Option<PathBuf>,
+    /// Vietnamese word list enabling the dictionary rules (see [`crate::vi::Dictionary`]).
+    pub vi_dictionary: Option<PathBuf>,
+}
+
+impl Project {
+    /// A checker for these settings, with the Vietnamese word list loaded if one is set.
+    pub fn checker(&self, config: Config) -> Result<crate::Checker, String> {
+        let checker = crate::Checker::new(config);
+        match &self.vi_dictionary {
+            Some(path) => {
+                let text = std::fs::read_to_string(path)
+                    .map_err(|e| format!("{}: {e}", path.display()))?;
+                Ok(checker
+                    .with_vi_dictionary(std::sync::Arc::new(crate::vi::Dictionary::parse(&text))))
+            }
+            None => Ok(checker),
+        }
+    }
 }
 
 fn strings(key: &str, v: &Value) -> Result<Vec<String>, String> {
@@ -53,11 +72,16 @@ fn string<'a>(key: &str, v: &'a Value) -> Result<&'a str, String> {
 /// Parse configuration text. Unknown keys are errors so typos do not pass silently.
 /// Returns the settings and the `dictionary` path exactly as written.
 pub fn parse(text: &str) -> Result<(Project, Option<String>), String> {
+    parse_paths(text).map(|(p, dictionary, _)| (p, dictionary))
+}
+
+fn parse_paths(text: &str) -> Result<(Project, Option<String>, Option<String>), String> {
     let table: Table = text
         .parse()
         .map_err(|e: toml::de::Error| e.message().to_string())?;
     let mut p = Project::default();
     let mut dictionary = None;
+    let mut vi_dictionary = None;
     for (key, v) in &table {
         match key.as_str() {
             "lang" => {
@@ -86,6 +110,7 @@ pub fn parse(text: &str) -> Result<(Project, Option<String>), String> {
             "disabled" => p.config.disabled.extend(strings(key, v)?),
             "words" => p.config.words.extend(strings(key, v)?),
             "dictionary" => dictionary = Some(string(key, v)?.to_string()),
+            "vi_dictionary" => vi_dictionary = Some(string(key, v)?.to_string()),
             "severity" => {
                 let t = v.as_table().ok_or("`severity` must be a table")?;
                 for (rule, level) in t {
@@ -117,7 +142,7 @@ pub fn parse(text: &str) -> Result<(Project, Option<String>), String> {
             other => return Err(format!("unknown key: {other}")),
         }
     }
-    Ok((p, dictionary))
+    Ok((p, dictionary, vi_dictionary))
 }
 
 /// Nearest [`FILE`] in `start` or one of its ancestors.
@@ -141,8 +166,10 @@ fn read_words(path: &Path) -> Vec<String> {
 /// Load a configuration file and the word list next to it.
 pub fn load(path: &Path) -> Result<Project, String> {
     let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
-    let (mut p, dictionary) = parse(&text).map_err(|e| format!("{}: {e}", path.display()))?;
+    let (mut p, dictionary, vi_dictionary) =
+        parse_paths(&text).map_err(|e| format!("{}: {e}", path.display()))?;
     let dir = path.parent().unwrap_or(Path::new("."));
+    p.vi_dictionary = vi_dictionary.map(|d| dir.join(d));
     let words = dir.join(dictionary.as_deref().unwrap_or(WORDS_FILE));
     if dictionary.is_some() && !words.is_file() {
         return Err(format!(

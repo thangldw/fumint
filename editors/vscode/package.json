@@ -14,7 +14,8 @@
   ],
   "activationEvents": [
     "onLanguage:plaintext",
-    "onLanguage:markdown"
+    "onLanguage:markdown",
+    "onLanguage:html"
   ],
   "main": "./extension.js",
   "contributes": {

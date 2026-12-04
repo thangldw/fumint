@@ -75,6 +75,8 @@ let ja = fumint::ja::Linter::new()?.lint("朝ご飯を食べれる。")?;
 
 - **Markdown** (`.md`, `.markdown`, `.mdx`, or `--markdown`): front matter, code blocks, inline
   code, link targets, HTML and table markup are skipped. URLs are skipped in every format.
+- **HTML** (`.html`, `.htm`, or `--html`): tags, comments, character references and the
+  contents of `script`, `style`, `code` and `pre` are skipped.
 - **Mixed languages**: each paragraph is checked in its own language; force one with `--lang`.
 - **Inline directives**, in any comment syntax:
   `fumint-disable [rules]` … `fumint-enable`, `fumint-disable-line`, `fumint-disable-next-line`.
@@ -94,6 +96,8 @@ tone_style = "auto"            # "auto" | "old" | "new"
 disabled = ["max_ten"]
 words = ["FPT", "Kubernetes"]  # never flagged; more in .fumint-words.txt, one per line
 
+vi_dictionary = "Viet74K.txt"  # optional Vietnamese word list, see below
+
 [severity]                     # "error" | "warning" | "info" | "off"
 term = "error"                 # info-level findings do not fail the exit status
 
@@ -103,6 +107,23 @@ patterns = ["サーバ"]
 ```
 
 In editors, the "add to dictionary" quick fix appends to `.fumint-words.txt`.
+
+### Vietnamese word list (optional)
+
+Two more Vietnamese rules need a word list, which Fumint does not ship: the freely available
+lists are GPL (Hồ Ngọc Đức's [Viet74K](https://github.com/duyet/vietnamese-wordlist), the
+hunspell-vi dictionary) and cannot be embedded in an Apache-2.0 crate. Download one yourself and
+point Fumint at it with `vi_dictionary = "Viet74K.txt"` in `.fumint.toml` or `--vi-dict=PATH`.
+The format is one word or phrase per line; hunspell `.dic` files work too.
+
+| rule | example |
+| --- | --- |
+| `unknown_syllable` | `triễn`, `kiễm`: well-formed syllables that no dictionary entry contains |
+| `stray_syllable` | a syllable that only exists inside compounds, used outside all of them |
+
+Context-dependent confusions between two real words (`sữa chữa`, `hổ trợ`) are **not** found by
+the word list: swapping sound-alikes into word pairs was tried and produced almost only false
+alarms on real text, so those stay in the hand-written `common_misspellings` table.
 
 ### CI and hooks
 
@@ -159,10 +180,22 @@ Build Vietnamese only with `--no-default-features`.
 
 ## Status
 
-Early. Verified: unit and integration tests (CLI, language server over stdio); the hunspell-vi
-word list (6,632 syllables) flags 1 entry (`têt`, correctly); hand-written clean samples in
-both languages produce no findings. Not yet measured on real-world prose corpora. See
-[ROADMAP.md](ROADMAP.md) for what is done and what is planned.
+Early. What has been measured:
+
+- Unit and integration tests (CLI, language server over stdio).
+- [UD Vietnamese-VTB](https://github.com/UniversalDependencies/UD_Vietnamese-VTB) (3,323 news
+  sentences, about 70,000 syllables): with the tokenisation-dependent `spacing` rule off,
+  50 findings. The spelling findings are real errors in the corpus (`bắc đầu`, `kỹ luật`,
+  `chuôt`, lowercase `hà nội`); the rest are document-level consistency rules firing because
+  the corpus mixes many articles. With Viet74K loaded, the two dictionary rules add 23 findings,
+  nearly all proper names the corpus writes in lowercase.
+- [UD Japanese-GSD](https://github.com/UniversalDependencies/UD_Japanese-GSD) (8,100 sentences):
+  findings were sampled per rule and the rules corrected (keigo span, `行な` inside `銀行など`,
+  single `たり`, comma style). Advice-type rules fire on about 11% of sentences and are therefore
+  `info` by default.
+
+Neither corpus is a labelled error corpus, so these numbers bound false alarms, not recall.
+See [ROADMAP.md](ROADMAP.md) for what is done and what is planned.
 
 ## License
 

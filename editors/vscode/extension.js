@@ -14,6 +14,7 @@ function activate(context) {
       documentSelector: [
         { scheme: "file", language: "plaintext" },
         { scheme: "file", language: "markdown" },
+        { scheme: "file", language: "html" },
       ],
       initializationOptions: {
         disabled: config.get("disabled", []),

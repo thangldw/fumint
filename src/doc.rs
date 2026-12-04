@@ -8,14 +8,17 @@ pub enum Format {
     #[default]
     Plain,
     Markdown,
+    Html,
 }
 
 impl Format {
-    /// Markdown for `.md`, `.markdown` and `.mdx`; plain text otherwise.
+    /// Markdown for `.md`, `.markdown` and `.mdx`, HTML for `.html`, `.htm` and `.xhtml`; plain
+    /// text otherwise.
     pub fn from_path(path: &str) -> Self {
         let ext = path.rsplit('.').next().unwrap_or("").to_ascii_lowercase();
         match ext.as_str() {
             "md" | "markdown" | "mdx" => Format::Markdown,
+            "html" | "htm" | "xhtml" => Format::Html,
             _ => Format::Plain,
         }
     }
@@ -67,6 +70,80 @@ fn mask_urls(src: &[char], mask: &mut [bool], start: usize, end: usize) {
             }
             fill(mask, i, j);
             i = j.max(i + 1);
+        } else if src[i] == '@' && i > start && i + 1 < end && src[i - 1].is_ascii_alphanumeric() {
+            // E-mail address: the whole run of non-space ASCII around the "@".
+            let part = |c: char| c.is_ascii_alphanumeric() || "._-+".contains(c);
+            let mut a = i;
+            while a > start && part(src[a - 1]) {
+                a -= 1;
+            }
+            let mut b = i + 1;
+            while b < end && part(src[b]) {
+                b += 1;
+            }
+            while b > i + 1 && ".-".contains(src[b - 1]) {
+                b -= 1;
+            }
+            fill(mask, a, b);
+            i = b.max(i + 1);
+        } else {
+            i += 1;
+        }
+    }
+}
+
+/// Tags, comments, character references and the contents of `script`, `style`, `code` and
+/// `pre` elements.
+fn mask_html(src: &[char], mask: &mut [bool]) {
+    const RAW: [&str; 4] = ["script", "style", "code", "pre"];
+    let n = src.len();
+    let mut i = 0;
+    while i < n {
+        if starts_with(src, i, "<!--") {
+            let end = find(src, i, n, "-->").map_or(n, |k| k + 3);
+            fill(mask, i, end);
+            i = end;
+        } else if src[i] == '<'
+            && src
+                .get(i + 1)
+                .is_some_and(|c| c.is_ascii_alphabetic() || "/!?".contains(*c))
+        {
+            let close = find(src, i, n, ">").map_or(n, |k| k + 1);
+            let name: String = src[i + 1..close]
+                .iter()
+                .take_while(|c| c.is_ascii_alphanumeric())
+                .collect::<String>()
+                .to_ascii_lowercase();
+            let end = if RAW.contains(&name.as_str()) {
+                let closing = format!("</{name}");
+                (close..n)
+                    .find(|&k| {
+                        (k..)
+                            .zip(closing.chars())
+                            .all(|(j, p)| src.get(j).is_some_and(|c| c.to_ascii_lowercase() == p))
+                    })
+                    .and_then(|k| find(src, k, n, ">"))
+                    .map_or(n, |k| k + 1)
+            } else {
+                close
+            };
+            fill(mask, i, end);
+            i = end;
+        } else if src[i] == '&' {
+            // &amp; &#12354; &#x3042;
+            let end = (i + 1..n.min(i + 12)).find(|&k| src[k] == ';');
+            match end {
+                Some(k)
+                    if src[i + 1..k]
+                        .iter()
+                        .all(|c| c.is_ascii_alphanumeric() || *c == '#')
+                        && k > i + 1 =>
+                {
+                    fill(mask, i, k + 1);
+                    i = k + 1;
+                }
+                _ => i += 1,
+            }
         } else {
             i += 1;
         }
@@ -80,8 +157,13 @@ pub fn mask(src: &[char], format: Format) -> Vec<bool> {
     for &(s, e) in &lines {
         mask_urls(src, &mut mask, s, e);
     }
-    if format == Format::Plain {
-        return mask;
+    match format {
+        Format::Plain => return mask,
+        Format::Html => {
+            mask_html(src, &mut mask);
+            return mask;
+        }
+        Format::Markdown => {}
     }
 
     let line_is =
@@ -452,10 +534,24 @@ mod tests {
     }
 
     #[test]
+    fn html_masks_tags_and_raw_elements() {
+        assert_eq!(
+            prose(
+                "<p class=\"a\">Sách <b>hay</b> &amp; rẻ</p><script>var a  = 1;</script><!-- x --><PRE>a  b</PRE>ok",
+                Format::Html
+            ),
+            "░░░░░░░░░░░░░Sách ░░░hay░░░░ ░░░░░ rẻ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ok"
+        );
+    }
+
+    #[test]
     fn plain_text_masks_only_urls() {
         assert_eq!(
-            prose("Xem https://fpt.com/a?b=1. `code` *sao*", Format::Plain),
-            "Xem ░░░░░░░░░░░░░░░░░░░░░. `code` *sao*"
+            prose(
+                "Xem https://fpt.com/a?b=1. `code` *sao*, gửi a.b@fpt.com.vn.",
+                Format::Plain
+            ),
+            "Xem ░░░░░░░░░░░░░░░░░░░░░. `code` *sao*, gửi ░░░░░░░░░░░░░░."
         );
     }
 

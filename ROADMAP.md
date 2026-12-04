@@ -17,12 +17,15 @@ Status of every planned feature. "Done" means implemented with tests in this rep
 | Learner mode: Vietnamese explanations of Japanese findings | Done |
 | `--stats` summary per rule | Done |
 | GitHub Action, pre-commit hook, release workflow | Written, not yet exercised (needs a tag and the repository rename) |
-| HTML, LaTeX and source-code comment parsers | Not started |
+| HTML: skip tags, comments, entities, `script`/`style`/`code`/`pre` | Done |
+| LaTeX and source-code comment parsers | Not started |
 | English paragraphs checked by Harper | Not started (large dictionary dependency; needs a size decision) |
 | LSP incremental sync | Not started (full sync is fast enough for documents so far) |
 | Rule presets (technical, official, correspondence) | Not started |
 | User-defined pattern rules beyond `[[term]]` | Not started |
-| vi: compound-word dictionary for context-dependent errors (hỏi/ngã, d/gi/r, ch/tr, s/x, l/n) | Blocked on a dictionary with a compatible licence |
+| vi: word-list rules (`unknown_syllable`, `stray_syllable`) with a user-supplied list | Done (available lists are GPL, so none is bundled) |
+| vi: context-dependent confusions between real words (`sữa chữa`, `hổ trợ`) | Needs a language model: the dictionary-only approach was measured on UD Vietnamese-VTB and gave 89 findings with one real error |
+| Advisory rules default to `info`; rules tuned on UD Vietnamese-VTB and UD Japanese-GSD | Done |
 | vi: restoring diacritics on unaccented text | Needs a language model; not rule-based |
 | vi: capitalisation of organisation names, date formats | Not started |
 | ja: 常用漢字 check, more 表記ゆれ pairs | Not started |

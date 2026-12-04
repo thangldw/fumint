@@ -113,7 +113,10 @@ fn checker(project: &Project, editor: &Editor) -> Checker {
         cfg.tone_style = t;
     }
     cfg.explain_vi |= editor.explain_vi;
-    Checker::new(cfg)
+    project.checker(cfg.clone()).unwrap_or_else(|e| {
+        eprintln!("fumint-ls: {e}");
+        Checker::new(cfg)
+    })
 }
 
 /// Char index -> LSP position (UTF-16 columns).
@@ -280,6 +283,7 @@ impl Server {
 fn format_of(uri: &Uri, language_id: Option<&str>) -> Format {
     match language_id {
         Some("markdown" | "mdx") => Format::Markdown,
+        Some("html") => Format::Html,
         _ => Format::from_path(uri.path().as_str()),
     }
 }
