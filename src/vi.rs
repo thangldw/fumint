@@ -60,6 +60,30 @@ pub const RULES: &[RuleInfo] = &[
         description: "Flags a lowercase letter at the start of a sentence.",
     },
     RuleInfo {
+        name: "proper_noun",
+        description: "Flags place and nationality names written without capitals ('việt nam', 'tiếng nhật').",
+    },
+    RuleInfo {
+        name: "teencode",
+        description: "Flags chat abbreviations such as 'ko', 'dc', 'nhìu'.",
+    },
+    RuleInfo {
+        name: "iy_consistency",
+        description: "Flags mixed i/y spellings of one syllable in a document ('kĩ' and 'kỹ').",
+    },
+    RuleInfo {
+        name: "number_format",
+        description: "Flags English thousands separators (1,234,567) and a space before %.",
+    },
+    RuleInfo {
+        name: "redundant_phrase",
+        description: "Flags pleonasms such as 'tái lặp lại' and 'tối ưu nhất'.",
+    },
+    RuleInfo {
+        name: "sentence_length",
+        description: "Flags sentences longer than 70 syllables.",
+    },
+    RuleInfo {
         name: "common_misspellings",
         description: "Flags a curated list of frequent misspellings such as 'xử dụng'.",
     },
@@ -888,74 +912,613 @@ fn rule_sentence_capitalization(src: &[char], toks: &[Tok]) -> Vec<Lint> {
 }
 
 // Hand-curated; every entry is a widely documented misspelling, not a stylistic preference.
-const MISSPELLINGS: &[(&str, &str)] = &[
-    ("xử dụng", "sử dụng"),
-    ("sắp sếp", "sắp xếp"),
-    ("xuất xắc", "xuất sắc"),
-    ("xác xuất", "xác suất"),
-    ("tập chung", "tập trung"),
-    ("chỉnh chu", "chỉn chu"),
-    ("thăm quan", "tham quan"),
-    ("trân thành", "chân thành"),
-    ("dành giật", "giành giật"),
-    ("sáng xuốt", "sáng suốt"),
-    ("xin lổi", "xin lỗi"),
-    ("giúp đở", "giúp đỡ"),
-    ("bổ xung", "bổ sung"),
-    ("sát nhập", "sáp nhập"),
-    ("xát nhập", "sáp nhập"),
-    ("trao dồi", "trau dồi"),
-    ("nghành", "ngành"),
+/// Second syllables that make "… xuất" a different, correct word ("thành công xuất sắc").
+const XUAT_COMPOUNDS: &[&str] = &[
+    "khẩu", "hiện", "sắc", "bản", "phát", "xứ", "trình", "thân", "viện", "ngũ", "chúng", "kho",
+    "hàng", "quân", "cảnh", "huyết", "thần",
 ];
 
-fn rule_common_misspellings(src: &[char], toks: &[Tok]) -> Vec<Lint> {
+/// A phrase table entry: `(phrase, replacement, next words that make the phrase legitimate)`.
+type Phrase = (&'static str, &'static str, &'static [&'static str]);
+
+/// Common misspellings. Every entry is a sequence that is never correct Vietnamese on its own;
+/// sequences that are only sometimes wrong ("cũng cố gắng", "để giành chiến thắng") are left out.
+const MISSPELLINGS: &[Phrase] = &[
+    ("xử dụng", "sử dụng", &[]),
+    ("sữ dụng", "sử dụng", &[]),
+    ("sử lý", "xử lý", &[]),
+    ("sử lí", "xử lí", &[]),
+    ("sắp sếp", "sắp xếp", &[]),
+    ("xắp xếp", "sắp xếp", &[]),
+    ("xuất xắc", "xuất sắc", &[]),
+    ("xác xuất", "xác suất", &[]),
+    ("tập chung", "tập trung", &[]),
+    ("chỉnh chu", "chỉn chu", &[]),
+    ("thăm quan", "tham quan", &[]),
+    ("tham quang", "tham quan", &[]),
+    ("trân thành", "chân thành", &[]),
+    ("chân trọng", "trân trọng", &[]),
+    ("dành giật", "giành giật", &[]),
+    ("tranh dành", "tranh giành", &[]),
+    ("dành lấy", "giành lấy", &[]),
+    ("dành chiến thắng", "giành chiến thắng", &[]),
+    ("giành dụm", "dành dụm", &[]),
+    ("dấu diếm", "giấu giếm", &[]),
+    ("che dấu", "che giấu", &[]),
+    ("giấu hiệu", "dấu hiệu", &[]),
+    ("sáng xuốt", "sáng suốt", &[]),
+    ("xin lổi", "xin lỗi", &[]),
+    ("giúp đở", "giúp đỡ", &[]),
+    ("bổ xung", "bổ sung", &[]),
+    ("sát nhập", "sáp nhập", &[]),
+    ("xát nhập", "sáp nhập", &[]),
+    ("trao dồi", "trau dồi", &[]),
+    ("trao chuốt", "trau chuốt", &[]),
+    ("trau đổi", "trao đổi", &[]),
+    ("chao đổi", "trao đổi", &[]),
+    ("nghành", "ngành", &[]),
+    ("chia sẽ", "chia sẻ", &[]),
+    ("suông sẻ", "suôn sẻ", &[]),
+    ("suông sẽ", "suôn sẻ", &[]),
+    ("suôn sẽ", "suôn sẻ", &[]),
+    ("sơ xuất", "sơ suất", &[]),
+    ("xúc tích", "súc tích", &[]),
+    ("cọ sát", "cọ xát", &[]),
+    ("sáng lạng", "xán lạn", &[]),
+    ("sáng lạn", "xán lạn", &[]),
+    ("chuẩn đoán", "chẩn đoán", &[]),
+    ("vô hình chung", "vô hình trung", &[]),
+    ("tựu chung", "tựu trung", &[]),
+    ("dư giả", "dư dả", &[]),
+    ("mạnh dạng", "mạnh dạn", &[]),
+    ("lãng mạng", "lãng mạn", &[]),
+    ("sửa chửa", "sửa chữa", &[]),
+    ("sữa chữa", "sửa chữa", &[]),
+    ("sữa chửa", "sửa chữa", &[]),
+    ("chỉnh sữa", "chỉnh sửa", &[]),
+    ("sữa đổi", "sửa đổi", &[]),
+    ("sữa lỗi", "sửa lỗi", &[]),
+    ("sửa tươi", "sữa tươi", &[]),
+    ("uống sửa", "uống sữa", &[]),
+    ("sửa chua", "sữa chua", &[]),
+    ("sửa mẹ", "sữa mẹ", &[]),
+    ("nổ lực", "nỗ lực", &[]),
+    ("mâu thuẩn", "mâu thuẫn", &[]),
+    ("nghĩ ngơi", "nghỉ ngơi", &[]),
+    ("suy nghỉ", "suy nghĩ", &[]),
+    ("nghĩ phép", "nghỉ phép", &[]),
+    ("nghĩ hưu", "nghỉ hưu", &[]),
+    ("vẩn còn", "vẫn còn", &[]),
+    ("dể dàng", "dễ dàng", &[]),
+    ("dễ dải", "dễ dãi", &[]),
+    ("rỏ ràng", "rõ ràng", &[]),
+    ("sẳn sàng", "sẵn sàng", &[]),
+    ("có sẳn", "có sẵn", &[]),
+    ("giử gìn", "giữ gìn", &[]),
+    ("gìn giử", "gìn giữ", &[]),
+    ("mãi mê", "mải mê", &[]),
+    ("lảng phí", "lãng phí", &[]),
+    ("hổ trợ", "hỗ trợ", &[]),
+    ("bảo đãm", "bảo đảm", &[]),
+    ("đãm bảo", "đảm bảo", &[]),
+    ("kiễm tra", "kiểm tra", &[]),
+    ("phát triễn", "phát triển", &[]),
+    ("triễn khai", "triển khai", &[]),
+    ("triễn lãm", "triển lãm", &[]),
+    ("quãng cáo", "quảng cáo", &[]),
+    ("giãi quyết", "giải quyết", &[]),
+    ("giãi thích", "giải thích", &[]),
+    ("cãi thiện", "cải thiện", &[]),
+    ("cãi tiến", "cải tiến", &[]),
+    ("hướng dẩn", "hướng dẫn", &[]),
+    ("dẩn đến", "dẫn đến", &[]),
+    ("chử ký", "chữ ký", &[]),
+    ("ngôn ngử", "ngôn ngữ", &[]),
+    ("nổi buồn", "nỗi buồn", &[]),
+    ("nổi nhớ", "nỗi nhớ", &[]),
+    ("nổi đau", "nỗi đau", &[]),
+    ("nổi sợ", "nỗi sợ", &[]),
+    ("nỗi tiếng", "nổi tiếng", &[]),
+    ("nỗi bật", "nổi bật", &[]),
+    ("nỗi lên", "nổi lên", &[]),
+    ("mệt mõi", "mệt mỏi", &[]),
+    ("đầy đũ", "đầy đủ", &[]),
+    ("bửa ăn", "bữa ăn", &[]),
+    ("bửa cơm", "bữa cơm", &[]),
+    ("trãi qua", "trải qua", &[]),
+    ("chải qua", "trải qua", &[]),
+    ("trãi nghiệm", "trải nghiệm", &[]),
+    ("trã lời", "trả lời", &[]),
+    ("thõa mãn", "thỏa mãn", &[]),
+    ("thỏa mản", "thỏa mãn", &[]),
+    ("mẩu mã", "mẫu mã", &[]),
+    ("mẩu giáo", "mẫu giáo", &[]),
+    ("xả hội", "xã hội", &[]),
+    ("lịch sữ", "lịch sử", &[]),
+    ("tỉ mĩ", "tỉ mỉ", &[]),
+    ("xem sét", "xem xét", &[]),
+    ("sản suất", "sản xuất", &[]),
+    ("xản xuất", "sản xuất", &[]),
+    ("suất khẩu", "xuất khẩu", &[]),
+    ("suất hiện", "xuất hiện", &[]),
+    ("suất bản", "xuất bản", &[]),
+    ("xuất ăn", "suất ăn", &[]),
+    ("xâu sắc", "sâu sắc", &[]),
+    ("sâu xắc", "sâu sắc", &[]),
+    ("xôi nổi", "sôi nổi", &[]),
+    ("xinh sắn", "xinh xắn", &[]),
+    ("xinh động", "sinh động", &[]),
+    ("chua sót", "chua xót", &[]),
+    ("sót xa", "xót xa", &[]),
+    ("thiếu xót", "thiếu sót", &[]),
+    ("sai xót", "sai sót", &[]),
+    ("sa sỉ", "xa xỉ", &[]),
+    ("sứ sở", "xứ sở", &[]),
+    ("sổ số", "xổ số", &[]),
+    ("sơ xài", "sơ sài", &[]),
+    ("xum họp", "sum họp", &[]),
+    ("xúi dục", "xúi giục", &[]),
+    ("trung cư", "chung cư", &[]),
+    ("chung bình", "trung bình", &[]),
+    ("trung quy", "chung quy", &[]),
+    ("chuyền thống", "truyền thống", &[]),
+    ("chuyện tranh", "truyện tranh", &[]),
+    ("câu truyện", "câu chuyện", &[]),
+    ("trò truyện", "trò chuyện", &[]),
+    ("nói truyện", "nói chuyện", &[]),
+    ("chở thành", "trở thành", &[]),
+    ("trở hàng", "chở hàng", &[]),
+    ("triều chuộng", "chiều chuộng", &[]),
+    ("trêu trọc", "trêu chọc", &[]),
+    ("chê chách", "chê trách", &[]),
+    ("chách nhiệm", "trách nhiệm", &[]),
+    ("chật tự", "trật tự", &[]),
+    ("trật chội", "chật chội", &[]),
+    ("chôi chảy", "trôi chảy", &[]),
+    ("trôi trảy", "trôi chảy", &[]),
+    ("chống trọi", "chống chọi", &[]),
+    ("che trở", "che chở", &[]),
+    ("chăn chở", "trăn trở", &[]),
+    ("mặt dù", "mặc dù", &[]),
+    ("bắc buộc", "bắt buộc", &[]),
+    ("bắc đầu", "bắt đầu", &[]),
+    ("mục đít", "mục đích", &[]),
+    ("khúc mắt", "khúc mắc", &[]),
+    ("thắc mắt", "thắc mắc", &[]),
+    ("quang trọng", "quan trọng", &[]),
+    ("hoang nghênh", "hoan nghênh", &[]),
+    ("bàn hoàn", "bàng hoàng", &[]),
+    ("vô vàng", "vô vàn", &[]),
+    ("khẳn định", "khẳng định", &[]),
+    ("nhất chí", "nhất trí", &[]),
+    ("đọc giả", "độc giả", &[]),
+    ("khán giã", "khán giả", &[]),
+    ("chín mùi", "chín muồi", &[]),
+    ("sang sẻ", "san sẻ", &[]),
+    ("đơn giãn", "đơn giản", &[]),
+    ("gian giối", "gian dối", &[]),
+    ("giối trá", "dối trá", &[]),
+    ("cổ máy", "cỗ máy", &[]),
+    ("kiên nhẩn", "kiên nhẫn", &[]),
+    ("nhẩn nại", "nhẫn nại", &[]),
+    ("lẩn nhau", "lẫn nhau", &[]),
+    ("lẫn tránh", "lẩn tránh", &[]),
+    ("vui vẽ", "vui vẻ", &[]),
+    ("vẽ đẹp", "vẻ đẹp", &[]),
+    ("bản vẻ", "bản vẽ", &[]),
+    ("vẻ tranh", "vẽ tranh", &[]),
+    ("mạnh mẻ", "mạnh mẽ", &[]),
+    ("mới mẽ", "mới mẻ", &[]),
+    ("mát mẽ", "mát mẻ", &[]),
+    ("sạch sẻ", "sạch sẽ", &[]),
+    ("lặng lẻ", "lặng lẽ", &[]),
+    ("lẽ loi", "lẻ loi", &[]),
+    ("lẻ phải", "lẽ phải", &[]),
+    ("có lẻ", "có lẽ", &[]),
+    ("lẽ tẻ", "lẻ tẻ", &[]),
+    ("vội vả", "vội vã", &[]),
+    ("vất vã", "vất vả", &[]),
+    ("buồn bả", "buồn bã", &[]),
+    ("êm ã", "êm ả", &[]),
+    ("ồn ả", "ồn ã", &[]),
+    ("hối hã", "hối hả", &[]),
+    ("rãnh rỗi", "rảnh rỗi", &[]),
+    ("nhắc nhỡ", "nhắc nhở", &[]),
+    ("bở ngở", "bỡ ngỡ", &[]),
+    ("ngở ngàng", "ngỡ ngàng", &[]),
+    ("cỡi mở", "cởi mở", &[]),
+    ("sỡ hữu", "sở hữu", &[]),
+    ("sỡ thích", "sở thích", &[]),
+    ("cơ sỡ", "cơ sở", &[]),
+    ("trụ sỡ", "trụ sở", &[]),
+    ("thi đổ", "thi đỗ", &[]),
+    ("kỹ niệm", "kỷ niệm", &[]),
+    ("kỷ thuật", "kỹ thuật", &[]),
+    ("kỹ luật", "kỷ luật", &[]),
+    ("kỷ sư", "kỹ sư", &[]),
+    ("kỹ lục", "kỷ lục", &[]),
+    ("thế kỹ", "thế kỷ", &[]),
+    ("kỹ nguyên", "kỷ nguyên", &[]),
+    ("kỷ năng", "kỹ năng", &[]),
+    ("kỷ lưỡng", "kỹ lưỡng", &[]),
+    ("kỷ càng", "kỹ càng", &[]),
+    ("ích kỹ", "ích kỷ", &[]),
+    ("tự kỹ", "tự kỷ", &[]),
+    ("năng xuất", "năng suất", XUAT_COMPOUNDS),
+    ("công xuất", "công suất", XUAT_COMPOUNDS),
+    ("hiệu xuất", "hiệu suất", XUAT_COMPOUNDS),
+    ("lãi xuất", "lãi suất", XUAT_COMPOUNDS),
+    ("áp xuất", "áp suất", XUAT_COMPOUNDS),
+    ("tần xuất", "tần suất", XUAT_COMPOUNDS),
+];
+
+/// Pleonasms: the replacement says the same with fewer words.
+const REDUNDANT: &[Phrase] = &[
+    ("tái lặp lại", "lặp lại", &[]),
+    ("tái khởi động lại", "khởi động lại", &[]),
+    ("tái cấu trúc lại", "tái cấu trúc", &[]),
+    ("tái sử dụng lại", "tái sử dụng", &[]),
+    ("tái diễn lại", "tái diễn", &[]),
+    ("tái phát lại", "tái phát", &[]),
+    ("tái tạo lại", "tái tạo", &[]),
+    ("người thính giả", "thính giả", &[]),
+    ("người khán giả", "khán giả", &[]),
+    ("người độc giả", "độc giả", &[]),
+    ("tối ưu nhất", "tối ưu", &[]),
+    ("nguyên nhân là do", "nguyên nhân là", &[]),
+    ("lý do là vì", "lý do là", &[]),
+    ("lí do là vì", "lí do là", &[]),
+    ("nếu giả sử", "giả sử", &[]),
+    ("đồng thời cùng lúc", "đồng thời", &[]),
+    ("mục kích tận mắt", "mục kích", &[]),
+];
+
+/// Chat abbreviations and their standard spelling. Lowercase-only, so acronyms are untouched.
+const TEENCODE: &[(&str, &str)] = &[
+    ("ko", "không"),
+    ("hok", "không"),
+    ("khum", "không"),
+    ("dc", "được"),
+    ("đc", "được"),
+    ("ntn", "như thế nào"),
+    ("mik", "mình"),
+    ("trc", "trước"),
+    ("cx", "cũng"),
+    ("nhìu", "nhiều"),
+    ("iu", "yêu"),
+    ("thik", "thích"),
+    ("bik", "biết"),
+    ("bjk", "biết"),
+    ("uk", "ừ"),
+    ("nhg", "nhưng"),
+    ("đg", "đang"),
+    ("zậy", "vậy"),
+    ("wá", "quá"),
+];
+
+/// Place and nationality names with their required capitalisation.
+const PROPER_NOUNS: &[Phrase] = &[
+    ("Việt Nam", "", &[]),
+    ("Hà Nội", "", &[]),
+    ("Hồ Chí Minh", "", &[]),
+    ("Sài Gòn", "", &[]),
+    ("Đà Nẵng", "", &[]),
+    ("Hải Phòng", "", &[]),
+    ("Cần Thơ", "", &[]),
+    ("Đà Lạt", "", &[]),
+    ("Nha Trang", "", &[]),
+    ("Vũng Tàu", "", &[]),
+    ("Hạ Long", "", &[]),
+    ("Quảng Ninh", "", &[]),
+    ("Nghệ An", "", &[]),
+    ("Đồng Nai", "", &[]),
+    ("Bình Dương", "", &[]),
+    ("Nhật Bản", "", &[]),
+    ("Trung Quốc", "", &[]),
+    ("Hàn Quốc", "", &[]),
+    ("Hoa Kỳ", "", &[]),
+    ("tiếng Việt", "", &[]),
+    ("tiếng Nhật", "", &[]),
+    (
+        "tiếng Anh",
+        "",
+        &["ấy", "ta", "trai", "em", "chị", "hai", "ba", "tư", "cả"],
+    ),
+    ("người Việt", "", &[]),
+    ("người Nhật", "", &[]),
+];
+
+/// Occurrences of table phrases: words separated by single spaces, compared case-insensitively
+/// in NFC. Yields the matched span and the table entry.
+fn phrase_matches<'t>(
+    src: &[char],
+    toks: &[Tok],
+    table: &'t [Phrase],
+) -> Vec<(Span<char>, &'t Phrase)> {
     let mut out = Vec::new();
     let word_toks: Vec<(usize, &Tok)> = toks
         .iter()
         .enumerate()
         .filter(|(_, t)| t.kind == Kind::Word)
         .collect();
+    let lowered: Vec<String> = word_toks
+        .iter()
+        .map(|(_, t)| nfc_lower(&src[t.start..t.end]))
+        .collect();
     for (k, &(i, first)) in word_toks.iter().enumerate() {
-        for (wrong, right) in MISSPELLINGS {
-            let parts: Vec<&str> = wrong.split(' ').collect();
-            if nfc_lower(&src[first.start..first.end]) != parts[0] {
+        for entry in table {
+            let parts: Vec<String> = entry.0.split(' ').map(str::to_lowercase).collect();
+            let fits = parts.iter().enumerate().all(|(n, part)| {
+                word_toks.get(k + n).is_some_and(|&(j, _)| {
+                    // Consecutive words must be separated by exactly one space.
+                    let adjacent = n == 0 || {
+                        let sep = toks[j - 1];
+                        j == i + 2 * n && sep.kind == Kind::Space && sep.end - sep.start == 1
+                    };
+                    adjacent && lowered[k + n] == *part
+                })
+            });
+            if !fits {
                 continue;
             }
-            let mut last = first;
-            let mut ok = true;
-            for (n, part) in parts.iter().enumerate().skip(1) {
-                let Some(&(j, w)) = word_toks.get(k + n) else {
-                    ok = false;
-                    break;
-                };
-                // Words must be separated by exactly one space token of length 1.
-                let sep = toks[j - 1];
-                if j != i + 2 * n
-                    || sep.kind != Kind::Space
-                    || sep.end - sep.start != 1
-                    || nfc_lower(&src[w.start..w.end]) != *part
-                {
-                    ok = false;
-                    break;
-                }
-                last = w;
-            }
-            if !ok {
+            let next = lowered.get(k + parts.len()).map(String::as_str);
+            if next.is_some_and(|n| entry.2.contains(&n)) {
                 continue;
             }
-            let span = Span::new(first.start, last.end);
-            let original = &src[span.start..span.end];
-            out.push(lint(
+            let last = word_toks[k + parts.len() - 1].1;
+            out.push((Span::new(first.start, last.end), entry));
+        }
+    }
+    out
+}
+
+fn rule_common_misspellings(src: &[char], toks: &[Tok]) -> Vec<Lint> {
+    phrase_matches(src, toks, MISSPELLINGS)
+        .into_iter()
+        .map(|(span, (wrong, right, _))| {
+            lint(
                 span,
                 LintKind::Nonstandard,
                 format!("Sai chính tả: \"{wrong}\" nên viết là \"{right}\"."),
                 vec![Suggestion::replace_with_match_case(
                     right.chars().collect(),
-                    original,
+                    &src[span.start..span.end],
                 )],
+            )
+        })
+        .collect()
+}
+
+fn rule_redundant_phrase(src: &[char], toks: &[Tok]) -> Vec<Lint> {
+    phrase_matches(src, toks, REDUNDANT)
+        .into_iter()
+        .map(|(span, (wordy, short, _))| {
+            lint(
+                span,
+                LintKind::Redundancy,
+                format!("Thừa từ: \"{wordy}\" có thể viết gọn là \"{short}\"."),
+                vec![Suggestion::replace_with_match_case(
+                    short.chars().collect(),
+                    &src[span.start..span.end],
+                )],
+            )
+        })
+        .collect()
+}
+
+fn rule_proper_noun(src: &[char], toks: &[Tok]) -> Vec<Lint> {
+    let mut out = Vec::new();
+    for (span, (name, _, _)) in phrase_matches(src, toks, PROPER_NOUNS) {
+        // Uppercase the first letter of each word the name capitalises; other words keep the
+        // writer's case ("Tiếng việt" at a sentence start becomes "Tiếng Việt").
+        let mut fixed: Vec<char> = src[span.start..span.end].to_vec();
+        // Decomposed text is left to the `nfc` rule; offsets below assume one char per letter.
+        if fixed.len() != name.chars().count() {
+            continue;
+        }
+        let mut at = 0;
+        for word in name.split(' ') {
+            if word.chars().next().is_some_and(char::is_uppercase) && fixed[at].is_lowercase() {
+                let up: Vec<char> = fixed[at].to_uppercase().collect();
+                fixed.splice(at..at + 1, up);
+            }
+            at += word.chars().count() + 1;
+        }
+        if fixed != src[span.start..span.end] {
+            out.push(lint(
+                span,
+                LintKind::Capitalization,
+                format!("Tên riêng cần viết hoa: \"{name}\"."),
+                vec![Suggestion::ReplaceWith(fixed)],
             ));
         }
     }
+    out
+}
+
+fn rule_teencode(src: &[char], toks: &[Tok]) -> Vec<Lint> {
+    // Abbreviations are only judged inside text that is otherwise Vietnamese.
+    if !words(src, toks).any(|(_, w)| looks_vietnamese(&strip(w))) {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    for (span, w) in words(src, toks) {
+        let word: String = w.iter().collect::<String>().nfc().collect();
+        if let Some((_, full)) = TEENCODE.iter().find(|(t, _)| *t == word) {
+            out.push(lint(
+                span,
+                LintKind::Nonstandard,
+                format!("\"{word}\" là cách viết tắt khi nhắn tin; nên viết \"{full}\"."),
+                vec![Suggestion::ReplaceWith(full.chars().collect())],
+            ));
+        }
+    }
+    out
+}
+
+/// Onsets after which a lone "i" and "y" are interchangeable ("kĩ"/"kỹ", "lí"/"lý").
+const IY_ONSETS: &[&str] = &["h", "k", "l", "m", "s", "qu"];
+
+fn rule_iy_consistency(src: &[char], toks: &[Tok]) -> Vec<Lint> {
+    // (onset, tone) -> occurrences written with i / with y. Toneless syllables are skipped:
+    // "ti vi" and "công ty" are different words, not variants.
+    type Seen = ((String, char), Vec<Span<char>>, Vec<Span<char>>);
+    let mut seen: Vec<Seen> = Vec::new();
+    for (span, w) in words(src, toks) {
+        let st = strip(w);
+        let base: String = bases(&st).iter().map(|c| lower(*c)).collect();
+        let Some(tone) = st.iter().find_map(|(_, t)| *t) else {
+            continue;
+        };
+        let Some((cut, _)) = base.char_indices().next_back() else {
+            continue;
+        };
+        let (onset, vowel) = base.split_at(cut);
+        if !IY_ONSETS.contains(&onset) || !matches!(vowel, "i" | "y") {
+            continue;
+        }
+        let key = (onset.to_string(), tone);
+        let entry = match seen.iter_mut().find(|e| e.0 == key) {
+            Some(e) => e,
+            None => {
+                seen.push((key, Vec::new(), Vec::new()));
+                seen.last_mut().expect("just pushed")
+            }
+        };
+        if vowel == "i" {
+            entry.1.push(span);
+        } else {
+            entry.2.push(span);
+        }
+    }
+    let mut out = Vec::new();
+    for (_, with_i, with_y) in seen {
+        if with_i.is_empty() || with_y.is_empty() {
+            continue;
+        }
+        // The less frequent spelling is flagged; on a tie, "y" is kept.
+        let (minority, to) = if with_i.len() <= with_y.len() {
+            (with_i, 'y')
+        } else {
+            (with_y, 'i')
+        };
+        for span in minority {
+            let st = strip(&src[span.start..span.end]);
+            let last = st.len() - 1;
+            let (old, tone) = st[last];
+            let new = if old.is_uppercase() {
+                to.to_ascii_uppercase()
+            } else {
+                to
+            };
+            let mut fixed: Vec<char> = src[span.start..span.end]
+                .iter()
+                .collect::<String>()
+                .nfc()
+                .collect();
+            let n = fixed.len();
+            fixed[n - 1] = with_tone(new, tone);
+            out.push(lint(
+                span,
+                LintKind::Style,
+                "Văn bản dùng lẫn lộn \"i\" và \"y\" cho cùng một âm tiết; nên thống nhất một cách viết.",
+                vec![Suggestion::ReplaceWith(fixed)],
+            ));
+        }
+    }
+    out.sort_by_key(|l| l.span.start);
+    out
+}
+
+fn rule_number_format(src: &[char]) -> Vec<Lint> {
+    let mut out = Vec::new();
+    let digit = |i: usize| src.get(i).is_some_and(char::is_ascii_digit);
+    let mut i = 0;
+    while i < src.len() {
+        if !digit(i) || i > 0 && (digit(i - 1) || matches!(src[i - 1], '.' | ',')) {
+            i += 1;
+            continue;
+        }
+        let mut j = i;
+        while digit(j) {
+            j += 1;
+        }
+        // "1,234,567": English thousands separators. One group ("1,234") could be a decimal.
+        let mut groups = 0;
+        let mut k = j;
+        while j - i <= 3
+            && src.get(k) == Some(&',')
+            && digit(k + 1)
+            && digit(k + 2)
+            && digit(k + 3)
+            && !digit(k + 4)
+        {
+            groups += 1;
+            k += 4;
+        }
+        if groups >= 2 && !matches!(src.get(k), Some('.' | ',')) {
+            let fixed: Vec<char> = src[i..k]
+                .iter()
+                .map(|c| if *c == ',' { '.' } else { *c })
+                .collect();
+            out.push(lint(
+                Span::new(i, k),
+                LintKind::Formatting,
+                "Tiếng Việt dùng dấu chấm để tách hàng nghìn (1.234.567) và dấu phẩy cho phần thập phân.",
+                vec![Suggestion::ReplaceWith(fixed)],
+            ));
+            i = k;
+            continue;
+        }
+        if src.get(j) == Some(&' ') && src.get(j + 1) == Some(&'%') {
+            out.push(lint(
+                Span::new(j, j + 1),
+                LintKind::Formatting,
+                "Không để khoảng trắng giữa số và dấu %.",
+                vec![Suggestion::Remove],
+            ));
+        }
+        i = j.max(i + 1);
+    }
+    out
+}
+
+const MAX_SENTENCE_WORDS: usize = 70;
+
+fn rule_sentence_length(src: &[char], toks: &[Tok]) -> Vec<Lint> {
+    let mut out = Vec::new();
+    let (mut count, mut start, mut end) = (0, None, 0);
+    let mut flush = |count: usize, start: Option<usize>, end: usize| {
+        if let Some(s) = start
+            && count > MAX_SENTENCE_WORDS
+        {
+            out.push(lint(
+                Span::new(s, end),
+                LintKind::Readability,
+                format!("Câu dài {count} tiếng (nên dưới {MAX_SENTENCE_WORDS}); hãy tách thành các câu ngắn hơn."),
+                Vec::new(),
+            ));
+        }
+    };
+    for t in toks {
+        match t.kind {
+            Kind::Word => {
+                count += 1;
+                start.get_or_insert(t.start);
+                end = t.end;
+            }
+            Kind::Punct if matches!(src[t.start], '.' | '!' | '?' | '…') => {
+                flush(count, start, end);
+                (count, start) = (0, None);
+            }
+            Kind::Newline => {
+                flush(count, start, end);
+                (count, start) = (0, None);
+            }
+            _ => {}
+        }
+    }
+    flush(count, start, end);
     out
 }
 
@@ -1045,6 +1608,24 @@ impl Linter {
                 rule_sentence_capitalization(src, &toks),
             ));
         }
+        if on("proper_noun") {
+            out.extend(tag("proper_noun", rule_proper_noun(src, &toks)));
+        }
+        if on("teencode") {
+            out.extend(tag("teencode", rule_teencode(src, &toks)));
+        }
+        if on("iy_consistency") {
+            out.extend(tag("iy_consistency", rule_iy_consistency(src, &toks)));
+        }
+        if on("number_format") {
+            out.extend(tag("number_format", rule_number_format(src)));
+        }
+        if on("redundant_phrase") {
+            out.extend(tag("redundant_phrase", rule_redundant_phrase(src, &toks)));
+        }
+        if on("sentence_length") {
+            out.extend(tag("sentence_length", rule_sentence_length(src, &toks)));
+        }
         if on("common_misspellings") {
             out.extend(tag(
                 "common_misspellings",
@@ -1076,6 +1657,95 @@ mod tests {
         assert_eq!(fixed("Ừ.. thôi"), "Ừ. thôi");
         // Ellipsis, version numbers and lowercase after " ." are left alone.
         assert_eq!(count("Ừ... thôi, bản 1.2 nhé"), 0);
+    }
+
+    fn rules(text: &str) -> Vec<&'static str> {
+        let src: Vec<char> = text.chars().collect();
+        let tagged = Linter::new().lint_tagged(&src);
+        tagged.into_iter().map(|(r, _)| r).collect()
+    }
+
+    #[test]
+    fn misspelling_table_is_consistent() {
+        for (wrong, right, _) in MISSPELLINGS {
+            assert_ne!(wrong, right);
+            // A correction must itself be clean, or fixing would never converge.
+            assert_eq!(
+                rules(right),
+                [] as [&str; 0],
+                "correction is flagged: {right}"
+            );
+            assert_eq!(
+                MISSPELLINGS.iter().filter(|m| m.0 == *wrong).count(),
+                1,
+                "duplicate: {wrong}"
+            );
+        }
+    }
+
+    #[test]
+    fn common_misspellings_respect_context() {
+        assert_eq!(
+            fixed("Chúng tôi chia sẽ kinh nghiệm, hổ trợ và giãi quyết vấn đề."),
+            "Chúng tôi chia sẻ kinh nghiệm, hỗ trợ và giải quyết vấn đề."
+        );
+        assert_eq!(
+            fixed("Lãi xuất tăng, năng xuất giảm."),
+            "Lãi suất tăng, năng suất giảm."
+        );
+        assert_eq!(
+            rules("Thành công xuất sắc, khả năng xuất khẩu, tôi cũng cố gắng."),
+            [] as [&str; 0]
+        );
+    }
+
+    #[test]
+    fn names_abbreviations_and_numbers() {
+        assert_eq!(
+            fixed("Tôi học tiếng nhật ở hà nội, việt nam."),
+            "Tôi học tiếng Nhật ở Hà Nội, Việt Nam."
+        );
+        assert_eq!(
+            rules("Tiếng Việt, tiếng anh ấy nói, Hà Nội."),
+            [] as [&str; 0]
+        );
+        assert_eq!(
+            fixed("Mình ko đi dc, nhìu việc quá."),
+            "Mình không đi được, nhiều việc quá."
+        );
+        assert_eq!(rules("I have a dc motor and ko."), [] as [&str; 0]);
+        assert_eq!(
+            fixed("Dân số 1,234,567 người, tăng 5 %."),
+            "Dân số 1.234.567 người, tăng 5%."
+        );
+        assert_eq!(
+            rules("Giá 1,234 đồng; tỉ lệ 3,5%; 12.000.000 đồng."),
+            [] as [&str; 0]
+        );
+        assert_eq!(
+            fixed("Dự án tái cấu trúc lại là tối ưu nhất."),
+            "Dự án tái cấu trúc là tối ưu."
+        );
+    }
+
+    #[test]
+    fn i_y_spellings_are_made_consistent() {
+        assert_eq!(
+            fixed("Kỹ thuật tốt, kỹ năng tốt, nhưng kĩ sư ít."),
+            "Kỹ thuật tốt, kỹ năng tốt, nhưng kỹ sư ít."
+        );
+        // Different tones or toneless syllables are different words.
+        assert_eq!(
+            rules("Công ty mua ti vi, kỹ sư kỉ niệm, lý do."),
+            [] as [&str; 0]
+        );
+    }
+
+    #[test]
+    fn long_sentences_are_flagged() {
+        let long = format!("Tôi {} đi.", "rất ".repeat(70).trim_end());
+        assert_eq!(rules(&long), ["sentence_length"]);
+        assert_eq!(rules("Tôi rất vui."), [] as [&str; 0]);
     }
 
     #[test]
@@ -1229,7 +1899,7 @@ mod tests {
     fn rules_can_be_disabled() {
         let l = Linter::new().disable("spacing").disable("no_such_rule");
         assert_eq!(l.lint("a ,b").len(), 0);
-        assert_eq!(Linter::rules().len(), 11);
+        assert_eq!(Linter::rules().len(), 17);
     }
 
     #[test]

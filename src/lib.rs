@@ -271,6 +271,7 @@ impl Checker {
             if lang.is_none() && l == Lang::Ja && cfg!(not(feature = "ja")) {
                 continue;
             }
+            #[cfg_attr(not(feature = "ja"), allow(unused_mut))]
             for (rule, mut lint) in self.run(l, text, &src)? {
                 #[cfg(feature = "ja")]
                 if self.config.explain_vi
