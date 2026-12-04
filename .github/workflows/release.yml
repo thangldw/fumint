@@ -45,5 +45,39 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes 2>/dev/null || true
+          # A tag such as v0.2.0-rc.1 is published as a pre-release.
+          pre=""; [[ "$GITHUB_REF_NAME" == *-* ]] && pre="--prerelease"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes $pre 2>/dev/null || true
           gh release upload "$GITHUB_REF_NAME" fumint-*.tar.gz --repo "$GITHUB_REPOSITORY" --clobber
+  # Browser extension zip and the Obsidian plugin files.
+  plugins:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" fetch -q --depth=1 \
+            "https://github.com/${{ github.repository }}" "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Install wasm-bindgen
+        run: |
+          version=$(grep -A1 'name = "wasm-bindgen"' web/Cargo.lock | sed -n 's/version = "\(.*\)"/\1/p')
+          cargo install --locked wasm-bindgen-cli --version "$version"
+      - run: ./extension/build.sh
+      - run: ./editors/obsidian/build.sh
+      - name: Upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pre=""; [[ "$GITHUB_REF_NAME" == *-* ]] && pre="--prerelease"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes $pre 2>/dev/null || true
+          gh release upload "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --clobber \
+            extension/fumint-extension.zip editors/obsidian/dist/main.js \
+            editors/obsidian/dist/manifest.json editors/obsidian/dist/styles.css \
+            editors/obsidian/dist/fumint-ja.gz.wasm

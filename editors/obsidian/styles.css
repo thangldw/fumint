@@ -1,0 +1,6 @@
+.fumint-warning { text-decoration: underline wavy var(--color-orange); text-decoration-skip-ink: none; text-underline-offset: 3px; }
+.fumint-error { text-decoration: underline wavy var(--color-red); text-decoration-skip-ink: none; text-underline-offset: 3px; }
+.fumint-info { text-decoration: underline dotted var(--color-blue); text-underline-offset: 3px; }
+.fumint-tip { max-width: 360px; padding: 8px 10px; font-size: var(--font-ui-small); white-space: pre-wrap; }
+.fumint-tip .fumint-rule { color: var(--text-muted); font-family: var(--font-monospace); font-size: var(--font-ui-smaller); }
+.fumint-tip .fumint-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }

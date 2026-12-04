@@ -27,6 +27,26 @@ jobs:
       - run: cargo clippy --features lsp --all-targets -- -D warnings
       - run: cargo test --features lsp
       - run: cargo test --no-default-features
+  # Runs the published Action from this checkout against this commit.
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" fetch -q --depth=1 \
+            "https://github.com/${{ github.repository }}" "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: ./
+        with:
+          version: ${{ github.sha }}
+          files: README.md ROADMAP.md
+          args: --stats
   wasm:
     runs-on: ubuntu-latest
     steps:

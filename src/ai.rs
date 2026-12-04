@@ -427,8 +427,34 @@ pub fn findings(
     Ok(out)
 }
 
+fn cjk(c: char) -> bool {
+    ('\u{2E80}'..='\u{9FFF}').contains(&c)
+}
+
+/// Letters without Vietnamese diacritics, lower-cased.
+fn bare(text: &str) -> String {
+    use unicode_normalization::UnicodeNormalization;
+    text.nfd()
+        .filter(|c| !('\u{0300}'..='\u{036F}').contains(c))
+        .map(|c| if c == 'đ' || c == 'Đ' { 'd' } else { c })
+        .flat_map(char::to_lowercase)
+        .collect()
+}
+
+/// Whether a rewritten line can replace the original. Small models sometimes answer in
+/// another script or change words while "restoring diacritics".
+fn acceptable(original: &str, revised: &str, lang: Lang, style: Style) -> bool {
+    if revised.is_empty() || revised.contains('\n') {
+        return false;
+    }
+    if lang == Lang::Vi && revised.chars().any(cjk) && !original.chars().any(cjk) {
+        return false;
+    }
+    style != Style::Diacritics || bare(original) == bare(revised)
+}
+
 /// `text` with every prose line rewritten in `style`. Lines that contain markup or code are
-/// left as they are, and so is a line the model returns empty or split in several.
+/// left as they are, and so is a line whose answer fails [`acceptable`].
 pub fn rewrite_document(
     client: &Client,
     text: &str,
@@ -445,7 +471,7 @@ pub fn rewrite_document(
         }
         let line: String = src[s..e].iter().collect();
         let revised = rewrite(client, &line, l, style)?;
-        if revised.is_empty() || revised.contains('\n') {
+        if !acceptable(&line, &revised, l, style) {
             continue;
         }
         out.extend(&src[at..s]);
@@ -514,6 +540,36 @@ mod tests {
             "Here is the corrected text: Tôi sửa chữa máy tính."
         ));
         assert!(!check("Tôi sữa chữa máy tính.", "Dòng một\nDòng hai"));
+    }
+
+    #[test]
+    fn rewrites_are_checked_before_use() {
+        use Style::{Diacritics, Formal};
+        assert!(acceptable(
+            "Toi di lam.",
+            "Tôi đi làm.",
+            Lang::Vi,
+            Diacritics
+        ));
+        assert!(!acceptable(
+            "Toi di lam.",
+            "Tôi đã đi làm.",
+            Lang::Vi,
+            Diacritics
+        ));
+        assert!(!acceptable(
+            "Em gửi rồi nha.",
+            "Tôi đã gửi, xin恳请anh xem.",
+            Lang::Vi,
+            Formal
+        ));
+        assert!(acceptable(
+            "Em gửi rồi nha.",
+            "Tôi đã gửi rồi ạ.",
+            Lang::Vi,
+            Formal
+        ));
+        assert!(!acceptable("見た。", "", Lang::Ja, Formal));
     }
 
     #[test]

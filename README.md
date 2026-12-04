@@ -63,7 +63,9 @@ echo "Tôi yêu Vieetj Nam" | fumint
 fumint --format=json docs/*.md                  # machine-readable output
 fumint --fix --write notes.txt                  # apply first suggestion of each lint in place
 fumint --disable=spacing,tone_style --tone-style=new file.txt
-fumint --preset=strict report.md             # advice counts as warnings; --preset=casual
+fumint --preset=business mail.txt            # strict | casual | technical | official | business
+fumint --ai --ai-model=qwen2.5:7b notes.md   # also ask a model running on this machine
+fumint --rewrite=polite --ai-model=qwen2.5:7b mail.txt   # 敬語 / lịch sự; see "Local model"
 fumint --format=github docs/*.md             # annotations for GitHub pull requests
 fumint --list-rules
 fumint --stats docs/*.md                      # counts per rule
@@ -91,7 +93,9 @@ let ja = fumint::ja::Linter::new()?.lint("朝ご飯を食べれる。")?;
   skipped; text arguments such as `\section{…}` are checked.
 - **Source code** (`.rs`, `.py`, `.js`, `.ts`, `.go`, `.java`, `.c`, `.sql`, `.yaml`, …): only
   comments are checked, and only in files that contain Vietnamese or Japanese.
-- **Mixed languages**: each paragraph is checked in its own language; force one with `--lang`.
+- **Mixed languages**: each line is checked in its own language, and a phrase of the other
+  language inside a line (a Japanese quotation in a Vietnamese sentence, or the reverse) is
+  checked with that language's rules. Force one language with `--lang`.
 - **Inline directives**, in any comment syntax:
   `fumint-disable [rules]` … `fumint-enable`, `fumint-disable-line`, `fumint-disable-next-line`.
 
@@ -107,7 +111,7 @@ let ja = fumint::ja::Linter::new()?.lint("朝ご飯を食べれる。")?;
 ```toml
 lang = "auto"                  # "auto" | "vi" | "ja"
 tone_style = "auto"            # "auto" | "old" | "new"
-preset = "strict"              # "strict": advice is a warning; "casual": colloquial forms pass
+preset = "strict"              # see "Presets" below
 disabled = ["max_ten"]
 words = ["FPT", "Kubernetes"]  # never flagged; more in .fumint-words.txt, one per line
 
@@ -119,9 +123,61 @@ term = "error"                 # info-level findings do not fail the exit status
 [[term]]                       # project terminology, reported by the `term` rule
 expected = "サーバー"
 patterns = ["サーバ"]
+note = "社内表記ルール"         # optional reason shown with the finding
+
+[ai]                           # local model for --ai and --rewrite, see "Local model"
+model = "qwen2.5:7b"
 ```
 
 In editors, the "add to dictionary" quick fix appends to `.fumint-words.txt`.
+
+### Presets
+
+| preset | effect |
+| --- | --- |
+| `strict` | advisory rules (`info` by default) count as warnings |
+| `casual` | colloquial forms pass: ら抜き, い抜き, teencode, ASCII punctuation, です・ます mixing |
+| `technical` | katakana loanwords keep the final long vowel mark: サーバ → サーバー, ユーザ → ユーザー (15 words) |
+| `official` | `strict`, and colloquial forms are errors (văn bản hành chính, 公用文) |
+| `business` | wording for correspondence: 了解しました → 承知しました, 御社 → 貴社 in writing, ご苦労様 → お疲れ様, 拝見させていただきました → 拝見しました, "cám ơn" → "cảm ơn" (10 entries) |
+
+Set it in `.fumint.toml`, with `--preset=`, in the editor settings or on the extension's options
+page. The project's own `[severity]` and `[[term]]` entries are applied on top.
+
+### Local model (optional)
+
+Rules cannot judge a real word in the wrong place (`quyển xách`), a wrong kanji from kana-kanji
+conversion, or text typed without diacritics. For those, Fumint can ask a language model that
+runs **on your machine**. Nothing is sent anywhere else: endpoints off the loopback interface
+are refused unless `[ai] remote = true`.
+
+It speaks the OpenAI-compatible API served by [Ollama](https://ollama.com), llama.cpp's
+`llama-server` and LM Studio:
+
+```sh
+ollama pull qwen2.5:7b            # any chat model that knows Vietnamese / Japanese
+fumint --ai --ai-model=qwen2.5:7b notes.md
+fumint --rewrite=polite --ai-model=qwen2.5:7b mail.txt   # prints the rewritten text
+```
+
+```toml
+[ai]
+endpoint = "http://127.0.0.1:11434/v1"   # default (Ollama); llama-server: http://127.0.0.1:8080/v1
+model = "qwen2.5:7b"
+timeout = 120                            # seconds per request
+```
+
+- `--ai` sends each prose line for proofreading and reports the differences as rule `ai` at
+  `info` level, so they never fail a CI run. A difference that overlaps a rule's finding is
+  dropped, and an answer that is not a light correction of the line is ignored.
+- `--rewrite=polite|plain|formal|concise|diacritics` rewrites each prose line (`polite`: 敬語 /
+  lịch sự; `plain`: 常体; `diacritics`: restore Vietnamese diacritics). Lines with markup or
+  code are left alone; add `--write` to change files in place.
+- It is slow (one request per line) and only as good as the model. Measured here with
+  Qwen2.5 3B (Q4) on two CPU cores: `--ai` took about 3 s per line, found `quyển xách`,
+  `bão trì` and `初めます` without touching three correct lines, and missed `以外と`;
+  `--rewrite=polite` gave a correct Japanese sentence, while `diacritics`, `formal`
+  (Vietnamese) and `plain` were poor at that size. Use a larger model for rewriting.
 
 ### Vietnamese word list (optional)
 
@@ -142,12 +198,14 @@ alarms on real text, so those stay in the hand-written `common_misspellings` tab
 
 ### CI and hooks
 
-GitHub Actions (builds fumint from source on first use, so cache `~/.cargo` for speed).
-Findings appear as annotations on the changed lines of the pull request:
+GitHub Actions. With a release tag as `version` the prebuilt Linux binary is downloaded;
+any other ref is built from source (cache `~/.cargo` for speed). Findings appear as
+annotations on the changed lines of the pull request:
 
 ```yaml
 - uses: thangldw/fumint@main
   with:
+    version: v0.1.0
     files: "docs/**/*.md README.md"
     args: "--disable=max_ten"
 ```
@@ -162,15 +220,23 @@ repos:
       - id: fumint
 ```
 
-Pushing a `v*` tag builds release archives for Linux, macOS and Windows
-(`.github/workflows/release.yml`).
+Pushing a `v*` tag builds release archives for Linux, macOS and Windows, the browser extension
+zip and the Obsidian plugin files (`.github/workflows/release.yml`); a tag with a hyphen
+(`v0.2.0-rc.1`) becomes a pre-release.
+
+Homebrew (this repository is also a tap, see `Formula/fumint.rb`):
+
+```sh
+brew tap thangldw/fumint https://github.com/thangldw/fumint
+brew install --HEAD fumint
+```
 
 ### Browser (WebAssembly)
 
 `web/` builds the checker for the browser (`web/build.sh`, needs `wasm-bindgen-cli`). The
 Vietnamese bundle is about 270 KB (200 KB gzipped) and loads up front; the Japanese bundle
 carries IPADIC (about 11 MB gzipped) and loads on the first Japanese input. Everything runs
-locally; no text leaves the page. API: `new Fumint(disabled?, toneStyle?, words?, explainVi?)`, `.lint(text, lang?, markdown?)`
+locally; no text leaves the page. API: `new Fumint(disabled?, toneStyle?, words?, explainVi?, preset?)`, `.lint(text, lang?, markdown?)`
 (JSON with UTF-16 offsets `start16`/`end16`), `.fix(text, lang?, markdown?)`, `Fumint.rules()`.
 
 ### Browser extension
@@ -178,7 +244,7 @@ locally; no text leaves the page. API: `new Fumint(disabled?, toneStyle?, words?
 `extension/` is a Manifest V3 extension for Chrome, Edge and Firefox. It checks `<textarea>`,
 text `<input>` and `contenteditable` editors on any page, underlines findings in rich-text
 editors, and has a popup (on/off, per site) and an options page (rules, tone style, Vietnamese
-explanations). It makes no network requests. See [extension/README.md](extension/README.md).
+explanations, kind of writing). It makes no network requests. See [extension/README.md](extension/README.md).
 
 ### Node.js
 
@@ -189,7 +255,10 @@ explanations). It makes no network requests. See [extension/README.md](extension
 
 - **VS Code**: `editors/vscode` (`npm install`, then `npx @vscode/vsce package` and install the
   `.vsix`). Set `fumint.path` if `fumint-ls` is not on `PATH`.
-- Settings (VS Code `fumint.*`, or LSP `initializationOptions` / `workspace/didChangeConfiguration`): `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new"}`.
+- **Obsidian**: `editors/obsidian` (see its README). Vietnamese is embedded; the Japanese
+  dictionary is fetched once on request.
+- Settings (VS Code `fumint.*`, or LSP `initializationOptions` / `workspace/didChangeConfiguration`): `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new", "explain": "vi", "preset": "business"}`.
+- The language server uses incremental sync and lints once per burst of edits.
 - **Neovim** (0.11+):
   ```lua
   vim.lsp.config('fumint', { cmd = { 'fumint-ls' }, filetypes = { 'text', 'markdown' } })
@@ -202,6 +271,7 @@ explanations). It makes no network requests. See [extension/README.md](extension
 | --- | --- | --- |
 | `ja` | yes | Japanese linter (Lindera, ~10 MB dictionary downloaded at build time) |
 | `config` | yes | `.fumint.toml` support; required by the `fumint` binary |
+| `ai` | yes | `--ai` and `--rewrite` through a model served on this machine (adds `ureq`, no TLS) |
 | `lsp` | no | `fumint-ls` binary |
 
 Build Vietnamese only with `--no-default-features`.

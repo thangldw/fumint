@@ -7,7 +7,7 @@ Status of every planned feature. "Done" means implemented with tests in this rep
 | Feature | Status |
 | --- | --- |
 | Markdown: skip code, links, front matter, HTML, tables | Done |
-| Per-paragraph language detection | Done |
+| Per-line language detection; phrases of the other language inside a line | Done |
 | Inline `fumint-disable` directives | Done |
 | Project file `.fumint.toml`, word list, per-rule severity | Done |
 | Project terminology (`[[term]]`, prh-style) | Done |
@@ -16,35 +16,37 @@ Status of every planned feature. "Done" means implemented with tests in this rep
 | ja: い抜き, さ入れ, たり, doubled particles, の chains, doubled conjunctions, redundancy, double negatives, kana preference, okurigana, brackets, platform-dependent characters, Latin spacing | Done |
 | Learner mode: Vietnamese explanations of Japanese findings | Done |
 | `--stats` summary per rule | Done |
-| GitHub Action, pre-commit hook, release workflow | Written, not yet exercised (needs a tag and the repository rename) |
+| GitHub Action, pre-commit hook, release workflow | Action is run by CI on every push; pre-commit hook and release workflow written, not yet exercised |
 | HTML: skip tags, comments, entities, `script`/`style`/`code`/`pre` | Done |
 | LaTeX; source-code comments (C-like, script, hash, dash and CSS comment styles) | Done |
 | English paragraphs checked by Harper | Not started (large dictionary dependency; needs a size decision) |
-| LSP incremental sync | Not started (full sync is fast enough for documents so far) |
+| LSP incremental sync, one lint per burst of edits | Done (the lint itself still covers the whole document) |
 | Presets `strict` and `casual` | Done |
-| Domain presets (technical, official, correspondence) | Not started |
-| User-defined pattern rules beyond `[[term]]` | Not started |
+| Domain presets `technical`, `official`, `business` | Done (small built-in term lists: 15 and 10 entries) |
+| User-defined pattern rules beyond `[[term]]` | Not started (`[[term]]` now takes a `note`) |
 | vi: word-list rules (`unknown_syllable`, `stray_syllable`) with a user-supplied list | Done (available lists are GPL, so none is bundled) |
-| vi: context-dependent confusions between real words (`sữa chữa`, `hổ trợ`) | Needs a language model: the dictionary-only approach was measured on UD Vietnamese-VTB and gave 89 findings with one real error |
+| vi: context-dependent confusions between real words (`quyển xách`, `hổ trợ`) | Through the optional local model (`--ai`); the dictionary-only approach was measured on UD Vietnamese-VTB and gave 89 findings with one real error |
 | Advisory rules default to `info`; rules tuned on UD Vietnamese-VTB and UD Japanese-GSD | Done |
-| vi: restoring diacritics on unaccented text | Needs a language model; not rule-based |
+| vi: restoring diacritics on unaccented text | `--rewrite=diacritics` through the local model; the answer is used only if it differs from the input in diacritics alone |
 | vi: capitalisation of organisation names, date formats | Not started |
 | ja: 常用漢字 check, more 表記ゆれ pairs | Not started |
 | npm package (Node.js, both builds) | Built and tested from the packed tarball; not published |
 | Browser extension: `<textarea>`, `<input>`, `contenteditable`, underlines, popup, options | Done (tested in Chromium, offline; not run in Firefox; not in any store) |
 | Extension: Google Docs (canvas rendering) | Not possible by reading the page; needs the Docs add-on API |
-| Homebrew formula, Obsidian plugin | Not started |
+| Homebrew formula | Written (`Formula/fumint.rb`, head-only until a release is tagged); not run with `brew` |
+| Obsidian plugin | Built and tested against CodeMirror 6 with the Obsidian API stubbed; not run inside Obsidian |
 
-## Paid tier (individual)
+## Model-based features
 
-These need a context model or hosted service, so they are designs, not code.
+These run through a model served on the user's own machine (`--ai`, `--rewrite`; see the
+README). There is no hosted service, so quality depends on the model the user installs.
 
 | Feature | Approach | Status |
 | --- | --- | --- |
-| 誤変換 (homophone kanji) detection | Masked language model scoring candidate homophones from the IME reading | Design only |
-| Context-aware correction (は/が, に/で), rewriting | LLM pass over sentences that rules cannot judge; rule findings as constraints | Design only |
-| Keigo level conversion and role check | LLM rewrite constrained by the keigo rules already here | Design only |
-| Business e-mail review (openings, closings, cushioning phrases) | Template rules first, then LLM | Not started |
+| 誤変換 (homophone kanji) detection | `--ai` proofreading prompt; differences become findings | Done in the CLI; a 3B model found `初めます` and missed `以外と` |
+| Context-aware correction, rewriting | `--ai` and `--rewrite=formal\|concise` | Done in the CLI; not in the language server or the browser builds |
+| Keigo level conversion | `--rewrite=polite\|plain` | Done in the CLI; no role check |
+| Business e-mail review (openings, closings, cushioning phrases) | `business` preset covers wording; structure is not checked | Partly |
 | Vietnamese–Japanese translation check (omissions, numbers, terminology) | Sentence alignment + number and `[[term]]` comparison; alignment needs a bilingual model | Not started |
 | Document score and progress over time | `--stats` exists; history needs storage | Partly (stats only) |
 | Word, Outlook, Google Docs, Slack, Teams, mobile keyboard | One add-in per host on top of the WASM build | Not started |
