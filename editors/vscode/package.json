@@ -54,6 +54,19 @@
           ],
           "default": "none",
           "description": "Explain Japanese findings in Vietnamese (for learners of Japanese)."
+        },
+        "fumint.preset": {
+          "type": "string",
+          "enum": [
+            "none",
+            "strict",
+            "casual",
+            "technical",
+            "official",
+            "business"
+          ],
+          "default": "none",
+          "description": "Kind of writing. Applied on top of the project's .fumint.toml."
         }
       }
     }

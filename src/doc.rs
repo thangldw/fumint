@@ -742,7 +742,9 @@ pub fn embedded(
     units: &[(usize, usize, Option<Lang>)],
 ) -> Vec<(usize, usize, Lang)> {
     let ja_char = |c: char| {
-        is_kana(c) || is_han(c) || matches!(c, '、' | '。' | '・' | '々' | '！' | '？' | '「' | '」')
+        is_kana(c)
+            || is_han(c)
+            || matches!(c, '、' | '。' | '・' | '々' | '！' | '？' | '「' | '」')
     };
     let vi_char =
         |c: char| c == ' ' || matches!(c, ',' | '.' | '-') || (c.is_alphabetic() && !ja_char(c));
@@ -774,7 +776,11 @@ pub fn embedded(
                 }
                 Lang::Ja => {
                     run.iter().any(|&c| is_vi_specific(c))
-                        && run.split(|c| !c.is_alphabetic()).filter(|w| !w.is_empty()).count() >= 2
+                        && run
+                            .split(|c| !c.is_alphabetic())
+                            .filter(|w| !w.is_empty())
+                            .count()
+                            >= 2
                 }
             };
             if keep {

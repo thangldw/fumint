@@ -5,6 +5,8 @@ const settings = await load();
 
 $("tone").value = settings.toneStyle;
 $("explain").checked = settings.explainVi;
+$("preset").value = settings.preset;
+$("preset").addEventListener("change", (e) => save({ preset: e.target.value }));
 $("tone").addEventListener("change", (e) => save({ toneStyle: e.target.value }));
 $("explain").addEventListener("change", (e) => save({ explainVi: e.target.checked }));
 

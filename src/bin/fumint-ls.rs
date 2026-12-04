@@ -5,7 +5,8 @@
 //! Project settings come from the nearest `.fumint.toml` at or above the workspace root. Editor
 //! settings (from `initializationOptions` or `workspace/didChangeConfiguration`, either flat or
 //! under a `fumint` key) are applied on top:
-//! `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new", "explain": "vi"}`.
+//! `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new", "explain": "vi",
+//! "preset": "business"}`.
 
 use std::collections::HashMap;
 use std::error::Error;
@@ -49,6 +50,7 @@ struct Editor {
     disabled: Vec<String>,
     tone_style: Option<ToneStyle>,
     explain_vi: bool,
+    preset: Option<fumint::Preset>,
 }
 
 struct Server {
@@ -81,6 +83,10 @@ fn parse_editor(v: &Value) -> Editor {
         disabled,
         tone_style,
         explain_vi: v.get("explain").and_then(Value::as_str) == Some("vi"),
+        preset: v
+            .get("preset")
+            .and_then(Value::as_str)
+            .and_then(fumint::Preset::parse),
     }
 }
 
@@ -111,6 +117,9 @@ fn uri_path(uri: &str) -> Option<PathBuf> {
 
 fn checker(project: &Project, editor: &Editor) -> Checker {
     let mut cfg = project.config.clone();
+    if let Some(p) = editor.preset {
+        cfg = cfg.with_preset(p);
+    }
     cfg.disabled.extend(editor.disabled.iter().cloned());
     if let Some(t) = editor.tone_style {
         cfg.tone_style = t;
@@ -227,14 +236,17 @@ impl Server {
 
     /// Apply edits to the stored text; linting waits for [`Server::flush`].
     fn edit(&mut self, uri: &Uri, changes: Vec<lsp_types::TextDocumentContentChangeEvent>) {
-        let doc = self.docs.entry(uri.as_str().to_string()).or_insert_with(|| Doc {
-            uri: uri.clone(),
-            text: String::new(),
-            format: format_of(uri, None),
-            chars: Vec::new(),
-            findings: Vec::new(),
-            dirty: false,
-        });
+        let doc = self
+            .docs
+            .entry(uri.as_str().to_string())
+            .or_insert_with(|| Doc {
+                uri: uri.clone(),
+                text: String::new(),
+                format: format_of(uri, None),
+                chars: Vec::new(),
+                findings: Vec::new(),
+                dirty: false,
+            });
         for c in changes {
             match c.range {
                 Some(r) => {
@@ -351,7 +363,9 @@ fn format_of(uri: &Uri, language_id: Option<&str>) -> Format {
 fn main() -> Result<(), Box<dyn Error>> {
     let (conn, io) = Connection::stdio();
     let caps = ServerCapabilities {
-        text_document_sync: Some(TextDocumentSyncCapability::Kind(TextDocumentSyncKind::INCREMENTAL)),
+        text_document_sync: Some(TextDocumentSyncCapability::Kind(
+            TextDocumentSyncKind::INCREMENTAL,
+        )),
         code_action_provider: Some(CodeActionProviderCapability::Simple(true)),
         execute_command_provider: Some(ExecuteCommandOptions {
             commands: vec![ADD_WORD.into()],

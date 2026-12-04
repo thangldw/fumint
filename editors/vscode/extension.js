@@ -21,6 +21,7 @@ function activate(context) {
         disabled: config.get("disabled", []),
         toneStyle: config.get("toneStyle", "auto"),
         explain: config.get("explain", "none"),
+        preset: config.get("preset", "none"),
       },
       // Sends workspace/didChangeConfiguration with { fumint: {...} } on settings changes.
       synchronize: { configurationSection: "fumint" },

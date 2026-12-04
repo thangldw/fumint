@@ -81,6 +81,8 @@ impl Severity {
 pub struct Term {
     pub expected: String,
     pub patterns: Vec<String>,
+    /// Why, shown in the message instead of the generic "project term" wording.
+    pub note: Option<String>,
 }
 
 /// User-facing settings shared by the CLI, the language server and the WASM build.
@@ -106,7 +108,84 @@ pub enum Preset {
     Strict,
     /// Chat, blogs and other informal writing: colloquial forms are accepted.
     Casual,
+    /// Technical documentation: katakana loanwords keep their long vowel mark (サーバー).
+    Technical,
+    /// Official documents (văn bản hành chính, 公用文): `Strict`, and colloquial forms are errors.
+    Official,
+    /// Business correspondence (thư công việc, ビジネスメール): wording to avoid with customers
+    /// and superiors.
+    Business,
 }
+
+/// Katakana loanwords written with the final long vowel mark, as recommended by the 1991
+/// Cabinet notice 外来語の表記 and followed by JTF and most vendor style guides.
+const LONG_VOWEL_TERMS: &[(&str, &str)] = &[
+    ("サーバー", "サーバ"),
+    ("ユーザー", "ユーザ"),
+    ("コンピューター", "コンピュータ"),
+    ("ブラウザー", "ブラウザ"),
+    ("プリンター", "プリンタ"),
+    ("フォルダー", "フォルダ"),
+    ("ドライバー", "ドライバ"),
+    ("パラメーター", "パラメータ"),
+    ("エディター", "エディタ"),
+    ("コンパイラー", "コンパイラ"),
+    ("プロセッサー", "プロセッサ"),
+    ("スキャナー", "スキャナ"),
+    ("ルーター", "ルータ"),
+    ("モニター", "モニタ"),
+    ("インターフェース", "インタフェース"),
+];
+
+/// `(expected, pattern, why)` for business correspondence.
+const BUSINESS_TERMS: &[(&str, &str, &str)] = &[
+    (
+        "承知しました",
+        "了解しました",
+        "社外・目上の相手には「承知しました」が無難です",
+    ),
+    (
+        "承知いたしました",
+        "了解いたしました",
+        "社外・目上の相手には「承知いたしました」が無難です",
+    ),
+    (
+        "承知しました",
+        "了解です",
+        "社外・目上の相手には「承知しました」が無難です",
+    ),
+    (
+        "お疲れ様です",
+        "ご苦労様です",
+        "「ご苦労様」は目上の相手には使いません",
+    ),
+    (
+        "お疲れ様でした",
+        "ご苦労様でした",
+        "「ご苦労様」は目上の相手には使いません",
+    ),
+    ("すみません", "すいません", "「すいません」は話し言葉です"),
+    (
+        "よろしいでしょうか",
+        "よろしかったでしょうか",
+        "現在の確認には「よろしいでしょうか」を使います",
+    ),
+    (
+        "貴社",
+        "御社",
+        "書き言葉では「貴社」、「御社」は話し言葉です",
+    ),
+    (
+        "拝見しました",
+        "拝見させていただきました",
+        "「拝見」は謙譲語なので「させていただく」は不要です",
+    ),
+    (
+        "cảm ơn",
+        "cám ơn",
+        "trong thư công việc nên viết \"cảm ơn\"",
+    ),
+];
 
 /// Rules that report colloquial forms rather than mistakes.
 pub const COLLOQUIAL_RULES: &[&str] = &[
@@ -122,7 +201,30 @@ impl Preset {
         match name {
             "strict" => Some(Preset::Strict),
             "casual" => Some(Preset::Casual),
+            "technical" => Some(Preset::Technical),
+            "official" => Some(Preset::Official),
+            "business" => Some(Preset::Business),
             _ => None,
+        }
+    }
+
+    /// Terminology the preset adds to the `term` rule.
+    pub fn terms(self) -> Vec<Term> {
+        let term = |expected: &str, pattern: &str, note: &str| Term {
+            expected: expected.to_string(),
+            patterns: vec![pattern.to_string()],
+            note: Some(note.to_string()),
+        };
+        match self {
+            Preset::Technical => LONG_VOWEL_TERMS
+                .iter()
+                .map(|(e, p)| term(e, p, "技術文書では語尾の長音符号を付けます"))
+                .collect(),
+            Preset::Business => BUSINESS_TERMS
+                .iter()
+                .map(|(e, p, why)| term(e, p, why))
+                .collect(),
+            _ => Vec::new(),
         }
     }
 }
@@ -142,7 +244,21 @@ impl Config {
             Preset::Casual => self
                 .disabled
                 .extend(COLLOQUIAL_RULES.iter().map(|r| r.to_string())),
+            Preset::Official => {
+                let mut base: Vec<(String, Severity)> = COLLOQUIAL_RULES
+                    .iter()
+                    .map(|r| (r.to_string(), Severity::Error))
+                    .collect();
+                base.append(&mut self.severity);
+                self.severity = base;
+                return self.with_preset(Preset::Strict);
+            }
+            Preset::Technical | Preset::Business => {}
         }
+        // The project's own terms come last and are reported for the same text too.
+        let mut terms = preset.terms();
+        terms.append(&mut self.terms);
+        self.terms = terms;
         self
     }
 }
@@ -208,13 +324,17 @@ fn occurrences(src: &[char], needle: &[char]) -> Vec<usize> {
         return Vec::new();
     }
     let word = |c: char| c.is_alphanumeric() && c.is_ascii();
+    let katakana = |c: char| ('\u{30A1}'..='\u{30FC}').contains(&c);
     (0..=src.len() - needle.len())
         .filter(|&i| src[i..i + needle.len()] == *needle)
-        // ASCII words must match whole words: "API" is not found inside "APIs".
+        // ASCII words must match whole words: "API" is not found inside "APIs". Likewise a
+        // katakana word must end where the needle ends: "ユーザ" is not in "ユーザビリティ".
         .filter(|&i| {
             let end = i + needle.len();
+            let last = needle[needle.len() - 1];
             !(word(needle[0]) && i > 0 && word(src[i - 1]))
-                && !(word(needle[needle.len() - 1]) && end < src.len() && word(src[end]))
+                && !(word(last) && end < src.len() && word(src[end]))
+                && !(katakana(last) && end < src.len() && katakana(src[end]))
         })
         .collect()
 }
@@ -231,17 +351,18 @@ fn term_lints(src: &[char], terms: &[Term]) -> Vec<Lint> {
             }
             for at in occurrences(src, &pat) {
                 let end = at + pat.len();
-                // "サーバ" inside an already correct "サーバー" is fine.
+                // A pattern inside an already correct expected form is fine.
                 if good.iter().any(|&g| g <= at && g + expected.len() >= end) {
                     continue;
                 }
+                let why = t
+                    .note
+                    .as_deref()
+                    .unwrap_or("thuật ngữ dự án / プロジェクト用語");
                 out.push(lint(
                     Span::new(at, end),
                     LintKind::WordChoice,
-                    format!(
-                        "“{p}” → “{}” (thuật ngữ dự án / プロジェクト用語).",
-                        t.expected
-                    ),
+                    format!("“{p}” → “{}” ({why}).", t.expected),
                     vec![Suggestion::ReplaceWith(expected.clone())],
                 ));
             }
@@ -356,12 +477,8 @@ impl Checker {
             Some(_) => Vec::new(),
             None => doc::embedded(&src, &mask, &paragraphs),
         };
-        let phrase_at = |s: usize, e: usize| {
-            embedded
-                .iter()
-                .find(|p| p.0 <= s && e <= p.1)
-                .map(|p| p.2)
-        };
+        let phrase_at =
+            |s: usize, e: usize| embedded.iter().find(|p| p.0 <= s && e <= p.1).map(|p| p.2);
         let needed = |l: Lang| match lang {
             Some(forced) => forced == l,
             None => {
@@ -516,6 +633,7 @@ mod tests {
             terms: vec![Term {
                 expected: "Kubernetes".into(),
                 patterns: vec!["k8s".into()],
+                note: None,
             }],
             severity: vec![("term".into(), Severity::Error)],
             ..Config::default()
@@ -612,11 +730,17 @@ mod tests {
         let terms = vec![Term {
             expected: "サーバー".into(),
             patterns: vec!["サーバ".into()],
+            note: None,
         }];
         let src: Vec<char> = "サーバーとサーバ".chars().collect();
         let l = term_lints(&src, &terms);
         assert_eq!(l.len(), 1);
         assert_eq!(l[0].span, Span::new(5, 8));
+        // A katakana pattern is not found at the start of a longer katakana word.
+        let terms = Preset::Technical.terms();
+        let hits = |t: &str| term_lints(&t.chars().collect::<Vec<_>>(), &terms).len();
+        assert_eq!(hits("ユーザビリティを高める。"), 0);
+        assert_eq!(hits("ユーザが増えた。ユーザーも増えた。"), 1);
     }
 
     #[cfg(feature = "ja")]
@@ -642,7 +766,9 @@ mod tests {
         };
         // A Japanese quotation in a Vietnamese sentence.
         assert_eq!(
-            rules("Anh ấy nói 「資料を見れます」 nhưng tôi không biết ngành đó có kịp hay không.\n"),
+            rules(
+                "Anh ấy nói 「資料を見れます」 nhưng tôi không biết ngành đó có kịp hay không.\n"
+            ),
             [("ra_nuki", Lang::Ja)]
         );
         // Vietnamese words in a Japanese sentence; its ASCII is not Japanese punctuation.
@@ -654,4 +780,49 @@ mod tests {
         assert!(rules("Tôi rất thích món すし của quán này.\n").is_empty());
     }
 
+    #[cfg(feature = "ja")]
+    #[test]
+    fn domain_presets() {
+        let text = "了解しました。サーバを見れます。\nEm cám ơn anh, em ko đi.\n";
+        let got = |p: Preset| -> Vec<(&'static str, Severity)> {
+            Checker::new(Config::default().with_preset(p))
+                .check(text, None, doc::Format::Plain)
+                .unwrap()
+                .into_iter()
+                .map(|f| (f.rule, f.severity))
+                .collect()
+        };
+        use Severity::{Error, Warning};
+        assert_eq!(
+            got(Preset::Business),
+            [
+                ("term", Warning),
+                ("ra_nuki", Warning),
+                ("term", Warning),
+                ("teencode", Warning)
+            ]
+        );
+        assert_eq!(
+            got(Preset::Technical),
+            [
+                ("term", Warning),
+                ("ra_nuki", Warning),
+                ("teencode", Warning)
+            ]
+        );
+        assert_eq!(
+            got(Preset::Official),
+            [("ra_nuki", Error), ("teencode", Error)]
+        );
+        // The project's own severity still wins over the preset.
+        let config = Config {
+            severity: vec![("teencode".into(), Severity::Info)],
+            ..Config::default()
+        }
+        .with_preset(Preset::Official);
+        let found = Checker::new(config)
+            .check(text, None, doc::Format::Plain)
+            .unwrap();
+        assert_eq!(found.last().unwrap().severity, Severity::Info);
+    }
 }

@@ -20,7 +20,10 @@ options:
   --disable=RULE[,RULE]  turn rules off (repeatable)
   --tone-style=auto|old|new
                          Vietnamese tone placement in oa/oe/uy (default: auto)
-  --preset=strict|casual strict: advice counts as warnings; casual: colloquial forms pass
+  --preset=strict|casual|technical|official|business
+                         strict: advice counts as warnings; casual: colloquial forms pass;
+                         technical: katakana long vowels (サーバー); official: strict, and
+                         colloquial forms are errors; business: wording for correspondence
   --explain=vi           explain Japanese findings in Vietnamese (for learners)
   --vi-dict=PATH         Vietnamese word list (one entry per line, or hunspell .dic);
                          enables the unknown_syllable and stray_syllable rules

@@ -130,9 +130,7 @@ fn lifecycle_config_and_quick_fix() {
         json!({"jsonrpc":"2.0","method":"textDocument/didChange","params":{
         "textDocument":{"uri":URI,"version":version},"contentChanges":changes}})
     };
-    let edit = |l1: u32, c1: u32, l2: u32, c2: u32, text: &str| {
-        json!({"range":{"start":{"line":l1,"character":c1},"end":{"line":l2,"character":c2}},"text":text})
-    };
+    let edit = |l1: u32, c1: u32, l2: u32, c2: u32, text: &str| json!({"range":{"start":{"line":l1,"character":c1},"end":{"line":l2,"character":c2}},"text":text});
     // "😀 Sách cuả tôi  đẹp." -> fix the double space (cols 15..17, the emoji counts 2).
     c.send(change(2, json!([edit(0, 15, 0, 17, " ")])));
     assert!(c.diagnostics().is_empty(), "cuả is in the word list now");

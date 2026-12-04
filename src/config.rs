@@ -3,7 +3,7 @@
 //! ```toml
 //! lang = "auto"                 # "auto" | "vi" | "ja"
 //! tone_style = "auto"           # "auto" | "old" | "new"
-//! preset = "strict"             # "strict" | "casual"
+//! preset = "strict"             # "strict" | "casual" | "technical" | "official" | "business"
 //! disabled = ["max_ten"]
 //! explain = "vi"                # explain Japanese findings in Vietnamese
 //! words = ["FPT", "Kubernetes"] # never flagged
@@ -16,6 +16,7 @@
 //! [[term]]
 //! expected = "サーバー"
 //! patterns = ["サーバ"]
+//! note = "社内表記ルール"       # optional reason shown with the finding
 //! ```
 
 use std::path::{Path, PathBuf};
@@ -137,13 +138,17 @@ fn parse_paths(text: &str) -> Result<(Project, Option<String>, Option<String>), 
                     let t = t.as_table().ok_or(bad)?;
                     if let Some(k) = t
                         .keys()
-                        .find(|k| !matches!(k.as_str(), "expected" | "patterns"))
+                        .find(|k| !matches!(k.as_str(), "expected" | "patterns" | "note"))
                     {
                         return Err(format!("unknown key in [[term]]: {k}"));
                     }
                     p.config.terms.push(Term {
                         expected: string("expected", t.get("expected").ok_or(bad)?)?.to_string(),
                         patterns: strings("patterns", t.get("patterns").ok_or(bad)?)?,
+                        note: match t.get("note") {
+                            Some(n) => Some(string("note", n)?.to_string()),
+                            None => None,
+                        },
                     });
                 }
             }

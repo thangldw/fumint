@@ -32,26 +32,34 @@ fn format(markdown: Option<bool>) -> Format {
 impl Fumint {
     /// `disabled`: rule names to turn off. `tone_style`: "auto" | "old" | "new".
     /// `words`: never flagged. `explain_vi`: explain Japanese findings in Vietnamese.
+    /// `preset`: "strict" | "casual" | "technical" | "official" | "business".
     #[wasm_bindgen(constructor)]
     pub fn new(
         disabled: Option<Vec<String>>,
         tone_style: Option<String>,
         words: Option<Vec<String>>,
         explain_vi: Option<bool>,
+        preset: Option<String>,
     ) -> Fumint {
         let tone_style = match tone_style.as_deref() {
             Some("old") => ToneStyle::Old,
             Some("new") => ToneStyle::New,
             _ => ToneStyle::Auto,
         };
+        let config = Config {
+            disabled: disabled.unwrap_or_default(),
+            tone_style,
+            words: words.unwrap_or_default(),
+            explain_vi: explain_vi.unwrap_or(false),
+            ..Config::default()
+        };
+        // An unknown preset name is ignored, like an unknown rule name.
+        let config = match preset.as_deref().and_then(fumint::Preset::parse) {
+            Some(p) => config.with_preset(p),
+            None => config,
+        };
         Fumint {
-            checker: Checker::new(Config {
-                disabled: disabled.unwrap_or_default(),
-                tone_style,
-                words: words.unwrap_or_default(),
-                explain_vi: explain_vi.unwrap_or(false),
-                ..Config::default()
-            }),
+            checker: Checker::new(config),
         }
     }
 

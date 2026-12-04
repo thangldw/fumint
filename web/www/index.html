@@ -91,6 +91,15 @@ footer a{color:inherit}
   <details>
     <summary>Quy tắc và tuỳ chọn</summary>
     <div class="opts">
+      <label for="preset">Loại văn bản</label>
+      <select id="preset">
+        <option value="">Thông thường</option>
+        <option value="business">Thư công việc / ビジネスメール</option>
+        <option value="technical">Tài liệu kỹ thuật / 技術文書</option>
+        <option value="official">Văn bản hành chính / 公用文</option>
+        <option value="strict">Nghiêm ngặt</option>
+        <option value="casual">Thân mật (chat, blog)</option>
+      </select>
       <label for="tone">Vị trí dấu (oa, oe, uy)</label>
       <select id="tone">
         <option value="auto">Theo văn bản</option>
@@ -109,7 +118,7 @@ footer a{color:inherit}
 <script type="module">
 {
 const $ = id => document.getElementById(id);
-const els = {text:$('text'), hl:$('hl'), list:$('list'), count:$('count'), status:$('status'), fixAll:$('fixAll'), undo:$('undo'), lang:$('lang'), tone:$('tone'), rules:$('rules'), md:$('md'), explain:$('explain')};
+const els = {text:$('text'), hl:$('hl'), list:$('list'), count:$('count'), status:$('status'), fixAll:$('fixAll'), undo:$('undo'), lang:$('lang'), tone:$('tone'), rules:$('rules'), md:$('md'), explain:$('explain'), preset:$('preset')};
 const EX = {
   vi: 'Hôm qua tôi đi chợ  mua nhiều trái cây .Trái xoài này rất ngọt\nNguyễn Trãi là nhà thơ lớn cuả dân tộc. chúng ta cần xử dụng tiếng Việt cho đúng.\nTôi yêu Vieetj Nam và và mong muốn đất nước hòa bình, hoà hợp.\nCon kà nhỏ ngồi trên cành cây, ngê ngóng tiếng gió.\nMình ko chia sẽ dc vì lãi xuất ở việt nam tăng 1,234,567 đồng.',
   ja: '朝ご飯を食べれる人は少ないです。社長がおっしゃられた通り、会議は明日です。\nこれはペンである。サーバーとサーバの設定を確認しました!ｶﾀｶﾅとＡＢＣも混在しています。\n私がが説明します。資料を作ってる。確認する事が大切です。'
@@ -150,7 +159,7 @@ async function loadFull() {
 }
 
 function makeChecker(m) {
-  return new m.Fumint([...disabled], els.tone.value, [], els.explain.checked);
+  return new m.Fumint([...disabled], els.tone.value, [], els.explain.checked, els.preset.value || undefined);
 }
 
 let viChecker = null, fullChecker = null;
@@ -254,6 +263,7 @@ $('exJa').addEventListener('click', () => { els.lang.value = 'auto'; setText(EX.
 els.lang.addEventListener('change', check);
 els.tone.addEventListener('change', () => { rebuild(); check(); });
 els.explain.addEventListener('change', () => { rebuild(); check(); });
+els.preset.addEventListener('change', () => { rebuild(); check(); });
 els.md.addEventListener('change', check);
 
 function renderRules(m) {

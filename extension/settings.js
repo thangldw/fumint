@@ -5,6 +5,7 @@ export const DEFAULTS = {
   disabledRules: [], // rule names
   toneStyle: "auto", // "auto" | "old" | "new"
   explainVi: false, // explain Japanese findings in Vietnamese
+  preset: "", // "" | "business" | "technical" | "official" | "strict" | "casual"
 };
 
 export function load() {

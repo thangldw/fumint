@@ -10,7 +10,7 @@ let viReady = null;
 let fullReady = null;
 let checkers = {}; // rebuilt when settings change
 
-const make = (Ctor, s) => new Ctor(s.disabledRules, s.toneStyle, [], s.explainVi);
+const make = (Ctor, s) => new Ctor(s.disabledRules, s.toneStyle, [], s.explainVi, s.preset || undefined);
 
 async function checker(kind) {
   if (kind === "vi") {
