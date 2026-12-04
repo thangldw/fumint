@@ -152,6 +152,7 @@ locally; no text leaves the page. API: `new Fumint(disabled?, toneStyle?, words?
 | feature | default | adds |
 | --- | --- | --- |
 | `ja` | yes | Japanese linter (Lindera, ~10 MB dictionary downloaded at build time) |
+| `config` | yes | `.fumint.toml` support; required by the `fumint` binary |
 | `lsp` | no | `fumint-ls` binary |
 
 Build Vietnamese only with `--no-default-features`.
