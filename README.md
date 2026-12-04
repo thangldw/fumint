@@ -165,6 +165,14 @@ carries IPADIC (about 11 MB gzipped) and loads on the first Japanese input. Ever
 locally; no text leaves the page. API: `new Fumint(disabled?, toneStyle?, words?, explainVi?)`, `.lint(text, lang?, markdown?)`
 (JSON with UTF-16 offsets `start16`/`end16`), `.fix(text, lang?, markdown?)`, `Fumint.rules()`.
 
+### Browser extension
+
+`extension/` is a Chrome extension (Manifest V3) that checks `<textarea>` and text `<input>`
+fields on any page: a badge shows the number of findings, and its panel applies fixes. Run
+`extension/build.sh`, then load the folder in `chrome://extensions` ("Load unpacked"). The text
+is checked inside the browser. Rich editors (`contenteditable`: Gmail, Google Docs) are not
+covered yet.
+
 ### Node.js
 
 `web/build-npm.sh` builds an npm package in `web/npm` (`require("fumint")` for both languages,
