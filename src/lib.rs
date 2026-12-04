@@ -95,6 +95,8 @@ pub struct Config {
     pub terms: Vec<Term>,
     /// Per-rule severity overrides.
     pub severity: Vec<(String, Severity)>,
+    /// Append a Vietnamese explanation to Japanese findings (for learners of Japanese).
+    pub explain_vi: bool,
 }
 
 /// A lint plus where it came from.
@@ -269,7 +271,14 @@ impl Checker {
             if lang.is_none() && l == Lang::Ja && cfg!(not(feature = "ja")) {
                 continue;
             }
-            for (rule, lint) in self.run(l, text, &src)? {
+            for (rule, mut lint) in self.run(l, text, &src)? {
+                #[cfg(feature = "ja")]
+                if self.config.explain_vi
+                    && l == Lang::Ja
+                    && let Some(why) = ja::explain_vi(rule)
+                {
+                    lint.message = format!("{}\n{why}", lint.message);
+                }
                 if lang_at(lint.span.start) == l {
                     found.push((rule, l, lint));
                 }

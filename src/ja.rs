@@ -32,6 +32,58 @@ pub const RULES: &[RuleInfo] = &[
         description: "「です・ます」調と「である」調の混在を検出します。",
     },
     RuleInfo {
+        name: "i_nuki",
+        description: "い抜き言葉（してる→している、見てます→見ています）を検出します。",
+    },
+    RuleInfo {
+        name: "sa_ire",
+        description: "さ入れ言葉（読まさせる→読ませる）を検出します。",
+    },
+    RuleInfo {
+        name: "tari_tari",
+        description: "「〜たり〜たりする」の片方が欠けている文を検出します。",
+    },
+    RuleInfo {
+        name: "doubled_joshi",
+        description: "一文中で同じ助詞が近接して繰り返される箇所（私は彼は…）を検出します。",
+    },
+    RuleInfo {
+        name: "no_chain",
+        description: "助詞「の」が3回以上連続する箇所（AのBのCのD）を検出します。",
+    },
+    RuleInfo {
+        name: "doubled_conjunction",
+        description: "連続する文が同じ接続詞で始まる箇所を検出します。",
+    },
+    RuleInfo {
+        name: "redundant",
+        description: "冗長表現（することができる、〜を行う）と重言（まず最初に、違和感を感じる）を検出します。",
+    },
+    RuleInfo {
+        name: "double_negative",
+        description: "二重否定（なくはない、ないわけではない）を検出します。",
+    },
+    RuleInfo {
+        name: "kana_preferred",
+        description: "ひらがなで書くのが一般的な語（する事→すること、下さい→ください、出来る→できる）を検出します。",
+    },
+    RuleInfo {
+        name: "okurigana",
+        description: "本則と異なる送り仮名（行なう→行う、表わす→表す）を検出します。",
+    },
+    RuleInfo {
+        name: "bracket_pairs",
+        description: "対応していない全角かっこ（「」『』（）【】）を検出します。",
+    },
+    RuleInfo {
+        name: "platform_dependent",
+        description: "機種依存文字（①、㈱、㎝、Ⅲ など）を検出します。",
+    },
+    RuleInfo {
+        name: "latin_spacing",
+        description: "和文と英数字の間のスペースの有無が文書内で混在している箇所を検出します。",
+    },
+    RuleInfo {
         name: "ascii_punct",
         description: "日本語の文中で半角の , . ! ? が使われている箇所を検出します。",
     },
@@ -56,6 +108,76 @@ pub const RULES: &[RuleInfo] = &[
         description: "同一文書内の長音有無などの表記ゆれ（サーバー/サーバ）を検出します。",
     },
 ];
+
+/// Vietnamese explanation of a rule, for learners of Japanese. Covers every rule in [`RULES`].
+pub fn explain_vi(rule: &str) -> Option<&'static str> {
+    Some(match rule {
+        "ra_nuki" => {
+            "Lỗi \"bỏ ら\": thể khả năng của động từ nhóm 2 và 来る phải là 〜られる (食べられる, 見られる, 来られる). Dạng 食べれる chỉ dùng khi nói chuyện thân mật."
+        }
+        "double_particle" => "Trợ từ bị gõ lặp hai lần liền nhau; hãy xóa một cái.",
+        "double_keigo" => {
+            "Kính ngữ kép: đã dùng một dạng tôn kính (お〜になる, おっしゃる…) thì không thêm 〜られる nữa."
+        }
+        "desu_masu_mix" => {
+            "Trong một văn bản chỉ dùng một thể: thể lịch sự (です・ます) hoặc thể thường (だ・である), không trộn lẫn."
+        }
+        "i_nuki" => {
+            "Lỗi \"bỏ い\": 〜てる, 〜てます là dạng nói; khi viết phải là 〜ている, 〜ています."
+        }
+        "sa_ire" => {
+            "Lỗi \"thừa さ\": động từ nhóm 1 ở thể sai khiến là 〜せる (読ませる), không phải 〜させる; chỉ nhóm 2 mới dùng 〜させる (食べさせる)."
+        }
+        "tari_tari" => {
+            "Mẫu liệt kê hành động là 〜たり〜たりする: động từ cuối cũng phải ở dạng たり rồi mới đến する."
+        }
+        "doubled_joshi" => {
+            "Cùng một trợ từ xuất hiện hai lần sát nhau trong một câu làm câu khó hiểu; hãy đổi trợ từ hoặc tách câu."
+        }
+        "no_chain" => {
+            "Nối quá nhiều の liên tiếp (A の B の C の D) làm câu rối; hãy diễn đạt lại, ví dụ dùng における hoặc tách thành mệnh đề."
+        }
+        "doubled_conjunction" => {
+            "Hai câu liền nhau cùng mở đầu bằng một liên từ; hãy đổi liên từ (ví dụ しかし → ところが) hoặc gộp câu."
+        }
+        "redundant" => {
+            "Diễn đạt thừa: することができる → できる, 確認を行う → 確認する; hoặc trùng nghĩa (まず最初に = \"đầu tiên trước hết\")."
+        }
+        "double_negative" => {
+            "Phủ định kép (〜なくはない, 〜ないわけではない) dễ gây hiểu nhầm; nên viết thành câu khẳng định."
+        }
+        "kana_preferred" => {
+            "Danh từ hình thức (こと, とき, ところ, もの) và trợ động từ (ください, いただく, できる, いたします) theo thông lệ viết bằng hiragana, không viết kanji."
+        }
+        "okurigana" => {
+            "Okurigana (phần kana theo sau kanji) không đúng quy tắc chuẩn: 行う (không phải 行なう), 表す (không phải 表わす)."
+        }
+        "bracket_pairs" => "Dấu ngoặc mở và đóng không khớp nhau.",
+        "platform_dependent" => {
+            "Ký tự phụ thuộc môi trường (①, ㈱, ㎝, Ⅲ) có thể hiển thị sai trên máy khác; nên viết bằng ký tự thường."
+        }
+        "latin_spacing" => {
+            "Trong văn bản này, chỗ thì có khoảng trắng giữa chữ Nhật và chữ Latin/số, chỗ thì không; hãy thống nhất một kiểu."
+        }
+        "ascii_punct" => {
+            "Trong câu tiếng Nhật dùng dấu câu toàn độ rộng: 、 。 ！ ？ thay cho , . ! ?"
+        }
+        "sentence_length" => {
+            "Câu dài quá 100 ký tự; văn bản tiếng Nhật dễ đọc thường giữ mỗi câu một ý."
+        }
+        "max_ten" => "Một câu có quá nhiều dấu 、 thường là câu ôm nhiều ý; nên tách câu.",
+        "fullwidth_alnum" => {
+            "Chữ Latin và chữ số viết nửa độ rộng (ABC123), không viết toàn độ rộng (ＡＢＣ１２３)."
+        }
+        "halfwidth_kana" => {
+            "Katakana nửa độ rộng (ｶﾀｶﾅ) khó đọc và dễ lỗi hiển thị; hãy dùng katakana toàn độ rộng."
+        }
+        "variant_spelling" => {
+            "Cùng một từ được viết theo hai cách trong văn bản (サーバー / サーバ); hãy thống nhất một cách."
+        }
+        _ => return None,
+    })
+}
 
 /// One morpheme with char-based span and the IPADIC fields the rules need.
 #[derive(Debug, Clone)]
@@ -346,6 +468,570 @@ fn rule_double_keigo(src: &[char], rules: &KeigoRules) -> Vec<Lint> {
 // Character rules
 // ---------------------------------------------------------------------------------------------
 
+fn is_sentence_end(m: &Morph) -> bool {
+    m.pos1 == "句点"
+        || m.surface.contains('\n')
+        || matches!(m.surface.as_str(), "！" | "？" | "!" | "?")
+}
+
+/// Morphemes grouped into sentences (terminators excluded).
+fn morph_sentences(morphs: &[Morph]) -> Vec<&[Morph]> {
+    morphs
+        .split(is_sentence_end)
+        .filter(|s| !s.is_empty())
+        .collect()
+}
+
+fn rule_i_nuki(morphs: &[Morph]) -> Vec<Lint> {
+    let mut out = Vec::new();
+    for (i, m) in morphs.iter().enumerate() {
+        if m.pos == "動詞" && m.pos1 == "非自立" && matches!(m.base.as_str(), "てる" | "でる")
+        {
+            let mut fixed: Vec<char> = m.surface.chars().collect();
+            fixed.insert(1, 'い');
+            out.push(lint(
+                m.span,
+                LintKind::Style,
+                "い抜き言葉です。書き言葉では「い」を入れてください。",
+                vec![Suggestion::ReplaceWith(fixed)],
+            ));
+        } else if m.pos1 == "接続助詞"
+            && matches!(m.surface.as_str(), "て" | "で")
+            && morphs
+                .get(i + 1)
+                .is_some_and(|n| n.base == "ます" && n.span.start == m.span.end)
+        {
+            out.push(lint(
+                m.span,
+                LintKind::Style,
+                "い抜き言葉です。「います」としてください。",
+                vec![Suggestion::InsertAfter(vec!['い'])],
+            ));
+        }
+    }
+    out
+}
+
+fn rule_sa_ire(morphs: &[Morph]) -> Vec<Lint> {
+    let mut out = Vec::new();
+    for pair in morphs.windows(2) {
+        let [a, b] = pair else { continue };
+        if a.pos == "動詞"
+            && a.ctype.starts_with("五段")
+            && a.cform == "未然形"
+            && b.base == "させる"
+            && b.pos1 == "接尾"
+            && a.span.end == b.span.start
+        {
+            out.push(lint(
+                Span::new(b.span.start, b.span.start + 1),
+                LintKind::Grammar,
+                format!(
+                    "さ入れ言葉です。五段動詞「{}」には「せる」を付けます。",
+                    a.base
+                ),
+                vec![Suggestion::Remove],
+            ));
+        }
+    }
+    out
+}
+
+fn rule_tari_tari(morphs: &[Morph]) -> Vec<Lint> {
+    let mut out = Vec::new();
+    for s in morph_sentences(morphs) {
+        let tari: Vec<&Morph> = s
+            .iter()
+            .filter(|m| m.pos1 == "並立助詞" && matches!(m.surface.as_str(), "たり" | "だり"))
+            .collect();
+        if let [only] = tari.as_slice() {
+            out.push(lint(
+                only.span,
+                LintKind::Grammar,
+                "「〜たり」は「〜たり〜たりする」のように繰り返して使います。",
+                Vec::new(),
+            ));
+        }
+    }
+    out
+}
+
+fn rule_doubled_joshi(morphs: &[Morph]) -> Vec<Lint> {
+    const ALLOW: [&str; 6] = ["の", "を", "て", "も", "や", "か"];
+    let mut out = Vec::new();
+    for s in morph_sentences(morphs) {
+        // Adjacent particles form one unit ("には", "では"), as does copula "で" + particle.
+        let mut units: Vec<(String, Span<char>, bool)> = Vec::new();
+        let mut i = 0;
+        while i < s.len() {
+            let m = &s[i];
+            let joins = |m: &Morph| m.pos == "助詞" || (m.pos == "助動詞" && m.surface == "で");
+            if joins(m) {
+                let mut j = i;
+                let mut key = String::new();
+                while j < s.len()
+                    && joins(&s[j])
+                    && (j == i || s[j].span.start == s[j - 1].span.end)
+                {
+                    key.push_str(&s[j].surface);
+                    j += 1;
+                }
+                let single = j == i + 1;
+                // Only case particles on a noun count; 「なくはない」「ではない」 are idioms.
+                let checked = single
+                    && i > 0
+                    && s[i - 1].pos == "名詞"
+                    && m.pos == "助詞"
+                    && matches!(m.pos1.as_str(), "格助詞" | "係助詞")
+                    && !ALLOW.contains(&m.surface.as_str())
+                    && m.surface != "と";
+                units.push((key, Span::new(m.span.start, s[j - 1].span.end), checked));
+                i = j;
+            } else {
+                if m.pos1 == "読点" || m.pos1 == "括弧開" || m.pos1 == "括弧閉" {
+                    units.push((String::new(), m.span, false));
+                }
+                i += 1;
+            }
+        }
+        for pair in units.windows(2) {
+            let [a, b] = pair else { continue };
+            if a.2 && b.2 && a.0 == b.0 {
+                out.push(lint(
+                    b.1,
+                    LintKind::Readability,
+                    format!("一文に助詞「{}」が続けて使われています。", b.0),
+                    Vec::new(),
+                ));
+            }
+        }
+    }
+    out
+}
+
+fn rule_no_chain(morphs: &[Morph]) -> Vec<Lint> {
+    let mut out = Vec::new();
+    let mut count = 0;
+    for m in morphs {
+        if m.pos == "助詞" && m.pos1 == "連体化" && m.surface == "の" {
+            count += 1;
+            if count == 3 {
+                out.push(lint(
+                    m.span,
+                    LintKind::Readability,
+                    "助詞「の」が3回続いています。言い換えを検討してください。",
+                    Vec::new(),
+                ));
+            }
+        } else if !matches!(m.pos.as_str(), "名詞" | "接頭詞") {
+            count = 0;
+        }
+    }
+    out
+}
+
+fn rule_doubled_conjunction(morphs: &[Morph]) -> Vec<Lint> {
+    let mut out = Vec::new();
+    let mut prev: Option<&str> = None;
+    for s in morph_sentences(morphs) {
+        let first = s.iter().find(|m| !m.surface.trim().is_empty());
+        let conj = first.filter(|m| m.pos == "接続詞");
+        if let (Some(m), Some(p)) = (conj, prev)
+            && m.surface == p
+        {
+            out.push(lint(
+                m.span,
+                LintKind::Repetition,
+                format!("接続詞「{}」が連続する文で使われています。", m.surface),
+                Vec::new(),
+            ));
+        }
+        prev = conj.map(|m| m.surface.as_str());
+    }
+    out
+}
+
+/// 重言: `(redundant, replacement)`.
+const TAUTOLOGIES: &[(&str, &str)] = &[
+    ("まず最初に", "最初に"),
+    ("まずはじめに", "はじめに"),
+    ("一番最初", "最初"),
+    ("一番最後", "最後"),
+    ("後で後悔", "後悔"),
+    ("必ず必要", "必要"),
+    ("違和感を感じ", "違和感を覚え"),
+    ("被害を被", "被害を受け"),
+    ("頭痛が痛い", "頭が痛い"),
+    ("従来から", "従来"),
+    ("過半数を超え", "半数を超え"),
+    ("あらかじめ予約", "予約"),
+    ("予め予約", "予約"),
+    ("色が変色", "変色"),
+    ("馬から落馬", "落馬"),
+    ("射程距離", "射程"),
+    ("製造メーカー", "メーカー"),
+    ("今現在", "現在"),
+    ("日本に来日", "来日"),
+    ("犯罪を犯", "罪を犯"),
+    ("炎天下の下", "炎天下"),
+    ("余分な贅肉", "贅肉"),
+    ("お体をご自愛", "ご自愛"),
+    ("思いがけないハプニング", "ハプニング"),
+    ("することができ", "でき"),
+];
+
+struct Phrases {
+    double_negative: Regex,
+    nth_time: Regex,
+}
+
+impl Phrases {
+    fn new() -> Self {
+        Self {
+            double_negative: Regex::new(
+                "なく[はも]な|ない(?:こと|わけ|もの)(?:で)?[はも]な|ないと[はも]限らな|ないではな",
+            )
+            .expect("valid regex"),
+            nth_time: Regex::new("第([0-9０-９一二三四五六七八九十百]+)回目").expect("valid regex"),
+        }
+    }
+}
+
+fn char_span(text: &str, start: usize, end: usize) -> Span<char> {
+    let s = text[..start].chars().count();
+    Span::new(s, s + text[start..end].chars().count())
+}
+
+fn rule_redundant(text: &str, src: &[char], morphs: &[Morph], phrases: &Phrases) -> Vec<Lint> {
+    let mut out = Vec::new();
+    for (bad, good) in TAUTOLOGIES {
+        let needle: Vec<char> = bad.chars().collect();
+        for span in find_all(src, &needle, |_| false) {
+            out.push(lint(
+                span,
+                LintKind::Redundancy,
+                format!("「{bad}」は冗長な表現です。"),
+                vec![Suggestion::ReplaceWith(good.chars().collect())],
+            ));
+        }
+    }
+    for c in phrases.nth_time.captures_iter(text) {
+        let (m, n) = (c.get(0).expect("match"), &c[1]);
+        out.push(lint(
+            char_span(text, m.start(), m.end()),
+            LintKind::Redundancy,
+            "「第〜回目」は重言です。「第〜回」または「〜回目」としてください。",
+            vec![
+                Suggestion::ReplaceWith(format!("第{n}回").chars().collect()),
+                Suggestion::ReplaceWith(format!("{n}回目").chars().collect()),
+            ],
+        ));
+    }
+    // 「確認を行う」→「確認する」. Skipped when the noun is modified, because the modifier
+    // would need rewriting too (詳細な確認を行う → 詳細に確認する).
+    for (i, w) in morphs.windows(3).enumerate() {
+        let [noun, wo, verb] = w else { continue };
+        let to = match verb.cform.as_str() {
+            "基本形" => "する",
+            "連用形" | "連用タ接続" => "し",
+            _ => continue,
+        };
+        let modified = i > 0
+            && (matches!(
+                morphs[i - 1].pos.as_str(),
+                "連体詞" | "形容詞" | "動詞" | "助動詞"
+            ) || morphs[i - 1].pos1 == "連体化"
+                || morphs[i - 1].pos == "名詞");
+        if noun.pos1 == "サ変接続" && wo.surface == "を" && verb.base == "行う" && !modified
+        {
+            out.push(lint(
+                Span::new(wo.span.start, verb.span.end),
+                LintKind::Redundancy,
+                format!(
+                    "「{}を行う」は「{}する」と簡潔に書けます。",
+                    noun.surface, noun.surface
+                ),
+                vec![Suggestion::ReplaceWith(to.chars().collect())],
+            ));
+        }
+    }
+    out
+}
+
+fn rule_double_negative(text: &str, phrases: &Phrases) -> Vec<Lint> {
+    phrases
+        .double_negative
+        .find_iter(text)
+        .map(|m| {
+            lint(
+                char_span(text, m.start(), m.end()),
+                LintKind::Readability,
+                "二重否定です。肯定文で書くと分かりやすくなります。",
+                Vec::new(),
+            )
+        })
+        .collect()
+}
+
+/// Formal nouns that are written in hiragana after a modifying clause.
+const FORMAL_NOUNS: &[(&str, &str)] = &[
+    ("事", "こと"),
+    ("時", "とき"),
+    ("所", "ところ"),
+    ("物", "もの"),
+    ("為", "ため"),
+    ("訳", "わけ"),
+    ("筈", "はず"),
+    ("様", "よう"),
+    ("通り", "とおり"),
+];
+
+/// Auxiliary verbs: `(base form, kanji stem, kana stem)`.
+const KANA_VERBS: &[(&str, &str, &str)] = &[
+    ("下さる", "下さ", "くださ"),
+    ("頂く", "頂", "いただ"),
+    ("致す", "致", "いた"),
+    ("出来る", "出来", "でき"),
+    ("居る", "居", "い"),
+    ("有る", "有", "あ"),
+];
+
+/// Words usually written in hiragana, matched as whole morphemes.
+const KANA_WORDS: &[(&str, &str)] = &[
+    ("沢山", "たくさん"),
+    ("殆ど", "ほとんど"),
+    ("是非", "ぜひ"),
+    ("何故", "なぜ"),
+    ("勿論", "もちろん"),
+    ("丁度", "ちょうど"),
+    ("一旦", "いったん"),
+    ("暫く", "しばらく"),
+    ("予め", "あらかじめ"),
+    ("有難う", "ありがとう"),
+    ("宜しく", "よろしく"),
+    ("但し", "ただし"),
+    ("色々", "いろいろ"),
+    ("貴方", "あなた"),
+    ("此処", "ここ"),
+    ("何処", "どこ"),
+    ("或いは", "あるいは"),
+    ("所謂", "いわゆる"),
+    ("迄", "まで"),
+];
+
+fn rule_kana_preferred(morphs: &[Morph]) -> Vec<Lint> {
+    let mut out = Vec::new();
+    let mut push = |span: Span<char>, from: &str, to: &str| {
+        out.push(lint(
+            span,
+            LintKind::Style,
+            format!("「{from}」はひらがなで「{to}」と書くのが一般的です。"),
+            vec![Suggestion::ReplaceWith(to.chars().collect())],
+        ));
+    };
+    for (i, m) in morphs.iter().enumerate() {
+        if m.pos == "名詞" && m.pos1 == "非自立" {
+            // 「その時」「静かな所」 name a real time or place and keep their kanji; 「その事」
+            // 「大事な事」 are formal nouns either way.
+            let abstract_only = matches!(m.surface.as_str(), "事" | "物");
+            let after_clause = i > 0 && {
+                let p = &morphs[i - 1];
+                match p.pos.as_str() {
+                    "動詞" | "形容詞" => true,
+                    "助動詞" => p.surface != "な" || abstract_only,
+                    "連体詞" => abstract_only,
+                    _ => false,
+                }
+            };
+            if let Some((k, kana)) = FORMAL_NOUNS.iter().find(|(k, _)| *k == m.surface)
+                && after_clause
+            {
+                push(m.span, k, kana);
+            }
+        } else if m.pos == "動詞" {
+            if let Some((_, stem, kana)) = KANA_VERBS
+                .iter()
+                .find(|(base, stem, _)| *base == m.base && m.surface.starts_with(stem))
+            {
+                let n = stem.chars().count();
+                push(Span::new(m.span.start, m.span.start + n), stem, kana);
+            }
+        } else if let Some((k, kana)) = KANA_WORDS.iter().find(|(k, _)| *k == m.surface) {
+            push(m.span, k, kana);
+        }
+    }
+    out
+}
+
+// ---------------------------------------------------------------------------------------------
+// Character rules
+// ---------------------------------------------------------------------------------------------
+
+/// Okurigana that differs from the 本則 of 「送り仮名の付け方」.
+const OKURIGANA: &[(&str, &str)] = &[
+    ("行な", "行"),
+    ("表わ", "表"),
+    ("現われ", "現れ"),
+    ("著わ", "著"),
+    ("断わ", "断"),
+    ("賜わ", "賜"),
+    ("少い", "少ない"),
+    ("短かい", "短い"),
+    ("新らし", "新し"),
+    ("必らず", "必ず"),
+    ("全たく", "全く"),
+    ("恥かし", "恥ずかし"),
+];
+
+fn rule_okurigana(src: &[char]) -> Vec<Lint> {
+    let mut out = Vec::new();
+    for (bad, good) in OKURIGANA {
+        let needle: Vec<char> = bad.chars().collect();
+        for span in find_all(src, &needle, |_| false) {
+            // 「少い」 inside 「少ない」 etc. cannot happen, but 「行な」 must be followed by kana.
+            if !src
+                .get(span.end)
+                .is_some_and(|c| ('\u{3040}'..='\u{309F}').contains(c))
+                && bad != &"少い"
+            {
+                continue;
+            }
+            out.push(lint(
+                span,
+                LintKind::Spelling,
+                format!("送り仮名は「{good}」が本則です。"),
+                vec![Suggestion::ReplaceWith(good.chars().collect())],
+            ));
+        }
+    }
+    out
+}
+
+const BRACKETS: &[(char, char)] = &[
+    ('「', '」'),
+    ('『', '』'),
+    ('（', '）'),
+    ('【', '】'),
+    ('〔', '〕'),
+    ('［', '］'),
+    ('〈', '〉'),
+    ('《', '》'),
+];
+
+fn rule_bracket_pairs(src: &[char]) -> Vec<Lint> {
+    let mut out = Vec::new();
+    let mut stack: Vec<(usize, char)> = Vec::new();
+    let unmatched = |i: usize, c: char| {
+        lint(
+            Span::new(i, i + 1),
+            LintKind::Punctuation,
+            format!("かっこ「{c}」が対応していません。"),
+            Vec::new(),
+        )
+    };
+    for (i, &c) in src.iter().enumerate() {
+        // A blank line ends the paragraph; brackets do not span paragraphs.
+        if c == '\n' && src.get(i + 1) == Some(&'\n') {
+            out.extend(stack.drain(..).map(|(j, o)| unmatched(j, o)));
+        } else if BRACKETS.iter().any(|(o, _)| *o == c) {
+            stack.push((i, c));
+        } else if let Some((open, _)) = BRACKETS.iter().find(|(_, cl)| *cl == c) {
+            if stack.last().is_some_and(|(_, o)| o == open) {
+                stack.pop();
+            } else if let Some(pos) = stack.iter().rposition(|(_, o)| o == open) {
+                out.extend(stack.drain(pos + 1..).map(|(j, o)| unmatched(j, o)));
+                stack.pop();
+            } else if !(c == '）'
+                && i > 0
+                && src[i - 1].is_alphanumeric()
+                && !is_japanese(src[i - 1]))
+            {
+                // 「1）」 style list markers are fine.
+                out.push(unmatched(i, c));
+            }
+        }
+    }
+    out.extend(stack.into_iter().map(|(j, o)| unmatched(j, o)));
+    out.sort_by_key(|l| l.span.start);
+    out
+}
+
+fn rule_platform_dependent(src: &[char]) -> Vec<Lint> {
+    let mut out = Vec::new();
+    for (i, &c) in src.iter().enumerate() {
+        let circled =
+            ('\u{2460}'..='\u{24FF}').contains(&c) || ('\u{2776}'..='\u{277F}').contains(&c);
+        let convertible = ('\u{2160}'..='\u{217F}').contains(&c)
+            || ('\u{3200}'..='\u{32FF}').contains(&c)
+            || ('\u{3300}'..='\u{33FF}').contains(&c)
+            || matches!(c, '№' | '℡');
+        if !circled && !convertible {
+            continue;
+        }
+        let plain: Vec<char> = c.nfkc().collect();
+        let suggestions = if convertible && plain != [c] {
+            vec![Suggestion::ReplaceWith(plain)]
+        } else {
+            Vec::new()
+        };
+        out.push(lint(
+            Span::new(i, i + 1),
+            LintKind::Formatting,
+            format!("「{c}」は機種依存文字です。環境によっては正しく表示されません。"),
+            suggestions,
+        ));
+    }
+    out
+}
+
+fn rule_latin_spacing(src: &[char]) -> Vec<Lint> {
+    let jp = |c: char| is_japanese(c) && !('\u{FF66}'..='\u{FF9F}').contains(&c);
+    let latin = |c: char| c.is_ascii_alphanumeric();
+    let (mut spaced, mut tight) = (Vec::new(), Vec::new());
+    for i in 0..src.len() {
+        let c = src[i];
+        if c == ' ' && i > 0 && i + 1 < src.len() {
+            let (a, b) = (src[i - 1], src[i + 1]);
+            if jp(a) && latin(b) || latin(a) && jp(b) {
+                spaced.push(i);
+            }
+        } else if let Some(&n) = src.get(i + 1)
+            && (jp(c) && latin(n) || latin(c) && jp(n))
+        {
+            tight.push(i);
+        }
+    }
+    if spaced.is_empty() || tight.is_empty() {
+        return Vec::new();
+    }
+    // The minority style is flagged; on a tie, spaces are removed.
+    if spaced.len() <= tight.len() {
+        spaced
+            .into_iter()
+            .map(|i| {
+                lint(
+                    Span::new(i, i + 1),
+                    LintKind::Formatting,
+                    "和文と英数字の間のスペースの有無が混在しています（この文書ではスペースなしが多数）。",
+                    vec![Suggestion::Remove],
+                )
+            })
+            .collect()
+    } else {
+        tight
+            .into_iter()
+            .map(|i| {
+                lint(
+                    Span::new(i, i + 1),
+                    LintKind::Formatting,
+                    "和文と英数字の間のスペースの有無が混在しています（この文書ではスペースありが多数）。",
+                    vec![Suggestion::InsertAfter(vec![' '])],
+                )
+            })
+            .collect()
+    }
+}
+
 fn is_japanese(c: char) -> bool {
     ('\u{3040}'..='\u{30FF}').contains(&c)
         || ('\u{3400}'..='\u{4DBF}').contains(&c)
@@ -593,6 +1279,7 @@ fn rule_variant_spelling(src: &[char]) -> Vec<Lint> {
 pub struct Linter {
     tokenizer: Tokenizer,
     keigo: KeigoRules,
+    phrases: Phrases,
     disabled: HashSet<&'static str>,
 }
 
@@ -604,6 +1291,7 @@ impl Linter {
         Ok(Self {
             tokenizer: Tokenizer::new(segmenter),
             keigo: KeigoRules::new(),
+            phrases: Phrases::new(),
             disabled: HashSet::new(),
         })
     }
@@ -638,12 +1326,7 @@ impl Linter {
         let tag = crate::tag;
         let src: Vec<char> = text.chars().collect();
         let on = |n: &str| !self.disabled.contains(n);
-        let needs_morphs = on("ra_nuki") || on("double_particle") || on("desu_masu_mix");
-        let morphs = if needs_morphs {
-            analyze(&self.tokenizer, text)?
-        } else {
-            Vec::new()
-        };
+        let morphs = analyze(&self.tokenizer, text)?;
         let mut out = Vec::new();
         if on("ra_nuki") {
             out.extend(tag("ra_nuki", rule_ra_nuki(&morphs)));
@@ -656,6 +1339,54 @@ impl Linter {
         }
         if on("desu_masu_mix") {
             out.extend(tag("desu_masu_mix", rule_desu_masu_mix(&morphs)));
+        }
+        if on("i_nuki") {
+            out.extend(tag("i_nuki", rule_i_nuki(&morphs)));
+        }
+        if on("sa_ire") {
+            out.extend(tag("sa_ire", rule_sa_ire(&morphs)));
+        }
+        if on("tari_tari") {
+            out.extend(tag("tari_tari", rule_tari_tari(&morphs)));
+        }
+        if on("doubled_joshi") {
+            out.extend(tag("doubled_joshi", rule_doubled_joshi(&morphs)));
+        }
+        if on("no_chain") {
+            out.extend(tag("no_chain", rule_no_chain(&morphs)));
+        }
+        if on("doubled_conjunction") {
+            out.extend(tag(
+                "doubled_conjunction",
+                rule_doubled_conjunction(&morphs),
+            ));
+        }
+        if on("redundant") {
+            out.extend(tag(
+                "redundant",
+                rule_redundant(text, &src, &morphs, &self.phrases),
+            ));
+        }
+        if on("double_negative") {
+            out.extend(tag(
+                "double_negative",
+                rule_double_negative(text, &self.phrases),
+            ));
+        }
+        if on("kana_preferred") {
+            out.extend(tag("kana_preferred", rule_kana_preferred(&morphs)));
+        }
+        if on("okurigana") {
+            out.extend(tag("okurigana", rule_okurigana(&src)));
+        }
+        if on("bracket_pairs") {
+            out.extend(tag("bracket_pairs", rule_bracket_pairs(&src)));
+        }
+        if on("platform_dependent") {
+            out.extend(tag("platform_dependent", rule_platform_dependent(&src)));
+        }
+        if on("latin_spacing") {
+            out.extend(tag("latin_spacing", rule_latin_spacing(&src)));
         }
         if on("ascii_punct") {
             out.extend(tag("ascii_punct", rule_ascii_punct(&src)));
@@ -805,6 +1536,101 @@ mod tests {
         assert_eq!(lints("今日は、晴れで、風も、強い。").len(), 0);
     }
 
+    fn rules(text: &str) -> Vec<&'static str> {
+        let tagged = linter().lint_tagged(text).unwrap();
+        tagged.into_iter().map(|(r, _)| r).collect()
+    }
+
+    #[test]
+    fn every_rule_has_a_vietnamese_explanation() {
+        for r in RULES {
+            assert!(
+                explain_vi(r.name).is_some(),
+                "missing explanation: {}",
+                r.name
+            );
+        }
+    }
+
+    #[test]
+    fn colloquial_verb_forms() {
+        assert_eq!(
+            fixed("資料を作ってる。本を読んでます。"),
+            "資料を作っている。本を読んでいます。"
+        );
+        assert_eq!(
+            fixed("資料を読まさせていただきました。"),
+            "資料を読ませていただきました。"
+        );
+        // 一段動詞 + させる and plain 「育てる」 are correct.
+        assert_eq!(rules("子供に食べさせる。花を育てる。"), [] as [&str; 0]);
+    }
+
+    #[test]
+    fn sentence_structure_rules() {
+        assert_eq!(rules("休日は映画を見たり本を読みます。"), ["tari_tari"]);
+        assert_eq!(rules("映画を見たり、本を読んだりします。"), [] as [&str; 0]);
+        assert_eq!(rules("東京で駅で会った。"), ["doubled_joshi"]);
+        assert_eq!(
+            rules("これは本ではない。東京で、駅前で会った。肉も魚も食べる。"),
+            [] as [&str; 0]
+        );
+        assert_eq!(rules("田中さんの部署の課長の机だ。"), ["no_chain"]);
+        assert_eq!(
+            rules("しかし、雨が降った。しかし、試合は続いた。"),
+            ["doubled_conjunction"]
+        );
+        assert_eq!(rules("それは分からなくはない。"), ["double_negative"]);
+    }
+
+    #[test]
+    fn redundant_expressions() {
+        assert_eq!(
+            fixed("設定を変更することができます。まず最初に確認を行います。第3回目です。"),
+            "設定を変更できます。最初に確認します。第3回です。"
+        );
+        // A modified noun needs more than a mechanical rewrite, so it is left alone.
+        assert_eq!(rules("詳細な調査を行った。"), [] as [&str; 0]);
+    }
+
+    #[test]
+    fn kana_and_okurigana() {
+        assert_eq!(
+            fixed(
+                "確認する事が大切です。ご覧下さい。教えて頂きました。出来ると思います。宜しくお願い致します。"
+            ),
+            "確認することが大切です。ご覧ください。教えていただきました。できると思います。よろしくお願いいたします。"
+        );
+        assert_eq!(
+            rules("その時、彼は来た。静かな所だ。出来事を話す。"),
+            [] as [&str; 0]
+        );
+        assert_eq!(fixed("大事な事だ。"), "大事なことだ。");
+        assert_eq!(
+            fixed("会議を行なう。気持ちを表わす。"),
+            "会議を行う。気持ちを表す。"
+        );
+        assert_eq!(rules("銀行に行く。行う予定だ。"), [] as [&str; 0]);
+    }
+
+    #[test]
+    fn brackets_and_characters() {
+        assert_eq!(rules("「こんにちは、と言った。"), ["bracket_pairs"]);
+        assert_eq!(
+            rules("「彼は『はい』と言った」。手順は1）開く、2）閉じる。"),
+            [] as [&str; 0]
+        );
+        assert_eq!(
+            fixed("㈱山田の長さ5㎝のⅢ型。"),
+            "(株)山田の長さ5cmのIII型。"
+        );
+        assert_eq!(
+            fixed("このAPIはJSON を返す。HTTPとTCPを使う。"),
+            "このAPIはJSONを返す。HTTPとTCPを使う。"
+        );
+        assert_eq!(rules("この API は JSON を返す。"), [] as [&str; 0]);
+    }
+
     #[test]
     fn variant_spelling_only_when_mixed() {
         // Consistent use of either form is accepted.
@@ -831,6 +1657,6 @@ mod tests {
     fn rules_can_be_disabled() {
         let l = Linter::new().unwrap().disable("ra_nuki").disable("nope");
         assert_eq!(l.lint("食べれる。").unwrap().len(), 0);
-        assert_eq!(Linter::rules().len(), 10);
+        assert_eq!(Linter::rules().len(), 23);
     }
 }

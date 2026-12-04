@@ -4,7 +4,7 @@
 //! Project settings come from the nearest `.fumint.toml` at or above the workspace root. Editor
 //! settings (from `initializationOptions` or `workspace/didChangeConfiguration`, either flat or
 //! under a `fumint` key) are applied on top:
-//! `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new"}`.
+//! `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new", "explain": "vi"}`.
 
 use std::collections::HashMap;
 use std::error::Error;
@@ -45,6 +45,7 @@ struct Doc {
 struct Editor {
     disabled: Vec<String>,
     tone_style: Option<ToneStyle>,
+    explain_vi: bool,
 }
 
 struct Server {
@@ -76,6 +77,7 @@ fn parse_editor(v: &Value) -> Editor {
     Editor {
         disabled,
         tone_style,
+        explain_vi: v.get("explain").and_then(Value::as_str) == Some("vi"),
     }
 }
 
@@ -110,6 +112,7 @@ fn checker(project: &Project, editor: &Editor) -> Checker {
     if let Some(t) = editor.tone_style {
         cfg.tone_style = t;
     }
+    cfg.explain_vi |= editor.explain_vi;
     Checker::new(cfg)
 }
 

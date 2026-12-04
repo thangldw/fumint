@@ -18,6 +18,7 @@ options:
   --disable=RULE[,RULE]  turn rules off (repeatable)
   --tone-style=auto|old|new
                          Vietnamese tone placement in oa/oe/uy (default: auto)
+  --explain=vi           explain Japanese findings in Vietnamese (for learners)
   --config=PATH          configuration file (default: nearest .fumint.toml)
   --no-config            ignore configuration files
   --format=text|json     output format (default: text)
@@ -37,6 +38,7 @@ struct Opts {
     tone_style: Option<ToneStyle>,
     config: Option<String>,
     no_config: bool,
+    explain_vi: bool,
     json: bool,
     stats: bool,
     fix: bool,
@@ -78,6 +80,7 @@ fn parse() -> Result<Option<Opts>, String> {
                     _ => return Err(format!("bad --tone-style: {v}")),
                 })
             }
+            ("--explain", Some("vi")) => o.explain_vi = true,
             ("--config", Some(v)) => o.config = Some(v.to_string()),
             ("--no-config", None) => o.no_config = true,
             ("--format", Some("text")) => o.json = false,
@@ -116,6 +119,7 @@ fn settings(o: &Opts) -> Result<(Config, Option<Lang>), String> {
     if let Some(t) = o.tone_style {
         cfg.tone_style = t;
     }
+    cfg.explain_vi |= o.explain_vi;
     Ok((cfg, o.lang.or(project.lang)))
 }
 
@@ -212,7 +216,7 @@ fn main() -> ExitCode {
                 f.severity.as_str(),
                 f.rule,
                 l.get_str(&chars),
-                l.message
+                l.message.replace('\n', "\n\t\t\t")
             );
         }
     }

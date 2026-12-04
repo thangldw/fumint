@@ -4,6 +4,7 @@
 //! lang = "auto"                 # "auto" | "vi" | "ja"
 //! tone_style = "auto"           # "auto" | "old" | "new"
 //! disabled = ["max_ten"]
+//! explain = "vi"                # explain Japanese findings in Vietnamese
 //! words = ["FPT", "Kubernetes"] # never flagged
 //! dictionary = "words.txt"      # one word per line; default ".fumint-words.txt"
 //!
@@ -73,6 +74,13 @@ pub fn parse(text: &str) -> Result<(Project, Option<String>), String> {
                     "old" => ToneStyle::Old,
                     "new" => ToneStyle::New,
                     other => return Err(format!("unknown tone_style: {other}")),
+                }
+            }
+            "explain" => {
+                p.config.explain_vi = match string(key, v)? {
+                    "vi" => true,
+                    "none" => false,
+                    other => return Err(format!("unknown explain language: {other}")),
                 }
             }
             "disabled" => p.config.disabled.extend(strings(key, v)?),

@@ -43,6 +43,15 @@
           ],
           "default": "auto",
           "description": "Vietnamese tone placement in oa/oe/uy: hòa (old) or hoà (new); auto follows the document."
+        },
+        "fumint.explain": {
+          "type": "string",
+          "enum": [
+            "none",
+            "vi"
+          ],
+          "default": "none",
+          "description": "Explain Japanese findings in Vietnamese (for learners of Japanese)."
         }
       }
     }

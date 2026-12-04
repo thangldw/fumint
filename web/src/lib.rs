@@ -31,12 +31,13 @@ fn format(markdown: Option<bool>) -> Format {
 #[wasm_bindgen]
 impl Fumint {
     /// `disabled`: rule names to turn off. `tone_style`: "auto" | "old" | "new".
-    /// `words`: never flagged.
+    /// `words`: never flagged. `explain_vi`: explain Japanese findings in Vietnamese.
     #[wasm_bindgen(constructor)]
     pub fn new(
         disabled: Option<Vec<String>>,
         tone_style: Option<String>,
         words: Option<Vec<String>>,
+        explain_vi: Option<bool>,
     ) -> Fumint {
         let tone_style = match tone_style.as_deref() {
             Some("old") => ToneStyle::Old,
@@ -48,6 +49,7 @@ impl Fumint {
                 disabled: disabled.unwrap_or_default(),
                 tone_style,
                 words: words.unwrap_or_default(),
+                explain_vi: explain_vi.unwrap_or(false),
                 ..Config::default()
             }),
         }

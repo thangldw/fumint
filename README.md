@@ -27,9 +27,15 @@ Harper's core is English-only (Japanese lexes to `Unlintable`, Vietnamese has no
 
 **Japanese** (`fumint::ja`, feature `ja`, default; Lindera + embedded IPADIC)
 
-ら抜き言葉, doubled particles (`がが`), double keigo (`おっしゃられる`), mixed です・ます / である,
-ASCII `, . ! ?` in Japanese text, sentences over 100 characters, 4+ 読点 in one sentence, full-width alphanumerics, half-width kana, 表記ゆれ for
-long-vowel variants (`サーバ` / `サーバー`).
+| group | rules |
+| --- | --- |
+| grammar | `ra_nuki` (食べれる), `i_nuki` (してる), `sa_ire` (読まさせる), `tari_tari`, `double_particle` (がが), `double_keigo` (おっしゃられる) |
+| readability | `doubled_joshi` (東京で駅で), `no_chain` (AのBのCのD), `doubled_conjunction`, `double_negative`, `sentence_length`, `max_ten` |
+| style | `desu_masu_mix`, `redundant` (することができる, 確認を行う, まず最初に), `kana_preferred` (する事, 下さい, 出来る), `okurigana` (行なう) |
+| characters | `ascii_punct`, `fullwidth_alnum`, `halfwidth_kana`, `platform_dependent` (①㈱㎝), `bracket_pairs`, `latin_spacing`, `variant_spelling` (サーバー / サーバ) |
+
+`--explain=vi` (or `explain = "vi"` in the configuration) adds a Vietnamese explanation to
+every Japanese finding, for learners of Japanese.
 
 ## Usage
 
