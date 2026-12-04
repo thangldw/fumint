@@ -2,10 +2,10 @@
 
 Crate: `fumint` (library `fumint`, binaries `fumint`, `fumint-ls`).
 
-Offline grammar and style checker for **Vietnamese** and **Japanese**, in Rust. Lints use
-[Harper](https://github.com/Automattic/harper)'s `Lint` / `Suggestion` / `Span` types, so the
-output plugs into Harper-style tooling, but tokenization and rules are language-specific:
-Harper's core is English-only (Japanese lexes to `Unlintable`, Vietnamese has no diacritic rules).
+Offline grammar and style checker for **Vietnamese**, **Japanese** and **English**, in Rust.
+Vietnamese and Japanese have their own tokenizers and rules here. English is checked by
+[Harper](https://github.com/Automattic/harper) (optional feature `en`), and all three report
+with the same `Lint` / `Suggestion` / `Span` types, so one document may mix them freely.
 
 ![Web checker with Vietnamese text](docs/images/fumint-web-vi-light.png)
 
@@ -54,11 +54,16 @@ only in some contexts (`cũng cố` in `cũng cố gắng`) are left out, so rec
 `--explain=vi` (or `explain = "vi"` in the configuration) adds a Vietnamese explanation to
 every Japanese finding, for learners of Japanese.
 
+**English** (`fumint::en`, feature `en`): Harper's rules under their own names (`SpellCheck`,
+`AnA`, `RepeatedWords`, …; `fumint --list-rules` prints all of them). Set the spelling with
+`dialect = "british"` or `--dialect`; turn the whole language off with `disabled = ["en"]`.
+`--fix` leaves an English misspelling alone when Harper offers several candidates.
+
 ## Usage
 
 ```sh
 cargo install fumint                       # CLI: fumint   (or: cargo install --path .)
-fumint file.txt other.md                        # language detected per file; or --lang=vi|ja
+fumint file.txt other.md                        # language detected per line; or --lang=vi|ja|en
 echo "Tôi yêu Vieetj Nam" | fumint
 fumint --format=json docs/*.md                  # machine-readable output
 fumint --fix --write notes.txt                  # apply first suggestion of each lint in place
@@ -92,10 +97,14 @@ let ja = fumint::ja::Linter::new()?.lint("朝ご飯を食べれる。")?;
 - **LaTeX** (`.tex`, or `--latex`): commands, math, comments, labels and references are
   skipped; text arguments such as `\section{…}` are checked.
 - **Source code** (`.rs`, `.py`, `.js`, `.ts`, `.go`, `.java`, `.c`, `.sql`, `.yaml`, …): only
-  comments are checked, and only in files that contain Vietnamese or Japanese.
-- **Mixed languages**: each line is checked in its own language, and a phrase of the other
-  language inside a line (a Japanese quotation in a Vietnamese sentence, or the reverse) is
-  checked with that language's rules. Force one language with `--lang`.
+  comments are checked.
+- **Mixed languages**: each line is checked in its own language, and a phrase of another
+  language inside a line (a Japanese or English quotation in a Vietnamese sentence, Vietnamese
+  or English in a Japanese one) is checked with that language's rules. A line is English when
+  most of its words are in the English dictionary and some cannot be Vietnamese syllables, so
+  Vietnamese typed without tone marks is not mistaken for English; inside Vietnamese or
+  Japanese text an English phrase needs four words, so loanwords and product names are left
+  alone (`deploy lên server`). Force one language with `--lang`.
 - **Inline directives**, in any comment syntax:
   `fumint-disable [rules]` … `fumint-enable`, `fumint-disable-line`, `fumint-disable-next-line`.
 
@@ -109,10 +118,11 @@ let ja = fumint::ja::Linter::new()?.lint("朝ご飯を食べれる。")?;
 `fumint` and `fumint-ls` read the nearest `.fumint.toml` (unknown keys are errors):
 
 ```toml
-lang = "auto"                  # "auto" | "vi" | "ja"
+lang = "auto"                  # "auto" | "vi" | "ja" | "en"
+dialect = "american"           # English: "american" | "british" | "australian" | "canadian" | "indian"
 tone_style = "auto"            # "auto" | "old" | "new"
 preset = "strict"              # see "Presets" below
-disabled = ["max_ten"]
+disabled = ["max_ten"]         # rule names; "vi", "ja" or "en" turns a language off
 words = ["FPT", "Kubernetes"]  # never flagged; more in .fumint-words.txt, one per line
 
 vi_dictionary = "Viet74K.txt"  # optional Vietnamese word list, see below
@@ -234,9 +244,9 @@ brew install --HEAD fumint
 ### Browser (WebAssembly)
 
 `web/` builds the checker for the browser (`web/build.sh`, needs `wasm-bindgen-cli`). The
-Vietnamese bundle is about 270 KB (200 KB gzipped) and loads up front; the Japanese bundle
-carries IPADIC (about 11 MB gzipped) and loads on the first Japanese input. Everything runs
-locally; no text leaves the page. API: `new Fumint(disabled?, toneStyle?, words?, explainVi?, preset?)`, `.lint(text, lang?, markdown?)`
+Vietnamese bundle is about 350 KB (150 KB gzipped) and loads up front; the full bundle
+carries IPADIC and Harper (about 13 MB gzipped) and loads on the first Japanese or English input. Everything runs
+locally; no text leaves the page. API: `new Fumint(disabled?, toneStyle?, words?, explainVi?, preset?, dialect?)`, `.lint(text, lang?, markdown?)`
 (JSON with UTF-16 offsets `start16`/`end16`), `.fix(text, lang?, markdown?)`, `Fumint.rules()`.
 
 ### Browser extension
@@ -249,7 +259,7 @@ explanations, kind of writing). It makes no network requests. See [extension/REA
 ### Node.js
 
 `web/build-npm.sh` builds an npm package in `web/npm` (`require("fumint")` for both languages,
-`require("fumint/vi")` for the 360 KB Vietnamese-only build). See `web/npm/README.md`.
+`require("fumint/vi")` for the 350 KB Vietnamese-only build). See `web/npm/README.md`.
 
 ### Editors
 
@@ -270,11 +280,13 @@ explanations, kind of writing). It makes no network requests. See [extension/REA
 | feature | default | adds |
 | --- | --- | --- |
 | `ja` | yes | Japanese linter (Lindera, ~10 MB dictionary downloaded at build time) |
+| `en` | yes | English through `harper-core` (its dictionary and rules; more than doubles the dependency tree) |
 | `config` | yes | `.fumint.toml` support; required by the `fumint` binary |
 | `ai` | yes | `--ai` and `--rewrite` through a model served on this machine (adds `ureq`, no TLS) |
 | `lsp` | no | `fumint-ls` binary |
 
-Build Vietnamese only with `--no-default-features`.
+Build Vietnamese only with `--no-default-features`. Without `en` the crate does not depend on
+Harper at all.
 
 ## Status
 
@@ -291,6 +303,13 @@ Early. What has been measured:
   findings were sampled per rule and the rules corrected (keigo span, `行な` inside `銀行など`,
   single `たり`, comma style). Advice-type rules fire on about 11% of sentences and are therefore
   `info` by default.
+
+- English: on the two treebanks above the English rules add 6 and 2 findings (an English book
+  title and two English names quoted in the text; one is a real misspelling, `Communitiy`).
+  On [UD English-EWT](https://github.com/UniversalDependencies/UD_English-EWT) test (2,077
+  lines of web text) 91% of lines are recognised as English on their own; the rest are URLs,
+  names and one-word lines, which take the language of the document. Harper's own accuracy is
+  not measured here; on technical prose its spell checker needs a `words` list.
 
 Neither corpus is a labelled error corpus, so these numbers bound false alarms, not recall.
 See [ROADMAP.md](ROADMAP.md) for what is done and what is planned.

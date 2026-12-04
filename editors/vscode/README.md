@@ -1,6 +1,6 @@
 # Fumint for VS Code
 
-Vietnamese and Japanese grammar and style checking in plain text, Markdown, HTML and LaTeX
+Vietnamese, Japanese and English grammar and style checking in plain text, Markdown, HTML and LaTeX
 files, with quick fixes. Runs entirely on your machine.
 
 This extension starts the language server `fumint-ls`, which must be installed separately:
@@ -18,7 +18,8 @@ set `fumint.path` to it.
 | --- | --- |
 | `fumint.path` | path to `fumint-ls` (default: found on `PATH`) |
 | `fumint.preset` | kind of writing: `strict`, `casual`, `technical`, `official`, `business` |
-| `fumint.disabled` | rule names to turn off |
+| `fumint.disabled` | rule names to turn off; `vi`, `ja` or `en` turns a language off |
+| `fumint.dialect` | English spelling: `american`, `british`, `australian`, `canadian`, `indian` |
 | `fumint.toneStyle` | Vietnamese tone placement: `auto`, `old` (hòa), `new` (hoà) |
 | `fumint.explain` | `vi`: explain Japanese findings in Vietnamese |
 

@@ -6,7 +6,7 @@
 # After a release is tagged, add the `url` and `sha256` of its source archive below so that
 # a plain `brew install fumint` works.
 class Fumint < Formula
-  desc "Offline grammar and style checker for Vietnamese and Japanese"
+  desc "Offline grammar and style checker for Vietnamese, Japanese and English"
   homepage "https://github.com/thangldw/fumint"
   license "Apache-2.0"
   head "https://github.com/thangldw/fumint.git", branch: "main"

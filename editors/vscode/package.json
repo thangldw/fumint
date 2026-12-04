@@ -1,8 +1,8 @@
 {
   "name": "fumint-vscode",
   "displayName": "Fumint",
-  "description": "Vietnamese and Japanese grammar checking via fumint-ls",
-  "version": "0.1.0",
+  "description": "Vietnamese, Japanese and English grammar checking via fumint-ls",
+  "version": "0.2.0",
   "publisher": "thangldw",
   "license": "Apache-2.0",
   "repository": "https://github.com/thangldw/fumint",
@@ -34,7 +34,7 @@
             "type": "string"
           },
           "default": [],
-          "description": "Rule names to turn off (run `fumint --list-rules`)."
+          "description": "Rule names to turn off (run `fumint --list-rules`). `vi`, `ja` or `en` turns a whole language off."
         },
         "fumint.toneStyle": {
           "type": "string",
@@ -67,6 +67,18 @@
           ],
           "default": "none",
           "description": "Kind of writing. Applied on top of the project's .fumint.toml."
+        },
+        "fumint.dialect": {
+          "type": "string",
+          "enum": [
+            "american",
+            "british",
+            "australian",
+            "canadian",
+            "indian"
+          ],
+          "default": "american",
+          "description": "English spelling to expect."
         }
       }
     }
@@ -81,6 +93,7 @@
     "grammar",
     "spell check",
     "tiếng Việt",
-    "日本語"
+    "日本語",
+    "english"
   ]
 }

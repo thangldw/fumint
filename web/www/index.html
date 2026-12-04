@@ -70,6 +70,7 @@ footer a{color:inherit}
         <option value="auto">Tự nhận diện</option>
         <option value="vi">Tiếng Việt</option>
         <option value="ja">日本語</option>
+        <option value="en">English</option>
       </select>
       <button id="fixAll" class="primary" type="button" disabled>Sửa tất cả</button>
       <button id="undo" type="button" disabled>Hoàn tác</button>
@@ -125,6 +126,8 @@ const EX = {
 };
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hasKana = s => /[぀-ヿ]/.test(s);
+// Four plain ASCII words in a row: worth loading the build that knows English.
+const looksEnglish = s => /(?:^|[^\p{L}'])[A-Za-z']{2,}(?: [A-Za-z']{2,}){3}(?![\p{L}])/u.test(s);
 
 let vi = null, full = null, fullLoading = null, lints = [], active = -1, history = [], disabled = new Set(), timer = 0;
 
@@ -145,7 +148,7 @@ async function loadFull() {
     const {done, value} = await reader.read();
     if (done) break;
     chunks.push(value); got += value.length;
-    els.status.textContent = 'Đang tải từ điển tiếng Nhật… ' + (got/1048576).toFixed(1) + (total ? ' / ' + (total/1048576).toFixed(1) : '') + ' MB';
+    els.status.textContent = 'Đang tải bộ kiểm tra tiếng Nhật và tiếng Anh… ' + (got/1048576).toFixed(1) + (total ? ' / ' + (total/1048576).toFixed(1) : '') + ' MB';
   }
   els.status.textContent = 'Đang giải nén từ điển…';
   const blob = new Blob(chunks);
@@ -168,17 +171,17 @@ function rebuild() {
   if (full) fullChecker = makeChecker(full);
 }
 
-function needJa(text) {
+function needFull(text) {
   const l = els.lang.value;
-  return l === 'ja' || (l === 'auto' && hasKana(text));
+  return l === 'ja' || l === 'en' || (l === 'auto' && (hasKana(text) || looksEnglish(text)));
 }
 
 async function check() {
   const text = els.text.value;
   let checker = viChecker;
-  if (needJa(text)) {
+  if (needFull(text)) {
     if (!full) {
-      fullLoading ??= loadFull().then(m => { full = m; rebuild(); renderRules(m); }).catch(e => { fullLoading = null; els.status.textContent = 'Không tải được từ điển tiếng Nhật: ' + e.message; throw e; });
+      fullLoading ??= loadFull().then(m => { full = m; rebuild(); renderRules(m); }).catch(e => { fullLoading = null; els.status.textContent = 'Không tải được bộ kiểm tra tiếng Nhật và tiếng Anh: ' + e.message; throw e; });
       try { await fullLoading; } catch { return; }
     }
     checker = fullChecker;
@@ -193,8 +196,9 @@ async function check() {
   const ms = performance.now() - t0;
   active = -1;
   render();
-  const lang = lints[0]?.lang ?? (needJa(text) ? 'ja' : 'vi');
-  els.status.textContent = (lang === 'ja' ? '日本語' : 'Tiếng Việt') + ' · ' + [...text].length + ' ký tự · ' + ms.toFixed(1) + ' ms';
+  const langs = [...new Set(lints.map(l => l.lang))];
+  if (!langs.length) langs.push(els.lang.value === 'auto' ? (hasKana(text) ? 'ja' : looksEnglish(text) ? 'en' : 'vi') : els.lang.value);
+  els.status.textContent = langs.map(l => ({ja: '日本語', en: 'English', vi: 'Tiếng Việt'}[l])).join(' + ') + ' · ' + [...text].length + ' ký tự · ' + ms.toFixed(1) + ' ms';
 }
 
 function schedule() { clearTimeout(timer); timer = setTimeout(check, 120); }
@@ -246,7 +250,8 @@ els.list.addEventListener('click', e => {
 els.fixAll.addEventListener('click', () => {
   const t = els.text.value;
   let out = t, limit = Infinity;
-  [...lints].filter(l => l.suggestions.length).sort((a, b) => b.start16 - a.start16).forEach(l => {
+  // An English spelling finding with several candidates is a guess; leave it to the writer.
+  [...lints].filter(l => l.suggestions.length && !(l.lang === 'en' && l.kind === 'Spelling' && l.suggestions.length > 1)).sort((a, b) => b.start16 - a.start16).forEach(l => {
     if (l.end16 > limit) return;
     const s = l.suggestions[0], orig = out.slice(l.start16, l.end16);
     const rep = s.kind === 'remove' ? '' : s.kind === 'insert_after' ? orig + s.text : s.text;
@@ -267,7 +272,11 @@ els.preset.addEventListener('change', () => { rebuild(); check(); });
 els.md.addEventListener('change', check);
 
 function renderRules(m) {
-  const rules = JSON.parse(m.Fumint.rules());
+  // English has hundreds of rules (Harper's); the list shows one switch for all of them.
+  const all = JSON.parse(m.Fumint.rules());
+  const rules = all.filter(r => r.lang !== 'en');
+  const en = all.length - rules.length;
+  if (en) rules.push({lang: 'en', name: 'en', description: 'English: ' + en + ' quy tắc của Harper (bật/tắt cả nhóm)'});
   els.rules.innerHTML = rules.map(r => '<label><input type="checkbox" data-r="' + esc(r.name) + '"' + (disabled.has(r.name) ? '' : ' checked') + '><span><code>' + esc(r.lang) + ' · ' + esc(r.name) + '</code><small>' + esc(r.description) + '</small></span></label>').join('');
 }
 els.rules.addEventListener('change', e => {

@@ -22,6 +22,7 @@ function activate(context) {
         toneStyle: config.get("toneStyle", "auto"),
         explain: config.get("explain", "none"),
         preset: config.get("preset", "none"),
+        dialect: config.get("dialect", "american"),
       },
       // Sends workspace/didChangeConfiguration with { fumint: {...} } on settings changes.
       synchronize: { configurationSection: "fumint" },

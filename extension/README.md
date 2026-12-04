@@ -1,12 +1,12 @@
 # Fumint browser extension
 
-Checks Vietnamese and Japanese text where you type it: `<textarea>`, text `<input>` and
+Checks Vietnamese, Japanese and English text where you type it: `<textarea>`, text `<input>` and
 rich-text editors built on `contenteditable` (webmail, comment boxes, chat). A badge on the
 field shows the number of findings; its panel lists them and applies fixes. In rich-text
 editors the findings are also underlined.
 
 Everything runs inside the browser. The extension makes no network requests: both checkers,
-including the Japanese dictionary, are part of the package.
+including the Japanese dictionary and the English rules, are part of the package.
 
 ## Install from source
 

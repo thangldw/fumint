@@ -8,6 +8,8 @@ const JA_FILE = "fumint-ja.gz.wasm";
 const JA_URL = "https://github.com/thangldw/fumint/releases/latest/download/" + JA_FILE;
 const DEFAULTS = { enabled: true, preset: "", toneStyle: "auto", explainVi: false, disabledRules: "" };
 const hasKana = (s) => /[぀-ヿ]/.test(s);
+// Four plain ASCII words in a row: worth using the build that knows English.
+const looksEnglish = (s) => /(?:^|[^\p{L}'])[A-Za-z']{2,}(?: [A-Za-z']{2,}){3}(?![\p{L}])/u.test(s);
 
 const setFindings = StateEffect.define();
 const relint = StateEffect.define();
@@ -118,8 +120,8 @@ class FumintSettings extends PluginSettingTab {
     const describe = async () =>
       ja.setDesc(
         (await plugin.hasJapanese())
-          ? "Từ điển tiếng Nhật đã có trên máy."
-          : "Chưa có từ điển tiếng Nhật (khoảng 11 MB). Tải một lần, sau đó dùng không cần mạng.",
+          ? "Bộ kiểm tra tiếng Nhật và tiếng Anh đã có trên máy."
+          : "Chưa có bộ kiểm tra tiếng Nhật và tiếng Anh (khoảng 13 MB). Tải một lần, sau đó dùng không cần mạng.",
       );
     describe();
     ja.addButton((b) =>
@@ -127,7 +129,7 @@ class FumintSettings extends PluginSettingTab {
         b.setDisabled(true);
         try {
           await plugin.downloadJapanese();
-          new Notice("Fumint: đã tải từ điển tiếng Nhật.");
+          new Notice("Fumint: đã tải bộ kiểm tra tiếng Nhật và tiếng Anh.");
         } catch (e) {
           new Notice("Fumint: không tải được: " + e.message);
         }
@@ -208,7 +210,8 @@ module.exports = class FumintPlugin extends Plugin {
     this.checkers = {};
   }
 
-  // The Vietnamese build is embedded; the full build needs the downloaded dictionary file.
+  // The Vietnamese build is embedded; the full build (Japanese and English) needs the
+  // downloaded file.
   async module(kind) {
     this.modules[kind] ??= (async () => {
       if (kind === "vi") return loadVi();
@@ -223,11 +226,12 @@ module.exports = class FumintPlugin extends Plugin {
   }
 
   async checker(text) {
-    const kind = hasKana(text) && (await this.hasJapanese()) ? "full" : "vi";
+    const s = this.settings;
+    const disabled = s.disabledRules.split(",").map((r) => r.trim()).filter(Boolean);
+    const english = !disabled.includes("en") && looksEnglish(text);
+    const kind = (hasKana(text) || english) && (await this.hasJapanese()) ? "full" : "vi";
     if (!this.checkers[kind]) {
       const m = await this.module(kind);
-      const s = this.settings;
-      const disabled = s.disabledRules.split(",").map((r) => r.trim()).filter(Boolean);
       this.checkers[kind] = new m.Fumint(disabled, s.toneStyle, [], s.explainVi, s.preset || undefined);
     }
     return this.checkers[kind];

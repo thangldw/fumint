@@ -1,10 +1,10 @@
 {
   "name": "fumint",
   "version": "0.1.0",
-  "description": "Offline grammar and style checker for Vietnamese and Japanese (WebAssembly)",
+  "description": "Offline grammar and style checker for Vietnamese, Japanese and English (WebAssembly)",
   "license": "Apache-2.0",
   "repository": "https://github.com/thangldw/fumint",
-  "keywords": ["grammar", "vietnamese", "japanese", "linter", "wasm"],
+  "keywords": ["grammar", "vietnamese", "japanese", "english", "linter", "wasm"],
   "main": "./full/fumint_wasm.js",
   "types": "./full/fumint_wasm.d.ts",
   "exports": {

@@ -52,7 +52,7 @@ downloaded at build time). The name `fumint` was free on 2026-12-04.
    npm publish
    ```
 
-The package carries both builds (about 50 MB unpacked because of the Japanese dictionary).
+The package carries both builds (about 56 MB unpacked, 15 MB packed: the Japanese dictionary and the English rules).
 The name `fumint` was free on 2026-12-04. A version cannot be published again after it is
 unpublished.
 
@@ -66,7 +66,7 @@ unpublished.
    ```sh
    cd editors/vscode
    npm install
-   npx @vscode/vsce package      # writes fumint-vscode-0.1.0.vsix
+   npx @vscode/vsce package      # writes fumint-vscode-0.2.0.vsix
    ```
 
 3. Upload: on the publisher page choose **New extension → Visual Studio Code** and drop the
@@ -79,7 +79,7 @@ with `permissions: id-token: write`.
 
 Open VSX (VSCodium, Cursor and others): create an account at <https://open-vsx.org>, sign the
 publisher agreement, create a token, then
-`npx ovsx create-namespace thangldw -p TOKEN && npx ovsx publish fumint-vscode-0.1.0.vsix -p TOKEN`.
+`npx ovsx create-namespace thangldw -p TOKEN && npx ovsx publish fumint-vscode-0.2.0.vsix -p TOKEN`.
 
 The extension only starts `fumint-ls`; users install that binary themselves
 (`cargo install fumint --features lsp` or a release archive). Say so in the listing.

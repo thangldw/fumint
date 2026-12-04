@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Fumint",
-  "version": "0.3.0",
-  "description": "Kiểm tra chính tả, ngữ pháp tiếng Việt và 日本語 trong mọi ô nhập văn bản. Chạy hoàn toàn trên máy bạn.",
+  "version": "0.4.0",
+  "description": "Kiểm tra chính tả, ngữ pháp tiếng Việt, 日本語 và English trong mọi ô nhập văn bản. Chạy hoàn toàn trên máy bạn.",
   "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
   "action": { "default_popup": "popup.html", "default_title": "Fumint" },
   "options_ui": { "page": "options.html", "open_in_tab": true },

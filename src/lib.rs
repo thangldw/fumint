@@ -733,9 +733,23 @@ impl Checker {
     }
 }
 
-/// `text` with the first suggestion of every finding applied.
+/// Whether applying the first suggestion of `f` unattended is safe. An English spelling
+/// finding with several candidates is a guess ("sistem": sister, system, …), so it is left
+/// for the writer to choose.
+pub fn fixable(f: &Finding) -> bool {
+    !f.lint.suggestions.is_empty()
+        && !(f.lang == Lang::En
+            && f.lint.lint_kind == LintKind::Spelling
+            && f.lint.suggestions.len() > 1)
+}
+
+/// `text` with the first suggestion of every [`fixable`] finding applied.
 pub fn fix(text: &str, findings: &[Finding]) -> String {
-    let lints: Vec<Lint> = findings.iter().map(|f| f.lint.clone()).collect();
+    let lints: Vec<Lint> = findings
+        .iter()
+        .filter(|f| fixable(f))
+        .map(|f| f.lint.clone())
+        .collect();
     apply_first_suggestions(text, &lints)
 }
 
@@ -816,8 +830,12 @@ mod tests {
                 .check(text, None, doc::Format::Plain)
                 .unwrap(),
         );
-        assert!(fixed.starts_with("This is a test of the "), "{fixed}");
-        assert!(fixed.contains("send the report tomorrow\""), "{fixed}");
+        // Misspellings with several candidates are left for the writer.
+        assert!(
+            fixed.starts_with("This is a test of the sistem."),
+            "{fixed}"
+        );
+        assert!(fixed.contains("send the report tomorow\""), "{fixed}");
     }
 
     #[cfg(feature = "en")]

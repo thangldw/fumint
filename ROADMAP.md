@@ -19,7 +19,7 @@ Status of every planned feature. "Done" means implemented with tests in this rep
 | GitHub Action, pre-commit hook, release workflow | Action is run by CI on every push; pre-commit hook and release workflow written, not yet exercised |
 | HTML: skip tags, comments, entities, `script`/`style`/`code`/`pre` | Done |
 | LaTeX; source-code comments (C-like, script, hash, dash and CSS comment styles) | Done |
-| English paragraphs checked by Harper | Not started (large dictionary dependency; needs a size decision) |
+| English paragraphs checked by Harper | Done: feature `en` (default); lines and quoted sentences; `dialect`; +2.4 MB gzipped in the full WebAssembly bundle. Harper is no longer needed for Vietnamese and Japanese builds |
 | LSP incremental sync, one lint per burst of edits | Done (the lint itself still covers the whole document) |
 | Presets `strict` and `casual` | Done |
 | Domain presets `technical`, `official`, `business` | Done (small built-in term lists: 15 and 10 entries) |

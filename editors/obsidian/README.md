@@ -1,14 +1,14 @@
 # Fumint for Obsidian
 
-Underlines Vietnamese and Japanese mistakes while you write, with the fix one click away in
+Underlines Vietnamese, Japanese and English mistakes while you write, with the fix one click away in
 the hover card. Everything runs inside Obsidian; no text leaves the vault.
 
 - Vietnamese works out of the box (the checker is embedded in `main.js`).
-- Japanese needs the dictionary file `fumint-ja.gz.wasm` (about 11 MB). Press **Tải về /
+- Japanese and English need the file `fumint-ja.gz.wasm` (about 13 MB). Press **Tải về /
   ダウンロード** in the plugin settings to fetch it once from the GitHub release, or copy the
   file into the plugin folder yourself. After that it works offline.
 - Settings: kind of writing (business mail, technical, official…), tone placement, Vietnamese
-  explanations of Japanese findings, rules to turn off.
+  explanations of Japanese findings, rules to turn off (`en` turns English off).
 - Command: **Fumint: Sửa tất cả / すべて修正** applies the first suggestion of every finding.
 
 ## Install by hand

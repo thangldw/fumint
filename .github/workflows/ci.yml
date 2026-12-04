@@ -27,6 +27,8 @@ jobs:
       - run: cargo clippy --features lsp --all-targets -- -D warnings
       - run: cargo test --features lsp
       - run: cargo test --no-default-features
+      - name: Harper is only needed for English
+        run: "! cargo tree --no-default-features --features ja,config,ai,lsp -e normal | grep harper"
   # Runs the published Action from this checkout against this commit.
   action:
     runs-on: ubuntu-latest
