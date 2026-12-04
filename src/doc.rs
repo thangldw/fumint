@@ -706,19 +706,31 @@ pub fn paragraphs(src: &[char], mask: &[bool]) -> Vec<(usize, usize, Option<Lang
         .collect()
 }
 
-/// Language units for a format. Prose formats use paragraphs; markup and code rarely have
-/// blank lines between a Vietnamese and a Japanese passage, so there every line is a unit.
+/// Language units: one per line. In prose formats a line with no telltale characters takes
+/// the language of its paragraph, so hard-wrapped text stays together while a Japanese line
+/// directly under a Vietnamese one (an e-mail, a chat box) is still checked as Japanese.
 pub fn units(src: &[char], mask: &[bool], format: Format) -> Vec<(usize, usize, Option<Lang>)> {
-    match format {
+    let paragraphs = match format {
         Format::Plain | Format::Markdown => paragraphs(src, mask),
-        _ => lines(src)
-            .into_iter()
-            .map(|(s, e)| {
-                let prose = (s..e).filter(|&i| !mask[i]).map(|i| src[i]);
-                (s, (e + 1).min(src.len()), prose_lang(prose))
-            })
-            .collect(),
-    }
+        _ => Vec::new(),
+    };
+    lines(src)
+        .into_iter()
+        .map(|(s, e)| {
+            let prose = (s..e).filter(|&i| !mask[i]).map(|i| src[i]);
+            let inherited = || {
+                paragraphs
+                    .iter()
+                    .find(|p| p.0 <= s && s < p.1)
+                    .and_then(|p| p.2)
+            };
+            (
+                s,
+                (e + 1).min(src.len()),
+                prose_lang(prose).or_else(inherited),
+            )
+        })
+        .collect()
 }
 
 /// What an inline directive turns off on one line.

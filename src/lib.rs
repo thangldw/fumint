@@ -552,6 +552,21 @@ mod tests {
 
     #[cfg(feature = "ja")]
     #[test]
+    fn adjacent_lines_in_different_languages() {
+        // An e-mail body: no blank line between the Vietnamese and the Japanese part.
+        let text = "Chào anh,\nNhóm đã sữ dụng bản mới ở Hà Nội và hoàn thành kế hoạch đúng hạn.\n朝ご飯を食べれる。\n";
+        let found = Checker::new(Config::default())
+            .check(text, None, doc::Format::Plain)
+            .unwrap();
+        let got: Vec<_> = found.iter().map(|f| (f.lang, f.rule)).collect();
+        assert_eq!(
+            got,
+            [(Lang::Vi, "common_misspellings"), (Lang::Ja, "ra_nuki")]
+        );
+    }
+
+    #[cfg(feature = "ja")]
+    #[test]
     fn markup_formats_detect_language_per_line() {
         let tex = "\\section{Giới thiệu}\nMô hình sữ dụng cơ chế chú ý.\n\\section{日本語の節}\n朝ご飯を食べれる。\n";
         let found = Checker::new(Config::default())

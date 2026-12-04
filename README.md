@@ -7,6 +7,14 @@ Offline grammar and style checker for **Vietnamese** and **Japanese**, in Rust. 
 output plugs into Harper-style tooling, but tokenization and rules are language-specific:
 Harper's core is English-only (Japanese lexes to `Unlintable`, Vietnamese has no diacritic rules).
 
+![Web checker with Vietnamese text](docs/images/fumint-web-vi-light.png)
+
+| Browser extension in a mail editor | Japanese findings explained in Vietnamese |
+| --- | --- |
+| ![Extension](docs/images/fumint-extension.png) | ![Learner mode](docs/images/fumint-web-ja-explain.png) |
+
+![Command line](docs/images/fumint-cli.png)
+
 ## Rules
 
 **Vietnamese** (`fumint::vi`, no external dictionary; syllable structure is validated by rule)
