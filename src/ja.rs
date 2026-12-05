@@ -181,46 +181,78 @@ pub fn explain_vi(rule: &str) -> Option<&'static str> {
 
 /// One morpheme with char-based span and the IPADIC fields the rules need.
 #[derive(Debug, Clone)]
-pub struct Morph {
+pub struct Morph<'a> {
     pub span: Span,
-    pub surface: String,
-    pub pos: String,
-    pub pos1: String,
-    pub ctype: String,
-    pub cform: String,
-    pub base: String,
+    /// A slice of the analysed text.
+    pub surface: &'a str,
+    pub pos: &'static str,
+    pub pos1: &'static str,
+    pub ctype: &'static str,
+    pub cform: &'static str,
+    pub base: &'static str,
 }
 
-fn analyze(tokenizer: &Tokenizer, text: &str) -> Result<Vec<Morph>, String> {
-    // Lindera reports byte offsets; spans are char offsets.
-    let mut byte_to_char = vec![0usize; text.len() + 1];
-    let mut n = 0;
-    for (bi, ch) in text.char_indices() {
-        for k in 0..ch.len_utf8() {
-            byte_to_char[bi + k] = n;
-        }
-        n += 1;
+/// One shared copy of each part-of-speech tag and dictionary form. The values come from the
+/// dictionary, so the set is bounded by it, and a long document holds pointers, not strings.
+fn intern(s: &str) -> &'static str {
+    use std::collections::HashSet;
+    use std::sync::{Mutex, OnceLock};
+    static SEEN: OnceLock<Mutex<HashSet<&'static str>>> = OnceLock::new();
+    if s.is_empty() {
+        return "";
     }
-    byte_to_char[text.len()] = n;
+    let mut seen = SEEN
+        .get_or_init(Default::default)
+        .lock()
+        .unwrap_or_else(|e| e.into_inner());
+    if let Some(&k) = seen.get(s) {
+        return k;
+    }
+    let k: &'static str = Box::leak(s.into());
+    seen.insert(k);
+    k
+}
 
-    let mut tokens = tokenizer.tokenize(text).map_err(|e| e.to_string())?;
-    Ok(tokens
-        .iter_mut()
-        .map(|t| {
+fn analyze<'a>(tokenizer: &Tokenizer, text: &'a str) -> Result<Vec<Morph<'a>>, String> {
+    let mut out = Vec::new();
+    // Line by line, so the analyser's tokens for the whole text never exist at once. Spans are
+    // char offsets; Lindera reports bytes, and tokens come in order, so one cursor converts.
+    let (mut line_byte, mut line_char) = (0usize, 0usize);
+    for line in text.split_inclusive('\n') {
+        let (mut at_byte, mut at_char) = (0usize, 0usize);
+        let mut to_char = |b: usize| {
+            at_char += line[at_byte..b].chars().count();
+            at_byte = b;
+            line_char + at_char
+        };
+        for mut t in tokenizer.tokenize(line).map_err(|e| e.to_string())? {
+            let start = to_char(t.byte_start);
+            let end = to_char(t.byte_end);
             // IPADIC: pos, pos1, pos2, pos3, conjugation type, conjugation form, base, ...
-            let d: Vec<String> = t.details().iter().map(|s| s.to_string()).collect();
-            let get = |i: usize| d.get(i).cloned().unwrap_or_default();
-            Morph {
-                span: Span::new(byte_to_char[t.byte_start], byte_to_char[t.byte_end]),
-                surface: t.surface.to_string(),
-                pos: get(0),
-                pos1: get(1),
-                ctype: get(4),
-                cform: get(5),
-                base: get(6),
-            }
-        })
-        .collect())
+            let surface = &line[t.byte_start..t.byte_end];
+            let mut d = t.details_iter();
+            let pos = intern(d.next().unwrap_or_default());
+            let pos1 = intern(d.next().unwrap_or_default());
+            let mut d = d.skip(2);
+            let ctype = intern(d.next().unwrap_or_default());
+            let cform = intern(d.next().unwrap_or_default());
+            let base = intern(d.next().unwrap_or_default());
+            out.push(Morph {
+                span: Span::new(start, end),
+                surface,
+                pos,
+                pos1,
+                ctype,
+                cform,
+                base,
+            });
+        }
+        line_byte += line.len();
+        line_char += line.chars().count();
+    }
+    let _ = line_byte;
+    out.shrink_to_fit();
+    Ok(out)
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -255,7 +287,7 @@ fn rule_ra_nuki(morphs: &[Morph]) -> Vec<Lint> {
     // IPADIC stores 見れる and 来れる as lexical verbs instead of splitting them, so they need
     // their own check. Real verbs ending in れる (忘れる, 疲れる...) have other bases.
     for m in morphs {
-        let stem = match m.base.as_str() {
+        let stem = match m.base {
             "見れる" => "見",
             "来れる" => "来",
             _ => continue,
@@ -321,7 +353,7 @@ fn classify(sentence: &[&Morph]) -> Option<(Style, Span)> {
     let last_end = sentence[end - 1].span.end;
     let find = |bases: &[&str]| {
         tail.iter()
-            .find(|m| m.pos == "助動詞" && bases.contains(&m.base.as_str()))
+            .find(|m| m.pos == "助動詞" && bases.contains(&m.base))
             .map(|m| Span::new(m.span.start, last_end))
     };
     // Polite wins: ではありません and でした contain だ-family morphemes too.
@@ -335,7 +367,7 @@ fn rule_desu_masu_mix(morphs: &[Morph]) -> Vec<Lint> {
     let mut sentences: Vec<Vec<&Morph>> = vec![Vec::new()];
     let mut depth = 0usize;
     for m in morphs {
-        match m.surface.as_str() {
+        match m.surface {
             "「" | "『" => {
                 depth += 1;
                 continue;
@@ -351,7 +383,7 @@ fn rule_desu_masu_mix(morphs: &[Morph]) -> Vec<Lint> {
             continue;
         }
         sentences.last_mut().unwrap().push(m);
-        if matches!(m.surface.as_str(), "。" | "！" | "？" | "!" | "?" | "\n") {
+        if matches!(m.surface, "。" | "！" | "？" | "!" | "?" | "\n") {
             sentences.push(Vec::new());
         }
     }
@@ -469,13 +501,11 @@ fn rule_double_keigo(src: &[char], rules: &KeigoRules) -> Vec<Lint> {
 // ---------------------------------------------------------------------------------------------
 
 fn is_sentence_end(m: &Morph) -> bool {
-    m.pos1 == "句点"
-        || m.surface.contains('\n')
-        || matches!(m.surface.as_str(), "！" | "？" | "!" | "?")
+    m.pos1 == "句点" || m.surface.contains('\n') || matches!(m.surface, "！" | "？" | "!" | "?")
 }
 
 /// Morphemes grouped into sentences (terminators excluded).
-fn morph_sentences(morphs: &[Morph]) -> Vec<&[Morph]> {
+fn morph_sentences<'m, 'a>(morphs: &'m [Morph<'a>]) -> Vec<&'m [Morph<'a>]> {
     morphs
         .split(is_sentence_end)
         .filter(|s| !s.is_empty())
@@ -485,8 +515,7 @@ fn morph_sentences(morphs: &[Morph]) -> Vec<&[Morph]> {
 fn rule_i_nuki(morphs: &[Morph]) -> Vec<Lint> {
     let mut out = Vec::new();
     for (i, m) in morphs.iter().enumerate() {
-        if m.pos == "動詞" && m.pos1 == "非自立" && matches!(m.base.as_str(), "てる" | "でる")
-        {
+        if m.pos == "動詞" && m.pos1 == "非自立" && matches!(m.base, "てる" | "でる") {
             let mut fixed: Vec<char> = m.surface.chars().collect();
             fixed.insert(1, 'い');
             out.push(lint(
@@ -496,7 +525,7 @@ fn rule_i_nuki(morphs: &[Morph]) -> Vec<Lint> {
                 vec![Suggestion::ReplaceWith(fixed)],
             ));
         } else if m.pos1 == "接続助詞"
-            && matches!(m.surface.as_str(), "て" | "で")
+            && matches!(m.surface, "て" | "で")
             && morphs
                 .get(i + 1)
                 .is_some_and(|n| n.base == "ます" && n.span.start == m.span.end)
@@ -539,7 +568,7 @@ fn rule_sa_ire(morphs: &[Morph]) -> Vec<Lint> {
 
 fn rule_tari_tari(morphs: &[Morph]) -> Vec<Lint> {
     let mut out = Vec::new();
-    let is_tari = |m: &Morph| m.pos1 == "並立助詞" && matches!(m.surface.as_str(), "たり" | "だり");
+    let is_tari = |m: &Morph| m.pos1 == "並立助詞" && matches!(m.surface, "たり" | "だり");
     for s in morph_sentences(morphs) {
         let tari: Vec<usize> = (0..s.len()).filter(|&i| is_tari(&s[i])).collect();
         let [at] = tari.as_slice() else { continue };
@@ -548,7 +577,7 @@ fn rule_tari_tari(morphs: &[Morph]) -> Vec<Lint> {
         let rest = &s[at + 1..];
         let closes = rest
             .iter()
-            .find(|m| !matches!(m.pos.as_str(), "助詞" | "記号"))
+            .find(|m| !matches!(m.pos, "助詞" | "記号"))
             .is_none_or(|m| {
                 m.base == "する" || m.pos != "動詞" && rest.iter().all(|r| r.pos != "動詞")
             });
@@ -584,7 +613,7 @@ fn rule_doubled_joshi(morphs: &[Morph]) -> Vec<Lint> {
                     && joins(&s[j])
                     && (j == i || s[j].span.start == s[j - 1].span.end)
                 {
-                    key.push_str(&s[j].surface);
+                    key.push_str(s[j].surface);
                     j += 1;
                 }
                 let single = j == i + 1;
@@ -593,8 +622,8 @@ fn rule_doubled_joshi(morphs: &[Morph]) -> Vec<Lint> {
                     && i > 0
                     && s[i - 1].pos == "名詞"
                     && m.pos == "助詞"
-                    && matches!(m.pos1.as_str(), "格助詞" | "係助詞")
-                    && !ALLOW.contains(&m.surface.as_str())
+                    && matches!(m.pos1, "格助詞" | "係助詞")
+                    && !ALLOW.contains(&m.surface)
                     && m.surface != "と";
                 units.push((key, Span::new(m.span.start, s[j - 1].span.end), checked));
                 i = j;
@@ -635,7 +664,7 @@ fn rule_no_chain(morphs: &[Morph]) -> Vec<Lint> {
                     Vec::new(),
                 ));
             }
-        } else if !matches!(m.pos.as_str(), "名詞" | "接頭詞") {
+        } else if !matches!(m.pos, "名詞" | "接頭詞") {
             count = 0;
         }
     }
@@ -658,7 +687,7 @@ fn rule_doubled_conjunction(morphs: &[Morph]) -> Vec<Lint> {
                 Vec::new(),
             ));
         }
-        prev = conj.map(|m| m.surface.as_str());
+        prev = conj.map(|m| m.surface);
     }
     out
 }
@@ -743,16 +772,14 @@ fn rule_redundant(text: &str, src: &[char], morphs: &[Morph], phrases: &Phrases)
     // would need rewriting too (詳細な確認を行う → 詳細に確認する).
     for (i, w) in morphs.windows(3).enumerate() {
         let [noun, wo, verb] = w else { continue };
-        let to = match verb.cform.as_str() {
+        let to = match verb.cform {
             "基本形" => "する",
             "連用形" | "連用タ接続" => "し",
             _ => continue,
         };
         let modified = i > 0
-            && (matches!(
-                morphs[i - 1].pos.as_str(),
-                "連体詞" | "形容詞" | "動詞" | "助動詞"
-            ) || morphs[i - 1].pos1 == "連体化"
+            && (matches!(morphs[i - 1].pos, "連体詞" | "形容詞" | "動詞" | "助動詞")
+                || morphs[i - 1].pos1 == "連体化"
                 || morphs[i - 1].pos == "名詞");
         if noun.pos1 == "サ変接続" && wo.surface == "を" && verb.base == "行う" && !modified
         {
@@ -845,10 +872,10 @@ fn rule_kana_preferred(morphs: &[Morph]) -> Vec<Lint> {
         if m.pos == "名詞" && m.pos1 == "非自立" {
             // 「その時」「静かな所」 name a real time or place and keep their kanji; 「その事」
             // 「大事な事」 are formal nouns either way.
-            let abstract_only = matches!(m.surface.as_str(), "事" | "物");
+            let abstract_only = matches!(m.surface, "事" | "物");
             let after_clause = i > 0 && {
                 let p = &morphs[i - 1];
-                match p.pos.as_str() {
+                match p.pos {
                     "動詞" | "形容詞" => true,
                     "助動詞" => p.surface != "な" || abstract_only,
                     "連体詞" => abstract_only,
@@ -899,7 +926,7 @@ fn rule_okurigana(morphs: &[Morph]) -> Vec<Lint> {
     let mut out = Vec::new();
     for m in morphs {
         // Matching inside one inflecting word keeps 「銀行など」 from looking like 「行な…」.
-        if !matches!(m.pos.as_str(), "動詞" | "形容詞" | "副詞") {
+        if !matches!(m.pos, "動詞" | "形容詞" | "副詞") {
             continue;
         }
         if let Some((bad, good)) = OKURIGANA.iter().find(|(bad, _)| m.surface.starts_with(bad)) {
@@ -1331,7 +1358,7 @@ impl Linter {
     }
 
     /// Morphological analysis, exposed for debugging rules.
-    pub fn analyze(&self, text: &str) -> Result<Vec<Morph>, String> {
+    pub fn analyze<'a>(&self, text: &'a str) -> Result<Vec<Morph<'a>>, String> {
         analyze(&self.tokenizer, text)
     }
 

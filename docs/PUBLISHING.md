@@ -81,7 +81,7 @@ Open VSX (VSCodium, Cursor and others): create an account at <https://open-vsx.o
 publisher agreement, create a token, then
 `npx ovsx create-namespace thangldw -p TOKEN && npx ovsx publish fumint-vscode-0.2.0.vsix -p TOKEN`.
 
-The extension only starts `fumint-ls`; users install that binary themselves
+The extension only starts `fumint-ls`, a launcher for `fumint --lsp`; users install both binaries themselves
 (`cargo install fumint --features lsp` or a release archive). Say so in the listing.
 
 ## 5. Chrome Web Store

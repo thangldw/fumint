@@ -12,6 +12,8 @@ use fumint::{Checker, Lang, Severity, Suggestion, config};
 const USAGE: &str = "\
 usage: fumint [OPTIONS] [FILE...]          (stdin when no FILE or '-')
 
+       fumint --lsp                             (language server on stdio)
+
 options:
   --lang=vi|ja|en        force one language (default: detect per paragraph)
   --markdown | --html | --latex | --plain
@@ -242,6 +244,15 @@ fn fail(msg: impl std::fmt::Display) -> ExitCode {
 }
 
 fn main() -> ExitCode {
+    if std::env::args().nth(1).as_deref() == Some("--lsp") {
+        #[cfg(feature = "lsp")]
+        return match fumint::lsp::serve() {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(e) => fail(e.to_string()),
+        };
+        #[cfg(not(feature = "lsp"))]
+        return fail("built without the `lsp` feature (cargo install fumint --features lsp)");
+    }
     let o = match parse() {
         Ok(Some(o)) => o,
         Ok(None) => return ExitCode::SUCCESS,

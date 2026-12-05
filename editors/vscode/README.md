@@ -9,8 +9,9 @@ This extension starts the language server `fumint-ls`, which must be installed s
 cargo install fumint --features lsp
 ```
 
-or take `fumint-ls` from a [release archive](https://github.com/thangldw/fumint/releases) and
-set `fumint.path` to it.
+or take `fumint` and `fumint-ls` from a [release archive](https://github.com/thangldw/fumint/releases),
+keep them in one folder, and set `fumint.path` to `fumint-ls`. (`fumint-ls` only starts
+`fumint --lsp`, which holds the dictionaries.)
 
 ## Settings
 

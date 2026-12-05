@@ -91,7 +91,7 @@ fumint --stats docs/*.md                      # counts per rule
 Exit status: `0` nothing at warning level or above, `1` findings, `2` usage or I/O error, so `fumint` can gate CI.
 
 ```sh
-cargo install fumint --features lsp        # language server: fumint-ls (stdio)
+cargo install fumint --features lsp        # language server: fumint --lsp (stdio), or fumint-ls
 ```
 
 ```rust
@@ -276,14 +276,15 @@ explanations, kind of writing). It makes no network requests. See [extension/REA
 ### Editors
 
 - **VS Code**: `editors/vscode` (`npm install`, then `npx @vscode/vsce package` and install the
-  `.vsix`). Set `fumint.path` if `fumint-ls` is not on `PATH`.
+  `.vsix`). Set `fumint.path` if `fumint-ls` is not on `PATH`. `fumint-ls` is a small launcher
+  for `fumint --lsp` and looks for `fumint` in its own folder first, so keep the two together.
 - **Obsidian**: `editors/obsidian` (see its README). Vietnamese is embedded; the Japanese
   dictionary is fetched once on request.
 - Settings (VS Code `fumint.*`, or LSP `initializationOptions` / `workspace/didChangeConfiguration`): `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new", "explain": "vi", "preset": "business"}`.
 - The language server uses incremental sync and lints once per burst of edits.
 - **Neovim** (0.11+):
   ```lua
-  vim.lsp.config('fumint', { cmd = { 'fumint-ls' }, filetypes = { 'text', 'markdown' } })
+  vim.lsp.config('fumint', { cmd = { 'fumint', '--lsp' }, filetypes = { 'text', 'markdown' } })
   vim.lsp.enable('fumint')
   ```
 
@@ -291,11 +292,11 @@ explanations, kind of writing). It makes no network requests. See [extension/REA
 
 | feature | default | adds |
 | --- | --- | --- |
-| `ja` | yes | Japanese linter (Lindera, ~10 MB dictionary downloaded at build time) |
+| `ja` | yes | Japanese linter (Lindera and IPADIC, downloaded at build time; about 46 MB of the 54 MB binary) |
 | `en` | yes | English linter (a 2 MB word list in the binary; no dependencies) |
 | `config` | yes | `.fumint.toml` support; required by the `fumint` binary |
 | `ai` | yes | `--ai` and `--rewrite` through a model served on this machine (adds `ureq`, no TLS) |
-| `lsp` | no | `fumint-ls` binary |
+| `lsp` | no | `fumint --lsp` and the `fumint-ls` launcher |
 
 Build Vietnamese only with `--no-default-features`.
 

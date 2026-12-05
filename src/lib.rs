@@ -12,6 +12,8 @@ pub mod config;
 pub mod doc;
 pub mod json;
 mod lint;
+#[cfg(feature = "lsp")]
+pub mod lsp;
 pub mod vi;
 
 #[cfg(feature = "en")]

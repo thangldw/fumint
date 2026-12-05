@@ -54,3 +54,10 @@ required-features = ["lsp"]
 [[example]]
 name = "ja_morphs"
 required-features = ["ja"]
+
+# Most of the binary is dictionary data; these trim the code around it.
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
