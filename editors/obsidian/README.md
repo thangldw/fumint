@@ -4,7 +4,7 @@ Underlines Vietnamese, Japanese and English mistakes while you write, with the f
 the hover card. Everything runs inside Obsidian; no text leaves the vault.
 
 - Vietnamese works out of the box (the checker is embedded in `main.js`).
-- Japanese and English need the file `fumint-ja.gz.wasm` (about 12 MB). Press **Tải về /
+- Japanese and English need the file `fumint-ja.gz.wasm` (about 8 MB). Press **Tải về /
   ダウンロード** in the plugin settings to fetch it once from the GitHub release, or copy the
   file into the plugin folder yourself. After that it works offline.
 - Settings: kind of writing (business mail, technical, official…), tone placement, Vietnamese

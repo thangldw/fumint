@@ -332,6 +332,7 @@ name = "fumint"
 version = "0.1.0"
 dependencies = [
  "lindera",
+ "lindera-dictionary",
  "regex",
  "unicode-normalization",
 ]
@@ -662,15 +663,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "lindera-ipadic"
-version = "7.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5b0b9104743d9694d577782cd0c5ea3ff743cc4782dc6429aaf746b85ed0bea0"
-dependencies = [
- "lindera-dictionary",
-]
-
-[[package]]
 name = "lindera-segmenter"
 version = "7.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -678,7 +670,6 @@ checksum = "42b845ff7bef6f2bacd37a0cbecca2086705edc7693500f15af77160e4a635d2"
 dependencies = [
  "anyhow",
  "lindera-dictionary",
- "lindera-ipadic",
  "log",
  "percent-encoding",
  "serde",

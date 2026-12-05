@@ -8,7 +8,7 @@ repository = "https://github.com/thangldw/fumint"
 readme = "README.md"
 keywords = ["grammar", "vietnamese", "japanese", "english", "linter"]
 categories = ["text-processing", "command-line-utilities"]
-include = ["/src/**", "/examples/**", "/tests/**", "/README.md", "/LICENSE", "/Cargo.toml"]
+include = ["/src/**", "/examples/**", "/tests/**", "/ja-dict/**", "/build.rs", "/README.md", "/LICENSE", "/Cargo.toml"]
 
 # docs.rs builds without network access, and the Japanese dictionary is downloaded at build time.
 [package.metadata.docs.rs]
@@ -20,7 +20,7 @@ name = "fumint"
 
 [dependencies]
 unicode-normalization = "0.1"
-lindera = { version = "7.3", features = ["embed-ipadic"], optional = true }
+lindera = { version = "7.3", optional = true }
 regex = { version = "1", optional = true }
 lsp-server = { version = "0.10.0", optional = true }
 lsp-types = { version = "0.97.0", optional = true }
@@ -28,10 +28,14 @@ serde_json = { version = "1.0.154", optional = true }
 ureq = { version = "2", default-features = false, optional = true }
 toml = { version = "0.8", default-features = false, features = ["parse"], optional = true }
 
+# Builds IPADIC at build time (see build.rs); the same version `lindera` uses.
+[build-dependencies]
+lindera-dictionary = { version = "7.3", default-features = false, features = ["build_rs"], optional = true }
+
 [features]
 default = ["ja", "en", "config", "ai"]
-# Japanese needs a morphological analyzer (Lindera + embedded IPADIC, ~10 MB of dictionary).
-ja = ["dep:lindera", "dep:regex"]
+# Japanese needs a morphological analyzer (Lindera and IPADIC, built into the binary by build.rs).
+ja = ["dep:lindera", "dep:regex", "dep:lindera-dictionary"]
 # English: an embedded word list (~2 MB, from SCOWL) and its rules.
 en = []
 # `.fumint.toml` project configuration (used by both binaries).

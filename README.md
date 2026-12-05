@@ -257,7 +257,7 @@ brew install --HEAD fumint
 
 `web/` builds the checker for the browser (`web/build.sh`, needs `wasm-bindgen-cli`). The
 Vietnamese bundle is about 350 KB (150 KB gzipped) and loads up front; the full bundle
-carries IPADIC and the English word list (about 12 MB gzipped) and loads on the first Japanese or English input. Everything runs
+carries IPADIC and the English word list (about 8 MB gzipped) and loads on the first Japanese or English input. Everything runs
 locally; no text leaves the page. API: `new Fumint(disabled?, toneStyle?, words?, explainVi?, preset?, dialect?)`, `.lint(text, lang?, markdown?)`
 (JSON with UTF-16 offsets `start16`/`end16`), `.fix(text, lang?, markdown?)`, `Fumint.rules()`.
 
@@ -292,7 +292,7 @@ explanations, kind of writing). It makes no network requests. See [extension/REA
 
 | feature | default | adds |
 | --- | --- | --- |
-| `ja` | yes | Japanese linter (Lindera and IPADIC, downloaded at build time; about 46 MB of the 54 MB binary) |
+| `ja` | yes | Japanese linter (Lindera and IPADIC, downloaded at build time; about 19 MB of the 24 MB binary: segmentation data and a table of the word details the rules read) |
 | `en` | yes | English linter (a 2 MB word list in the binary; no dependencies) |
 | `config` | yes | `.fumint.toml` support; required by the `fumint` binary |
 | `ai` | yes | `--ai` and `--rewrite` through a model served on this machine (adds `ureq`, no TLS) |
@@ -356,4 +356,6 @@ Publishing steps for every channel are in [docs/PUBLISHING.md](docs/PUBLISHING.m
 
 ## License
 
-Apache-2.0
+Apache-2.0. Builds with Japanese contain data from mecab-ipadic, under the notice in
+[ja-dict/NOTICE.txt](ja-dict/NOTICE.txt); the English word list is under
+[src/en/LICENSE-wordlist](src/en/LICENSE-wordlist).

@@ -6,7 +6,6 @@
 use std::collections::HashSet;
 
 use lindera::analysis::tokenizer::Tokenizer;
-use lindera::dictionary::load_dictionary;
 use lindera::mode::Mode;
 use lindera::segmenter::Segmenter;
 use regex::Regex;
@@ -192,8 +191,69 @@ pub struct Morph<'a> {
     pub base: &'static str,
 }
 
-/// One shared copy of each part-of-speech tag and dictionary form. The values come from the
-/// dictionary, so the set is bounded by it, and a long document holds pointers, not strings.
+/// The IPADIC files that segmentation needs, and the part of Fumint's own table of word
+/// details (see build.rs), all built at compile time.
+macro_rules! out {
+    ($name:literal) => {
+        include_bytes!(concat!(env!("OUT_DIR"), "/", $name))
+    };
+}
+static TRIE: &[u8] = out!("lindera-ipadic/dict.trie");
+static VALS_IDX: &[u8] = out!("lindera-ipadic/dict.valsidx");
+static VALS: &[u8] = out!("lindera-ipadic/dict.vals");
+static MATRIX: &[u8] = out!("lindera-ipadic/matrix.mtx");
+static CHAR_DEF: &[u8] = out!("lindera-ipadic/char_def.bin");
+static UNKNOWN: &[u8] = out!("lindera-ipadic/unk.bin");
+static METADATA: &[u8] = out!("lindera-ipadic/metadata.json");
+static TAGS: &str = include_str!(concat!(env!("OUT_DIR"), "/fumint-tags.txt"));
+static ENTRIES: &[u8] = out!("fumint-entries.bin");
+static BASES: &[u8] = out!("fumint-bases.bin");
+
+/// IPADIC without the word details, which Fumint reads from its own table instead.
+fn dictionary() -> lindera::LinderaResult<lindera::dictionary::Dictionary> {
+    use lindera::dictionary::core::{
+        character_definition::CharacterDefinition, connection_cost_matrix::ConnectionCostMatrix,
+        metadata::Metadata, prefix_dictionary::PrefixDictionary,
+        unknown_dictionary::UnknownDictionary,
+    };
+    use std::sync::Arc;
+    const NONE: &[u8] = &[];
+    Ok(lindera::dictionary::Dictionary {
+        prefix_dictionary: Arc::new(PrefixDictionary::load(TRIE, VALS_IDX, VALS, NONE, NONE)?),
+        connection_cost_matrix: Arc::new(ConnectionCostMatrix::load(MATRIX)?),
+        character_definition: Arc::new(CharacterDefinition::load(CHAR_DEF)?),
+        unknown_dictionary: Arc::new(UnknownDictionary::load(UNKNOWN)?),
+        metadata: Arc::new(Metadata::load(METADATA)?),
+    })
+}
+
+/// `pos, pos1, ctype, cform` for each tag line of the table.
+fn tags() -> &'static [[&'static str; 4]] {
+    use std::sync::OnceLock;
+    static TABLE: OnceLock<Vec<[&'static str; 4]>> = OnceLock::new();
+    TABLE.get_or_init(|| {
+        TAGS.lines()
+            .map(|l| {
+                let mut f = l.split('\t');
+                std::array::from_fn(|_| f.next().unwrap_or("*"))
+            })
+            .collect()
+    })
+}
+
+/// `pos, pos1, ctype, cform, base` of a word of the dictionary.
+fn known(word: usize) -> Option<[&'static str; 5]> {
+    let e = ENTRIES.get(word * 6..word * 6 + 6)?;
+    let [p, p1, ct, cf] = *tags().get(usize::from(u16::from_le_bytes([e[0], e[1]])))?;
+    let at = u32::from_le_bytes([e[2], e[3], e[4], e[5]]) as usize;
+    let rest = BASES.get(at..)?;
+    let end = rest.iter().position(|b| *b == 0)?;
+    let base = std::str::from_utf8(&rest[..end]).ok()?;
+    Some([p, p1, ct, cf, base])
+}
+
+/// One shared copy of each detail of a word the dictionary does not have, so a long document
+/// holds pointers, not strings.
 fn intern(s: &str) -> &'static str {
     use std::collections::HashSet;
     use std::sync::{Mutex, OnceLock};
@@ -217,7 +277,7 @@ fn analyze<'a>(tokenizer: &Tokenizer, text: &'a str) -> Result<Vec<Morph<'a>>, S
     let mut out = Vec::new();
     // Line by line, so the analyser's tokens for the whole text never exist at once. Spans are
     // char offsets; Lindera reports bytes, and tokens come in order, so one cursor converts.
-    let (mut line_byte, mut line_char) = (0usize, 0usize);
+    let mut line_char = 0usize;
     for line in text.split_inclusive('\n') {
         let (mut at_byte, mut at_char) = (0usize, 0usize);
         let mut to_char = |b: usize| {
@@ -228,15 +288,25 @@ fn analyze<'a>(tokenizer: &Tokenizer, text: &'a str) -> Result<Vec<Morph<'a>>, S
         for mut t in tokenizer.tokenize(line).map_err(|e| e.to_string())? {
             let start = to_char(t.byte_start);
             let end = to_char(t.byte_end);
-            // IPADIC: pos, pos1, pos2, pos3, conjugation type, conjugation form, base, ...
             let surface = &line[t.byte_start..t.byte_end];
-            let mut d = t.details_iter();
-            let pos = intern(d.next().unwrap_or_default());
-            let pos1 = intern(d.next().unwrap_or_default());
-            let mut d = d.skip(2);
-            let ctype = intern(d.next().unwrap_or_default());
-            let cform = intern(d.next().unwrap_or_default());
-            let base = intern(d.next().unwrap_or_default());
+            let word = t.word_id;
+            let [pos, pos1, ctype, cform, base] = match known(word.id() as usize)
+                .filter(|_| word.is_system() && !word.is_unknown())
+            {
+                Some(d) => d,
+                None => {
+                    // An unknown word: its details come from the small unknown-word table.
+                    // IPADIC: pos, pos1, pos2, pos3, conjugation type, conjugation form, base.
+                    let mut d = t.details_iter();
+                    let pos = intern(d.next().unwrap_or_default());
+                    let pos1 = intern(d.next().unwrap_or_default());
+                    let mut d = d.skip(2);
+                    let ctype = intern(d.next().unwrap_or_default());
+                    let cform = intern(d.next().unwrap_or_default());
+                    let base = intern(d.next().unwrap_or_default());
+                    [pos, pos1, ctype, cform, base]
+                }
+            };
             out.push(Morph {
                 span: Span::new(start, end),
                 surface,
@@ -247,10 +317,8 @@ fn analyze<'a>(tokenizer: &Tokenizer, text: &'a str) -> Result<Vec<Morph<'a>>, S
                 base,
             });
         }
-        line_byte += line.len();
         line_char += line.chars().count();
     }
-    let _ = line_byte;
     out.shrink_to_fit();
     Ok(out)
 }
@@ -1333,9 +1401,9 @@ pub struct Linter {
 }
 
 impl Linter {
-    /// Loads the embedded IPADIC dictionary.
+    /// Loads the IPADIC dictionary built into the binary.
     pub fn new() -> Result<Self, String> {
-        let dictionary = load_dictionary("embedded://ipadic").map_err(|e| e.to_string())?;
+        let dictionary = dictionary().map_err(|e| e.to_string())?;
         let segmenter = Segmenter::new(Mode::Normal, dictionary, None);
         Ok(Self {
             tokenizer: Tokenizer::new(segmenter),
