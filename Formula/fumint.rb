@@ -3,11 +3,12 @@
 #   brew tap thangldw/fumint https://github.com/thangldw/fumint
 #   brew install --HEAD fumint
 #
-# After a release is tagged, add the `url` and `sha256` of its source archive below so that
-# a plain `brew install fumint` works.
+# `brew install fumint` builds the tagged release; `--HEAD` builds main.
 class Fumint < Formula
   desc "Offline grammar and style checker for Vietnamese, Japanese and English"
   homepage "https://github.com/thangldw/fumint"
+  url "https://github.com/thangldw/fumint/archive/refs/tags/v0.1.0.tar.gz"
+  sha256 "c8fbc6b91981ee69dca80325a969e3674b66a630bb40287976cd2525ee73d3d0"
   license "Apache-2.0"
   head "https://github.com/thangldw/fumint.git", branch: "main"
 
