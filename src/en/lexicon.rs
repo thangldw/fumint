@@ -24,7 +24,8 @@ pub const ADVERB: u16 = 1 << 10;
 pub const OTHER: u16 = 1 << 11;
 pub const ABBR: u16 = 1 << 12;
 pub const MASS: u16 = 1 << 13;
-pub const UNTAGGED: u16 = 1 << 14;
+/// A noun that takes a determiner in the singular ("a situation", "the idea").
+pub const COUNT: u16 = 1 << 14;
 /// A variant or uncommon form: accepted, never suggested.
 pub const VARIANT: u16 = 1 << 15;
 
@@ -82,7 +83,7 @@ fn parse(info: &str) -> Entry {
             b'o' => OTHER,
             b'a' => ABBR,
             b'm' => MASS,
-            b'?' => UNTAGGED,
+            b'i' => COUNT,
             b'V' => VARIANT,
             b'0'..=b'9' => {
                 e.rank = b - b'0';

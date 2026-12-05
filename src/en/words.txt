@@ -18774,7 +18774,7 @@ abidingly	r8
 abigail	n9
 abigails	p9
 abilities	p5
-ability	n5
+ability	ni5
 abiogeneses	p9
 abiogenesis	n9
 abiogenetic	j9
@@ -18833,7 +18833,7 @@ abnormally	r5
 abnormities	p9
 abnormity	n9
 aboard	ro3
-abode	ndk4
+abode	ndki4
 abodes	p5
 abohm	n9
 abohms	p9
@@ -18980,7 +18980,7 @@ abseil	nv8
 abseiled	dk8
 abseiling	gm8
 abseils	ps8
-absence	n3
+absence	ni3
 absences	p5
 absent	vj3
 absent-minded	?6
@@ -19225,7 +19225,7 @@ acceptability	nm5
 acceptable	j4
 acceptableness	nm8
 acceptably	r5
-acceptance	n5
+acceptance	ni5
 acceptances	p5
 acceptant	j9
 acceptation	n8
@@ -19266,7 +19266,7 @@ acciaccatura	n9
 acciaccaturas	p9
 accidence	n9
 accidences	p9
-accident	n3
+accident	ni3
 accident-prone	j6
 accidental	nj5
 accidentally	r5
@@ -19638,7 +19638,7 @@ acoustician	n9
 acousticians	p9
 acoustics	n5
 acquaint	v5
-acquaintance	n3
+acquaintance	ni3
 acquaintances	p4
 acquaintanceship	nm8
 acquainted	dkj3
@@ -20351,7 +20351,7 @@ advertent	j9
 adverting	g7
 advertise	v5
 advertised	dk5
-advertisement	n4
+advertisement	ni4
 advertisements	p5
 advertiser	n6
 advertisers	p5
@@ -20555,7 +20555,7 @@ afebrile	j9
 affability	nm7
 affable	j5
 affably	r5
-affair	n3
+affair	ni3
 affaire	n9
 affaires	p9
 affairs	p?3
@@ -20613,7 +20613,7 @@ affirmant	n9
 affirmants	p9
 affirmation	n5
 affirmations	p5
-affirmative	nj5
+affirmative	nji5
 affirmatively	r6
 affirmatives	p5
 affirmatory	j9
@@ -20736,7 +20736,7 @@ aftermarkets	p8
 aftermath	n5
 aftermaths	p5
 aftermost	j9
-afternoon	n2
+afternoon	ni2
 afternoons	p5
 afterpiece	n9
 afterpieces	p9
@@ -21006,7 +21006,7 @@ agreeableness	nm8
 agreeably	r5
 agreed	dkj3
 agreeing	g5
-agreement	n4
+agreement	ni4
 agreements	p5
 agrees	s5
 agrestic	j9
@@ -21244,7 +21244,7 @@ airworthiness	nm8
 airworthy	j7
 airy	j5
 airy-fairy	?9
-aisle	n5
+aisle	ni5
 aisles	p5
 ait	n9
 aitch	n8
@@ -21730,7 +21730,7 @@ alleviations	pV9
 alleviative	j9
 alleviator	n9
 alleviators	p9
-alley	n4
+alley	ni4
 alley-oop	?8
 alleys	p5
 alleyway	n7
@@ -21738,7 +21738,7 @@ alleyways	p7
 allheal	n9
 allheals	p9
 alliaceous	j9
-alliance	n5
+alliance	ni5
 alliances	p5
 allied	dkj5
 allies	ps5
@@ -21855,7 +21855,7 @@ allurements	p8
 allures	s5
 alluring	gj5
 alluringly	r8
-allusion	n4
+allusion	ni4
 allusions	p5
 allusive	j7
 allusively	r7
@@ -21987,7 +21987,7 @@ also-ran	n7
 also-rans	p7
 alt	na7
 alt.	a8
-altar	n4
+altar	ni4
 altarpiece	n8
 altarpieces	p8
 altars	p5
@@ -21997,7 +21997,7 @@ alter	v4
 alterable	j5
 alterant	n9
 alterants	p9
-alteration	n4
+alteration	ni4
 alterations	p5
 alterative	j9
 altercate	v9
@@ -22865,7 +22865,7 @@ ancestresses	p7
 ancestries	p5
 ancestry	n5
 anchor	nv4
-anchorage	n4
+anchorage	ni4
 anchorages	p5
 anchored	dk5
 anchoress	n9
@@ -23008,7 +23008,7 @@ anfractuosity	n9
 anfractuous	j9
 angaries	p9
 angary	n9
-angel	n4
+angel	ni4
 angelfish	np8
 angelfishes	pV8
 angelic	j5
@@ -23043,7 +23043,7 @@ angiosperm	n7
 angiosperms	p7
 angiotensin	n9
 angiotensins	pV9
-angle	nv4
+angle	nvi4
 angled	dkj5
 angler	n5
 anglers	p5
@@ -23193,7 +23193,7 @@ ankerite	n9
 ankerites	p9
 ankh	n7
 ankhs	p7
-ankle	n5
+ankle	ni5
 ankle-deep	j9
 anklebone	n8
 anklebones	p8
@@ -23266,7 +23266,7 @@ annotator	n8
 annotators	p8
 announce	v4
 announced	dk4
-announcement	n5
+announcement	ni5
 announcements	p5
 announcer	n5
 announcers	p5
@@ -24040,7 +24040,7 @@ aparejo	n9
 aparejos	p9
 apart	jr3
 apartheid	nm5
-apartment	n3
+apartment	ni3
 apartments	p5
 apartness	n9
 apartnesses	p9
@@ -24068,7 +24068,7 @@ aperiodic	j9
 aperitif	n6
 aperitifs	p6
 apertural	j9
-aperture	n5
+aperture	ni5
 apertures	p5
 apery	n9
 aperçu	n9
@@ -24323,7 +24323,7 @@ apparatchik	n8
 apparatchiki	?9
 apparatchiks	p8
 apparats	p9
-apparatus	np5
+apparatus	npi5
 apparatuses	p5
 apparel	nvm5
 appareled	dk5
@@ -24333,7 +24333,7 @@ apparelling	g5
 apparels	s5
 apparent	j4
 apparently	r3
-apparition	n4
+apparition	ni4
 apparitional	j9
 apparitions	p5
 apparitor	n9
@@ -24348,7 +24348,7 @@ appealing	gj5
 appealingly	r8
 appeals	ps5
 appear	v3
-appearance	n2
+appearance	ni2
 appearances	p4
 appeared	dk2
 appearing	g4
@@ -24409,7 +24409,7 @@ appetiser	n5@BD
 appetisers	p5@BD
 appetising	j5@BD
 appetisingly	r7@BD
-appetite	n4
+appetite	ni4
 appetites	p5
 appetitive	j9
 appetizer	n5@AZC
@@ -24467,7 +24467,7 @@ appointee	n5
 appointees	p5
 appointing	g5
 appointive	j7
-appointment	n4
+appointment	ni4
 appointments	p5
 appointor	n9
 appointors	p9
@@ -24999,7 +24999,7 @@ argufies	s9
 argufy	v9
 argufying	g9
 arguing	g5
-argument	n4
+argument	ni4
 argumenta	p9
 argumentation	nm7
 argumentative	j5
@@ -25051,11 +25051,11 @@ arithmetical	j7
 arithmetically	r7
 arithmetician	n8
 arithmeticians	p8
-ark	n5
+ark	ni5
 arkose	n9
 arkoses	p9
 arks	p5
-arm	nv2
+arm	nvi2
 arm-twisting	n9
 arm-wrestling	?9
 armada	n7
@@ -25068,7 +25068,7 @@ armature	n7
 armatures	p7
 armband	n6
 armbands	p6
-armchair	nj5
+armchair	nji5
 armchairs	p5
 armed	dkj4
 armet	n9
@@ -25124,7 +25124,7 @@ arms	nps2
 armsful	pV6
 armure	n9
 armures	p9
-army	n4
+army	ni4
 armyworm	n9
 armyworms	p9
 arnica	n9
@@ -25180,7 +25180,7 @@ arraignments	p6
 arraigns	s5
 arrange	v4
 arranged	dk3
-arrangement	n4
+arrangement	ni4
 arrangements	p4
 arranger	n7
 arrangers	p7
@@ -25214,7 +25214,7 @@ arrhythmic	j8
 arrhythmical	j8
 arris	n9
 arrises	p9
-arrival	n3
+arrival	ni3
 arrivals	p5
 arrive	v4
 arrived	dk3
@@ -25236,7 +25236,7 @@ arrogation	nm8
 arrogative	j9
 arrondissement	n9
 arrondissements	p9
-arrow	nv4
+arrow	nvi4
 arrowhead	n7
 arrowheads	p7
 arrowroot	nm7
@@ -25332,7 +25332,7 @@ arthrospore	n9
 arthrospores	p9
 artichoke	n5
 artichokes	p5
-article	n4
+article	ni4
 articled	j8
 articles	p4
 articulable	j9
@@ -25366,7 +25366,7 @@ artificialnesses	p9
 artillerist	n9
 artillerists	p9
 artillery	nm5
-artilleryman	n4
+artilleryman	ni4
 artillerymen	p8
 artily	r9
 artiness	nm8
@@ -25377,7 +25377,7 @@ artisanal	j?8
 artisans	p5
 artisanship	n9
 artisanships	p9
-artist	n4
+artist	ni4
 artiste	n7
 artistes	p7
 artistic	j5
@@ -25447,7 +25447,7 @@ ascends	s5
 ascension	n5
 ascensions	p5
 ascensive	j9
-ascent	n5
+ascent	ni5
 ascents	p5
 ascertain	v4
 ascertainable	j7
@@ -25613,7 +25613,7 @@ aspiringly	r9
 aspirins	p5
 asps	p7
 asquint	j9
-ass	n5
+ass	ni5
 assagai	n9
 assagais	p9
 assai	r9
@@ -25679,7 +25679,7 @@ asserted	dkj5
 asserter	n9
 asserters	p9
 asserting	g5
-assertion	n5
+assertion	ni5
 assertions	p5
 assertive	j5
 assertively	r6
@@ -25748,7 +25748,7 @@ assimilators	p9
 assimilatory	j9
 assist	nv4
 assistance	nm3
-assistant	nj4
+assistant	nji4
 assistants	p5
 assistantship	n9
 assistantships	p9
@@ -25950,7 +25950,7 @@ astylar	j9
 asunder	jr7
 aswarm	?9
 asyllabic	j9
-asylum	n4
+asylum	ni4
 asylums	p5
 asymmetric	j7
 asymmetrical	j7
@@ -26044,7 +26044,7 @@ atmolyses	p9
 atmolysis	n9
 atmometer	n9
 atmometers	p9
-atmosphere	n4
+atmosphere	ni4
 atmospheres	p5
 atmospheric	j5
 atmospherically	r7
@@ -26169,7 +26169,7 @@ attempts	ps4
 attend	v3
 attendance	n4
 attendances	p5
-attendant	nj4
+attendant	nji4
 attendants	p5
 attended	dk3
 attendee	n8
@@ -26203,7 +26203,7 @@ attesting	g5
 attestor	n9
 attestors	p9
 attests	s5
-attic	n5
+attic	ni5
 atticism	n9
 atticisms	p9
 attics	p5
@@ -26211,7 +26211,7 @@ attire	nvm5
 attired	dkj5
 attires	s5
 attiring	gm5
-attitude	n4
+attitude	ni4
 attitudes	p5
 attitudinal	j8
 attitudinarian	n9
@@ -26308,7 +26308,7 @@ audibility	nm7
 audible	nj4
 audibles	p5
 audibly	r5
-audience	n4
+audience	ni4
 audiences	p5
 audient	n9
 audients	p9
@@ -26392,7 +26392,7 @@ auks	p7
 auld	j9
 aulic	j9
 aulos	n9
-aunt	n2
+aunt	ni2
 auntie	n8
 aunties	p8
 aunts	p5
@@ -26911,7 +26911,7 @@ awoken	k5
 awol	njV6
 awry	jr5
 ax	nv5@A
-axe	nv4
+axe	nvi4
 axed	dk5
 axel	n9
 axels	p9
@@ -27185,7 +27185,7 @@ backflips	ps8
 backflow	n8
 backflows	p9
 backgammon	nvm5
-background	nj5
+background	nji5
 backgrounder	n8
 backgrounders	p8
 backgrounds	p5
@@ -27414,7 +27414,7 @@ bafflers	p8
 baffles	ps5
 baffling	gj5
 bafflingly	r9
-bag	nv3
+bag	nvi3
 bagasse	n9
 bagasses	p9
 bagatelle	n7
@@ -27541,7 +27541,7 @@ balboas	p8
 balbriggan	n9
 balbriggans	p9
 balconies	p5
-balcony	n5
+balcony	ni5
 bald	vj4
 bald-faced	j8
 bald-headed	j8
@@ -27589,8 +27589,8 @@ balkiest	u7
 balking	gm5
 balks	ps5
 balky	j7
-ball	nv3
-ballad	n5
+ball	nvi3
+ballad	ni5
 ballade	n9
 balladeer	n7
 balladeers	p7
@@ -27643,7 +27643,7 @@ ballon	n9
 ballonet	n9
 ballonets	p9
 ballons	p9
-balloon	nvj4
+balloon	nvji4
 ballooned	dk5
 ballooning	ng5
 balloonings	p9
@@ -27737,9 +27737,9 @@ bananas	p5
 banausic	j9
 banc	n9
 bancs	p9
-band	nv3
+band	nvi3
 band-aid	?8
-bandage	nv5
+bandage	nvi5
 bandaged	dk5
 bandages	ps5
 bandaging	g5
@@ -27840,14 +27840,14 @@ banjoes	pV5
 banjoist	n7
 banjoists	p7
 banjos	p5
-bank	nv2
+bank	nvi2
 bankable	j8
 bankbook	n7
 bankbooks	p7
 bankcard	n8
 bankcards	p8
 banked	dk5
-banker	n5
+banker	ni5
 bankers	p5
 banket	n9
 banking	ngm5
@@ -27937,7 +27937,7 @@ baptizer	n8@AZC
 baptizers	p8@AZC
 baptizes	s5@AZC
 baptizing	g5@AZC
-bar	nvo3
+bar	nvoi3
 barathea	n9
 baratheas	p9
 baraza	n9
@@ -28056,7 +28056,7 @@ barfing	g6
 barflies	p8
 barfly	n8
 barfs	s6
-bargain	nv4
+bargain	nvi4
 bargain-basement	?9
 bargained	dk5
 bargainer	n8
@@ -28116,7 +28116,7 @@ barmen	p8
 barminess	n9
 barms	p9
 barmy	j8
-barn	n4
+barn	ni4
 barnacle	n5
 barnacled	j8
 barnacles	p5
@@ -28198,7 +28198,7 @@ barratries	p9
 barratry	n9
 barre	n8
 barred	dkj4
-barrel	nv4
+barrel	nvi4
 barrel-chested	?9
 barreled	dkj5
 barrelhead	n9
@@ -28225,7 +28225,7 @@ barricade	nv5
 barricaded	dk5
 barricades	ps5
 barricading	g5
-barrier	n4
+barrier	ni4
 barriers	p5
 barring	go5
 barrio	n6
@@ -28234,7 +28234,7 @@ barrister	n7
 barristers	p7
 barroom	n6
 barrooms	p6
-barrow	n7
+barrow	ni7
 barrows	p7
 bars	ps3
 bartend	nv8
@@ -28339,7 +28339,7 @@ basilican	j9
 basilicas	p7
 basilisk	n8
 basilisks	p8
-basin	n4
+basin	ni4
 basinal	j9
 basinet	n9
 basinets	p9
@@ -28353,7 +28353,7 @@ basipetal	j9
 basis	n5
 bask	v5
 basked	dk5
-basket	n3
+basket	ni3
 basketball	n5
 basketballs	p5
 basketful	n8
@@ -28429,7 +28429,7 @@ bastings	p9
 bastion	n7
 bastioned	j9
 bastions	p7
-bat	nv4
+bat	nvi4
 batboy	n9
 batboys	p9
 batch	nv5
@@ -28447,7 +28447,7 @@ batfowl	v9
 batfowled	dk9
 batfowling	g9
 batfowls	s9
-bath	n4
+bath	ni4
 bathe	nv5
 bathed	dk5
 bather	n7
@@ -28632,7 +28632,7 @@ bdelliums	p9
 bdrm	aV8
 bdrm.	a8
 be	v0
-beach	nv4
+beach	nvi4
 beachcomber	n7
 beachcombers	p7
 beachcombing	n?8
@@ -28674,7 +28674,7 @@ beaked	j8
 beaker	n5
 beakers	p5
 beaks	p5
-beam	nv4
+beam	nvi4
 beam-ends	n9
 beamed	dk5
 beaming	gjm5
@@ -28821,7 +28821,7 @@ becharm	v9
 becharmed	dk9
 becharming	g9
 becharms	s9
-beck	n7
+beck	ni7
 becket	n9
 beckets	p9
 beckon	v5
@@ -28930,12 +28930,12 @@ bedrock	n5
 bedrocks	p5
 bedroll	n7
 bedrolls	p7
-bedroom	nj3
+bedroom	nji3
 bedrooms	p5
 beds	ps4
 bedsheet	n9
 bedsheets	p9
-bedside	nj4
+bedside	nji4
 bedsides	p5
 bedsit	n8
 bedsits	p8
@@ -29068,7 +29068,7 @@ begets	s7
 begetter	n8
 begetters	p8
 begetting	g7
-beggar	nv4
+beggar	nvi4
 beggar's-lice	?9
 beggared	dk5
 beggaring	g5
@@ -29121,7 +29121,7 @@ beguines	p8
 begum	n8
 begums	p8
 begun	k3
-behalf	n4
+behalf	ni4
 behalves	p5
 behave	v5
 behaved	dk4
@@ -29135,7 +29135,7 @@ behaviorist	nj8@ACD
 behavioristic	j9@ACD
 behaviorists	p8@ACD
 behaviors	p5@ACD
-behaviour	n3@BZCD
+behaviour	ni3@BZCD
 behavioural	j5@BZCD
 behaviourally	r8@BZCD
 behaviourism	nm8@BZCD
@@ -29225,7 +29225,7 @@ belga	n9
 belgas	p9
 belie	v5
 belied	dk5
-belief	n3
+belief	ni3
 beliefs	p5
 belies	s5
 believabilities	p9
@@ -29246,7 +29246,7 @@ belittler	n9
 belittlers	p9
 belittles	s5
 belittling	ngj5
-bell	nv3
+bell	nvi3
 bell-bottom	jm7
 bell-bottomed	j8
 bell-bottoms	?6
@@ -29295,7 +29295,7 @@ bellwether	n7
 bellwethers	p7
 bellwort	n9
 bellworts	p9
-belly	nv4
+belly	nvi4
 bellyache	nv7
 bellyached	dk7
 bellyaches	ps7
@@ -29322,7 +29322,7 @@ below	ro2
 belowdecks	r9
 belowground	j8
 bels	ps9@A
-belt	nv4
+belt	nvi4
 belt-tightening	?8
 belted	dkj5
 belter	n9
@@ -29366,7 +29366,7 @@ bename	v9
 benamed	dk9
 benames	s9
 benaming	g9
-bench	nv3
+bench	nvi3
 bench-press	?8
 benched	dk5
 bencher	n9
@@ -29545,7 +29545,7 @@ berseems	p9
 berserk	j5
 berserker	n9
 berserkers	p9
-berth	nv4
+berth	nvi4
 bertha	n9
 berthas	p9
 berthed	dk5
@@ -29933,7 +29933,7 @@ bidden	k5
 bidder	n6
 bidders	p6
 biddies	p7
-bidding	ngm4
+bidding	ngmi4
 biddy	n2
 bide	v5
 bided	dkV5
@@ -30096,7 +30096,7 @@ bilker	n8
 bilkers	p8
 bilking	g7
 bilks	s7
-bill	nv4
+bill	nvi4
 billable	j8
 billabong	n5
 billabongs	p5
@@ -30422,7 +30422,7 @@ birchen	j9
 birches	ps5
 birching	g5
 birchwood	n9
-bird	nv3
+bird	nvi3
 bird's-eye	j7
 bird's-foot	?9
 bird-brained	?8
@@ -30553,7 +30553,7 @@ bistros	p7
 bisulcate	j9
 bisulfate	n9
 bisulfates	p9
-bit	nd2
+bit	ndi2
 bitartrate	n9
 bitartrates	p9
 bitch	nv5
@@ -30744,7 +30744,7 @@ blackpoll	n9
 blackpolls	p9
 blacks	ps5
 blackshirt	n9
-blacksmith	n4
+blacksmith	ni4
 blacksmithing	n8
 blacksmithings	p9
 blacksmiths	p5
@@ -30767,7 +30767,7 @@ bladdernuts	p9
 bladders	p5
 bladderwort	n9
 bladderworts	p9
-blade	n4
+blade	ni4
 bladed	j8
 bladelike	j8
 blades	p5
@@ -30822,7 +30822,7 @@ blank	nvj3
 blanked	dk5
 blanker	c5
 blankest	u5
-blanket	nvj4
+blanket	nvji4
 blanketed	dk5
 blanketing	gm5
 blankets	ps5
@@ -30852,7 +30852,7 @@ blaspheming	g5
 blasphemous	j5
 blasphemously	r7
 blasphemy	n5
-blast	nvo4
+blast	nvoi4
 blast-off	n7
 blast-offs	p7
 blasted	dkj4
@@ -30902,7 +30902,7 @@ blaubok	n9
 blauboks	p9
 blaxploitation	n8
 blaxploitations	p9
-blaze	nv4
+blaze	nvi4
 blazed	dk5
 blazer	n5
 blazers	p5
@@ -30985,7 +30985,7 @@ blessed	dkj3
 blessedly	r7
 blessedness	nm7
 blesses	s5
-blessing	ng4
+blessing	ngi4
 blessings	p5
 blest	dkjV5
 bletch	?7
@@ -31403,7 +31403,7 @@ blueweed	n9
 blueweeds	p9
 bluey	n5
 blueys	p5
-bluff	nvj5
+bluff	nvji5
 bluffed	dk5
 bluffer	nc5
 bluffers	p7
@@ -31508,7 +31508,7 @@ boastfully	r5
 boastfulness	nm7
 boasting	g5
 boasts	ps5
-boat	nv2
+boat	nvi2
 boatbill	n9
 boatbills	p9
 boated	dk5
@@ -31530,7 +31530,7 @@ boatmen	p7
 boats	ps3
 boatsman	n9
 boatsmen	p9
-boatswain	n7
+boatswain	ni7
 boatswains	p7
 boatyard	n8
 boatyards	p8
@@ -31618,7 +31618,7 @@ bodings	p9
 bodkin	n7
 bodkins	p7
 bods	p8
-body	nj1
+body	nji1
 body-building	?8
 bodyboard	n9
 bodyboarder	n9
@@ -31646,7 +31646,7 @@ boerewors	n9
 boffin	n8
 boffins	p8
 boffo	j8
-bog	nv5
+bog	nvi5
 bog-standard	?9
 boga	p7
 bogan	n5
@@ -31780,7 +31780,7 @@ bolster	nv5
 bolstered	dk5
 bolstering	gm5
 bolsters	ps5
-bolt	nv4
+bolt	nvi4
 bolt-hole	n9
 bolt-holes	p9
 bolt-on	?9
@@ -31917,7 +31917,7 @@ bonking	g8
 bonks	s8
 bonne	n9
 bonnes	p9
-bonnet	n3
+bonnet	ni3
 bonnets	p5
 bonnie	jV7
 bonnier	c7
@@ -31982,7 +31982,7 @@ boohooed	dk8
 boohooing	g8
 boohoos	ps8
 booing	g5
-book	nvjr2
+book	nvjri2
 bookable	j8
 bookbinder	n8
 bookbinderies	p8
@@ -32048,7 +32048,7 @@ bookworm	n5
 bookworms	p5
 bool	n8
 boolean	j8
-boom	nv4
+boom	nvi4
 boombox	n6
 boomboxes	p6
 boomed	dk5
@@ -32093,7 +32093,7 @@ boosterisms	p9
 boosters	p5
 boosting	g5
 boosts	ps5
-boot	nv4
+boot	nvi4
 boot-cut	?9
 bootblack	n7
 bootblacks	p7
@@ -32252,7 +32252,7 @@ bosket	n9
 boskets	p9
 bosks	p9
 bosky	j9
-bosom	nj3
+bosom	nji3
 bosomed	j9
 bosoms	p5
 bosomy	j8
@@ -32321,7 +32321,7 @@ botox	?9
 botryoidal	j9
 bots	p7
 bott	n9
-bottle	nv3
+bottle	nvi3
 bottle-fed	j8
 bottle-feed	n9
 bottle-feeding	?9
@@ -32336,7 +32336,7 @@ bottler	n8
 bottlers	p8
 bottles	ps4
 bottling	g5
-bottom	nvj3
+bottom	nvji3
 bottom-line	?8
 bottom-up	j9
 bottomed	dkj5
@@ -32407,7 +32407,7 @@ bouncing	ngj5
 bouncy	j6
 bound	nvdkj3
 boundaries	p5
-boundary	n5
+boundary	ni5
 bounded	dkj4
 bounden	j7
 bounder	n7
@@ -32474,7 +32474,7 @@ bovine	nj5
 bovinely	r9
 bovines	p5
 bovver	n8
-bow	nv3
+bow	nvi3
 bow-legged	?8
 bow-wow	n9
 bow-wows	p9
@@ -32508,7 +32508,7 @@ bowing	ngj4
 bowings	p9
 bowknot	n9
 bowknots	p9
-bowl	nv4
+bowl	nvi4
 bowlder	nV5@A
 bowlders	pV5@A
 bowled	dk5
@@ -32534,7 +32534,7 @@ bowses	s9
 bowshot	n9
 bowshots	p9
 bowsing	g9
-bowsprit	n7
+bowsprit	ni7
 bowsprits	p7
 bowstring	n7
 bowstrings	p7
@@ -32542,7 +32542,7 @@ bowwow	no8
 bowwows	p8
 bowyer	n9
 bowyers	p9
-box	npv2
+box	npvi2
 boxberries	p9
 boxberry	n9
 boxboard	n9
@@ -32571,7 +32571,7 @@ boxthorn	n9
 boxthorns	p9
 boxwood	nm7
 boxy	j8
-boy	no1
+boy	noi1
 boyar	n9
 boyars	p9
 boycott	nv5
@@ -32686,7 +32686,7 @@ brailed	dk9
 brailing	g9
 braille	nm7
 brails	ps9
-brain	nv3
+brain	nvi3
 brain-damaged	?9
 brain-dead	?8
 brainbox	nm9
@@ -32970,7 +32970,7 @@ breakwater	n5
 breakwaters	p5
 bream	np8
 breams	p8
-breast	nv3
+breast	nvi3
 breast-fed	j6
 breast-feed	n6
 breast-feeding	?9
@@ -33054,7 +33054,7 @@ breeding	ngm4
 breeds	ps5
 breeks	n9
 brees	p9
-breeze	nv3
+breeze	nvi3
 breeze-block	n9
 breeze-blocks	p9
 breezed	dk5
@@ -33100,7 +33100,7 @@ brewed	dk5
 brewer	n6
 breweries	p5
 brewers	p6
-brewery	n4
+brewery	ni4
 brewhouse	n9
 brewing	ng5
 brewings	p9
@@ -33153,9 +33153,9 @@ bricole	n9
 bricoles	p9
 bridal	nj4
 bridals	p5
-bride	n3
+bride	ni3
 bride-to-be	n9
-bridegroom	n5
+bridegroom	ni5
 bridegrooms	p5
 brides	p5
 brides-to-be	?9
@@ -33173,7 +33173,7 @@ bridgeheads	p7
 bridges	ps5
 bridgework	nm7
 bridging	g5
-bridle	nv5
+bridle	nvi5
 bridled	dk5
 bridles	ps5
 bridleway	n8
@@ -33239,7 +33239,7 @@ brilliantine	nm8
 brilliantly	r5
 brilliants	p5
 brills	pV9
-brim	nv5
+brim	nvi5
 brimful	j7
 brimfull	jV7
 brimless	j8
@@ -33265,7 +33265,7 @@ brininess	nm8
 brining	g8
 brinjal	n9
 brinjals	p9
-brink	n5
+brink	ni5
 brinkmanship	nm7
 brinks	p5
 brinksmanship	nV7
@@ -33488,7 +33488,7 @@ bronzers	p8
 bronzes	ps5
 bronzing	g5
 bronzy	j9
-brooch	n5
+brooch	ni5
 brooches	p5
 brood	nv5
 brooded	dk5
@@ -33532,7 +33532,7 @@ broses	p9
 broth	n5
 brothel	n6
 brothels	p6
-brother	njo2
+brother	njoi2
 brother-in-law	n5
 brotherhood	n5
 brotherhoods	p5
@@ -33546,7 +33546,7 @@ broughams	p8
 brought	dk1
 brouhaha	n7
 brouhahas	p7
-brow	n3
+brow	ni3
 browband	n9
 browbands	p9
 browbeat	vd5
@@ -33719,7 +33719,7 @@ bubonocele	n9
 bubonoceles	p9
 bubs	p8
 buccal	j9
-buccaneer	n7
+buccaneer	ni7
 buccaneering	n9
 buccaneers	p7
 buccinator	n9
@@ -33735,7 +33735,7 @@ buckeen	n9
 buckeens	p9
 bucker	n9
 buckers	p9
-bucket	nv4
+bucket	nvi4
 bucketed	dk5
 bucketful	n7
 bucketfuls	p7
@@ -33944,7 +33944,7 @@ bulkiness	nm7
 bulking	g5
 bulks	ps5
 bulky	j5
-bull	nvjro3
+bull	nvjroi3
 bull's-eye	n5
 bull's-eyes	p5
 bull-headed	?8
@@ -34084,7 +34084,7 @@ bumptiousness	nm8
 bumpy	j5
 bums	ps5
 bun	n5
-bunch	nv4
+bunch	nvi4
 bunched	dk5
 bunches	ps5
 bunchier	c8
@@ -34099,7 +34099,7 @@ buncos	ps8
 bund	n9
 bundied	dk5
 bundies	s5
-bundle	nv4
+bundle	nvi4
 bundled	dk5
 bundler	n8
 bundlers	p8
@@ -34184,13 +34184,13 @@ burbling	gm7
 burbot	n9
 burbots	p9
 burbs	n8
-burden	nv4
+burden	nvi4
 burdened	dkj5
 burdening	g5
 burdens	ps5
 burdensome	j5
 burdock	nm7
-bureau	n5
+bureau	ni5
 bureaucracies	p5
 bureaucracy	n5
 bureaucrat	n5
@@ -34385,7 +34385,7 @@ bused	dk5
 buses	ps5
 busgirl	n8
 busgirls	p8
-bush	nv4
+bush	nvi4
 bush-league	j8
 bushbabies	p9
 bushbaby	n9
@@ -34484,7 +34484,7 @@ bustier	nc8
 bustiers	p8
 bustiest	u8
 busting	g5
-bustle	nv4
+bustle	nvi4
 bustled	dk5
 bustler	n9
 bustlers	p9
@@ -34509,7 +34509,7 @@ butanols	p9
 butanone	n9
 butanones	p9
 butch	nj7
-butcher	nvc5
+butcher	nvci5
 butcher's-broom	?9
 butcherbird	n9
 butcherbirds	p9
@@ -34525,12 +34525,12 @@ butene	n9
 butenes	p9
 buteo	n9
 buteos	p9
-butler	n5
+butler	ni5
 butleries	p9
 butlers	p5
 butlery	n9
 buts	n8
-butt	nv4
+butt	nvi4
 butte	n5
 butted	dk5
 butter	nvm3
@@ -34568,7 +34568,7 @@ butties	p8
 butting	g5
 buttock	n6
 buttocks	p5
-button	nv4
+button	nvi4
 button-down	j7
 buttonball	n9
 buttonballs	p9
@@ -34715,7 +34715,7 @@ c/o	?6
 ca	a7
 ca'canny	?9
 ca.	a8
-cab	nv4
+cab	nvi4
 cabal	n7
 cabala	nV8
 cabalism	n9
@@ -34752,7 +34752,7 @@ cabernets	p9
 cabers	p8
 cabezon	n9
 cabezons	p9
-cabin	n3
+cabin	ni3
 cabinet	njr5
 cabinetmaker	n7
 cabinetmakers	p7
@@ -34960,7 +34960,7 @@ caftan	n7
 caftans	p7
 café	n5
 cafés	p5
-cage	nv5
+cage	nvi5
 caged	dkj5
 cageling	n9
 cagelings	p9
@@ -35466,7 +35466,7 @@ canaille	n9
 canailles	p9
 canakin	n9
 canakins	p9
-canal	n4
+canal	ni4
 canaliculi	p9
 canaliculus	n9
 canalisation	nm8@BD
@@ -35542,7 +35542,7 @@ candidly	r5
 candidness	nm7
 candied	dkj5
 candies	ps5
-candle	nv3
+candle	nvi3
 candleberries	p9
 candleberry	n9
 candled	dk5
@@ -35560,7 +35560,7 @@ candlepower	nm8
 candler	n8
 candlers	p8
 candles	ps3
-candlestick	n5
+candlestick	ni5
 candlesticks	p5
 candlewick	n8
 candlewicks	p8
@@ -35623,7 +35623,7 @@ canner	n9
 canneries	p5
 canners	p9
 cannery	n5
-cannibal	njr4
+cannibal	njri4
 cannibalisation	nm8@BD
 cannibalise	v7@BD
 cannibalised	dk7@BD
@@ -35667,7 +35667,7 @@ cannulae	?9
 cannular	j9
 cannulas	p9
 canny	j5
-canoe	nv3
+canoe	nvi3
 canoed	dk5
 canoeing	ng5
 canoeist	n7
@@ -35796,7 +35796,7 @@ canzonet	n9
 canzonets	p9
 caoutchouc	n9
 caoutchoucs	p9
-cap	nva3
+cap	nvai3
 cap-a-pie	r9
 cap.	a7
 capabilities	p5
@@ -35941,7 +35941,7 @@ capsize	v5
 capsized	dk5
 capsizes	s5
 capsizing	g5
-capstan	n7
+capstan	ni7
 capstans	p7
 capstone	n8
 capstones	p8
@@ -35963,7 +35963,7 @@ capsulized	dk8@AZC
 capsulizes	s8@AZC
 capsulizing	g8@AZC
 capt.	a8
-captain	nv2
+captain	nvi2
 captaincies	p7
 captaincy	n7
 captained	dk5
@@ -36184,7 +36184,7 @@ carcinomata	pV7
 carcinomatoses	p9
 carcinomatosis	n9
 carcinomatous	j9
-card	nv3
+card	nvi3
 card-carrying	?8
 cardamom	n8
 cardamoms	p8
@@ -36252,7 +36252,7 @@ careener	n9
 careeners	p9
 careening	g6
 careens	s6
-career	nvjr4
+career	nvjri4
 careered	dk5
 careering	g5
 careerism	n8
@@ -36291,7 +36291,7 @@ caretaking	n8
 carets	p7
 careworn	j7
 carfare	nm7
-cargo	n5
+cargo	ni5
 cargoes	p5
 cargos	pV5
 carhop	n8
@@ -36434,7 +36434,7 @@ carparks	p9
 carped	dk5
 carpel	n7
 carpels	p7
-carpenter	nv4
+carpenter	nvi4
 carpentered	dk5
 carpentering	g5
 carpenters	ps5
@@ -36494,7 +36494,7 @@ carrel	n7
 carrell	n9
 carrells	p9
 carrels	p7
-carriage	n2
+carriage	ni2
 carriages	p4
 carriageway	n5
 carriageways	p8
@@ -36537,7 +36537,7 @@ carse	n9
 carses	p9
 carsick	j7
 carsickness	nm7
-cart	nv3
+cart	nvi3
 cartage	nm8
 carte	n9
 carted	dk5
@@ -36639,7 +36639,7 @@ cascara	n8
 cascaras	p8
 cascarilla	n9
 cascarillas	p9
-case	nv2
+case	nvi2
 case-sensitive	?9
 casease	n9
 caseases	p9
@@ -36670,7 +36670,7 @@ casemaker	n9
 casemakers	p9
 casemate	n9
 casemates	p9
-casement	n7
+casement	ni7
 casements	p7
 caseose	n9
 caseoses	p9
@@ -36775,7 +36775,7 @@ castigators	p7
 castigatory	j9
 casting	ng4
 castings	p5
-castle	nv3
+castle	nvi3
 castled	dkj5
 castles	ps5
 castling	g5
@@ -36811,7 +36811,7 @@ casuistical	j9
 casuistically	r9
 casuistry	nm7
 casuists	p7
-cat	nv3
+cat	nvi3
 cat's-ear	n9
 cat's-eye	n9
 cat's-eyes	p9
@@ -36917,7 +36917,7 @@ catarrh	nm7
 catarrhal	j9
 catarrhine	nj9
 catarrhines	p9
-catastrophe	n5
+catastrophe	ni5
 catastrophes	p5
 catastrophic	j5
 catastrophically	r7
@@ -37197,7 +37197,7 @@ causality	n5
 causally	r7
 causation	nm7
 causative	j7
-cause	nv2
+cause	nvi2
 caused	dk3
 causeless	j7
 causer	n8
@@ -37205,7 +37205,7 @@ causerie	n8
 causeries	p8
 causers	p8
 causes	ps4
-causeway	n5
+causeway	ni5
 causeways	p5
 causey	n9
 causeys	p9
@@ -37250,7 +37250,7 @@ cavalryman	n7
 cavalrymen	p7
 cavatina	n9
 cavatinas	p9
-cave	nv3
+cave	nvi3
 cave-in	n7
 cave-ins	p7
 caveat	n5
@@ -37264,7 +37264,7 @@ cavemen	p6
 cavendish	n9
 cavendishes	p9
 caver	n8
-cavern	n5
+cavern	ni5
 cavernous	j7
 cavernously	r8
 caverns	p5
@@ -37353,7 +37353,7 @@ ceil	v9
 ceiled	dk9
 ceilidh	n8
 ceilidhs	p8
-ceiling	ng3
+ceiling	ngi3
 ceilinged	j9
 ceilings	p5
 ceilometer	n9
@@ -37395,7 +37395,7 @@ celibacy	nm5
 celibate	nj5
 celibates	p5
 celiotomy	n9@AD
-cell	n4
+cell	ni4
 cella	n9
 cellae	p9
 cellar	n4
@@ -37588,7 +37588,7 @@ centralizes	s5@AZC
 centralizing	g5@AZC
 centrally	r5
 centrals	p5
-centre	nv3@BZCD
+centre	nvi3@BZCD
 centreboard	n8@BZCD
 centreboards	p8@BZCD
 centred	dkj5@BZCD
@@ -37638,7 +37638,7 @@ centurial	j9
 centuries	p4
 centurion	n7
 centurions	p7
-century	n4
+century	ni4
 ceorl	n9
 ceorls	p9
 cep	n9
@@ -37895,7 +37895,7 @@ chainsaw	nv5
 chainsawed	dk6
 chainsawing	g6
 chainsaws	ps6
-chair	nv2
+chair	nvi2
 chairback	n8
 chairbacks	p8
 chairborne	j9
@@ -37912,7 +37912,7 @@ chairpersons	p5
 chairs	ps4
 chairwoman	n6
 chairwomen	p6
-chaise	n4
+chaise	ni4
 chaises	p7
 chakra	n8
 chakras	p8
@@ -37969,7 +37969,7 @@ chamade	n9
 chamades	p9
 chamaeleon	n9
 chamaeleons	p9
-chamber	njr3
+chamber	njri3
 chambered	j8
 chamberlain	n7
 chamberlains	p7
@@ -38015,7 +38015,7 @@ championship	n5
 championships	p5
 champs	ps5
 chams	p9
-chance	nvj2
+chance	nvji2
 chance-medley	n9
 chanced	dk4
 chancel	n7
@@ -38078,7 +38078,7 @@ changesets	p8
 changeup	n8
 changeups	p8
 changing	g4
-channel	nv4
+channel	nvi4
 channel-hopping	?9
 channel-surf	v7
 channel-surfing	?9
@@ -38137,7 +38137,7 @@ chape	n9
 chapeau	n8
 chapeaus	p8
 chapeaux	pV8
-chapel	n4
+chapel	ni4
 chapels	p5
 chaperon	nv5
 chaperonage	nm8
@@ -38169,7 +38169,7 @@ chapping	g5
 chappy	n8
 chaps	ps5
 chapt	dkV5
-chapter	n2
+chapter	ni2
 chapters	p5
 chaqueta	n9
 chaquetas	p9
@@ -38202,7 +38202,7 @@ characterizing	g5@AZC
 characterless	j8
 characters	p4
 charactery	n9
-charade	n6
+charade	ni6
 charades	p?6
 charbroil	v7
 charbroiled	dk7
@@ -38270,7 +38270,7 @@ charlock	n9
 charlocks	p9
 charlotte	n9
 charlottes	p9
-charm	nv3
+charm	nvi3
 charmed	dkj4
 charmer	n6
 charmers	p6
@@ -38291,7 +38291,7 @@ charred	dkj5
 charring	g5
 charrs	p9
 chars	ps5
-chart	nv4
+chart	nvi4
 charted	dk5
 charter	nvjr5
 chartered	dkj5
@@ -38355,7 +38355,7 @@ chasubles	p7
 chat	nv4
 chatbot	n8
 chatbots	p8
-chateau	nV4
+chateau	niV4
 chateaus	pV6
 chateaux	pV6
 chatelain	nV9
@@ -38499,7 +38499,7 @@ cheddite	n9
 cheddites	p9
 cheder	n9
 cheders	p9
-cheek	nv3
+cheek	nvi3
 cheekbone	n6
 cheekbones	p6
 cheeked	dk5
@@ -38688,7 +38688,7 @@ chessboard	n6
 chessboards	p6
 chessman	n7
 chessmen	p7
-chest	n3
+chest	ni3
 chested	j8
 chesterfield	n8
 chesterfields	p8
@@ -38815,7 +38815,7 @@ chiders	p9
 chides	s5
 chiding	g5
 chidingly	r8
-chief	nj3
+chief	nji3
 chiefdom	nm8
 chiefer	c5
 chiefest	u5
@@ -38848,7 +38848,7 @@ chikungunya	n9
 chilblain	n7
 chilblained	j9
 chilblains	p7
-child	n2
+child	ni2
 childbearing	njm6
 childbed	n9
 childbeds	p9
@@ -38933,7 +38933,7 @@ chimes	ps5
 chimichanga	n8
 chimichangas	p8
 chiming	g5
-chimney	n3
+chimney	ni3
 chimneypiece	n9
 chimneypieces	p9
 chimneys	p5
@@ -38941,7 +38941,7 @@ chimp	n5
 chimpanzee	n5
 chimpanzees	p5
 chimps	p5
-chin	nv3
+chin	nvi3
 chin-chin	?9
 chin-up	n8
 chin-ups	p8
@@ -39199,7 +39199,7 @@ chocolatier	n8
 chocolatiers	p8
 chocolaty	j8
 chocs	p8
-choice	nj3
+choice	nji3
 choiceness	n9
 choicenesses	p9
 choicer	c5
@@ -39636,7 +39636,7 @@ churchwardens	p8
 churchwoman	n8
 churchwomen	p8
 churchy	j9
-churchyard	n3
+churchyard	ni3
 churchyards	p7
 churidar	n9
 churinga	n9
@@ -39725,10 +39725,10 @@ cicisbeos	p9
 cider	n5
 ciders	p5
 cig	n9
-cigar	n4
+cigar	ni4
 cigaret	nV5@A
 cigarets	pV5@A
-cigarette	n4
+cigarette	ni4
 cigarettes	p5
 cigarillo	n7
 cigarillos	p7
@@ -39952,7 +39952,7 @@ circumsolar	j9
 circumspect	j7
 circumspection	nm7
 circumspectly	r8
-circumstance	nv3
+circumstance	nvi3
 circumstanced	dk5
 circumstances	ps2
 circumstancing	g5
@@ -39980,7 +39980,7 @@ circumventive	j9
 circumvents	s5
 circumvolution	n9
 circumvolutions	p9
-circus	n4
+circus	ni4
 circuses	p5
 circusy	j9
 cire	nV9
@@ -40043,7 +40043,7 @@ citifies	s9
 citify	v9
 citifying	g9
 citing	g5
-citizen	n3
+citizen	ni3
 citizenly	?9
 citizenry	nm7
 citizens	p5
@@ -40075,7 +40075,7 @@ citruses	p5
 citrusy	j?8
 cittern	n9
 citterns	p9
-city	n2
+city	ni2
 city-state	n8
 city-states	p8
 cityscape	n8
@@ -40353,7 +40353,7 @@ classwork	nm8
 classy	j5
 clastic	j9
 clathrate	j9
-clatter	nv5
+clatter	nvi5
 clattered	dk5
 clattering	g5
 clatters	ps5
@@ -40526,7 +40526,7 @@ clerestories	p7
 clerestory	n7
 clergies	p5
 clergy	n5
-clergyman	n4
+clergyman	ni4
 clergymen	p5
 clergyperson	n9
 clergywoman	n6
@@ -40570,7 +40570,7 @@ cliches	pV5
 cliché	n5
 clichéd	j7
 clichés	p5
-click	nv5
+click	nvi5
 clickable	j7
 clickbait	n7
 clicked	dk5
@@ -40580,7 +40580,7 @@ clicking	gm5
 clicks	ps5
 clickstream	n9
 clickstreams	p9
-client	n4
+client	ni4
 client-server	j9
 clientage	n9
 clientages	p9
@@ -40590,7 +40590,7 @@ clients	p5
 clientship	nm9
 clientèle	n5
 clientèles	p5
-cliff	n5
+cliff	ni5
 cliff-hanger	n7
 cliff-hangers	p7
 cliffhanger	n6
@@ -40715,7 +40715,7 @@ clits	p7
 cloaca	n8
 cloacae	p8
 cloacas	pV8
-cloak	nv3
+cloak	nvi3
 cloak-and-dagger	j6
 cloaked	dkj5
 cloaking	g5
@@ -40728,7 +40728,7 @@ clobbering	g6
 clobbers	s6
 cloche	n7
 cloches	p7
-clock	nv3
+clock	nvi3
 clock-watcher	n9
 clock-watchers	p9
 clocked	dk5
@@ -40821,7 +40821,7 @@ closer	nc4
 closers	p8
 closes	ps5
 closest	u5
-closet	nvj4
+closet	nvji4
 closeted	dk5
 closeting	g5
 closets	ps5
@@ -40910,7 +40910,7 @@ cloyingly	r8
 cloyingness	n9
 cloyingnesses	p9
 cloys	s7
-club	nv3
+club	nvi3
 club-footed	?9
 clubbable	j8
 clubbed	dk5
@@ -40941,14 +40941,14 @@ clucked	dk5
 clucking	ng5
 clucks	ps5
 clucky	j9
-clue	nv4
+clue	nvi4
 clued	dk5
 clueing	gV5
 clueless	j5
 cluelessness	n8
 clues	ps5
 cluing	g5
-clump	nv5
+clump	nvi5
 clumped	dk5
 clumpier	c8
 clumpiest	u8
@@ -40973,7 +40973,7 @@ clunky	j7
 clupeid	n9
 clupeids	p9
 clupeoid	j9
-cluster	nv5
+cluster	nvi5
 clustered	dkj5
 clustering	g5
 clusters	ps5
@@ -41061,7 +41061,7 @@ coacervate	nv9
 coacervated	dk9
 coacervates	ps9
 coacervating	g9
-coach	nvj3
+coach	nvji3
 coach-and-four	n9
 coachable	j9
 coached	dk5
@@ -41072,7 +41072,7 @@ coaching	ng5
 coachings	p9
 coachload	n8
 coachloads	p8
-coachman	n4
+coachman	ni4
 coachmen	p7
 coachwhip	n9
 coachwhips	p9
@@ -41171,7 +41171,7 @@ coastlines	p5
 coasts	ps5
 coastward	r9
 coastwise	jr9
-coat	nv2
+coat	nvi2
 coat-tails	?9
 coated	dkj5
 coatee	n9
@@ -41539,7 +41539,7 @@ coffer	n5
 cofferdam	n8
 cofferdams	p8
 coffers	p5
-coffin	nv3
+coffin	nvi3
 coffined	dk5
 coffing	g9
 coffining	g5
@@ -41662,16 +41662,16 @@ coifing	gV7
 coifs	ps7
 coign	n9
 coigns	p9
-coil	nv5
+coil	nvi5
 coiled	dkj5
 coiling	g5
 coils	ps5
-coin	nv4
+coin	nvi4
 coinage	n5
 coinages	p5
 coincide	v5
 coincided	dk5
-coincidence	n4
+coincidence	ni4
 coincidences	p5
 coincident	j7
 coincidental	j5
@@ -41806,7 +41806,7 @@ collapsed	dk5
 collapses	ps5
 collapsible	j5
 collapsing	g5
-collar	nv3
+collar	nvi3
 collarbone	n5
 collarbones	p5
 collard	n8
@@ -41845,7 +41845,7 @@ collectible	nj6
 collectibles	p6
 collecting	ng5
 collectings	p9
-collection	n4
+collection	ni4
 collections	p5
 collective	nj5
 collectively	r5
@@ -41973,7 +41973,7 @@ cologned	?9
 colognes	p6
 colon	n5
 colone	?9
-colonel	n3
+colonel	ni3
 colonelcy	nm8
 colonels	p5
 colones	p5
@@ -42197,7 +42197,7 @@ comber	n8
 combers	p8
 combes	p9
 combi	n9
-combination	n5
+combination	ni5
 combinations	p5
 combinative	j9
 combine	nv5
@@ -42246,7 +42246,7 @@ comelier	c5
 comeliest	u5
 comeliness	nm7
 comely	j5
-comer	n7
+comer	ni7
 comers	p7
 comes	s2
 comestible	nj8
@@ -42297,7 +42297,7 @@ commandeer	v5
 commandeered	dk5
 commandeering	g5
 commandeers	s5
-commander	n5
+commander	ni5
 commander-in-chief	n9
 commanders	p5
 commanders-in-chief	?9
@@ -42324,7 +42324,7 @@ commemorator	n8
 commemorators	p8
 commence	v4
 commenced	dk4
-commencement	n5
+commencement	ni5
 commencements	p5
 commences	s5
 commencing	g5
@@ -42422,7 +42422,7 @@ commissariats	p7
 commissaries	p7
 commissars	p7
 commissary	n7
-commission	nv4
+commission	nvi4
 commissionaire	n8
 commissionaires	p8
 commissioned	dkj5
@@ -42611,7 +42611,7 @@ compadres	p9
 compander	n9
 companders	p9
 companies	p5
-companion	n3
+companion	ni3
 companionable	j6
 companionableness	n9
 companionablenesses	p9
@@ -42657,7 +42657,7 @@ compartmentalizes	s6@AZC
 compartmentalizing	g6@AZC
 compartmented	j9
 compartments	p5
-compass	nv4
+compass	nvi4
 compassed	dk5
 compasses	ps5
 compassing	gm5
@@ -42775,7 +42775,7 @@ completers	p9
 completes	s5
 completest	u5
 completing	g5
-completion	n5
+completion	ni5
 completions	p5
 completist	n9
 completists	p9
@@ -42963,7 +42963,7 @@ compère	nv8
 compèred	dk8
 compères	ps8
 compèring	g8
-comrade	n4
+comrade	ni4
 comrade-in-arms	?9
 comradely	j8
 comraderies	p9
@@ -43056,7 +43056,7 @@ concents	p9
 concept	n5
 conceptacle	n9
 conceptacles	p9
-conception	n5
+conception	ni5
 conceptional	j8
 conceptions	p5
 concepts	p5
@@ -43168,7 +43168,7 @@ conclude	v4
 concluded	dk3
 concludes	s5
 concluding	gj4
-conclusion	n3
+conclusion	ni3
 conclusions	p4
 conclusive	j5
 conclusively	r5
@@ -43238,7 +43238,7 @@ concuss	v8
 concussed	dk8
 concusses	s8
 concussing	g8
-concussion	n5
+concussion	ni5
 concussions	p5
 concussive	j8
 condemn	v5
@@ -43408,7 +43408,7 @@ confessed	dk?4
 confessedly	r7
 confesses	s5
 confessing	g5
-confession	n4
+confession	ni4
 confessional	nj7
 confessionals	p7
 confessions	p5
@@ -44009,7 +44009,7 @@ conspire	v5
 conspired	dk5
 conspires	s5
 conspiring	g5
-constable	n7
+constable	ni7
 constables	p7
 constabularies	p7
 constabulary	n7
@@ -44046,7 +44046,7 @@ constitute	v5
 constituted	dk5
 constitutes	s5
 constituting	g5
-constitution	n4
+constitution	ni4
 constitutional	nj5
 constitutionalism	n8
 constitutionalisms	pV9
@@ -44278,7 +44278,7 @@ contentiously	r7
 contentiousness	nm8
 contently	r8
 contentment	nm5
-contents	nps3
+contents	npsi3
 conterminous	j8
 conterminously	r8
 conterminousness	n9
@@ -44469,7 +44469,7 @@ contrarily	r7
 contrariness	nm7
 contrarious	j9
 contrariwise	r7
-contrary	nj3
+contrary	nji3
 contrast	nv4
 contrastable	j9
 contrasted	dk5
@@ -44581,7 +44581,7 @@ convened	dk5
 convener	n8
 conveners	p8
 convenes	s5
-convenience	n4
+convenience	ni4
 conveniences	p5
 convenient	j4
 conveniently	r5
@@ -44684,10 +44684,10 @@ conveying	g5
 conveyor	n7
 conveyors	p7
 conveys	s5
-convict	nv4
+convict	nvi4
 convicted	dk5
 convicting	g5
-conviction	n3
+conviction	ni3
 convictions	p5
 convicts	ps5
 convince	v4
@@ -45021,7 +45021,7 @@ coquitos	p9
 cor	nV8
 cor.	a9
 coraciiform	j9
-coracle	n4
+coracle	ni4
 coracles	p8
 coracoid	n9
 coracoids	p9
@@ -45045,7 +45045,7 @@ corbicula	n9
 corbiculae	p9
 corbie	n9
 corbies	p9
-cord	nv4
+cord	nvi4
 cordage	nm8
 cordate	j9
 corded	dkj5
@@ -45080,7 +45080,7 @@ cordwainers	p9
 cordwains	p9
 cordwood	n9
 cordwoods	p9
-core	nv5
+core	nvi5
 cored	dk5
 coreferential	j9
 corelation	n9
@@ -45148,7 +45148,7 @@ cornels	p9
 cornemuse	n9
 cornemuses	p9
 corneous	j9
-corner	nvjr2
+corner	nvjri2
 cornerback	n7
 cornerbacks	p7
 cornered	dkj5
@@ -45232,7 +45232,7 @@ coronavirus	n7
 coronaviruses	p7
 coroner	n5
 coroners	p5
-coronet	n4
+coronet	ni4
 coroneted	j9
 coronets	p7
 coronograph	n9
@@ -45267,7 +45267,7 @@ corporeity	n9
 corposant	n9
 corposants	p9
 corps	np5
-corpse	n4
+corpse	ni4
 corpses	p5
 corpsman	n8
 corpsmen	p8
@@ -45322,7 +45322,7 @@ correlatively	r9
 correlatives	p7
 correspond	v5
 corresponded	dk5
-correspondence	n4
+correspondence	ni4
 correspondences	p5
 correspondent	nj5
 correspondents	p5
@@ -45331,7 +45331,7 @@ correspondingly	r5
 corresponds	s5
 corrida	n9
 corridas	p9
-corridor	n4
+corridor	ni4
 corridors	p5
 corrie	n8
 corries	p8
@@ -45577,7 +45577,7 @@ costmary	n9
 costrel	n9
 costrels	p9
 costs	nps5
-costume	nvj4
+costume	nvji4
 costumed	dkj5
 costumer	n8
 costumers	p8
@@ -45616,7 +45616,7 @@ cotquean	n9
 cotqueans	p9
 cots	p5
 cotta	n9
-cottage	n3
+cottage	ni3
 cottager	n8
 cottagers	p4
 cottages	p5
@@ -45651,7 +45651,7 @@ cotyledonous	j9
 cotyledons	p7
 coucal	n9
 coucals	p9
-couch	nv4
+couch	nvi4
 couchant	j9
 couched	dk5
 couches	ps5
@@ -45728,13 +45728,13 @@ countably	r7
 countdown	n5
 countdowns	p5
 counted	dk4
-countenance	nv3
+countenance	nvi3
 countenanced	dk5
 countenancer	n9
 countenancers	p9
 countenances	ps5
 countenancing	g5
-counter	nvjr4
+counter	nvjri4
 counter-espionage	?9
 counter-revolution	n9
 counter-revolutionaries	p9
@@ -45927,7 +45927,7 @@ countinghouses	p9
 countless	j5
 countries	p5
 countrified	j7
-country	nj2
+country	nji2
 country-and-western	?8
 country-bred	j9
 country-dance	nv9
@@ -45941,12 +45941,12 @@ countrywide	j8
 countrywoman	n6
 countrywomen	p6
 counts	ps5
-county	n4
+county	ni4
 countywide	j8
 coup	n5
 coupe	n7
 coupes	p7
-couple	nv3
+couple	nvi3
 coupled	dk5
 coupledom	n9
 coupler	n8
@@ -46024,10 +46024,10 @@ courtship	n5
 courtships	p5
 courtside	n8
 courtsides	p9
-courtyard	n4
+courtyard	ni4
 courtyards	p5
 couscous	nm8
-cousin	n3
+cousin	ni3
 cousin-german	n9
 cousins	p4
 couteau	n9
@@ -46095,10 +46095,10 @@ covey	n7
 coveys	p7
 covin	n9
 covins	p9
-cow	nv4
+cow	nvi4
 cowage	n9
 cowages	p9
-coward	n4
+coward	ni4
 cowardice	nm5
 cowardliness	nm7
 cowardly	j4
@@ -46180,7 +46180,7 @@ coxcombs	p7
 coxed	dk8
 coxes	ps8
 coxing	g8
-coxswain	n7
+coxswain	ni7
 coxswains	p7
 coy	j5
 coyer	c5
@@ -46280,7 +46280,7 @@ cracksman	n9
 cracksmen	p9
 crackup	n7
 crackups	p7
-cradle	nv5
+cradle	nvi5
 cradle-robber	n9
 cradle-robbers	p9
 cradle-snatcher	n9
@@ -46312,7 +46312,7 @@ craftswoman	n8
 craftswomen	p8
 craftwork	n9
 crafty	j5
-crag	n5
+crag	ni5
 craggier	c5
 craggiest	u5
 cragginess	nm8
@@ -46416,7 +46416,7 @@ crapy	j9
 craquelure	n9
 craquelures	p9
 crases	p9
-crash	nvjr4
+crash	nvjri4
 crash-land	nv7
 crash-landed	dk7
 crash-landing	ng7
@@ -46461,7 +46461,7 @@ cravenly	r7
 cravenness	nm8
 cravens	p7
 craves	s5
-craving	ng5
+craving	ngi5
 cravings	p5
 craw	n7
 crawdad	n8
@@ -46551,7 +46551,7 @@ creatively	r5
 creativeness	nm7
 creatives	p5
 creativity	nm5
-creator	n5
+creator	ni5
 creators	p5
 creatural	j9
 creature	n2
@@ -46712,7 +46712,7 @@ cresols	p9
 cress	nm7
 cresset	n9
 cressets	p9
-crest	nv4
+crest	nvi4
 crested	dkj5
 crestfallen	j5
 cresting	g5
@@ -46731,7 +46731,7 @@ crevasse	n5
 crevasses	p5
 crevice	n5
 crevices	p5
-crew	nvdk3
+crew	nvdki3
 crewcut	n9
 crewcuts	p9
 crewed	dk5
@@ -46777,7 +46777,7 @@ crikey	n8
 crikeys	pV9
 crime	n3
 crimes	p4
-criminal	nj4
+criminal	nji4
 criminalisation	n9@BD
 criminalisations	p9@BD
 criminalise	v8@BD
@@ -46866,7 +46866,7 @@ crippleware	n7
 crippling	gj5
 cripplingly	r8
 crises	p5
-crisis	n4
+crisis	ni4
 crisp	nvj5
 crispate	j9
 crispation	n9
@@ -47217,7 +47217,7 @@ crowberries	p9
 crowberry	n9
 crowboot	n9
 crowboots	p9
-crowd	nv3
+crowd	nvi3
 crowd-pleaser	n9
 crowd-pleasers	p9
 crowd-puller	n9
@@ -47236,7 +47236,7 @@ crowfeet	pV8
 crowfoot	n8
 crowfoots	p8
 crowing	g5
-crown	nv3
+crown	nvi3
 crowned	dkj5
 crowning	gj5
 crownpiece	n9
@@ -47301,7 +47301,7 @@ cruft	v7
 crufted	dk7
 crufts	s7
 crufty	n7
-cruise	nv5
+cruise	nvi5
 cruised	dk5
 cruiser	n5
 cruisers	p5
@@ -47394,7 +47394,7 @@ crusting	g5
 crustless	j8
 crusts	ps5
 crusty	nj5
-crutch	n4
+crutch	ni4
 crutches	p5
 crux	n5
 cruxes	p5
@@ -47760,10 +47760,10 @@ cunningest	u5
 cunningly	r5
 cunt	n8
 cunts	p8
-cup	nv3
+cup	nvi3
 cupbearer	n9
 cupbearers	p9
-cupboard	n4
+cupboard	ni4
 cupboards	p5
 cupcake	n6
 cupcakes	p6
@@ -47824,7 +47824,7 @@ curarizes	s9@AZC
 curarizing	g9@AZC
 curassow	n9
 curassows	p9
-curate	nv4
+curate	nvi4
 curated	dk7
 curates	ps7
 curating	g7
@@ -47845,7 +47845,7 @@ curbing	ngm5
 curbs	ps5
 curbside	n8
 curbsides	pV9
-curbstone	n8
+curbstone	ni8
 curbstones	p8
 curch	n9
 curches	p9
@@ -47922,7 +47922,7 @@ currant	n5
 currants	p5
 currencies	p5
 currency	n5
-current	nj3
+current	nji3
 currently	r5
 currentness	n9
 currentnesses	p9
@@ -47968,7 +47968,7 @@ curtailing	g5
 curtailment	n7
 curtailments	p7
 curtails	s5
-curtain	nv3
+curtain	nvi3
 curtain-raiser	n9
 curtain-raisers	p9
 curtained	dkj5
@@ -47996,7 +47996,7 @@ curvaceousness	nm8
 curvacious	jV7
 curvature	n5
 curvatures	p5
-curve	nv5
+curve	nvi5
 curveball	nv8
 curveballed	dk9
 curveballing	g9
@@ -48021,7 +48021,7 @@ cushier	c7
 cushiest	u7
 cushiness	n9
 cushinesses	p9
-cushion	nv5
+cushion	nvi5
 cushioned	dkj5
 cushioning	ng5
 cushions	ps5
@@ -48127,7 +48127,7 @@ cutinizing	g9@AZC
 cutins	p9
 cutis	n9
 cutises	p9
-cutlass	n7
+cutlass	ni7
 cutlasses	p7
 cutler	n8
 cutlers	p8
@@ -48255,7 +48255,7 @@ cycloid	nj9
 cycloids	p9
 cyclometer	n8
 cyclometers	p8
-cyclone	n5
+cyclone	ni5
 cyclones	p5
 cyclonic	j7
 cyclonite	n9
@@ -48294,7 +48294,7 @@ cyders	p9
 cygnet	n7
 cygnets	p7
 cylices	p9
-cylinder	n3
+cylinder	ni3
 cylinders	p5
 cylindrical	j5
 cylindrically	r9
@@ -48488,7 +48488,7 @@ dadoes	p7
 dados	pV7
 dads	p5
 daedal	j9@BZCD
-daemon	n5
+daemon	ni5
 daemonic	j8
 daemons	p7
 daeva	n9@BZCD
@@ -48614,7 +48614,7 @@ damask	nvjm7
 damasked	dk7
 damasking	g7
 damasks	s7
-dame	n4
+dame	ni4
 dames	p5
 dammar	n9
 dammars	p9
@@ -48790,7 +48790,7 @@ darkroom	n6
 darkrooms	p6
 darksome	j9
 darky	n9
-darling	nj3
+darling	nji3
 darlings	p5
 darmstadtium	n9
 darmstadtiums	p9
@@ -48888,7 +48888,7 @@ daubery	n9
 daubes	p9
 daubing	g5
 daubs	ps5
-daughter	n2
+daughter	ni2
 daughter-in-law	n5
 daughterly	j8
 daughters	p3
@@ -48958,7 +48958,7 @@ dayspring	n9
 daysprings	p9
 daystar	n9
 daystars	p9
-daytime	njrm5
+daytime	njrmi5
 daytripper	n8
 daytrippers	p8
 daywear	n9
@@ -49080,7 +49080,7 @@ deafer	c5
 deafest	u5
 deafly	r9
 deafness	nm5
-deal	nv2
+deal	nvi2
 dealate	j9
 dealer	n5
 dealers	p5
@@ -49103,9 +49103,9 @@ deaneries	p8
 deanery	n8
 deans	p5
 deanship	nm8
-dear	njro1
+dear	njroi1
 dearer	c4
-dearest	nu3
+dearest	nui3
 dearests	p8
 dearie	nV8
 dearies	p8
@@ -49363,7 +49363,7 @@ decay	nvm4
 decayed	dkj5
 decaying	g5
 decays	s5
-decease	nv7
+decease	nvi7
 deceased	ndkm4
 deceases	ps7
 deceasing	g7
@@ -49526,7 +49526,7 @@ declamatory	j7
 declarable	j8
 declarant	n9
 declarants	p9
-declaration	n5
+declaration	ni5
 declarations	p5
 declarative	j7
 declaratory	j8
@@ -49966,7 +49966,7 @@ defectives	p5
 defector	n6
 defectors	p6
 defects	ps4
-defence	nv4@BZCD
+defence	nvi4@BZCD
 defenced	dk5@BZCD
 defenceless	jr5@BZCD
 defencelessly	r8@BZCD
@@ -50035,7 +50035,7 @@ defibrillations	pV9
 defibrillator	n8
 defibrillators	p8
 deficiencies	p5
-deficiency	n5
+deficiency	ni5
 deficient	j5
 deficiently	r9
 deficit	n5
@@ -50238,7 +50238,7 @@ degrease	v9
 degreased	dk9
 degreases	s9
 degreasing	g9
-degree	n3
+degree	ni3
 degrees	p4
 degression	n9
 degressions	p9
@@ -50560,7 +50560,7 @@ deluge	nv5
 deluged	dk5
 deluges	ps5
 deluging	g5
-delusion	n4
+delusion	ni4
 delusional	j8
 delusions	p5
 delusive	j7
@@ -50787,7 +50787,7 @@ demolition	n5
 demolitionist	n9
 demolitionists	p9
 demolitions	p5
-demon	n5
+demon	ni5
 demonetisation	nm8@BD
 demonetise	v8@BD
 demonetised	dk8@BD
@@ -51181,7 +51181,7 @@ departmentalizing	g7@AZC
 departmentally	r8
 departments	p5
 departs	s5
-departure	n3
+departure	ni3
 departures	p5
 depend	v3
 dependability	nm7
@@ -51595,7 +51595,7 @@ descenders	p9
 descendible	j9
 descending	g4
 descends	s5
-descent	n4
+descent	ni4
 descents	p5
 describable	j5
 describe	v3
@@ -51606,7 +51606,7 @@ describes	s5
 describing	g5
 descried	dk4
 descries	s7
-description	n3
+description	ni3
 descriptions	p5
 descriptive	j5
 descriptively	r7
@@ -51676,7 +51676,7 @@ deserters	p5
 desertification	n8
 desertifications	pV9
 deserting	g5
-desertion	n7
+desertion	ni7
 desertions	p7
 deserts	ps5
 deserve	v4
@@ -51748,7 +51748,7 @@ desist	v5
 desisted	dk5
 desisting	g5
 desists	s5
-desk	n4
+desk	ni4
 deskbound	j9
 deskill	v8
 deskilled	dk8
@@ -51855,14 +51855,14 @@ destabilize	v5@AZC
 destabilized	dk8@AZC
 destabilizes	s8@AZC
 destabilizing	g8@AZC
-destination	n4
+destination	ni4
 destinations	p5
 destine	v7
 destined	dkj4
 destines	s7
 destinies	p5
 destining	g7
-destiny	n4
+destiny	ni4
 destitute	j5
 destitution	nm5
 destock	v9
@@ -51973,7 +51973,7 @@ determinate	j7
 determinately	r9
 determinateness	n9
 determinatenesses	p9
-determination	n4
+determination	ni4
 determinations	p5
 determinative	nj9
 determinatively	r9
@@ -52079,7 +52079,7 @@ detumesce	v9
 detumescence	n9
 detumescences	p9
 detumescent	j9
-deuce	n7
+deuce	ni7
 deuced	j9
 deuces	p7
 deurmekaar	?9
@@ -52153,9 +52153,9 @@ deviationists	p9
 deviations	p5
 deviator	n9
 deviators	p9
-device	n5
+device	ni5
 devices	p5
-devil	nv3
+devil	nvi3
 devil-may-care	j7
 deviled	dk5
 devilfish	n9
@@ -52423,7 +52423,7 @@ dialogized	dk9@AZC
 dialogizes	s9@AZC
 dialogizing	g9@AZC
 dialogs	pV5@A
-dialogue	n5
+dialogue	ni5
 dialogues	p5
 dials	ps5
 dialyse	v9@BZD
@@ -52514,7 +52514,7 @@ diarrhoeal	j9@BZD
 diarrhoeic	j9@BZCD
 diarthroses	p9
 diarthrosis	n9
-diary	n3
+diary	ni3
 diaspora	n8
 diasporas	p8
 diaspore	n9
@@ -52757,7 +52757,7 @@ diff	v7
 diffed	dk7
 differ	v5
 differed	dk5
-difference	nv3
+difference	nvi3
 differences	p5
 different	j2
 differentia	n9
@@ -53241,7 +53241,7 @@ directed	dkj3
 directer	c5
 directest	u5
 directing	g5
-direction	n3
+direction	ni3
 directional	j7
 directionalities	p9
 directionality	n9
@@ -53322,7 +53322,7 @@ disaccustom	v9
 disaccustomed	dk9
 disaccustoming	g9
 disaccustoms	s9
-disadvantage	nv5
+disadvantage	nvi5
 disadvantaged	dkj5
 disadvantageous	j5
 disadvantageously	r7
@@ -53372,7 +53372,7 @@ disannulled	dk9
 disannulling	g9
 disannuls	s9
 disappear	v5
-disappearance	n4
+disappearance	ni4
 disappearances	p5
 disappeared	dk3
 disappearing	g5
@@ -53908,7 +53908,7 @@ disgustful	j9
 disgusting	gj5
 disgustingly	r5
 disgusts	s5
-dish	nv4
+dish	nvi4
 dishabille	nm8
 disharmonious	j7
 disharmoniously	r9
@@ -54284,7 +54284,7 @@ disposabilities	p9
 disposability	n9
 disposable	nj5
 disposables	p5
-disposal	n5
+disposal	ni5
 disposals	p5
 dispose	v5
 disposed	dkj3
@@ -54565,7 +54565,7 @@ distaff	nj7
 distaffs	p7
 distal	j8
 distally	r8
-distance	nv2
+distance	nvi2
 distanced	dk5
 distances	ps5
 distancing	g5
@@ -54686,7 +54686,7 @@ distributor	n5
 distributors	p5
 distributorship	n8
 distributorships	p8
-district	n4
+district	ni4
 districts	p5
 distrust	nvm5
 distrusted	dk5
@@ -54727,7 +54727,7 @@ disyllabic	j8
 disyllable	n9
 disyllables	p9
 dit	n9
-ditch	nv4
+ditch	nvi4
 ditched	dk5
 ditches	ps5
 ditching	g5
@@ -54988,7 +54988,7 @@ docents	p7
 docile	j5
 docilely	r7
 docility	nm7
-dock	nv4
+dock	nvi4
 dockage	n9
 dockages	p9
 docked	dk5
@@ -55011,7 +55011,7 @@ dockworkers	p8
 dockyard	n7
 dockyards	p7
 docs	p7
-doctor	nv2
+doctor	nvi2
 doctoral	j7
 doctorate	n5
 doctorates	p6
@@ -55193,7 +55193,7 @@ doh	nV8
 doilies	p5
 doily	n5
 doing	ng2
-doings	np7
+doings	npi7
 doit	n9
 doited	?9
 doits	p9
@@ -55412,7 +55412,7 @@ doomsters	p8
 doomy	j9
 doona	n5
 doonas	p5
-door	n1
+door	ni1
 door-to-door	j8
 doorbell	n6
 doorbells	p6
@@ -55440,14 +55440,14 @@ doorposts	p8
 doors	p3
 doorsill	n8
 doorsills	p8
-doorstep	nv5
+doorstep	nvi5
 doorstepped	dk5
 doorstepping	g5
 doorsteps	ps5
 doorstone	n9
 doorstop	n7
 doorstops	p7
-doorway	n3
+doorway	ni3
 doorways	p5
 dooryard	n8
 dooryards	p8
@@ -55526,7 +55526,7 @@ dos	n8
 dosa	n9
 dosage	n6
 dosages	p6
-dose	nv5
+dose	nvi5
 dosed	dk5
 doses	ps5
 dosh	n8
@@ -55667,7 +55667,7 @@ doubletrees	p9
 doublets	p7
 doubling	ng5
 doublings	p9
-doubloon	n7
+doubloon	ni7
 doubloons	p7
 doublure	n9
 doublures	p9
@@ -55918,9 +55918,9 @@ doyley	n9
 doyleys	p9
 doz	aV6
 doz.	a6
-doze	nv5
+doze	nvi5
 dozed	dk5
-dozen	npj3
+dozen	npji3
 dozens	p5
 dozenth	j8
 dozer	n8
@@ -56025,7 +56025,7 @@ dragropes	p9
 drags	ps5
 dragster	n8
 dragsters	p8
-drain	nv5
+drain	nvi5
 drainage	nm5
 drainboard	n8
 drainboards	p8
@@ -56083,7 +56083,7 @@ drastic	j5
 drastically	r5
 drat	o8
 dratted	j8
-draught	nvjr4@BZD
+draught	nvjri4@BZD
 draughtboard	n8
 draughtboards	p8
 draughted	dkV5@BZD
@@ -56102,7 +56102,7 @@ draughtswoman	n8@BZD
 draughtswomen	p8@BZD
 draughty	j5@BZD
 draw	nv3
-drawback	n5
+drawback	ni5
 drawbacks	p5
 drawbar	n9
 drawbars	p9
@@ -56112,7 +56112,7 @@ drawdown	n8
 drawdowns	p8
 drawee	n9
 drawees	p9
-drawer	n4
+drawer	ni4
 drawers	p4
 drawing	ng2
 drawings	p5
@@ -56210,7 +56210,7 @@ dress	nvj2
 dress-up	?9
 dressage	nm7
 dressed	dkj2
-dresser	n5
+dresser	ni5
 dressers	p5
 dresses	ps4
 dressier	c5
@@ -56326,7 +56326,7 @@ drivellers	p8@BZCD
 drivelling	g5
 drivels	s6
 driven	kj3
-driver	n3
+driver	ni3
 driverless	j8
 drivers	p5
 drives	ps5
@@ -56474,7 +56474,7 @@ druidic	j9
 druidical	j9
 druidism	nm8
 druids	p7
-drum	nv5
+drum	nvi5
 drumbeat	n8
 drumbeats	p8
 drumfire	n9
@@ -56574,7 +56574,7 @@ ducat	n7
 ducats	p7
 duce	n9
 duces	p9
-duchess	n3
+duchess	ni3
 duchesses	p5
 duchies	p7
 duchy	n7
@@ -56660,7 +56660,7 @@ dugouts	p5
 duh	o8
 duiker	n9
 duikers	p9
-duke	n3
+duke	ni3
 dukedom	n7
 dukedoms	p7
 dukes	p5
@@ -56768,7 +56768,7 @@ dung	nvm5
 dungaree	n7
 dungarees	p7
 dunged	dk5
-dungeon	n5
+dungeon	ni5
 dungeons	p5
 dungheap	n9
 dungheaps	p9
@@ -57164,7 +57164,7 @@ eagerer	c5
 eagerest	u5
 eagerly	r3
 eagerness	nm4
-eagle	n5
+eagle	ni5
 eagle-eyed	j6
 eagles	p5
 eaglestone	n9
@@ -57175,7 +57175,7 @@ eaglewoods	p9
 eagre	n9
 eagres	p9
 ealdorman	n9
-ear	n2
+ear	ni2
 ear-piercing	?9
 ear-splitting	?8
 earache	n5
@@ -57274,7 +57274,7 @@ earthmoving	n9
 earthmovings	p9
 earthnut	n9
 earthnuts	p9
-earthquake	n5
+earthquake	ni5
 earthquakes	p5
 earths	s5
 earthshaker	n9
@@ -57353,7 +57353,7 @@ eavesdroppers	p6
 eavesdropping	g5
 eavesdrops	s5
 eavestrough	n9
-ebb	nv5
+ebb	nvi5
 ebbed	dk5
 ebbing	g5
 ebbs	ps5
@@ -57605,7 +57605,7 @@ edema	nm7@ACD
 edematous	j9@ACD
 edentate	nj9
 edentates	p9
-edge	nv3
+edge	nvi3
 edgebone	n9
 edgebones	p9
 edged	dkj5
@@ -57647,7 +57647,7 @@ edited	dk5
 editing	ng5
 edition	n4
 editions	p5
-editor	n4
+editor	ni4
 editorial	nj5
 editorialisation	n9@BD
 editorialisations	p9@BD
@@ -57738,7 +57738,7 @@ effacer	n9
 effacers	p9
 effaces	s7
 effacing	g7
-effect	nv2
+effect	nvi2
 effected	dk4
 effecting	g5
 effective	j5
@@ -57849,7 +57849,7 @@ egesting	g9
 egestion	n9
 egestions	p9
 egests	s9
-egg	nv4
+egg	nvi4
 egg-shaped	j9
 eggbeater	n8
 eggbeaters	p8
@@ -58047,20 +58047,20 @@ elating	g7
 elation	nm5
 elative	n9
 elatives	p9
-elbow	nv4
+elbow	nvi4
 elbowed	dk5
 elbowing	g5
 elbowroom	nm6
 elbows	ps4
 eld	n9
-elder	njc4
+elder	njci4
 elderberries	p7
 elderberry	n7
 eldercare	nm7
 elderflower	nm9
 elderly	j4
 elders	p?5
-eldest	nju4
+eldest	njui4
 eldritch	j8
 elds	p9
 elecampane	n9
@@ -58263,7 +58263,7 @@ elegizing	g9@AZC
 elegy	n5
 elem	aV8
 elem.	a8
-element	n4
+element	ni4
 elemental	j5
 elementally	r8
 elementarily	r9
@@ -58289,7 +58289,7 @@ elevate	v5
 elevated	dkj4
 elevates	s5
 elevating	g5
-elevation	n5
+elevation	ni5
 elevations	p5
 elevator	n5
 elevators	p5
@@ -58731,7 +58731,7 @@ emetine	n9
 emetines	p9
 emf	naV8
 emfs	p9
-emigrant	n5
+emigrant	ni5
 emigrants	p5
 emigrate	v5
 emigrated	dk5
@@ -58881,7 +58881,7 @@ employe	nV5@A
 employed	dk4
 employee	n5
 employees	p5
-employer	n5
+employer	ni5
 employers	p5
 employes	pV5@A
 employing	g5
@@ -59210,7 +59210,7 @@ encysted	dk8
 encysting	g8
 encystment	nm8
 encysts	s8
-end	nv1
+end	nvi1
 end-all	n9
 end-stopped	j9
 endamage	v9
@@ -59406,7 +59406,7 @@ enema	n5
 enemas	p5
 enemata	pV5
 enemies	p4
-enemy	njr3
+enemy	njri3
 energetic	nj5
 energetically	r5
 energid	n9
@@ -59478,7 +59478,7 @@ eng	na9
 eng.	a9
 engage	v4
 engaged	dkj2
-engagement	n3
+engagement	ni3
 engagements	p4
 engager	n9
 engagers	p9
@@ -59489,7 +59489,7 @@ engender	v5
 engendered	dk5
 engendering	g5
 engenders	s5
-engine	nv5
+engine	nvi5
 engineer	nv5
 engineered	dk5
 engineering	ngm5
@@ -59972,7 +59972,7 @@ entrammel	v9
 entrammelled	dk9
 entrammelling	g9
 entrammels	s9
-entrance	nv3
+entrance	nvi3
 entranced	dkj5
 entrancement	nm8
 entrances	ps5
@@ -60030,7 +60030,7 @@ entrust	v5
 entrusted	dk5
 entrusting	g5
 entrusts	s5
-entry	n4
+entry	ni4
 entry-level	?6
 entryphone	n8
 entryphones	p8
@@ -60075,7 +60075,7 @@ enuretics	p9
 enuring	gV7
 env	n8
 envelop	v5
-envelope	n4
+envelope	ni4
 enveloped	dk5
 enveloper	n8
 envelopers	p8
@@ -60695,7 +60695,7 @@ erotomanias	p9
 err	v5
 errancies	p9
 errancy	n9
-errand	n4
+errand	ni4
 errands	p5
 errant	j5
 errantly	r9
@@ -60844,7 +60844,7 @@ escolar	n9
 escolars	p9
 escollope	nV8
 escollopes	pV8
-escort	nv4
+escort	nvi4
 escorted	dk5
 escorting	g5
 escorts	ps5
@@ -60930,7 +60930,7 @@ essayistic	j9
 essayists	p7
 essays	ps5
 esse	n9
-essence	n5
+essence	ni5
 essences	p5
 essential	nj4
 essentialise	v9@BD
@@ -60960,7 +60960,7 @@ establisher	n9
 establishers	p9
 establishes	s5
 establishing	g5
-establishment	n4
+establishment	ni4
 establishmentarian	n9
 establishmentarians	p9
 establishments	p5
@@ -60970,7 +60970,7 @@ estaminet	n9
 estaminets	p9
 estancia	n9
 estancias	p9
-estate	n4
+estate	ni4
 estates	p5
 esteem	nvm4
 esteemed	dkj4
@@ -61000,7 +61000,7 @@ estimate	nv5
 estimated	dkj5
 estimates	ps5
 estimating	g5
-estimation	n5
+estimation	ni5
 estimations	p5
 estimative	j9
 estimator	n7
@@ -61511,13 +61511,13 @@ evenhanded	j6
 evenhandedly	r8
 evenhandedness	n8
 evenhandednesses	p9
-evening	ngo2
+evening	ngoi2
 evenings	p4
 evenly	r5
 evenness	nm5
 evens	ps5
 evensong	nm8
-event	n3
+event	ni3
 eventful	j5
 eventfully	r7
 eventfulness	nm7
@@ -61762,7 +61762,7 @@ excelsior	nom8
 except	vo2
 excepted	dk5
 excepting	go4
-exception	n4
+exception	ni4
 exceptionable	j7
 exceptionably	r9
 exceptional	j5
@@ -61833,7 +61833,7 @@ exclaim	v5
 exclaimed	dk2
 exclaiming	g4
 exclaims	s5
-exclamation	n4
+exclamation	ni4
 exclamations	p5
 exclamatory	j7
 exclave	n9
@@ -61945,7 +61945,7 @@ executers	p9
 executes	s5
 executing	g5
 execution	n4
-executioner	n5
+executioner	ni5
 executioners	p5
 executions	p5
 executive	nj5
@@ -62214,7 +62214,7 @@ expander	n9
 expanders	p9
 expanding	g5
 expands	s5
-expanse	n5
+expanse	ni5
 expanses	p5
 expansible	j8
 expansile	j9
@@ -62272,7 +62272,7 @@ expediter	n7
 expediters	p7
 expedites	s5
 expediting	g5
-expedition	n5
+expedition	ni5
 expeditionary	j7
 expeditions	p5
 expeditious	j7
@@ -62604,7 +62604,7 @@ extensometer	n9
 extensometers	p9
 extensor	n9
 extensors	p9
-extent	n4
+extent	ni4
 extents	p5
 extenuate	v7
 extenuated	dk7
@@ -62614,7 +62614,7 @@ extenuation	nm7
 extenuator	n9
 extenuators	p9
 extenuatory	j9
-exterior	nj5
+exterior	nji5
 exteriorise	v9@BD
 exteriorised	dk9@BD
 exteriorises	s9@BD
@@ -62661,7 +62661,7 @@ exterritorial	j9
 extinct	vj5
 extincted	dk5
 extincting	g5
-extinction	n5
+extinction	ni5
 extinctions	p5
 extinctive	j9
 extincts	s5
@@ -62863,7 +62863,7 @@ exuviates	s9
 exuviating	g9
 eyas	n9
 eyases	p9
-eye	nv2
+eye	nvi2
 eye-catcher	n8
 eye-catchers	p8
 eye-catching	j6
@@ -62979,7 +62979,7 @@ fabulousness	n9
 fabulousnesses	p9
 facade	n5
 facades	p5
-face	nv1
+face	nvi1
 face-down	nV8
 face-harden	v9
 face-lift	v6
@@ -63341,7 +63341,7 @@ familiarizing	g5@AZC
 familiarly	r6
 familiars	p5
 families	p4
-family	njr2
+family	njri2
 famine	n5
 famines	p5
 famish	v7
@@ -63352,7 +63352,7 @@ famous	j3
 famously	r6
 famuli	p9
 famulus	n9
-fan	nv4
+fan	nvi4
 fan-tan	?9
 fanatic	nj5
 fanatical	j5
@@ -63522,10 +63522,10 @@ faring	g5
 farinose	j9
 farl	n9
 farls	p9
-farm	nv4
+farm	nvi4
 farmable	j9
 farmed	dk5
-farmer	n4
+farmer	ni4
 farmer-general	?9
 farmers	p5
 farmhand	n7
@@ -63567,7 +63567,7 @@ farted	dk6
 farther	c3
 farthermost	j8
 farthest	u5
-farthing	n7
+farthing	ni7
 farthingale	n9
 farthingales	p9
 farthings	p7
@@ -63592,7 +63592,7 @@ fascinated	dkj4
 fascinates	s5
 fascinating	gj4
 fascinatingly	r8
-fascination	n4
+fascination	ni4
 fascinations	p5
 fascinator	n9
 fascinators	p9
@@ -63672,7 +63672,7 @@ fatalities	p5
 fatality	n5
 fatally	r5
 fatback	nm8
-fate	nv3
+fate	nvi3
 fated	dkj5
 fateful	j5
 fatefully	r7
@@ -63683,7 +63683,7 @@ fatheaded	j8
 fatheadedness	n9
 fatheadednesses	p9
 fatheads	p7
-father	nv1
+father	nvi1
 father-in-law	n5
 fathered	dk5
 fatherhood	nm5
@@ -63812,7 +63812,7 @@ favoured	dkj4@BZCD
 favourer	n9@BZCD
 favourers	p9@BZCD
 favouring	g5@BZCD
-favourite	nj3@BZCD
+favourite	nji3@BZCD
 favourites	p5@BZCD
 favouritism	nm5@BZCD
 favours	ps5@BZCD
@@ -64088,7 +64088,7 @@ fellmonger	n9
 fellmongers	p9
 felloe	n9
 felloes	p9
-fellow	n2
+fellow	ni2
 fellowman	n8
 fellowmen	p8
 fellows	p3
@@ -64157,7 +64157,7 @@ femtoseconds	p9
 femur	n7
 femurs	p7
 fen	np5
-fence	nv4
+fence	nvi4
 fence-mending	?9
 fence-sitter	n9
 fenced	dk5
@@ -64285,7 +64285,7 @@ ferruginous	j9
 ferrule	n7
 ferrules	p7
 ferry	nv5
-ferryboat	n7
+ferryboat	ni7
 ferryboats	p7
 ferrying	g5
 ferryman	n8
@@ -64451,7 +64451,7 @@ feuds	ps5
 feuilleton	n9
 feuilletons	p9
 feus	p9
-fever	n3
+fever	ni3
 fevered	j7
 feverfew	n9
 feverfews	p9
@@ -64463,7 +64463,7 @@ feverroot	n9
 fevers	p5
 feverwort	n9
 feverworts	p9
-few	njo1
+few	njoi1
 fewer	co4
 fewest	uo5
 fewness	nm8
@@ -64629,7 +64629,7 @@ fief	n7
 fiefdom	n8
 fiefdoms	p8
 fiefs	p7
-field	nv3
+field	nvi3
 field-test	v6
 field-tested	dk6
 field-testing	g6
@@ -64651,7 +64651,7 @@ fieldstones	p9
 fieldwork	nm6
 fieldworker	n8
 fieldworkers	p8
-fiend	n4
+fiend	ni4
 fiendish	j5
 fiendishly	r5
 fiendishness	n9
@@ -64677,7 +64677,7 @@ fifteen	nj3
 fifteens	p5
 fifteenth	nj5
 fifteenths	p5
-fifth	nj4
+fifth	nji4
 fifthly	r8
 fifths	p5
 fifties	p5
@@ -64747,7 +64747,7 @@ filcher	n9
 filchers	p9
 filches	s5
 filching	gm5
-file	nv4
+file	nvi4
 fileable	j9
 filed	dk5
 filefish	n9
@@ -64943,7 +64943,7 @@ finetuning	g8
 finfish	np9
 finfoot	n9
 finfoots	p9
-finger	nv3
+finger	nvi3
 finger-paint	v8
 fingerboard	n7
 fingerboards	p7
@@ -65083,7 +65083,7 @@ firelocks	p9
 fireman	n5
 firemen	p5
 firepit	n8
-fireplace	n4
+fireplace	ni4
 fireplaces	p5
 fireplug	n7
 fireplugs	p7
@@ -65097,7 +65097,7 @@ firers	p8
 fires	ps4
 firescreen	n8
 firescreens	p8
-fireside	n4
+fireside	ni4
 firesides	p5
 firestarter	n9
 firestone	n9
@@ -65190,7 +65190,7 @@ fishermen	p4
 fishers	p7
 fisherwoman	n9
 fisherwomen	p9
-fishery	n4
+fishery	ni4
 fishes	ps4
 fisheye	j9
 fishgig	n9
@@ -65347,7 +65347,7 @@ flackery	n9
 flacks	p7
 flacon	n9
 flacons	p9
-flag	nv4
+flag	nvi4
 flag-waving	j9
 flagella	p7
 flagellant	n8
@@ -65462,7 +65462,7 @@ flanches	p9
 flange	n7
 flanged	?9
 flanges	p7
-flank	nv5
+flank	nvi5
 flanked	dk5
 flanker	n8
 flankers	p8
@@ -65495,7 +65495,7 @@ flares	ps5
 flareup	n8
 flareups	p8
 flaring	gj5
-flash	nvj3
+flash	nvji3
 flashback	n5
 flashbacks	p5
 flashboard	n9
@@ -65933,7 +65933,7 @@ floccules	p9
 flocculi	p9
 flocculus	n9
 floccus	n9
-flock	nv4
+flock	nvi4
 flocked	dk5
 flockier	c9
 flockiest	u9
@@ -65970,7 +65970,7 @@ floodplains	p8
 floods	ps5
 floodwater	n8
 floodwaters	p8
-floor	nv2
+floor	nvi2
 floor-length	?8
 floorage	n9
 floorages	p9
@@ -66244,7 +66244,7 @@ flurried	dk5
 flurries	ps5
 flurry	nv5
 flurrying	g5
-flush	nvjr4
+flush	nvjri4
 flushed	dkj4
 flusher	c5
 flushes	ps5
@@ -66395,7 +66395,7 @@ focusses	sV5
 focussing	gV5
 fodder	n5
 fodders	p5
-foe	n4
+foe	ni4
 foehn	n9
 foehns	p9
 foeman	n9
@@ -66641,7 +66641,7 @@ foothold	n5
 footholds	p5
 footie	nj8
 footies	pV9
-footing	ng4
+footing	ngi4
 footings	p5
 footle	v9
 footled	dk9
@@ -66817,7 +66817,7 @@ forecasted	dkV5
 forecaster	n7
 forecasters	p7
 forecasting	g5
-forecastle	n4
+forecastle	ni4
 forecastles	p7
 forecasts	ps5
 foreclose	v6
@@ -66848,7 +66848,7 @@ forefend	v9
 forefended	dk9
 forefending	g9
 forefends	s9
-forefinger	n4
+forefinger	ni4
 forefingers	p5
 forefoot	n7
 forefront	n5
@@ -66872,7 +66872,7 @@ foreguts	p9
 forehand	nj6
 forehanded	j9
 forehands	p6
-forehead	n3
+forehead	ni3
 foreheads	p5
 foreign	j4
 foreign-born	j9
@@ -66901,7 +66901,7 @@ forelimb	n8
 forelimbs	p8
 forelock	n7
 forelocks	p7
-foreman	n5
+foreman	ni5
 foremast	n7
 foremasts	p7
 foremen	p5
@@ -66987,7 +66987,7 @@ forespeaking	g9
 forespeaks	s9
 forespoke	dk9
 forespoken	k9
-forest	nv3
+forest	nvi3
 forestage	n9
 forestages	p9
 forestall	v5
@@ -67070,7 +67070,7 @@ forgathered	dk7
 forgathering	g7
 forgathers	s7
 forgave	d5
-forge	nv4
+forge	nvi4
 forged	dk5
 forger	n5
 forgeries	p5
@@ -67170,7 +67170,7 @@ formatters	p9
 formatting	ngm5
 forme	n9@A
 formed	dk3
-former	njo3
+former	njoi3
 formerly	r4
 formers	pV9
 formes	p9@A
@@ -67269,10 +67269,10 @@ fortifying	g5
 fortis	?9
 fortissimo	jr7
 fortitude	nm4
-fortnight	n3
+fortnight	ni3
 fortnightly	jr5
 fortnights	p7
-fortress	n5
+fortress	ni5
 fortresses	p5
 fortresslike	j9
 forts	p5
@@ -67386,7 +67386,7 @@ foundries	p5
 foundry	n5
 founds	s5
 fount	n5
-fountain	n3
+fountain	ni3
 fountainhead	n7
 fountainheads	p7
 fountains	p5
@@ -67431,7 +67431,7 @@ fourteen	nj4
 fourteens	p5
 fourteenth	nj5
 fourteenths	p5
-fourth	njr4
+fourth	njri4
 fourth-class	?8
 fourthly	r6
 fourths	p5
@@ -67865,7 +67865,7 @@ freshets	p7
 freshly	r5
 freshman	n5
 freshmen	p5
-freshness	nm5
+freshness	nmi5
 freshwater	njm5
 fresnel	n9
 fresnels	p9
@@ -67918,7 +67918,7 @@ fridges	p6
 fried	dkj5
 friedcake	n8
 friedcakes	p8
-friend	nv1
+friend	nvi1
 friended	dk5
 friending	g5
 friendless	j6
@@ -67972,7 +67972,7 @@ frillinesses	p9
 frilling	nm9
 frills	p5
 frilly	j5
-fringe	nvj5
+fringe	nvji5
 fringed	dkj5
 fringes	ps5
 fringing	g5
@@ -68499,7 +68499,7 @@ fundraisers	p8
 fundraising	nm8
 funds	nps5
 fundus	n9
-funeral	nj3
+funeral	nji3
 funerals	p5
 funerary	j8
 funereal	j7
@@ -68927,7 +68927,7 @@ galaxies	p5
 galaxy	n5
 galbanum	n9
 galbanums	p9
-gale	n4
+gale	ni4
 galea	n9
 galeas	p9
 galena	nm7
@@ -68962,8 +68962,8 @@ galleria	n8
 gallerias	p8
 galleried	j9
 galleries	p5
-gallery	n3
-galley	n4
+gallery	ni3
+galley	ni4
 galley-west	?9
 galleys	p5
 gallflies	p9
@@ -69003,7 +69003,7 @@ galloon	n9
 galloons	p9
 galloot	n9
 galloots	p9
-gallop	nv4
+gallop	nvi4
 gallopade	n9
 gallopades	p9
 galloped	dk5
@@ -69012,7 +69012,7 @@ gallopers	p9
 galloping	g5
 gallops	ps5
 gallous	n9
-gallows	np4
+gallows	npi4
 gallowses	pV5
 galls	ps5
 gallstone	n7
@@ -69159,7 +69159,7 @@ gander	n5
 ganders	p5
 ganef	n9
 ganefs	p9
-gang	nv4
+gang	nvi4
 gang-rape	v9
 gang-raped	dk9
 gang-rapes	s9
@@ -69226,11 +69226,11 @@ gantries	p7
 gantry	n7
 gaol	nvV5@BZCD
 gaoled	dkV5@BZCD
-gaoler	nV5@BZD
+gaoler	niV5@BZD
 gaolers	pV5@BZD
 gaoling	gV5@BZCD
 gaols	psV5@BZCD
-gap	n4
+gap	ni4
 gap-toothed	j9
 gape	nv5
 gaped	dk5
@@ -69278,7 +69278,7 @@ garcons	pV8
 garda	n9
 gardai	n9
 gardant	j9
-garden	nvj2
+garden	nvji2
 garden-variety	?7
 gardened	dk5
 gardener	n5
@@ -69346,7 +69346,7 @@ garottes	psV7
 garotting	gmV7
 garpike	n9
 garpikes	p9
-garret	n4
+garret	ni4
 garrets	p5
 garrison	nv5
 garrisoned	dk5
@@ -69420,7 +69420,7 @@ gasoline	nm5
 gasometer	n8
 gasometers	p8
 gasometry	n9
-gasp	nv5
+gasp	nvi5
 gasped	dk4
 gasper	n9
 gaspers	p9
@@ -69488,7 +69488,7 @@ gastrulation	n9
 gastrulations	p9
 gasworks	n6
 gat	n9
-gate	nv2
+gate	nvi2
 gate-crasher	?7
 gateau	n8
 gateaux	p8
@@ -69930,7 +69930,7 @@ gentle	vj3
 gentled	dk5
 gentlefolk	n7
 gentlefolks	n8
-gentleman	n2
+gentleman	ni2
 gentleman-at-arms	n9
 gentlemanliness	n9
 gentlemanlinesses	p9
@@ -70265,7 +70265,7 @@ ghettoizing	g8@AZC
 ghettos	p5
 ghillie	n9
 ghillies	p9
-ghost	nv3
+ghost	nvi3
 ghost-writer	n8
 ghost-writers	pV9
 ghosted	dk5
@@ -70341,7 +70341,7 @@ gie	v9
 gied	dk9
 gieing	g9
 gies	s9
-gift	nv4
+gift	nvi4
 gift-wrap	v8
 gift-wrapped	?9
 gift-wrapping	?9
@@ -70502,14 +70502,14 @@ girded	dk7
 girder	n5
 girders	p5
 girding	gm7
-girdle	nv5
+girdle	nvi5
 girdled	dk5
 girdler	n9
 girdlers	p9
 girdles	ps5
 girdling	g5
 girds	s7
-girl	n2
+girl	ni2
 girlfriend	n5
 girlfriends	p5
 girlhood	n5
@@ -70682,7 +70682,7 @@ glandule	n9
 glandules	p9
 glandulous	j9
 glans	n8
-glare	nv4
+glare	nvi4
 glared	dk5
 glares	ps5
 glaring	gj5
@@ -70735,7 +70735,7 @@ glazieries	p9
 glaziers	p7
 glaziery	n9
 glazing	ngm5
-gleam	nv4
+gleam	nvi4
 gleamed	dk4
 gleamier	c9
 gleamiest	u9
@@ -70798,7 +70798,7 @@ glimmered	dk5
 glimmering	ng5
 glimmerings	p7
 glimmers	ps5
-glimpse	nv3
+glimpse	nvi3
 glimpsed	dk5
 glimpses	ps5
 glimpsing	g5
@@ -70873,7 +70873,7 @@ globally	r5
 globate	j9
 globbed	dk7
 globbing	g7
-globe	nv4
+globe	nvi4
 globe-trotter	n7
 globe-trotters	pV9
 globe-trotting	?8
@@ -71209,7 +71209,7 @@ goad	nv5
 goaded	dk5
 goading	g5
 goads	ps5
-goal	n5
+goal	ni5
 goalie	n5
 goalies	p5
 goalkeeper	n5
@@ -71573,7 +71573,7 @@ goons	p5
 goop	nm7
 goosander	n9
 goosanders	p9
-goose	nv4
+goose	nvi4
 goose-step	nv8
 goose-stepped	dk8
 goose-stepping	g8
@@ -71748,7 +71748,7 @@ government	n4
 governmental	j5
 governmentally	r9
 governments	p5
-governor	n5
+governor	ni5
 governors	p5
 governorship	n6
 governorships	p6
@@ -71929,7 +71929,7 @@ grandees	p7
 grander	c5
 grandest	u5
 grandeur	nm4
-grandfather	nv4
+grandfather	nvi4
 grandfathered	dk5
 grandfathering	g5
 grandfatherly	j8
@@ -71952,7 +71952,7 @@ grandmammas	p9
 grandmas	p6
 grandmaster	n9
 grandmasters	p9
-grandmother	n5
+grandmother	ni5
 grandmotherly	j8
 grandmothers	p5
 grandnephew	n8
@@ -72110,7 +72110,7 @@ grasslike	j9
 grassplot	n9
 grassroots	j8
 grassy	j5
-grate	nv4
+grate	nvi4
 grated	dk5
 grateful	j3
 gratefully	r4
@@ -72179,7 +72179,7 @@ gravesites	p8
 gravest	u5
 gravestone	n5
 gravestones	p5
-graveyard	n5
+graveyard	ni5
 graveyards	p5
 gravid	j8
 gravidities	p9
@@ -72525,7 +72525,7 @@ grinding	ng5
 grindingly	r9
 grindings	p9
 grinds	ps5
-grindstone	n4
+grindstone	ni4
 grindstones	p5
 gringo	n6
 gringos	p6
@@ -72536,7 +72536,7 @@ grinning	g4
 grins	ps5
 griot	n9
 griots	p9
-grip	nv4
+grip	nvi4
 gripe	nv5
 griped	dk5
 griper	n8
@@ -72699,7 +72699,7 @@ grouchily	r8
 grouchiness	nm7
 grouching	g5
 grouchy	j5
-ground	nvdk2
+ground	nvdki2
 groundage	n9
 groundages	p9
 groundbreaking	n8
@@ -72744,7 +72744,7 @@ groundswell	n6
 groundswells	p6
 groundwater	nm8
 groundwork	nm5
-group	nv3
+group	nvi3
 grouped	dk5
 grouper	np8
 groupers	p8
@@ -72935,7 +72935,7 @@ guarder	n8
 guarders	p8
 guardhouse	n7
 guardhouses	p7
-guardian	njr3
+guardian	njri3
 guardians	p5
 guardianship	nm7
 guarding	g5
@@ -72986,7 +72986,7 @@ guesstimated	dk6
 guesstimates	ps6
 guesstimating	g6
 guesswork	nm5
-guest	nvj4
+guest	nvji4
 guestbook	n8
 guestbooks	p8
 guested	dk5
@@ -73060,7 +73060,7 @@ guilts	s5
 guilty	j4
 guimpe	n9
 guimpes	p9
-guinea	n4
+guinea	ni4
 guineafowl	np9
 guineas	p4
 guipure	n9
@@ -73080,7 +73080,7 @@ gulch	n5
 gulches	p5
 gulden	np8
 guldens	p8
-gulf	n4
+gulf	ni4
 gulfs	p5
 gulfweed	n9
 gulfweeds	p9
@@ -73142,7 +73142,7 @@ gumshoeing	g8
 gumshoes	ps8
 gumwood	n9
 gumwoods	p9
-gun	nv3
+gun	nvi3
 gun-running	?9
 gun-shy	?7
 gunboat	n6
@@ -73204,7 +73204,7 @@ gunstock	n9
 gunstocks	p9
 gunter	n9
 gunters	p9
-gunwale	n4
+gunwale	ni4
 gunwales	p7
 gunyah	n9
 guppies	p5
@@ -73495,7 +73495,7 @@ habilitates	s9
 habilitating	g9
 habilitation	n9
 habilitations	p9
-habit	n3
+habit	ni3
 habit-forming	j7
 habitability	nm7
 habitable	j5
@@ -73910,7 +73910,7 @@ halidoms	p9
 haling	g5
 halite	nm8
 halitosis	nm7
-hall	n2
+hall	ni2
 hallah	n9
 hallahs	p9
 halleluiah	noV7
@@ -74023,7 +74023,7 @@ hamburgers	p5
 hamburgs	p8
 hame	n9
 hames	p9
-hamlet	n5
+hamlet	ni5
 hamlets	p5
 hammed	dk5
 hammer	nv3
@@ -74043,7 +74043,7 @@ hammertoes	p8
 hammier	c8
 hammiest	u8
 hamming	g5
-hammock	n4
+hammock	ni4
 hammocks	p5
 hammy	j8
 hamper	nv5
@@ -74067,7 +74067,7 @@ hanaper	n9
 hanapers	p9
 hance	n9
 hances	p9
-hand	nvjr1
+hand	nvjri1
 hand's-breadth	?9
 hand-held	j9
 hand-knit	nv9
@@ -74124,7 +74124,7 @@ handfasted	dk9
 handfasting	ng9
 handfastings	p9
 handfasts	s9
-handful	n4
+handful	ni4
 handfuls	p5
 handgrip	n8
 handgrips	p8
@@ -74154,7 +74154,7 @@ handing	g5
 handiwork	nm5
 handjob	n9
 handjobs	p9
-handkerchief	n3
+handkerchief	ni3
 handkerchiefs	p5
 handkerchieves	pV5
 handle	nv4
@@ -74223,7 +74223,7 @@ handwork	nm7
 handwoven	j8
 handwringing	n9
 handwringings	pV9
-handwriting	nm5
+handwriting	nmi5
 handwritten	j6
 handy	j4
 handyman	n6
@@ -74276,7 +74276,7 @@ hanseling	gV9
 hanselled	dkV9
 hanselling	gV9
 hansels	psV9
-hansom	n7
+hansom	ni7
 hansoms	p7
 hanuman	n9
 hanumans	p9
@@ -74345,7 +74345,7 @@ harboring	g5@ACD
 harbormaster	n8
 harbormasters	p8
 harbors	ps5@ACD
-harbour	nv4@BZCD
+harbour	nvi4@BZCD
 harbourage	n9@BZCD
 harbourages	p9@BZCD
 harboured	dk5@BZCD
@@ -74443,7 +74443,7 @@ hared	dk5
 harelip	n6
 harelipped	j8
 harelips	p6
-harem	n5
+harem	ni5
 harems	p5
 hares	ps5
 haricot	n8
@@ -74524,7 +74524,7 @@ harpies	p7
 harping	gm5
 harpist	n5
 harpists	p5
-harpoon	nv3
+harpoon	nvi3
 harpooned	dk5
 harpooner	n8
 harpooners	p8
@@ -74653,7 +74653,7 @@ hatcheries	p7
 hatchers	p9
 hatchery	n7
 hatches	ps5
-hatchet	n5
+hatchet	ni5
 hatchet-faced	?9
 hatchets	p5
 hatching	ngm5
@@ -74823,7 +74823,7 @@ hazarding	g5
 hazardous	j5
 hazardously	r8
 hazards	ps5
-haze	nv5
+haze	nvi5
 hazed	dk5
 hazel	nj5
 hazelnut	n6
@@ -74848,7 +74848,7 @@ he'll	o3
 he's	o2
 he-man	n7
 he-men	?9
-head	npvj1
+head	npvji1
 head-butt	nv9
 head-butted	dk9
 head-butting	g9
@@ -75009,7 +75009,7 @@ healthiest	u5
 healthily	r6
 healthiness	nm7
 healthy	j4
-heap	nvjr3
+heap	nvjri3
 heaped	dk5
 heaping	g?5
 heaps	psr4
@@ -75026,9 +75026,9 @@ hearkening	g7
 hearkens	s7
 hears	s4
 hearsay	njm5
-hearse	n5
+hearse	ni5
 hearses	p5
-heart	n1
+heart	ni1
 heart-rending	?7
 heart-stopping	?9
 heart-stricken	?9
@@ -75057,7 +75057,7 @@ heartened	dk5
 heartening	gj5
 heartens	s5
 heartfelt	j5
-hearth	n3
+hearth	ni3
 hearthrug	n8
 hearthrugs	p8
 hearths	p5
@@ -75113,7 +75113,7 @@ heathenizes	s9@AZC
 heathenizing	g9@AZC
 heathenry	n9
 heathens	p5
-heather	n5
+heather	ni5
 heathers	p5
 heathery	j9
 heathier	c9
@@ -75140,7 +75140,7 @@ heavenliest	u5
 heavenliness	n9
 heavenlinesses	p9
 heavenly	j5
-heavens	n4
+heavens	ni4
 heavenward	jr7
 heavenwards	r7
 heaver	n8
@@ -75225,7 +75225,7 @@ heddle	n9
 heddles	p9
 heder	n9
 heders	p9
-hedge	nv4
+hedge	nvi4
 hedged	dk5
 hedgehog	n5
 hedgehogs	p5
@@ -75298,7 +75298,7 @@ hegumens	p9
 heifer	n5
 heifers	p5
 heigh-ho	?9
-height	n3
+height	ni3
 height-to-paper	?9
 heighten	v5
 heightened	dk5
@@ -75418,7 +75418,7 @@ hellos	p5
 hellraiser	n8
 hellraisers	p9
 helluva	j8
-helm	n4
+helm	ni4
 helmet	n5
 helmeted	j8
 helmets	p5
@@ -75694,7 +75694,7 @@ herbivorously	r9
 herbs	p5
 herby	j9
 herculean	j7
-herd	nv4
+herd	nvi4
 herded	dk5
 herder	n7
 herders	p7
@@ -75792,7 +75792,7 @@ herniorrhaphy	n9
 herniotomies	p9
 herniotomy	n9
 herns	p9
-hero	n4
+hero	ni4
 hero-worship	v9
 hero-worshiped	?9
 hero-worshiping	?9
@@ -76279,7 +76279,7 @@ hilarious	j5
 hilariously	r6
 hilariousness	nm8
 hilarity	nm5
-hill	n2
+hill	ni2
 hillbillies	p5
 hillbilly	nj5
 hillier	c5
@@ -76294,7 +76294,7 @@ hilltop	n6
 hilltops	p6
 hillwalking	n9
 hilly	j5
-hilt	n5
+hilt	ni5
 hilts	p5
 hilum	n9
 him	no0
@@ -76333,7 +76333,7 @@ hings	p7
 hinnies	p9
 hinny	n9
 hins	p9
-hint	nv3
+hint	nvi3
 hinted	dk4
 hinter	n8
 hinterland	n5
@@ -76547,7 +76547,7 @@ hoaxer	n7
 hoaxers	p7
 hoaxes	ps5
 hoaxing	g5
-hob	n7
+hob	ni7
 hobbies	p5
 hobbit	n5
 hobbits	p7
@@ -76669,7 +76669,7 @@ holdalls	p8
 holdback	n9
 holdbacks	p9
 holden	?9
-holder	n5
+holder	ni5
 holders	p5
 holdfast	n9
 holdfasts	p9
@@ -76682,7 +76682,7 @@ holdovers	p6
 holds	ps4
 holdup	n5
 holdups	p5
-hole	nv3
+hole	nvi3
 hole-and-corner	j9
 hole-in-the-wall	n8
 holed	dk5
@@ -77121,7 +77121,7 @@ hons	p8
 hoo	n9
 hoo-ha	n9
 hooch	nm7
-hood	nv5
+hood	nvi5
 hooded	dkj5
 hoodie	n7
 hoodies	p7
@@ -77275,7 +77275,7 @@ hordes	ps5
 hording	g5
 horehound	n8
 horehounds	p8
-horizon	n4
+horizon	ni4
 horizons	p5
 horizontal	nj4
 horizontalities	p9
@@ -77287,7 +77287,7 @@ hormonal	j7
 hormonally	r9
 hormone	n5
 hormones	p5
-horn	njr4
+horn	njri4
 horn-mad	?9
 horn-rimmed	j8
 hornbeam	n8
@@ -77364,7 +77364,7 @@ horror	njr3
 horror-stricken	j8
 horror-struck	j8
 horrors	p4
-horse	npvjr2
+horse	npvjri2
 horse-drawn	j9
 horse-faced	?9
 horse-trading	?9
@@ -77481,7 +77481,7 @@ hospitium	n9
 hospitiums	p9
 hospodar	n9
 hospodars	p9
-host	nv3
+host	nvi3
 hosta	n8
 hostage	n5
 hostages	p5
@@ -77544,7 +77544,7 @@ hotdogger	n9
 hotdoggers	p9
 hotdogging	g9
 hotdogs	ps9
-hotel	n3
+hotel	ni3
 hotelier	n7
 hoteliers	p7
 hotels	p5
@@ -77604,7 +77604,7 @@ hounders	p9
 hounding	g5
 hounds	ps5
 houndstooth	n?8
-hour	n1
+hour	ni1
 hourglass	n5
 hourglasses	p5
 houri	n8
@@ -77612,7 +77612,7 @@ houris	p8
 hourlong	j8
 hourly	jr5
 hours	p?2
-house	nvjr1
+house	nvjri1
 house-hunting	g9
 house-proud	j9
 house-raising	n9
@@ -77655,13 +77655,13 @@ houseful	n8
 housefuls	p8
 houseguest	n8
 houseguests	p8
-household	nj4
+household	nji4
 householder	n7
 householders	p7
 households	p5
 househusband	n6
 househusbands	p6
-housekeeper	n3
+housekeeper	ni3
 housekeepers	p5
 housekeeping	nm6
 housel	v9
@@ -77718,7 +77718,7 @@ housings	p5
 houstonia	n9
 houstonias	p9
 hove	dk5
-hovel	n5
+hovel	ni5
 hovels	p5
 hover	v5
 hoverboard	n7
@@ -78098,7 +78098,7 @@ hurtles	s5
 hurtless	j9
 hurtling	g5
 hurts	ps5
-husband	nv2
+husband	nvi2
 husbanded	dk5
 husbander	n9
 husbanders	p9
@@ -78138,7 +78138,7 @@ hustler	n5
 hustlers	p5
 hustles	ps5
 hustling	gm5
-hut	n4
+hut	ni4
 hutch	n5
 hutches	p5
 hutment	n9
@@ -78793,7 +78793,7 @@ hypothermal	j9
 hypothermia	nm6
 hypothermic	j9
 hypotheses	p5
-hypothesis	n5
+hypothesis	ni5
 hypothesise	v7@BD
 hypothesised	dk5@BD
 hypothesises	s7@BD
@@ -78990,7 +78990,7 @@ icteruses	p9
 ictus	nm8
 icy	j5
 id	n4
-idea	n2
+idea	ni2
 ideal	nj4
 idealisation	n7@BD
 idealisations	p7@BD
@@ -79048,7 +79048,7 @@ identifying	g5
 identikit	n8
 identikits	p8
 identities	p5
-identity	n5
+identity	ni5
 ideogram	n7
 ideogrammatic	j9
 ideogrammatically	r9
@@ -79325,7 +79325,7 @@ illiterately	r8
 illiterateness	n9
 illiteratenesses	p9
 illiterates	p5
-illness	n4
+illness	ni4
 illnesses	p5
 illocution	n9
 illocutionary	j9
@@ -79366,7 +79366,7 @@ illuminist	n9
 illuminists	p9
 illus	aV7
 illus.	a7
-illusion	n5
+illusion	ni5
 illusional	j9
 illusionary	j9
 illusionism	n9
@@ -79403,7 +79403,7 @@ illuviations	p9
 illywhacker	nm9
 ilmenite	n9
 ilmenites	p9
-image	nv3
+image	nvi3
 imaged	dk5
 imagery	nm5
 images	ps5
@@ -79703,7 +79703,7 @@ immutable	j6
 immutably	r7
 imp	n5
 imp.	a9
-impact	nv5
+impact	nvi5
 impacted	dkj5
 impactful	j8
 impacting	g5
@@ -80044,7 +80044,7 @@ imponderability	n9
 imponderable	nj7
 imponderables	p7
 imponderably	r9
-import	nv5
+import	nvi5
 importable	j8
 importance	nm3
 important	j3
@@ -80080,7 +80080,7 @@ imposingly	r7
 imposition	n5
 impositions	p5
 impossibilities	p5
-impossibility	n5
+impossibility	ni5
 impossible	j2
 impossibly	r5
 impost	n8
@@ -80162,7 +80162,7 @@ impresses	ps5
 impressibility	nm8
 impressible	j8
 impressing	g5
-impression	n3
+impression	ni3
 impressionability	nm8
 impressionable	j5
 impressionableness	n9
@@ -80246,7 +80246,7 @@ improvisors	pV8
 improvs	ps8
 improvvisatore	n9
 improvvisatores	p9
-imprudence	nm7
+imprudence	nmi7
 imprudent	j7
 imprudently	r8
 imps	p5
@@ -80266,7 +80266,7 @@ impugns	s7
 impuissance	n9
 impuissances	p9
 impuissant	j9
-impulse	nv4
+impulse	nvi4
 impulsed	dk5
 impulses	ps5
 impulsing	g5
@@ -80555,7 +80555,7 @@ incest	nm5
 incestuous	j5
 incestuously	r8
 incestuousness	nm8
-inch	nv4
+inch	nvi4
 incharge	?9
 inched	dk5
 inches	ps4
@@ -80573,7 +80573,7 @@ inchworm	n8
 inchworms	p8
 incidence	n5
 incidences	p5
-incident	nj4
+incident	nji4
 incidental	nj5
 incidentally	r5
 incidentals	p5
@@ -81177,7 +81177,7 @@ indites	s8
 inditing	g8
 indium	nm8
 indivertible	j9
-individual	nj4
+individual	nji4
 individualisation	nm8@BD
 individualise	v7@BD
 individualised	dkj7@BD
@@ -81248,7 +81248,7 @@ indubitable	j7
 indubitably	r7
 induce	v4
 induced	dkj4
-inducement	n5
+inducement	ni5
 inducements	p5
 inducer	n8
 inducers	p8
@@ -81482,7 +81482,7 @@ infamousness	n9
 infamousnesses	p9
 infamy	n5
 infancy	nm4
-infant	n4
+infant	ni4
 infanta	n9
 infantas	p9
 infante	n9
@@ -82050,14 +82050,14 @@ inlier	n9
 inliers	p9
 inline	j7
 inly	r9
-inmate	n5
+inmate	ni5
 inmates	p4
 inmesh	v9
 inmeshed	dk9
 inmeshes	s9
 inmeshing	g9
 inmost	j7
-inn	n3
+inn	ni3
 innards	n5
 innate	j5
 innately	r7
@@ -82166,7 +82166,7 @@ input	nvdkjr5
 inputs	ps5
 inputted	dk5
 inputting	g5
-inquest	n5
+inquest	ni5
 inquests	p5
 inquietude	nm7
 inquiline	n9
@@ -82225,7 +82225,7 @@ inscriber	n8
 inscribers	p8
 inscribes	s5
 inscribing	g5
-inscription	n5
+inscription	ni5
 inscriptional	j9
 inscriptions	p5
 inscrutability	nm8
@@ -82395,7 +82395,7 @@ inspected	dk5
 inspecting	g5
 inspection	n5
 inspections	p5
-inspector	n4
+inspector	ni4
 inspectorate	n8
 inspectorates	p8
 inspectors	p5
@@ -82404,7 +82404,7 @@ insphere	v9
 insphered	dk9
 inspheres	s9
 insphering	g9
-inspiration	n4
+inspiration	ni4
 inspirational	j6
 inspirationally	r9
 inspirations	p5
@@ -82450,7 +82450,7 @@ instances	ps4
 instancies	p9
 instancing	g5
 instancy	n9
-instant	nj2
+instant	nji2
 instantaneities	p9
 instantaneity	n9
 instantaneous	j5
@@ -82542,7 +82542,7 @@ instructors	p5
 instructorship	n9
 instructorships	p9
 instructs	s5
-instrument	nvjr3
+instrument	nvjri3
 instrumental	nj5
 instrumentalism	n9
 instrumentalisms	p9
@@ -82757,7 +82757,7 @@ intensively	r6
 intensiveness	nm8
 intensives	p5
 intent	nj4
-intention	n3
+intention	ni3
 intentional	j5
 intentionalities	p9
 intentionality	n9
@@ -82938,7 +82938,7 @@ intergrades	s9
 intergrading	g9
 intergroup	j8
 interim	njm5
-interior	nj4
+interior	nji4
 interiorise	v9@BD
 interiorised	dk9@BD
 interiorises	s9@BD
@@ -83319,7 +83319,7 @@ intertwisted	dk9
 intertwisting	g9
 intertwists	s9
 interurban	j7
-interval	n3
+interval	ni3
 intervale	n9
 intervales	p9
 intervallic	j9
@@ -83340,7 +83340,7 @@ interventionism	nm8
 interventionist	nj8
 interventionists	p8
 interventions	p5
-interview	nv4
+interview	nvi4
 interviewed	dk5
 interviewee	n7
 interviewees	p7
@@ -83383,7 +83383,7 @@ intimated	dk5
 intimately	r5
 intimates	ps5
 intimating	g5
-intimation	n5
+intimation	ni5
 intimations	p5
 intimidate	v5
 intimidated	dkj5
@@ -83568,7 +83568,7 @@ intruder	n5
 intruders	p5
 intrudes	s5
 intruding	g5
-intrusion	n5
+intrusion	ni5
 intrusions	p5
 intrusive	j5
 intrusively	r8
@@ -83649,7 +83649,7 @@ invaginates	s9
 invaginating	g9
 invagination	n9
 invaginations	p9
-invalid	nvj5
+invalid	nvji5
 invalidate	v5
 invalidated	dk5
 invalidates	s5
@@ -83731,7 +83731,7 @@ investigate	v5
 investigated	dk5
 investigates	s5
 investigating	g5
-investigation	n5
+investigation	ni5
 investigations	p5
 investigative	j6
 investigator	n5
@@ -83784,7 +83784,7 @@ invisibilities	pV9
 invisibility	n5
 invisible	j3
 invisibly	r5
-invitation	n3
+invitation	ni3
 invitational	nj7
 invitationals	p7
 invitations	p5
@@ -84195,11 +84195,11 @@ ish	nm9
 isinglass	nm7
 isl	aV8
 isl.	a8
-island	n3
+island	ni3
 islander	n5
 islanders	p5
 islands	p4
-isle	n4
+isle	ni4
 isles	p5
 islet	n7
 islets	p7
@@ -84488,7 +84488,7 @@ jack-in-the-pulpit	n7
 jack-o'-lantern	n6
 jack-o'-lanterns	p6
 jack-of-all-trades	?6
-jackal	n5
+jackal	ni5
 jackalope	n8
 jackalopes	p8
 jackals	p5
@@ -84510,7 +84510,7 @@ jackeroo	nv9
 jackerooed	dk9
 jackerooing	g9
 jackeroos	ps9
-jacket	n3
+jacket	ni3
 jacketed	j8
 jackets	p5
 jackfish	np9
@@ -84662,7 +84662,7 @@ japes	ps7
 japing	g7
 japonica	n9
 japonicas	p9
-jar	nv5
+jar	nvi5
 jardiniere	nV7
 jardinieres	pV7
 jardinière	n7
@@ -84689,7 +84689,7 @@ jarred	dk5
 jarring	gj5
 jarringly	r8
 jars	ps5
-jarvey	n9
+jarvey	ni9
 jarveys	p9
 jasmine	n7
 jasmines	p7
@@ -84918,7 +84918,7 @@ jetty	n5
 jetway	n9
 jetways	p9
 jew's-harp	?9
-jewel	nv4
+jewel	nvi4
 jeweled	dkj5
 jeweler	n5@A
 jewelers	p5@A
@@ -85070,7 +85070,7 @@ jivy	j9
 jo	n9
 joannes	n9
 joanneses	p9
-job	nv3
+job	nvi3
 job-share	nv8
 job-shared	dk8
 job-shares	ps8
@@ -85168,7 +85168,7 @@ joist	n7
 joists	p7
 jojoba	n8
 jojobas	pV9
-joke	nv4
+joke	nvi4
 joked	dk5
 joker	n5
 jokers	p5
@@ -85247,7 +85247,7 @@ jounces	ps7
 jouncing	g7
 jouncy	j8
 jour.	a9
-journal	nv3
+journal	nvi3
 journalese	nm7
 journaling	n8
 journalise	v9@BD
@@ -85265,7 +85265,7 @@ journalizes	s9@AZC
 journalizing	g9@AZC
 journalling	nV8@BZCD
 journals	p5
-journey	nv3
+journey	nvi3
 journeyed	dk5
 journeyer	n8
 journeyers	p8
@@ -85374,7 +85374,7 @@ judoist	n9
 judoists	p9
 judoka	n9
 judokas	p9
-jug	nv4
+jug	nvi4
 juga	p9
 jugal	j9
 jugate	j9
@@ -85541,7 +85541,7 @@ juristical	j9
 jurists	p7
 juror	n5
 jurors	p5
-jury	n3
+jury	ni3
 jury-rig	nv8
 jury-rigged	dkj8
 jury-rigging	g8
@@ -85894,7 +85894,7 @@ keenness	nm6
 keens	ps5
 keep	nv1
 keep-fit	?9
-keeper	n3
+keeper	ni3
 keepers	p5
 keeping	ngm3
 keeps	ps4
@@ -86054,7 +86054,7 @@ kevel	n9
 kevels	p9
 kex	n9
 kexes	p9
-key	nvj3
+key	nvji3
 keybinding	n7
 keybindings	p7
 keyboard	nv5
@@ -86383,7 +86383,7 @@ kinetically	r8
 kinetics	n8
 kinfolk	n5
 kinfolks	n7
-king	nj2
+king	nji2
 king-of-arms	?9
 king-size	j5
 king-sized	j5
@@ -86395,7 +86395,7 @@ kingcraft	n9
 kingcrafts	p9
 kingcup	n9
 kingcups	p9
-kingdom	n4
+kingdom	ni4
 kingdoms	p5
 kingfish	n9
 kingfisher	n5
@@ -86493,7 +86493,7 @@ kists	p9
 kit	nv5
 kitbag	n9
 kitbags	p9
-kitchen	njr2
+kitchen	njri2
 kitchener	n9
 kitcheners	p9
 kitchenet	n9
@@ -86517,7 +86517,7 @@ kitsch	njm7
 kitschiness	n9
 kitschy	j7
 kitted	dk8
-kitten	n5
+kitten	ni5
 kittenish	j7
 kittenishly	r9
 kittens	p5
@@ -86619,7 +86619,7 @@ kneader	n7
 kneaders	p7
 kneading	g5
 kneads	s5
-knee	nv3
+knee	nvi3
 knee-deep	jr6
 knee-high	nr6
 knee-jerk	?7
@@ -86658,7 +86658,7 @@ knickerbockers	np8
 knickers	np5
 knickknack	n6
 knickknacks	p6
-knife	nv3
+knife	nvi3
 knife-edge	n9
 knifed	dk5
 knifepoint	n9
@@ -87048,7 +87048,7 @@ labor	nv5@ACD
 labor-intensive	j8
 labor-saving	?8
 laboratories	p5
-laboratory	n4
+laboratory	ni4
 labored	dkj5@ACD
 laborer	n5@ACD
 laborers	p5@ACD
@@ -87202,10 +87202,10 @@ lacunate	j9
 lacunose	j9
 lacustrine	j9
 lacy	j5
-lad	n3
+lad	ni3
 ladanum	n9
 ladanums	p9
-ladder	nv4
+ladder	nvi4
 laddered	dk5
 laddering	g5
 ladders	ps5
@@ -87232,7 +87232,7 @@ ladlers	p9
 ladles	ps5
 ladling	g5
 lads	p4
-lady	n2
+lady	ni2
 lady's-slipper	n8
 lady's-smock	?9
 lady-in-waiting	n7
@@ -87251,7 +87251,7 @@ ladykillers	p9
 ladylike	j5
 ladylove	n8
 ladyloves	p8
-ladyship	n4
+ladyship	ni4
 ladyships	p7
 laetrile	nm8
 laevigate	v9@BZCD
@@ -87313,7 +87313,7 @@ lairy	j9
 laisser-faire	?8
 laissez-faire	j8
 laity	nm7
-lake	n4
+lake	ni4
 lakefront	j8
 laker	n9
 lakers	p9
@@ -87340,7 +87340,7 @@ lama	n7
 lamas	p7
 lamaseries	p7
 lamasery	n7
-lamb	nv4
+lamb	nvi4
 lambada	n8
 lambadas	p8
 lambast	vV7
@@ -87429,7 +87429,7 @@ lammed	dk7
 lammergeier	n9
 lammergeiers	p9
 lamming	gm7
-lamp	n3
+lamp	ni3
 lampas	n9
 lampases	p9
 lampblack	nm7
@@ -87504,17 +87504,17 @@ landholder	n7
 landholders	p7
 landholding	n8
 landholdings	p8
-landing	ng4
+landing	ngi4
 landings	p5
 landladies	p5
-landlady	n5
+landlady	ni5
 landless	nj8
 landline	n7
 landlines	p7
 landlocked	j5
 landloper	n9
 landlopers	p9
-landlord	n3
+landlord	ni3
 landlordism	n9
 landlordisms	p9
 landlords	p5
@@ -87560,7 +87560,7 @@ landsmen	p8
 landwaiter	n9
 landward	r7
 landwards	r7
-lane	n3
+lane	ni3
 lanes	p5
 lang	na9
 lang.	a9
@@ -87622,7 +87622,7 @@ lansquenet	n9
 lansquenets	p9
 lantana	n9
 lantanas	p9
-lantern	n3
+lantern	ni3
 lantern-jawed	j8
 lanterns	p5
 lanthanide	n9
@@ -87634,7 +87634,7 @@ lanugo	n9
 lanugos	p9
 lanyard	n7
 lanyards	p7
-lap	nv4
+lap	nvi4
 lapa	n9
 laparoscope	n9
 laparoscopes	p9
@@ -87674,7 +87674,7 @@ lappets	p8
 lapping	ng5
 lappings	p9
 laps	ps5
-lapse	nv5
+lapse	nvi5
 lapsed	dkj5
 lapser	n9
 lapsers	p9
@@ -87806,7 +87806,7 @@ lashes	ps5
 lashing	ng5
 lashings	p8
 lasing	g7
-lass	n5
+lass	ni5
 lasses	p5
 lassi	p9
 lassie	n7
@@ -87832,7 +87832,7 @@ lastly	r5
 lasts	ps5
 lat	naV7
 lat.	a7
-latch	nv4
+latch	nvi4
 latched	dk5
 latches	ps5
 latchet	n9
@@ -87914,12 +87914,12 @@ lats	p9
 latte	n7
 latten	n9
 lattens	p9
-latter	njom3
+latter	njomi3
 latter-day	j7
 latterly	r7
 lattermost	j9
 lattes	p7
-lattice	n4
+lattice	ni4
 latticed	j7
 lattices	p5
 latticework	n7
@@ -88050,7 +88050,7 @@ lawmakers	p5
 lawmaking	nm8
 lawman	n8
 lawmen	p8
-lawn	n3
+lawn	ni3
 lawnmower	n8
 lawnmowers	p8
 lawns	p5
@@ -88058,7 +88058,7 @@ lawrencium	nm7
 laws	p4
 lawsuit	n5
 lawsuits	p5
-lawyer	n4
+lawyer	ni4
 lawyerly	j9
 lawyers	p5
 lax	j5
@@ -88150,7 +88150,7 @@ leaden	j5
 leadenly	r9
 leadenness	n9
 leadennesses	p9
-leader	n4
+leader	ni4
 leaderboard	n8
 leaderboards	p8
 leaderless	j8
@@ -88166,7 +88166,7 @@ leadsman	n9
 leadsmen	p9
 leadwort	n9
 leadworts	p9
-leaf	nv4
+leaf	nvi4
 leafage	nm8
 leafed	dkj5
 leafhopper	n9
@@ -88196,7 +88196,7 @@ leaguering	g9
 leaguers	ps8
 leagues	ps4
 leaguing	g5
-leak	nv5
+leak	nvi5
 leakage	n5
 leakages	p5
 leaked	dk5
@@ -88333,11 +88333,11 @@ lecythi	p9
 lecythus	n9
 led	dk2
 lederhosen	n8
-ledge	n5
+ledge	ni5
 ledger	n5
 ledgers	p5
 ledges	p5
-lee	nj4
+lee	nji4
 leeboard	n9
 leeboards	p9
 leech	nv5
@@ -88391,7 +88391,7 @@ lefts	p5
 leftward	r8
 leftwards	r7
 lefty	n7
-leg	nv2
+leg	nvi2
 leg-of-mutton	?9
 leg-pull	n9
 leg-pulls	p9
@@ -88683,7 +88683,7 @@ lessening	ng5
 lessens	s5
 lesser	jcr5
 lesso	?9
-lesson	n4
+lesson	ni4
 lessons	p4
 lessor	n7
 lessors	p7
@@ -88707,7 +88707,7 @@ lethe	n9
 lethes	p9
 letout	n9
 lets	ps5
-letter	nv2
+letter	nvi2
 letter-perfect	j7
 letter-quality	?7
 letter-size	?6
@@ -88889,7 +88889,7 @@ liaison	n5
 liaisons	p5
 liana	n8
 lianas	p8
-liar	n4
+liar	ni4
 liard	n9
 liards	p9
 liars	p5
@@ -88985,7 +88985,7 @@ librarians	p5
 librarianship	n8
 librarianships	pV9
 libraries	p5
-library	n3
+library	ni3
 libras	p9
 librate	v9
 librated	dk9
@@ -89056,7 +89056,7 @@ licorice	n5@ACD
 licorices	p5@ACD
 lictor	n9
 lictors	p9
-lid	n4
+lid	ni4
 lidar	n8
 lidded	j7
 lidless	j8
@@ -89089,7 +89089,7 @@ liernes	p9
 lies	ps3
 lieu	nm5
 lieutenancy	nm7
-lieutenant	n4
+lieutenant	ni4
 lieutenants	p5
 life	njr1
 life-affirming	?9
@@ -89130,7 +89130,7 @@ lifespan	n5
 lifespans	p7
 lifestyle	n5
 lifestyles	p5
-lifetime	nj5
+lifetime	nji5
 lifetimes	p5
 lifework	n7
 lifeworks	p7
@@ -89263,7 +89263,7 @@ likeliness	nm8
 likely	jr2
 liken	v5
 likened	dk5
-likeness	n4
+likeness	ni4
 likenesses	p5
 likening	g5
 likens	s5
@@ -89400,7 +89400,7 @@ linden	n7
 lindens	p7
 lindies	p9
 lindy	n9
-line	nv2
+line	nvi2
 line-out	n9
 line-outs	p9
 line-up	n8
@@ -89482,7 +89482,7 @@ linin	n9
 lining	ng5
 linings	p5
 linins	p9
-link	nv4
+link	nvi4
 linkage	n5
 linkages	p6
 linkboy	n9
@@ -89529,7 +89529,7 @@ lintwhite	n9
 lintwhites	p9
 linty	j8
 liny	j9
-lion	n3
+lion	ni3
 lioness	n5
 lionesses	p5
 lionfish	n9
@@ -89693,7 +89693,7 @@ lissomly	rV9
 lissomness	n9@ABZD
 lissomnesses	p9@ABZD
 lissotrichous	j9
-list	nv4
+list	nvi4
 listed	dkj5
 listee	n9
 listees	p9
@@ -89824,7 +89824,7 @@ litmus	nm7
 litotes	n8
 litre	n5
 litres	p5
-litter	nv5
+litter	nvi5
 litterateur	nV8
 litterateurs	pV8
 litterbug	n5
@@ -89949,7 +89949,7 @@ loadstar	nV7
 loadstars	pV7
 loadstone	nV7
 loadstones	pV7
-loaf	nv4
+loaf	nvi4
 loafed	dk5
 loafer	n5
 loafers	p5
@@ -90166,7 +90166,7 @@ loftiness	nm5
 lofting	g5
 lofts	ps5
 lofty	j4
-log	nv3
+log	nvi3
 logan	n9
 loganberries	p7
 loganberry	n7
@@ -90413,7 +90413,7 @@ looker-on	n8
 lookers	p8
 lookers-on	?8
 looking	ngj1
-lookout	n4
+lookout	ni4
 lookouts	p5
 looks	ps?2
 lookup	n7
@@ -90438,7 +90438,7 @@ loop	nv5
 looped	dk5
 looper	n9
 loopers	p9
-loophole	n5
+loophole	ni5
 loopholes	p5
 loopier	c7
 loopiest	u7
@@ -90545,14 +90545,14 @@ losers	p5
 loses	s5
 losing	ng4
 losings	p8
-loss	n3
+loss	ni3
 loss-making	?9
 losses	p5
 lossless	j8
 lossy	j9
 lost	ndkj2
 lost-and-found	n6
-lot	n3
+lot	ni3
 lota	n9
 lotas	p9
 loth	jV5
@@ -90665,7 +90665,7 @@ lovelocks	p9
 lovelorn	j7
 lovely	nj3
 lovemaking	nm8
-lover	n4
+lover	ni4
 loverly	j9
 lovers	p4
 loves	ps3
@@ -90931,7 +90931,7 @@ luminousness	n9
 luminousnesses	p9
 lummox	n7
 lummoxes	p7
-lump	nvjr4
+lump	nvjri4
 lumpectomies	p8
 lumpectomy	n8
 lumped	dk5
@@ -90958,7 +90958,7 @@ lunar	j5
 lunarian	n9
 lunarians	p9
 lunate	j9
-lunatic	nj4
+lunatic	nji4
 lunatics	p5
 lunation	n9
 lunations	p9
@@ -91325,7 +91325,7 @@ machination	n7
 machinations	p7
 machinator	n9
 machinators	p9
-machine	nvjr3
+machine	nvjri3
 machine-gun	nv8
 machine-gunned	dk8
 machine-gunning	g8
@@ -91426,7 +91426,7 @@ macules	p9@A
 macédoine	n9
 macédoines	p9
 mad	nj2
-madam	n3
+madam	ni3
 madame	n3
 madams	p5
 madcap	nj5
@@ -91451,7 +91451,7 @@ mademoiselles	p7
 madhouse	n5
 madhouses	p5
 madly	r5
-madman	n4
+madman	ni4
 madmen	p5
 madness	nm3
 madonna	n9
@@ -91531,7 +91531,7 @@ magisteries	p9
 magistery	n9
 magistracy	nm8
 magistral	j9
-magistrate	n4
+magistrate	ni4
 magistrates	p5
 magma	nm7
 magmatic	j9
@@ -91643,7 +91643,7 @@ mahoganies	p5
 mahogany	nj5
 mahout	n8
 mahouts	p8
-maid	n3
+maid	ni3
 maidan	nm9
 maiden	nj5
 maidenhair	nm7
@@ -91743,7 +91743,7 @@ maizes	p5
 majestic	j4
 majestically	r5
 majesties	p5
-majesty	n4
+majesty	ni4
 majolica	nm8
 major	nvj5
 major-domo	n7
@@ -91760,7 +91760,7 @@ majoritarianism	n8
 majoritarianisms	pV9
 majoritarians	p8
 majorities	p5
-majority	n5
+majority	ni5
 majorly	r6
 majors	ps5
 majusculae	nj9@BZCD
@@ -91817,7 +91817,7 @@ maladministrations	pV9
 maladroit	j7
 maladroitly	r8
 maladroitness	nm8
-malady	n5
+malady	ni5
 malaguena	nV9
 malaguenas	pV9
 malagueña	n9
@@ -92122,7 +92122,7 @@ manducate	v9
 manducated	dk9
 manducates	s9
 manducating	g9
-mane	n5
+mane	ni5
 maneater	n9
 maneaters	p9
 maned	j8
@@ -92315,7 +92315,7 @@ mansards	p7
 manse	n7
 manservant	n7
 manses	p7
-mansion	n5
+mansion	ni5
 mansions	p5
 manslaughter	nm5
 manslayer	n9
@@ -92337,7 +92337,7 @@ mantelet	n9
 mantelets	p9
 mantelletta	n9
 mantellettas	p9
-mantelpiece	n4
+mantelpiece	ni4
 mantelpieces	p5
 mantels	p5
 mantelshelf	n8
@@ -92352,7 +92352,7 @@ mantis	n7
 mantises	p7
 mantissa	n7
 mantissas	p8
-mantle	nv5
+mantle	nvi5
 mantled	dk5
 mantlepiece	nV5
 mantlepieces	pV5
@@ -92403,7 +92403,7 @@ manzanillas	p9
 manzanita	n9
 manzanitas	p9
 manège	nm7
-map	nv4
+map	nvi4
 maple	n4
 maples	p5
 mapmaker	n8
@@ -92491,7 +92491,7 @@ marchpanes	p9
 marconigraph	n9
 marconigraphs	p9
 marcs	p9
-mare	n4
+mare	ni4
 mare's-nest	n8
 mare's-nests	pV9
 mare's-tail	n9
@@ -92510,7 +92510,7 @@ marge	n8
 margent	n9
 margents	p9
 marges	pV9
-margin	n4
+margin	ni4
 marginal	nj5
 marginalia	n7
 marginalisation	n8@BD
@@ -92813,7 +92813,7 @@ mashup	n7
 mashups	p7
 masjid	n9
 masjids	p9
-mask	nv4
+mask	nvi4
 maskanonge	n9
 maskanonges	p9
 masked	dkj5
@@ -92884,7 +92884,7 @@ mastabas	p9
 mastectomies	p7
 mastectomy	n7
 masted	j8
-master	nvj2
+master	nvji2
 master's	?4
 master-at-arms	n9
 masterclass	n8
@@ -92950,11 +92950,11 @@ masturbators	p9
 masturbatory	j8
 masurium	n9
 masuriums	p9
-mat	nvj4
+mat	nvji4
 matador	n5
 matadors	p5
 matatu	n9
-match	nv3
+match	nvi3
 matchboard	n9
 matchboards	p9
 matchbook	n5
@@ -93098,7 +93098,7 @@ mats	ps5
 matt	nvj5@ABZD
 matte	nvj5
 matted	dkj5
-matter	nv1
+matter	nvi1
 matter-of-fact	j5
 matter-of-factly	?7
 matter-of-factness	?8
@@ -93112,7 +93112,7 @@ mattock	n7
 mattocks	p7
 mattoid	n9
 mattoids	p9
-mattress	n5
+mattress	ni5
 mattresses	p5
 matts	ps5@ABZD
 maturate	v8
@@ -93292,7 +93292,7 @@ meagrely	jr7@BZCD
 meagreness	nm7@BZCD
 meagrer	c7@BZCD
 meagrest	u7@BZCD
-meal	n3
+meal	ni3
 mealie	n9
 mealier	c5
 mealies	p9
@@ -93336,7 +93336,7 @@ means-tested	dk9
 means-testing	g9
 means-tests	ps9
 meant	dk2
-meantime	nrm3
+meantime	nrmi3
 meanwhile	nrm3
 meany	n8
 meas	aV8
@@ -93517,7 +93517,7 @@ meditativeness	n9
 meditativenesses	p9
 meditator	n9
 meditators	p9
-medium	nj4
+medium	nji4
 medium-size	j8
 medium-sized	j8
 medium-term	?9
@@ -93814,7 +93814,7 @@ melts	ps5
 meltwater	n8
 meltwaters	p8
 mem	n9
-member	n4
+member	ni4
 members	p4
 membership	n5
 memberships	p5
@@ -93873,7 +93873,7 @@ memorizer	n9@AZC
 memorizers	p9@AZC
 memorizes	s5@AZC
 memorizing	g5@AZC
-memory	n3
+memory	ni3
 memos	p5
 mems	p9
 memsahib	n8
@@ -93908,7 +93908,7 @@ mendaciousnesses	p9
 mendacity	nm7
 mended	dk5
 mendelevium	nm8
-mender	n4
+mender	ni4
 menders	p7
 mendicancy	nm8
 mendicant	nj7
@@ -94255,8 +94255,8 @@ mesotron	n9
 mesotrons	p9
 mesquite	n7
 mesquites	p7
-mess	nv4
-message	nv3
+mess	nvi4
+message	nvi3
 messaged	dk5
 messages	ps5
 messaging	ng5
@@ -94264,7 +94264,7 @@ messaline	n9
 messalines	p9
 messed	dk5
 messeigneurs	p8
-messenger	n4
+messenger	ni4
 messengers	p5
 messes	ps5
 messiah	n7
@@ -94513,7 +94513,7 @@ methicillins	p9
 methinks	v7
 methionine	n9
 methionines	p9
-method	n4
+method	ni4
 methodic	j9
 methodical	j5
 methodically	r6
@@ -94619,7 +94619,7 @@ metronymic	n9
 metronymics	p9
 metroplex	n9
 metroplexes	p9
-metropolis	n5
+metropolis	ni5
 metropolises	p5
 metropolitan	j5
 metropolitanate	n9
@@ -94962,7 +94962,7 @@ midday	njrm5
 midden	n8
 middens	p8
 middies	p7
-middle	nj2
+middle	nji2
 middle-aged	j5
 middle-brow	?8
 middle-class	j7
@@ -95031,7 +95031,7 @@ midshipmen	p7
 midships	pr8
 midsize	j8
 midsized	jV8
-midst	nom3
+midst	nomi3
 midstream	njm5
 midsummer	njrm5
 midterm	nj6
@@ -95210,7 +95210,7 @@ milkweeds	p7
 milkwort	n9
 milkworts	p9
 milky	j5
-mill	nv4
+mill	nvi4
 millage	nm7
 millboard	n9
 millboards	p9
@@ -95588,7 +95588,7 @@ minuscular	j9
 minuscule	nj5
 minuscules	p5
 minuses	p5
-minute	nvj2
+minute	nvji2
 minuted	dk5
 minutely	r7
 minuteman	n7
@@ -95611,7 +95611,7 @@ miosis	n9
 mir	n9
 miracidia	p9
 miracidium	n9
-miracle	n5
+miracle	ni5
 miracles	p5
 miraculous	j5
 miraculously	r5
@@ -95632,7 +95632,7 @@ mirk	nj9
 mirker	c9
 mirkest	u9
 mirks	p9
-mirror	nv3
+mirror	nvi3
 mirrorball	n9
 mirrorballs	p9
 mirrored	dkj5
@@ -95945,7 +95945,7 @@ misfit	nv5
 misfits	ps5
 misfitted	dk5
 misfitting	g5
-misfortune	n4
+misfortune	ni4
 misfortunes	p4
 misgave	d9
 misgive	v9
@@ -96362,7 +96362,7 @@ mixology	n9
 mixt	dkV5
 mixtape	n8
 mixtapes	p8
-mixture	n4
+mixture	ni4
 mixtures	p5
 mixup	n9
 mixups	pV9
@@ -96406,7 +96406,7 @@ moas	p9
 moat	n5
 moated	j8
 moats	p5
-mob	nvjr5
+mob	nvjri5
 mobbed	dk5
 mobbing	g5
 mobcap	n9
@@ -96467,8 +96467,8 @@ modally	r9
 modals	p6
 modded	dk7
 modding	g?7
-mode	n4
-model	nvj4
+mode	ni4
+model	nvji4
 modeled	dk5
 modeler	n8@A
 modelers	p8@A
@@ -96714,7 +96714,7 @@ molybdic	j9
 molybdous	j9
 mom	n5@AC
 mom-and-pop	?8
-moment	n1
+moment	ni1
 momenta	pV9
 momentarily	r5
 momentariness	nm8
@@ -97111,7 +97111,7 @@ monsignors	p7
 monsoon	n5
 monsoonal	j8
 monsoons	p5
-monster	nj3
+monster	nji3
 monsters	p4
 monstrance	n7
 monstrances	p7
@@ -97132,7 +97132,7 @@ monteros	p9
 montes	p9
 montgolfier	n9
 montgolfiers	p9
-month	n3
+month	ni3
 monthlies	p5
 monthlong	j8
 monthly	njr5
@@ -97179,7 +97179,7 @@ moolahs	p9
 moolas	p9
 mooli	n9
 moolis	p9
-moon	nv3
+moon	nvi3
 moon-faced	j9
 moonbeam	n5
 moonbeams	p5
@@ -97227,7 +97227,7 @@ moonwalks	p8
 moonwort	n9
 moonworts	p9
 moony	j9
-moor	nv4
+moor	nvi4
 moorage	n9
 moorages	p9
 moored	dk5
@@ -97356,7 +97356,7 @@ moribundly	r9
 morion	n9
 morions	p9
 morn	n5
-morning	njo1
+morning	njoi1
 morning-glories	pV9
 morning-glory	n9
 mornings	p5
@@ -97403,7 +97403,7 @@ morrising	g9
 morrow	n2
 morrows	p7
 morse	nm9
-morsel	n5
+morsel	ni5
 morsels	p5
 mort	n9
 mortal	nj3
@@ -97513,7 +97513,7 @@ mothball	nv5
 mothballed	dk5
 mothballing	g5
 mothballs	ps5
-mother	nvj2
+mother	nvji2
 mother-in-law	n5
 mother-of-pearl	n7
 mother-to-be	?9
@@ -97561,7 +97561,7 @@ motivational	j7
 motivations	p5
 motivator	n7
 motivators	p7
-motive	nj4
+motive	nji4
 motiveless	j8
 motives	p4
 motivities	p9
@@ -97664,13 +97664,13 @@ moult	nv5@BZCD
 moulted	dk5@BZCD
 moulting	g5@BZCD
 moults	ps5@BZCD
-mound	nv5
+mound	nvi5
 mounded	dk5
 mounding	g5
 mounds	ps5
 mount	nv4
 mountable	j8
-mountain	n3
+mountain	ni3
 mountainboard	n9
 mountainboarding	n9
 mountaineer	nv5
@@ -97740,12 +97740,12 @@ moustachio	nV8
 moustachioed	jV8
 moustachios	pV8
 mousy	j5
-mouth	nv2
+mouth	nvi2
 mouth-to-mouth	?8
 mouth-watering	j6
 mouthed	dk5
 mouthfeel	n8
-mouthful	n5
+mouthful	ni5
 mouthfuls	p5
 mouthguard	n9
 mouthguards	p9
@@ -97937,7 +97937,7 @@ muffling	g5
 muffs	ps5
 mufti	n7
 muftis	p7
-mug	nv5
+mug	nvi5
 mugful	n8
 mugfuls	p8
 mugged	dk5
@@ -98145,7 +98145,7 @@ multitrack	v9
 multitracked	dk9
 multitracking	g9
 multitracks	s9
-multitude	n4
+multitude	ni4
 multitudes	p5
 multitudinous	j7
 multitudinously	r9
@@ -98267,7 +98267,7 @@ muralists	p7
 murals	p5
 murder	nv3
 murdered	dk3
-murderer	n4
+murderer	ni4
 murderers	p5
 murderess	n7
 murderesses	p7
@@ -98405,7 +98405,7 @@ muskeg	n8
 muskegs	p8
 muskellunge	np7
 muskellunges	p7
-musket	n4
+musket	ni4
 musketeer	n7
 musketeers	p7
 musketry	nm7
@@ -98686,7 +98686,7 @@ mysteries	p4
 mysterious	j3
 mysteriously	r5
 mysteriousness	nm7
-mystery	n3
+mystery	ni3
 mystic	nj4
 mystical	j5
 mystically	r7
@@ -98813,7 +98813,7 @@ naiades	pV7
 naiads	p7
 naif	nj8
 naifs	p8
-nail	nv4
+nail	nvi4
 nail-biter	n8
 nail-biters	p8
 nail-biting	j9
@@ -98852,7 +98852,7 @@ namaskar	n9
 namaskars	pV9
 namby-pambies	p7
 namby-pamby	nj7
-name	nv1
+name	nvi1
 name-brand	?8
 name-calling	?8
 name-drop	nv8
@@ -98932,7 +98932,7 @@ nanotube	n8
 nanotubes	p8
 nans	pV8
 naos	nm9
-nap	nv5
+nap	nvi5
 napa	n9
 napalm	nvm5
 napalmed	dk5
@@ -98951,7 +98951,7 @@ naphthous	j9
 naphthyl	n9
 naphthyls	p9
 napiform	j9
-napkin	n5
+napkin	ni5
 napkins	p5
 napless	j8
 napoleon	n8
@@ -99031,9 +99031,9 @@ narrate	v5
 narrated	dk5
 narrates	s5
 narrating	g5
-narration	n5
+narration	ni5
 narrations	p5
-narrative	nj4
+narrative	nji4
 narratives	p5
 narrator	n5
 narrators	p5
@@ -99137,7 +99137,7 @@ nationals	p5
 nationhood	nm8
 nations	p4
 nationwide	jr5
-native	nj3
+native	nji3
 native-born	j8
 natives	p5
 nativism	n8
@@ -99344,8 +99344,8 @@ necessitation	n9
 necessitations	p9
 necessities	p5
 necessitous	j8
-necessity	n3
-neck	nv2
+necessity	ni3
+neck	nvi2
 neckband	n8
 neckbands	p8
 neckcloth	n9
@@ -99424,7 +99424,7 @@ needier	c5
 neediest	u5
 neediness	nm7
 needing	g5
-needle	nv4
+needle	nvi4
 needlecord	nm9
 needlecraft	n9
 needlecrafts	p9
@@ -99518,16 +99518,16 @@ neguses	p9
 neigh	nv5
 neighbor	nv5@ACD
 neighbored	dk5@ACD
-neighborhood	n5@ACD
+neighborhood	ni5@ACD
 neighborhoods	p5@ACD
 neighboring	ngj5@ACD
 neighborings	pV9@ACD
 neighborliness	nm5@AD
 neighborly	j5@ACD
 neighbors	ps5@ACD
-neighbour	nv4@BZCD
+neighbour	nvi4@BZCD
 neighboured	dk5@BZCD
-neighbourhood	n3@BZCD
+neighbourhood	ni3@BZCD
 neighbourhoods	p5@BZCD
 neighbouring	ngj4@BZCD
 neighbourings	pV9@BZCD
@@ -99646,7 +99646,7 @@ nephelinite	n9
 nephelinites	p9
 nephelometer	n9
 nephelometers	p9
-nephew	n3
+nephew	ni3
 nephews	p5
 nephogram	n9
 nephograms	p9
@@ -99692,7 +99692,7 @@ nereid	n9
 nereids	p9
 neritic	j9
 nerval	j9
-nerve	nv4
+nerve	nvi4
 nerve-racking	j6
 nerve-wracking	j7
 nerved	dk5
@@ -99717,7 +99717,7 @@ nesciences	p9
 nescient	j9
 ness	n9
 nesses	p9
-nest	nv4
+nest	nvi4
 nested	dk5
 nester	n9
 nesters	p9
@@ -100074,7 +100074,7 @@ nidify	v9
 nidifying	g9
 nidus	n9
 niduses	p9
-niece	n4
+niece	ni4
 nieces	p5
 niello	n9
 niellos	p9
@@ -100094,7 +100094,7 @@ niggardly	j7
 niggards	p7
 niggas	p7
 niggaz	p7
-nigger	n3
+nigger	ni3
 niggerhead	n9
 niggers	p4
 niggle	nv7
@@ -100135,7 +100135,7 @@ nightlight	n8
 nightlights	p8
 nightlong	j8
 nightly	jr5
-nightmare	n4
+nightmare	ni4
 nightmares	p5
 nightmarish	j5
 nightrider	n9
@@ -101248,7 +101248,7 @@ noodled	dk5
 noodles	ps5
 noodling	g5
 noogie	n9
-nook	n5
+nook	ni5
 nookie	n8
 nookies	pV9
 nooks	p5
@@ -101351,7 +101351,7 @@ northwestwardly	r9
 northwestwards	r8
 nos	paV5
 nos.	a7
-nose	nv2
+nose	nvi2
 nose-dive	nv7
 nose-dived	dk7
 nose-dives	ps7
@@ -101489,7 +101489,7 @@ notifies	s5
 notify	v5
 notifying	g5
 noting	g5
-notion	n3
+notion	ni3
 notional	j5
 notionally	r7
 notions	p4
@@ -101672,7 +101672,7 @@ nuggars	p9
 nugget	n5
 nuggets	p5
 nuggety	j5
-nuisance	n5
+nuisance	ni5
 nuisances	p5
 nuke	nv6
 nuked	dk6
@@ -101697,7 +101697,7 @@ numb	vj5
 numbat	n9
 numbats	p9
 numbed	dk5
-number	nvc2
+number	nvci2
 number-crunching	?8
 numbered	dk5
 numbering	g5
@@ -101777,7 +101777,7 @@ nursemaids	p5
 nurser	n8
 nurseries	p5
 nursers	p8
-nursery	n4
+nursery	ni4
 nurserymaid	n9
 nurserymaids	p9
 nurseryman	n7
@@ -101912,7 +101912,7 @@ oak	npjr4
 oaken	j7
 oaks	p5
 oakum	nm7
-oar	nv4
+oar	nvi4
 oared	dk5
 oarfish	n9
 oaring	g5
@@ -101935,7 +101935,7 @@ oatcakes	p8
 oaten	j7
 oater	n9
 oaters	p9
-oath	n4
+oath	ni4
 oaths	p4
 oatmeal	nm5
 oats	n6
@@ -102006,7 +102006,7 @@ objectifies	s8
 objectify	v8
 objectifying	g8
 objecting	g5
-objection	n4
+objection	ni4
 objectionability	n9
 objectionable	j5
 objectionably	r7
@@ -102172,7 +102172,7 @@ observatories	p5
 observatory	n5
 observe	v3
 observed	dk2
-observer	n5
+observer	ni5
 observers	p5
 observes	s5
 observing	g4
@@ -102205,7 +102205,7 @@ obsoletenesses	p9
 obsoletes	s5
 obsoleting	g5
 obsoletism	n9
-obstacle	n5
+obstacle	ni5
 obstacles	p5
 obstetric	j7
 obstetrical	j7
@@ -102302,7 +102302,7 @@ obvolute	j9
 ocarina	n7
 ocarinas	p7
 occas.	a9
-occasion	nv2
+occasion	nvi2
 occasional	j4
 occasionalism	n9
 occasionalisms	p9
@@ -102336,7 +102336,7 @@ occultness	n9
 occultnesses	p9
 occupancies	p5
 occupancy	n5
-occupant	n5
+occupant	ni5
 occupants	p5
 occupation	n4
 occupational	j5
@@ -102528,7 +102528,7 @@ odorously	r9
 odorousness	n9
 odorousnesses	p9
 odors	p5@ACD
-odour	n4@BZCD
+odour	ni4@BZCD
 odoured	j8@BZCD
 odourless	j7@BZCD
 odours	p5@BZCD
@@ -102662,7 +102662,7 @@ offhand	jr5
 offhanded	jr8
 offhandedly	r7
 offhandedness	nm8
-office	n3
+office	ni3
 officeholder	n7
 officeholders	p7
 officer	n4
@@ -103238,7 +103238,7 @@ openmouthed	j9
 openness	nm5
 opens	ps5
 openwork	njm7
-opera	np4
+opera	npi4
 operabilities	p9
 operability	n9
 operable	j6
@@ -103305,7 +103305,7 @@ oping	g8
 opinicus	n9
 opinicuses	p9
 opining	g7
-opinion	n2
+opinion	ni2
 opinionated	j5
 opinionative	j9
 opinions	p4
@@ -103337,7 +103337,7 @@ opportunistic	j6
 opportunistically	r8
 opportunists	p5
 opportunities	p5
-opportunity	n3
+opportunity	ni3
 opposabilities	p9
 opposability	n9
 opposable	j9
@@ -103523,7 +103523,7 @@ orca	n8
 orcas	p8
 orcein	n9
 orceins	p9
-orchard	n4
+orchard	ni4
 orchardist	n9
 orchardists	p9
 orchardman	n9
@@ -103724,8 +103724,8 @@ orig.	a8
 origami	nm7
 origan	n9
 origans	p9
-origin	n4
-original	nj3
+origin	ni4
+original	nji3
 originality	nm5
 originally	r4
 originals	p5
@@ -103800,7 +103800,7 @@ orometers	p9
 orotund	j7
 orotundities	p8
 orotundity	n8
-orphan	nvj4
+orphan	nvji4
 orphanage	n5
 orphanages	p5
 orphaned	dkj5
@@ -104250,7 +104250,7 @@ outfields	p5
 outfight	v8
 outfighting	g8
 outfights	s8
-outfit	nv5
+outfit	nvi5
 outfits	ps5
 outfitted	dk5
 outfitter	n7
@@ -105629,7 +105629,7 @@ owe	v4
 owed	dk4
 owes	s5
 owing	gj4
-owl	n5
+owl	ni5
 owlet	n7
 owlets	p7
 owlish	j7
@@ -105637,7 +105637,7 @@ owlishly	r8
 owls	p5
 own	vjo0
 owned	dkj4
-owner	n3
+owner	ni3
 owner-occupied	j9
 owner-occupier	n9
 owner-occupiers	p9
@@ -105648,7 +105648,7 @@ ownerships	pV9
 owning	g5
 owns	s5
 owt	?9
-ox	np5
+ox	npi5
 ox-eyed	j9
 oxalate	n8
 oxalates	pV9
@@ -105825,7 +105825,7 @@ pacifists	p5
 pacify	v5
 pacifying	g5
 pacing	ng4
-pack	nvj4
+pack	nvji4
 packable	j9
 package	nvjr5
 packaged	dkj5
@@ -105836,7 +105836,7 @@ packaging	ngm5
 packed	dkj4
 packer	n5
 packers	p5
-packet	n4
+packet	ni4
 packetboat	?9
 packets	p5
 packhorse	n9
@@ -105932,7 +105932,7 @@ paganized	dk9@AZC
 paganizes	s9@AZC
 paganizing	g9@AZC
 pagans	p5
-page	nv3
+page	nvi3
 page-turner	n9
 page-turners	p9
 pageant	n5
@@ -105961,7 +105961,7 @@ pahoehoes	p9
 pahs	pV9
 paid	dkj3
 paid-up	j9
-pail	n5
+pail	ni5
 pailful	n7
 pailfuls	p7
 paillasse	n9
@@ -105995,7 +105995,7 @@ paintboxes	p8
 paintbrush	n6
 paintbrushes	p6
 painted	dk3
-painter	n4
+painter	ni4
 painterly	j8
 painters	p6
 paintier	c9
@@ -106006,7 +106006,7 @@ paints	ps5
 paintwork	n7
 paintworks	pV9
 painty	j9
-pair	npv3
+pair	npvi3
 pair-oar	?9
 paired	dk5
 pairing	ng5
@@ -106025,7 +106025,7 @@ pajamas	n5@AC
 pakora	n9
 pakoras	p9
 pal	nv5
-palace	n3
+palace	ni3
 palaces	p5
 paladin	n8
 paladins	p8
@@ -106166,11 +106166,11 @@ palingenetic	j9
 palings	p7
 palinode	n9
 palinodes	p9
-palisade	n7
+palisade	ni7
 palisaded	j9
 palisades	p7
 palish	j8
-pall	nv5
+pall	nvi5
 pall-mall	n9
 palladic	j9
 palladium	nm7
@@ -106200,10 +106200,10 @@ pallidness	nm8
 palling	g5
 pallium	n9
 palliums	p9
-pallor	nm4
+pallor	nmi4
 palls	ps5
 pally	j8
-palm	nv4
+palm	nvi4
 palmaceous	j9
 palmar	j9
 palmary	j9
@@ -106367,7 +106367,7 @@ panegyrize	v9@AZC
 panegyrized	dk9@AZC
 panegyrizes	s9@AZC
 panegyrizing	g9@AZC
-panel	nv5
+panel	nvi5
 paneled	dkj5
 paneling	ng5
 panelings	p5@A
@@ -106389,7 +106389,7 @@ panfry	v9
 panfrying	g9
 panful	n9
 panfuls	p9
-pang	n4
+pang	ni4
 panga	n9
 pangas	p9
 pangeneses	p9
@@ -106489,7 +106489,7 @@ pantomimist	n8
 pantomimists	p8
 pantos	p8
 pantries	p5
-pantry	n4
+pantry	ni4
 pants	nps5
 pantsuit	n7
 pantsuits	p7
@@ -106643,7 +106643,7 @@ paradisiac	j9
 paradisiacal	j9
 parados	n9
 paradoses	p9
-paradox	n5
+paradox	ni5
 paradoxes	p5
 paradoxical	j5
 paradoxically	r5
@@ -106788,7 +106788,7 @@ paranormal	j7
 paranormally	r9
 paranymph	n9
 paranymphs	p9
-parapet	n7
+parapet	ni7
 parapeted	j9
 parapets	p7
 paraph	n9
@@ -106878,7 +106878,7 @@ parbuckle	v9
 parbuckled	dk9
 parbuckles	s9
 parbuckling	g9
-parcel	nv4
+parcel	nvi4
 parceled	dk5
 parceling	ng5
 parcelled	dk5
@@ -106912,7 +106912,7 @@ paregmenon	n9
 paregoric	nm8
 pareira	n9
 pareiras	p9
-parent	nvj4
+parent	nvji4
 parentage	nm5
 parental	j5
 parented	dk5
@@ -106971,7 +106971,7 @@ parimutuels	p8
 paring	ng5
 parings	p7
 paripinnate	j9
-parish	n4
+parish	ni4
 parish-pump	?9
 parishad	n9
 parishes	p5
@@ -106979,7 +106979,7 @@ parishioner	n5
 parishioners	p5
 parities	p5
 parity	n5
-park	nv3
+park	nvi3
 parka	n5
 parkade	n9
 parkades	p9
@@ -107014,11 +107014,11 @@ parliamentarianism	n9
 parliamentarians	p7
 parliamentary	j5
 parliaments	p5
-parlor	n4@ACD
+parlor	ni4@ACD
 parlormaid	n9@AD
 parlormaids	p9@AD
 parlors	p5@ACD
-parlour	n3@BZCD
+parlour	ni3@BZCD
 parlourmaid	n9@BZCD
 parlourmaids	p9@BZCD
 parlours	p5@BZCD
@@ -107061,7 +107061,7 @@ parotic	j9
 parotid	j8
 parotitis	n9
 parotitises	p9
-paroxysm	n7
+paroxysm	ni7
 paroxysmal	j8
 paroxysms	p7
 parquet	nvm6
@@ -107105,7 +107105,7 @@ parsing	g5
 parsley	nm5
 parsnip	n5
 parsnips	p5
-parson	n5
+parson	ni5
 parsonage	n4
 parsonages	p5
 parsons	p5
@@ -107198,7 +107198,7 @@ partizans	pV5
 partlet	n9
 partlets	p9
 partly	r3
-partner	nv4
+partner	nvi4
 partnered	dk5
 partnering	g5
 partners	ps5
@@ -107217,7 +107217,7 @@ parturifacient	n9
 parturifacients	p9
 parturition	nm7
 partway	r6
-party	nvjr2
+party	nvjri2
 party-pooper	?7
 partyer	n9
 partyers	p9
@@ -107264,7 +107264,7 @@ passacaglia	n9
 passacaglias	p9
 passade	n9
 passades	p9
-passage	n3
+passage	ni3
 passages	p4
 passageway	n5
 passageways	p5
@@ -107420,7 +107420,7 @@ pataca	n9
 patacas	p9
 patagia	p9
 patagium	n9
-patch	nv4
+patch	nvi4
 patched	dk5
 patches	ps4
 patchier	c6
@@ -107470,7 +107470,7 @@ paternoster	n8
 paternosters	p8
 paters	p9
 pates	p5
-path	n3
+path	ni3
 pathbreaking	j?8
 pathetic	j5
 pathetically	r5
@@ -107551,7 +107551,7 @@ patrilocal	j9
 patrimonial	j7
 patrimonies	p5
 patrimony	n5
-patriot	n5
+patriot	ni5
 patriotic	j5
 patriotically	r6
 patriotism	nm5
@@ -107571,10 +107571,10 @@ patrology	n9
 patrols	ps5
 patrolwoman	n6
 patrolwomen	p6
-patron	n4
+patron	ni4
 patronage	n5
 patronages	p5
-patroness	n8
+patroness	ni8
 patronesses	p8
 patronisation	n9@BD
 patronisations	p9@BD
@@ -107610,7 +107610,7 @@ pattens	p9
 patter	nv5
 pattered	dk5
 pattering	g5
-pattern	nv4
+pattern	nvi4
 patterned	dkj5
 patterning	g5
 patterns	ps5
@@ -107644,7 +107644,7 @@ pauperized	dk7@AZC
 pauperizes	s7@AZC
 pauperizing	g7@AZC
 paupers	p5
-pause	nv3
+pause	nvi3
 paused	dk3
 pauses	ps5
 pausing	g4
@@ -107654,7 +107654,7 @@ pavanes	p9
 pavans	p9
 pave	v5
 paved	dkj5
-pavement	n4
+pavement	ni4
 pavements	p5
 paver	n8
 pavers	p8
@@ -107805,7 +107805,7 @@ peart	j9
 pearter	c9
 peartest	u9
 peas	p5
-peasant	nj4
+peasant	nji4
 peasantry	nm7
 peasants	p4
 pease	pV5
@@ -107883,7 +107883,7 @@ peculiarised	dk9@BD
 peculiarises	s9@BD
 peculiarising	g9@BD
 peculiarities	p5
-peculiarity	n5
+peculiarity	ni5
 peculiarize	v9@AZC
 peculiarized	dk9@AZC
 peculiarizes	s9@AZC
@@ -107928,7 +107928,7 @@ pederast	n7
 pederastic	j9@A
 pederasts	p7
 pederasty	nm7
-pedestal	n5
+pedestal	ni5
 pedestals	p5
 pedestrian	nj5
 pedestrianisation	n8@BD
@@ -108049,7 +108049,7 @@ peewee	nj7
 peewees	p7
 peewit	n8
 peewits	p8
-peg	nv5
+peg	nvi5
 pegboard	n8
 pegboards	p8
 pegged	dk5
@@ -108150,7 +108150,7 @@ pemicans	p9
 pemmican	nm8
 pemphigus	n9
 pemphiguses	p9
-pen	nv3
+pen	nvi3
 pen-pusher	n9
 pen-pushers	p9
 penal	j5
@@ -108274,7 +108274,7 @@ pennoncel	n9
 pennoncels	p9
 pennoned	j9
 pennons	p7
-penny	n4
+penny	ni4
 penny-a-liner	n9
 penny-a-liners	p9
 penny-ante	?9
@@ -108503,7 +108503,7 @@ perceptivity	n9
 percepts	p9
 perceptual	j7
 perceptually	r8
-perch	npv4
+perch	npvi4
 perchance	r5
 perched	dk4
 perches	ps5
@@ -108604,7 +108604,7 @@ perforator	n9
 perforators	p9
 perforce	r7
 perform	v4
-performance	n4
+performance	ni4
 performance-enhancing	?9
 performances	p5
 performant	j8
@@ -108706,7 +108706,7 @@ perineum	n8
 perineuria	p9
 perineuritis	n9
 perineurium	n9
-period	no3
+period	noi3
 periodate	n9
 periodates	p9
 periodic	j5
@@ -108970,7 +108970,7 @@ persistently	r5
 persisting	g5
 persists	s5
 persnickety	j7
-person	n2
+person	ni2
 person-to-person	jr9
 persona	n5
 personable	j5
@@ -108990,7 +108990,7 @@ personalising	g5@BD
 personalism	n9
 personalisms	p9
 personalities	p5
-personality	n4
+personality	ni4
 personalization	n8
 personalizations	p8@AZC
 personalize	v5@AZC
@@ -109042,7 +109042,7 @@ persuaders	p8
 persuades	s5
 persuading	g5
 persuasible	j9
-persuasion	n4
+persuasion	ni4
 persuasions	p5
 persuasive	j5
 persuasively	r5
@@ -109080,7 +109080,7 @@ pertussal	j9
 pertussis	nm8
 peruke	n8
 perukes	p8
-perusal	n5
+perusal	ni5
 perusals	p5
 peruse	v5
 perused	dk5
@@ -109206,7 +109206,7 @@ petiolules	p9
 petit	j9
 petite	nj5
 petites	p5
-petition	nv5
+petition	nvi5
 petitionary	j8
 petitioned	dk5
 petitioner	n7
@@ -109277,7 +109277,7 @@ petunia	n5
 petunias	p5
 petuntse	n9
 petuntses	p9
-pew	no4
+pew	noi4
 pewee	n7
 pewees	p7
 pewit	n8
@@ -109652,7 +109652,7 @@ phoniness	nm7
 phoning	g5
 phonogram	n9
 phonograms	p9
-phonograph	n5
+phonograph	ni5
 phonographic	j8
 phonographies	p9
 phonographs	p5
@@ -109815,7 +109815,7 @@ photogram	n9
 photogrammetries	p9
 photogrammetry	n9
 photograms	p9
-photograph	nv4
+photograph	nvi4
 photographed	dk5
 photographer	n5
 photographers	p5
@@ -109954,7 +109954,7 @@ photovoltaic	j8
 photozincography	n9
 phr.	a9
 phrasal	j7
-phrase	nv4
+phrase	nvi4
 phrasebook	n8
 phrasebooks	p8
 phrased	dk5
@@ -110105,8 +110105,8 @@ pianissimo	njr7
 pianissimos	p7
 pianist	n5
 pianists	p5
-piano	njr4
-pianoforte	n4
+piano	njri4
+pianoforte	ni4
 pianofortes	p7
 pianola	n8
 pianolas	p8
@@ -110217,7 +110217,7 @@ pictographs	p7
 pictorial	nj5
 pictorially	r7
 pictorials	p5
-picture	nv2
+picture	nvi2
 picture-perfect	?9
 picture-postcard	?9
 pictured	dk5
@@ -110249,7 +110249,7 @@ pie	n4
 pie-eyed	j8
 piebald	nj7
 piebalds	p7
-piece	nv2
+piece	nvi2
 pieced	dk5
 piecemeal	jr5
 pieces	ps3
@@ -110269,7 +110269,7 @@ pieds-à-terre	?8
 pieing	g7
 pieplant	n9
 pieplants	p9
-pier	n4
+pier	ni4
 pierce	v5
 pierced	dkj5
 pierces	s5
@@ -110392,7 +110392,7 @@ pilch	n9
 pilchard	n7
 pilchards	p7
 pilches	p9
-pile	nv4
+pile	nvi4
 pile-up	n8
 pile-ups	p8
 pilea	p9
@@ -110438,7 +110438,7 @@ pillager	n8
 pillagers	p8
 pillages	s5
 pillaging	ng5
-pillar	n4
+pillar	ni4
 pillared	j8
 pillars	p5
 pillbox	n7
@@ -110456,7 +110456,7 @@ pilloried	dk7
 pillories	ps7
 pillory	nv7
 pillorying	g7
-pillow	nv4
+pillow	nvi4
 pillowcase	n5
 pillowcases	p5
 pillowed	dk5
@@ -110472,7 +110472,7 @@ pilocarpines	p9
 pilose	j9
 pilosities	p9
 pilosity	n9
-pilot	nvjr4
+pilot	nvjri4
 pilotage	n9
 pilotages	p9
 piloted	dk5
@@ -110504,7 +110504,7 @@ pimplier	c5
 pimpliest	u5
 pimply	j5
 pimps	ps6
-pin	nv4
+pin	nvi4
 pin-striped	?8
 pin-up	n8
 pin-ups	p8
@@ -110640,7 +110640,7 @@ pinspotters	p9
 pinstripe	nj6
 pinstriped	j7
 pinstripes	p6
-pint	n4
+pint	ni4
 pint-size	j8
 pint-sized	j8
 pinta	n9
@@ -110685,7 +110685,7 @@ pip	nv2
 pip-squeak	n8
 pipage	n9
 pipages	p9
-pipe	nv3
+pipe	nvi3
 piped	dk5
 pipeful	n9
 pipefuls	p9
@@ -110746,7 +110746,7 @@ pirana	nV9
 piranas	pV9
 piranha	np5
 piranhas	p5
-pirate	nv4
+pirate	nvi4
 pirated	dk5
 pirates	ps4
 piratic	j9
@@ -110820,7 +110820,7 @@ pistes	p8
 pistil	n7
 pistillate	j7
 pistils	p7
-pistol	n4
+pistol	ni4
 pistol-whip	v7
 pistol-whipped	dk7
 pistol-whipping	g7
@@ -110832,7 +110832,7 @@ pistoles	p9
 pistols	p4
 piston	n5
 pistons	p5
-pit	nv3
+pit	nvi3
 pit-a-pat	r8
 pita	n7
 pitanga	n9
@@ -110983,7 +110983,7 @@ placatingly	r9
 placation	nm7
 placative	j9
 placatory	j8
-place	nv1
+place	nvi1
 placebo	n6
 placebos	p6
 placed	dkj2
@@ -111087,7 +111087,7 @@ plait	nv7
 plaited	dk7
 plaiting	g7
 plaits	ps7
-plan	nv3
+plan	nvi3
 planar	j5
 planarian	n9
 planarians	p9
@@ -111103,7 +111103,7 @@ planeload	np8
 planer	n8
 planers	p8
 planes	ps5
-planet	n4
+planet	ni4
 planet-struck	?9
 planetaria	pV5
 planetarium	n5
@@ -111154,7 +111154,7 @@ plantain-eater	n9
 plantain-eaters	p9
 plantains	p5
 plantar	j8
-plantation	n5
+plantation	ni5
 plantations	p5
 planted	dk4
 planter	n5
@@ -111251,7 +111251,7 @@ platens	p7
 plater	n9
 platers	p9
 plates	ps4
-platform	nv5
+platform	nvi5
 platformed	dk5
 platformer	n9
 platforming	g5
@@ -111396,7 +111396,7 @@ playwritings	p9
 plaza	n5
 plazas	p5
 plc	a9
-plea	n5
+plea	ni5
 plea-bargain	v6
 pleach	v9
 pleached	dk9
@@ -111814,7 +111814,7 @@ pochard	n9
 pochards	p9
 pock	n7
 pocked	j8
-pocket	nvj2
+pocket	nvji2
 pocket-size	j9
 pocket-sized	j8
 pocketbook	njr5
@@ -111871,7 +111871,7 @@ poe	n9@BZCD
 poem	n5
 poems	p5
 poesy	nm7
-poet	n4
+poet	ni4
 poet.	a9
 poetaster	n8
 poetasters	p8
@@ -111924,7 +111924,7 @@ poinciana	n8
 poincianas	p8
 poinsettia	n5
 poinsettias	p5
-point	nv2
+point	nvi2
 point-and-click	?9
 point-blank	jr5
 point-device	?9
@@ -111974,7 +111974,7 @@ poke	nv5
 pokeberries	p9
 pokeberry	n9
 poked	dk5
-poker	n4
+poker	ni4
 poker-faced	j7
 pokers	p5
 pokes	ps5
@@ -112071,7 +112071,7 @@ poleyn	n9
 poleyns	p9
 police	npv3
 policed	dk5
-policeman	n4
+policeman	ni4
 policemen	p5
 polices	s5
 policewoman	n5
@@ -112508,7 +112508,7 @@ pontonier	n9
 pontoniers	p9
 pontoon	n5
 pontoons	p5
-pony	nv4
+pony	nvi4
 pony-trekking	n9
 ponying	g8
 ponytail	n6
@@ -112537,7 +112537,7 @@ poohs	ps7
 pooing	g8
 pooka	n9
 pookas	p9
-pool	nv3
+pool	nvi3
 pooled	dk5
 pooling	g5
 poolroom	n8
@@ -112622,7 +112622,7 @@ poppyheads	p9
 pops	ps5
 popsock	n9
 poptastic	j9
-populace	n5
+populace	ni5
 populaces	p5
 popular	j4
 popularisation	n7@BD
@@ -112661,7 +112661,7 @@ porbeagle	n9
 porbeagles	p9
 porcelain	n5
 porcelains	p5
-porch	n4
+porch	ni4
 porches	p5
 porcine	j7
 porcupine	n5
@@ -112758,7 +112758,7 @@ porterhouse	n7
 porterhouses	p7
 porters	p5
 portfire	n9
-portfolio	n5
+portfolio	ni5
 portfolios	p5
 porthole	n5
 portholes	p5
@@ -112768,7 +112768,7 @@ porticos	pV5
 portiere	nV8
 portieres	pV8
 porting	g5
-portion	nv4
+portion	nvi4
 portioned	dk5
 portioning	g5
 portions	ps5
@@ -112783,7 +112783,7 @@ portmanteaus	p7
 portmanteaux	pV7
 portobello	n8
 portobellos	p8
-portrait	n3
+portrait	ni3
 portraitist	n7
 portraitists	p7
 portraits	p5
@@ -112821,7 +112821,7 @@ posing	g5
 posit	v7
 posited	dk7
 positing	g7
-position	nv3
+position	nvi3
 positional	j5
 positioned	dk5
 positioner	n9
@@ -112867,7 +112867,7 @@ possessory	j9
 posset	n9
 possets	p9
 possibilities	p5
-possibility	n3
+possibility	ni3
 possible	nj2
 possibles	p5
 possibly	r3
@@ -113066,7 +113066,7 @@ postwar	j6
 postwoman	n8
 postwomen	p8
 posy	n5
-pot	nv4
+pot	nvi4
 pot-au-feu	n9
 pot-valiant	?9
 potability	nm8
@@ -113462,7 +113462,7 @@ pre-teens	p9
 pre-war	?9
 preach	v5
 preached	dk5
-preacher	n4
+preacher	ni4
 preachers	p5
 preaches	s5
 preachier	c7
@@ -114292,7 +114292,7 @@ preselects	s9
 presell	v9
 preselling	g9
 presells	s9
-presence	n3
+presence	ni3
 presences	p5
 present	nvj2
 present-day	j6
@@ -114310,7 +114310,7 @@ presenteeism	n9
 presenter	n5
 presenters	p8
 presentient	j9
-presentiment	n7
+presentiment	ni7
 presentiments	p7
 presenting	g5
 presently	r2
@@ -114445,7 +114445,7 @@ presume	v4
 presumed	dk5
 presumes	s5
 presuming	g5
-presumption	n5
+presumption	ni5
 presumptions	p5
 presumptive	j7
 presumptively	r9
@@ -114465,7 +114465,7 @@ pretax	j8
 preteach	v9
 preteen	nj7
 preteens	p7
-pretence	n4@BZCD
+pretence	ni4@BZCD
 pretences	p5@BZCD
 pretend	vj4
 pretended	dkj4
@@ -114615,7 +114615,7 @@ priapean	j9
 priapic	j8
 priapism	n9
 priapisms	p9
-price	nv4
+price	nvi4
 price-cutting	?9
 price-fixing	n9
 priced	dk5
@@ -114657,7 +114657,7 @@ pried	dk5
 prier	n8
 priers	p8
 pries	ps5
-priest	n4
+priest	ni4
 priest-ridden	?9
 priestcraft	n9
 priestcrafts	p9
@@ -114752,7 +114752,7 @@ primulaceous	j9
 primulas	p8
 primus	n9
 primuses	p9
-prince	n4
+prince	ni4
 prince's-feather	n9
 princedom	n8
 princedoms	p8
@@ -114765,7 +114765,7 @@ princely	j6
 princes	p5
 princess	n5
 princesses	p5
-principal	nj4
+principal	nji4
 principalities	p5
 principality	n5
 principally	r4
@@ -114846,7 +114846,7 @@ prismoid	n9
 prismoids	p9
 prisms	p5
 prison	n3
-prisoner	n3
+prisoner	ni3
 prisoners	p4
 prisons	p5
 prissier	c6
@@ -114891,7 +114891,7 @@ privets	p7
 privier	c5
 privies	p5
 priviest	u5
-privilege	nv4
+privilege	nvi4
 privileged	dkj5
 privileges	ps5
 privileging	g5
@@ -114957,7 +114957,7 @@ probing	ngj5
 probings	p8
 probiotic	n9
 probity	nm7
-problem	n4
+problem	ni4
 problem-solving	?9
 problematic	j5
 problematical	j7
@@ -114998,7 +114998,7 @@ processable	j8
 processed	dk5
 processes	ps5
 processing	ng5
-procession	nv4
+procession	nvi4
 processional	nj5
 processionals	p5
 processioned	dk5
@@ -115107,7 +115107,7 @@ produces	s5
 producible	j8
 producing	g5
 product	n5
-production	n5
+production	ni5
 productions	p5
 productive	j5
 productively	r7
@@ -115138,7 +115138,7 @@ professed	dkj4
 professedly	r8
 professes	s5
 professing	g5
-profession	n4
+profession	ni4
 professional	nj4
 professionalisation	n8@BD
 professionalisations	pV9@BD
@@ -115156,7 +115156,7 @@ professionalizing	g8@AZC
 professionally	r5
 professionals	p5
 professions	p5
-professor	n2
+professor	ni2
 professorate	n9
 professorates	p9
 professorial	j7
@@ -115576,7 +115576,7 @@ prophesiers	p8
 prophesies	ps5
 prophesy	nv5
 prophesying	g5
-prophet	n5
+prophet	ni5
 prophetess	n7
 prophetesses	p7
 prophetic	j5
@@ -115620,7 +115620,7 @@ proportionately	r7
 proportioned	dk5
 proportioning	gm5
 proportions	ps5
-proposal	n4
+proposal	ni4
 proposals	p5
 propose	v4
 proposed	dk4
@@ -115653,7 +115653,7 @@ proprietaries	p5
 proprietarily	r9
 proprietary	nj5
 proprieties	n8
-proprietor	n5
+proprietor	ni5
 proprietorial	j8
 proprietorially	r8
 proprietors	p5
@@ -115718,7 +115718,7 @@ prosecute	v5
 prosecuted	dk5
 prosecutes	s5
 prosecuting	g5
-prosecution	n5
+prosecution	ni5
 prosecutions	p5
 prosecutor	n5
 prosecutorial	j8
@@ -115767,7 +115767,7 @@ prosopopeia	nV9@AC
 prosopopeias	pV9@AC
 prosopopoeia	n9
 prosopopoeias	p9
-prospect	nv3
+prospect	nvi3
 prospected	dk5
 prospecting	g5
 prospective	j5
@@ -116011,7 +116011,7 @@ provider	n5
 providers	p7
 provides	s5
 providing	go5
-province	n5
+province	ni5
 provinces	p5
 provincial	nj5
 provincialisation	n9@BD
@@ -116060,7 +116060,7 @@ provost	n6
 provosts	p6
 provostship	n9
 provostships	p9
-prow	n4
+prow	ni4
 prowess	nm5
 prowl	nv5
 prowled	dk5
@@ -116430,7 +116430,7 @@ puerility	nm7
 puerperal	j8
 puerperia	p9
 puerperium	n9
-puff	nv4
+puff	nvi4
 puffball	n7
 puffballs	p7
 puffed	dkj5
@@ -116527,7 +116527,7 @@ pulpier	c7
 pulpiest	u7
 pulpiness	nm8
 pulping	g5
-pulpit	n4
+pulpit	ni4
 pulpiteer	n9
 pulpiteers	p9
 pulpits	p5
@@ -116549,7 +116549,7 @@ pulsations	p5
 pulsator	n9
 pulsators	p9
 pulsatory	j9
-pulse	nv4
+pulse	nvi4
 pulsed	dk5
 pulses	ps5
 pulsimeter	n9
@@ -116584,7 +116584,7 @@ pummelling	g5
 pummelo	n9
 pummelos	p9
 pummels	s5
-pump	nv4
+pump	nvi4
 pump-action	?9
 pump-priming	?9
 pumped	dkj5
@@ -116702,7 +116702,7 @@ pupate	v8
 pupated	dk8
 pupates	s8
 pupating	g8
-pupil	n4
+pupil	ni4
 pupilage	n9
 pupilages	p9
 pupillage	n9
@@ -116807,7 +116807,7 @@ purported	dk5
 purportedly	r7
 purporting	g5
 purports	s5
-purpose	nv2
+purpose	nvi2
 purpose-built	j9
 purposed	dk5
 purposeful	j5
@@ -116833,7 +116833,7 @@ purr	nv5
 purred	dk5
 purring	gm5
 purrs	ps5
-purse	nv4
+purse	nvi4
 pursed	dk5
 purser	n6
 pursers	p6
@@ -117353,7 +117353,7 @@ quantitations	pV9
 quantitative	j5
 quantitatively	r8
 quantities	p5
-quantity	n3
+quantity	ni3
 quantization	n8@AZC
 quantizations	pV9@AZC
 quantize	v8@AZC
@@ -117392,7 +117392,7 @@ quarryings	p9
 quart	n5
 quartan	nj9
 quartans	p9
-quarter	nvj3
+quarter	nvji3
 quarter-final	n9
 quarter-finals	p9
 quarter-hour	n9
@@ -117549,7 +117549,7 @@ quested	dk5
 quester	n9
 questers	p9
 questing	gm5
-question	nv2
+question	nvi2
 questionabilities	p9
 questionability	n9
 questionable	j5
@@ -117843,7 +117843,7 @@ rabbinism	n9
 rabbinisms	p9
 rabbins	p9
 rabbis	p5
-rabbit	npv3
+rabbit	npvi3
 rabbited	dk8
 rabbitfish	n9
 rabbiting	g5
@@ -117865,7 +117865,7 @@ rabidness	nm8
 rabies	nm5
 raccoon	np5
 raccoons	p5
-race	nv3
+race	nvi3
 racecard	n9
 racecourse	n7
 racecourses	p7
@@ -117910,7 +117910,7 @@ racing	ngm5
 racism	nm5
 racist	nj5
 racists	p5
-rack	nv5
+rack	nvi5
 rack-rent	nv9
 rack-rented	dk9
 rack-renting	g9
@@ -118110,13 +118110,13 @@ rafflesia	n9
 rafflesias	p9
 raffling	g5
 raffs	p9
-raft	nv3
+raft	nvi3
 rafted	dk5
 rafter	n5
 rafters	p5
 rafting	ngm5
 rafts	ps5
-rag	nv4
+rag	nvi4
 raga	n7
 ragamuffin	n5
 ragamuffins	p5
@@ -118166,7 +118166,7 @@ raider	n5
 raiders	p5
 raiding	gj5
 raids	ps5
-rail	npv4
+rail	npvi4
 railcar	n8
 railcard	n8
 railcards	p8
@@ -118188,7 +118188,7 @@ railroaders	p8
 railroading	ngm5
 railroads	ps5
 rails	ps5
-railway	n4
+railway	ni4
 railwayman	n8
 railwaymen	p8
 railways	p5
@@ -118386,7 +118386,7 @@ randy	j7
 ranee	n8
 ranees	p8
 rang	d3
-range	nv4
+range	nvi4
 ranged	dk4
 rangefinder	n8
 rangefinders	p8
@@ -118561,7 +118561,7 @@ rasterized	dk?9
 rasterizes	s9@AZC
 rasterizing	g9@AZC
 rasters	p9
-rat	nv4
+rat	nvi4
 rat-a-tat	n9
 rat-a-tat-tat	n9
 rat-arsed	?9
@@ -118587,7 +118587,7 @@ ratchet	nv7
 ratcheted	dk7
 ratcheting	g7
 ratchets	ps7
-rate	nv3
+rate	nvi3
 rateable	j9
 rated	dk5
 ratel	n9
@@ -118626,7 +118626,7 @@ ratiocination	nm8
 ratiocinative	j9
 ratiocinator	n9
 ratiocinators	p9
-ration	nv5
+ration	nvi5
 rational	nj4
 rationale	n5
 rationales	p5
@@ -118784,7 +118784,7 @@ rawhide	nm7
 rawinsonde	n9
 rawinsondes	p9
 rawness	nm7
-ray	n4
+ray	ni4
 rayless	j9
 rayon	nm5
 rays	p4
@@ -118933,7 +118933,7 @@ readdress	v8
 readdressed	dk8
 readdresses	s8
 readdressing	g8
-reader	n4
+reader	ni4
 readers	p5
 readership	n5
 readerships	p6
@@ -119436,7 +119436,7 @@ recentness	nm8
 recept	n9
 receptacle	n5
 receptacles	p5
-reception	n4
+reception	ni4
 receptionist	n5
 receptionists	p5
 receptions	p5
@@ -119622,7 +119622,7 @@ recoins	s9
 recollect	v4
 recollected	dk4
 recollecting	g5
-recollection	n4
+recollection	ni4
 recollections	p4
 recollects	s5
 recolonisation	nm8@BD
@@ -119660,7 +119660,7 @@ recommences	s7
 recommencing	g7
 recommend	v4
 recommendable	j8
-recommendation	n5
+recommendation	ni5
 recommendations	p5
 recommendatory	j9
 recommended	dk4
@@ -119877,7 +119877,7 @@ recovered	dkj3
 recoveries	p5
 recovering	gj4
 recovers	s5
-recovery	n4
+recovery	ni4
 recreance	n9
 recreances	p9
 recreancies	p9
@@ -120351,7 +120351,7 @@ reekiest	u9
 reeking	g5
 reeks	ps5
 reeky	j9
-reel	nv5
+reel	nvi5
 reelable	j9
 reelect	v5
 reelected	dk5
@@ -120761,7 +120761,7 @@ refuges	p5
 refulgence	nm7
 refulgent	j7
 refulgently	r9
-refund	nv5
+refund	nvi5
 refundable	j6
 refunded	dk5
 refunding	g5
@@ -120776,7 +120776,7 @@ refurnish	v7
 refurnished	dk7
 refurnishes	s7
 refurnishing	g7
-refusal	n5
+refusal	ni5
 refusals	p5
 refuse	nvjrm3
 refused	dk3
@@ -120871,7 +120871,7 @@ regilt	dk9
 regime	n5
 regimen	n5
 regimens	p5
-regiment	nv4
+regiment	nvi4
 regimental	j5
 regimentals	p9
 regimentation	nm7
@@ -120879,7 +120879,7 @@ regimented	dkj5
 regimenting	g5
 regiments	ps5
 regimes	p5
-region	n4
+region	ni4
 regional	nj5
 regionalism	n7
 regionalisms	p7
@@ -121334,12 +121334,12 @@ relater	n8
 relaters	p8
 relates	s5
 relating	g5
-relation	n4
+relation	ni4
 relational	j5
 relations	p?3
 relationship	n5
 relationships	p5
-relative	nj4
+relative	nji4
 relatively	r5
 relativeness	n9
 relativenesses	p9
@@ -121509,14 +121509,14 @@ relying	g5
 rem	n8
 remade	dkm6
 remain	v3
-remainder	nv4
+remainder	nvi4
 remaindered	dk7
 remaindering	g8
 remainderman	n9
 remainders	ps5
 remained	dk2
 remaining	gj4
-remains	ns3
+remains	nsi3
 remake	nv6
 remakes	ps6
 remaking	g6
@@ -121726,7 +121726,7 @@ remounting	g7
 remounts	ps7
 removable	j5
 removably	r9
-removal	n4
+removal	ni4
 removals	p5
 remove	nv4
 removed	dkj3
@@ -121951,7 +121951,7 @@ repass	v9
 repassed	dk9
 repasses	s9
 repassing	g9
-repast	n7
+repast	ni7
 repasts	p7
 repatriate	nv5
 repatriated	dk5
@@ -122026,7 +122026,7 @@ repertories	p7
 repertory	n7
 repetend	n9
 repetends	p9
-repetition	n4
+repetition	ni4
 repetitions	p5
 repetitious	j5
 repetitiously	r8
@@ -122159,7 +122159,7 @@ reprehensibly	r7
 reprehension	nm8
 represent	v4
 representable	j9
-representation	n5
+representation	ni5
 representational	j7
 representationalism	n9
 representationalisms	p9
@@ -122475,7 +122475,7 @@ reseller	n8
 resellers	p8
 reselling	g7
 resells	s7
-resemblance	n4
+resemblance	ni4
 resemblances	p5
 resemble	v5
 resembled	dk5
@@ -122639,7 +122639,7 @@ resoluble	j9
 resolute	j4
 resolutely	r4
 resoluteness	nm7
-resolution	n3
+resolution	ni3
 resolutions	p5
 resolutive	j9
 resolvabilities	p9
@@ -122675,7 +122675,7 @@ resounded	dk5
 resounding	gj5
 resoundingly	r6
 resounds	s5
-resource	nv5
+resource	nvi5
 resourced	dk5
 resourceful	j5
 resourcefully	r7
@@ -122891,7 +122891,7 @@ resubscribe	v8
 resubscribed	dk8
 resubscribes	s8
 resubscribing	g8
-result	nv3
+result	nvi3
 resultant	nj5
 resultants	p5
 resultative	j9
@@ -122930,7 +122930,7 @@ resurging	g9
 resurrect	v5
 resurrected	dk5
 resurrecting	g5
-resurrection	n5
+resurrection	ni5
 resurrectionism	n9
 resurrectionisms	p9
 resurrectionist	n9
@@ -123297,7 +123297,7 @@ reuse	nv5
 reused	dk5
 reuses	ps7
 reusing	g7
-rev	nva4
+rev	nvai4
 rev.	a8
 revalidate	v9
 revalidated	dk9
@@ -123342,7 +123342,7 @@ revegetates	s9
 revegetating	g9
 reveille	nm7
 revel	nv5
-revelation	n5
+revelation	ni5
 revelationist	n9
 revelationists	p9
 revelations	p5
@@ -123393,7 +123393,7 @@ reverence	nvm5
 reverenced	dk5
 reverences	s5
 reverencing	g5
-reverend	nj4
+reverend	nji4
 reverends	p7
 reverent	j5
 reverential	j7
@@ -123412,7 +123412,7 @@ revering	g5
 revers	np8
 reversal	n5
 reversals	p5
-reverse	nvj5
+reverse	nvji5
 reversed	dk5
 reversely	r8
 reverser	n9
@@ -123561,7 +123561,7 @@ revolutions	p5
 revolvable	j8
 revolve	v5
 revolved	dk5
-revolver	n4
+revolver	ni4
 revolvers	p5
 revolves	s5
 revolving	gm5
@@ -123802,7 +123802,7 @@ riant	j9
 rias	p9
 riata	n9
 riatas	p9
-rib	nv5
+rib	nvi5
 ribald	j6
 ribaldry	nm7
 riband	n9
@@ -123889,7 +123889,7 @@ riddance	nm5
 ridded	dkV5
 ridden	k5
 ridding	g5
-riddle	nv5
+riddle	nvi5
 riddled	dkj5
 riddler	n8
 riddlers	p8
@@ -123897,7 +123897,7 @@ riddles	ps5
 riddling	gm5
 ride	nv3
 rident	j9
-rider	n5
+rider	ni5
 riderless	j8
 riders	p5
 ridership	nm8
@@ -124171,7 +124171,7 @@ ripped	dkj5
 ripper	n7
 rippers	p7
 ripping	gj5
-ripple	nv5
+ripple	nvi5
 rippled	dk5
 ripples	ps5
 ripplet	n9
@@ -124253,7 +124253,7 @@ riv	aV8
 riv.	a8
 rivage	n9
 rivages	p9
-rival	nvj5
+rival	nvji5
 rivaled	dk5
 rivaling	g5
 rivalled	dk5
@@ -124264,7 +124264,7 @@ rivals	ps5
 rive	v8
 rived	dk7
 riven	kV7
-river	n2
+river	ni2
 riverbank	n8
 riverbanks	p8
 riverbed	n6
@@ -124306,7 +124306,7 @@ roach	npv5
 roached	dk7
 roaches	ps5
 roaching	g7
-road	n2
+road	ni2
 roadabilities	p9
 roadability	n9
 roadbed	n7
@@ -124332,7 +124332,7 @@ roadrunners	p6
 roads	p3
 roadshow	n7
 roadshows	p8
-roadside	nj5
+roadside	nji5
 roadsides	p5
 roadstead	n9
 roadsteads	p9
@@ -124372,7 +124372,7 @@ robalos	p9
 roband	n9
 robands	p9
 robbed	dk5
-robber	n5
+robber	ni5
 robberies	p5
 robbers	p4
 robbery	n5
@@ -124470,7 +124470,7 @@ rockweeds	p9
 rocky	j5
 rococo	njm7
 rocs	p9
-rod	n4
+rod	ni4
 rode	d4
 rodent	njr5
 rodenticide	n9
@@ -124633,7 +124633,7 @@ rontgens	pV9
 roo	n9
 rood	n7
 roods	p7
-roof	nv3
+roof	nvi3
 roofed	dkj5
 roofer	n7
 roofers	p7
@@ -124660,7 +124660,7 @@ rookiest	u9
 rooking	g5
 rooks	ps5
 rooky	j9
-room	nv1
+room	nvi1
 roomed	dk5
 roomer	n7
 roomers	p7
@@ -124712,7 +124712,7 @@ rootstocks	p9
 rootsy	j9
 rooves	pV5
 ropable	j9
-rope	nv3
+rope	nvi3
 ropeable	j5
 roped	dk5
 ropedancer	n9
@@ -124967,14 +124967,14 @@ rousted	dk8
 rousting	g8
 rousts	s8
 rout	nv5
-route	nv5
+route	nvi5
 routed	dk5
 routeman	n9
 routemen	p9
 router	n5
 routers	p8
 routes	ps5
-routine	nj5
+routine	nji5
 routinely	r5
 routines	p5
 routing	gm5
@@ -124997,7 +124997,7 @@ rover	n7
 rovers	p7
 roves	s7
 roving	gj6
-row	nv3
+row	nvi3
 rowan	n8
 rowans	p8
 rowboat	n5
@@ -125195,7 +125195,7 @@ ruffs	ps5
 rufiyaa	n9
 rufiyaas	p9
 rufous	j9
-rug	n4
+rug	ni4
 rugby	nm5
 rugged	j5
 ruggeder	c5
@@ -125288,7 +125288,7 @@ rumoring	g5@ACD
 rumormonger	n8@AD
 rumormongers	p8@AD
 rumors	ps5@ACD
-rumour	nv5@BZCD
+rumour	nvi5@BZCD
 rumour-monger	n9
 rumour-mongers	p9
 rumoured	dkj5@BZCD
@@ -125403,7 +125403,7 @@ russety	j9
 rust	nvm4
 rust-colored	j9
 rusted	dkj5
-rustic	nj5
+rustic	nji5
 rustically	r7
 rusticate	v8
 rusticated	dk8
@@ -125540,7 +125540,7 @@ sachem	n7
 sachems	p7
 sachet	n7
 sachets	p7
-sack	nv4
+sack	nvi4
 sackbut	n9
 sackbuts	p9
 sackcloth	nm7
@@ -125608,7 +125608,7 @@ saddening	g5
 saddens	s5
 sadder	c5
 saddest	u5
-saddle	nv4
+saddle	nvi4
 saddle-backed	?9
 saddle-sore	j9
 saddleback	n9
@@ -125756,7 +125756,7 @@ saintliness	nm7
 saintly	j5
 saints	p5
 saith	v9
-sake	n2
+sake	ni2
 saker	n9
 sakers	p9
 sakes	p5
@@ -125784,7 +125784,7 @@ salami	n5
 salamis	p5
 salaried	j6
 salaries	p5
-salary	n4
+salary	ni4
 salaryman	n9
 salarymen	p9
 salbutamol	n9
@@ -125962,7 +125962,7 @@ salutarily	r9
 salutariness	n9
 salutarinesses	p9
 salutary	j7
-salutation	n5
+salutation	ni5
 salutational	j9
 salutations	p5
 salutatorian	n8
@@ -126375,7 +126375,7 @@ sartorially	r7
 sartorii	p9
 sartorius	n9
 sartors	p9
-sash	np5
+sash	npi5
 sashay	nv7
 sashayed	dk7
 sashaying	g7
@@ -126504,7 +126504,7 @@ sauceboats	p9
 sauced	dk5
 saucepan	n5
 saucepans	p5
-saucer	n5
+saucer	ni5
 saucers	p5
 sauces	ps5
 saucier	c5
@@ -126649,7 +126649,7 @@ sawn	kV5
 saws	ps5
 sawteeth	p8
 sawtooth	n8
-sawyer	n7
+sawyer	ni7
 sawyers	p7
 sax	n6
 saxes	p6
@@ -126847,7 +126847,7 @@ scapulae	p7
 scapular	nj8
 scapulars	p8
 scapulas	pV7
-scar	nv4
+scar	nvi4
 scarab	n7
 scarabaeid	n9
 scarabaeids	p9
@@ -126952,7 +126952,7 @@ scend	v9
 scended	dk9
 scending	g9
 scends	s9
-scene	n2
+scene	ni2
 scenery	nm5
 scenes	p4
 scenic	j5
@@ -127010,7 +127010,7 @@ schematize	v8@AZC
 schematized	dk8@AZC
 schematizes	s8@AZC
 schematizing	g8@AZC
-scheme	nv3
+scheme	nvi3
 schemed	dk5
 schemer	n5
 schemers	p5
@@ -127165,7 +127165,7 @@ schoolmates	p7
 schoolmen	p9
 schoolmistress	n7
 schoolmistresses	p7
-schoolroom	n4
+schoolroom	ni4
 schoolrooms	p7
 schools	ps5
 schoolteacher	n5
@@ -127173,7 +127173,7 @@ schoolteachers	p5
 schoolwork	nm7
 schoolyard	n7
 schoolyards	p7
-schooner	n4
+schooner	ni4
 schooners	p5
 schorl	n9
 schorls	p9
@@ -127354,7 +127354,7 @@ scorcher	n7
 scorchers	p7
 scorches	ps5
 scorching	gjr5
-score	npv4
+score	npvi4
 scoreboard	n6
 scoreboards	p6
 scorecard	n6
@@ -127470,7 +127470,7 @@ scrammed	dk5
 scramming	g5
 scrams	s5
 scrannel	nm9
-scrap	nvjr5
+scrap	nvjri5
 scrapbook	n5
 scrapbooks	p5
 scrape	nv4
@@ -127549,7 +127549,7 @@ screeching	ng5
 screechy	j7
 screed	n8
 screeds	p8
-screen	nv4
+screen	nvi4
 screen-printing	?9
 screened	dk5
 screener	n8
@@ -127773,7 +127773,7 @@ sculled	dk7
 sculler	n8
 sculleries	p7
 scullers	p8
-scullery	n7
+scullery	ni7
 sculling	ng7
 scullings	p9
 scullion	n7
@@ -127858,7 +127858,7 @@ scutter	v9
 scuttered	dk9
 scuttering	g9
 scutters	s9
-scuttle	nv4
+scuttle	nvi4
 scuttlebutt	nm7
 scuttled	dk5
 scuttles	ps5
@@ -127998,7 +127998,7 @@ seasoners	p9
 seasoning	ng5
 seasonings	p5
 seasons	ps4
-seat	nv2
+seat	nvi2
 seat-of-the-pants	?8
 seatback	n8
 seatbacks	p8
@@ -128064,7 +128064,7 @@ seclusion	nm5
 seclusive	j7
 seclusiveness	n9
 seclusivenesses	p9
-second	nvjr2
+second	nvjri2
 second-best	jr9
 second-class	j6
 second-degree	?9
@@ -128092,7 +128092,7 @@ secondment	n8
 secondments	p8
 seconds	ps?4
 secrecy	nm4
-secret	nj2
+secret	nji2
 secretarial	j5
 secretariat	n7
 secretariats	p7
@@ -128133,7 +128133,7 @@ sectarianizing	g9@AZC
 sectarians	p7
 sectaries	p8
 sectary	n8
-section	nv4
+section	nvi4
 sectional	nj7
 sectionalise	v9@BD
 sectionalised	dk9@BD
@@ -128985,7 +128985,7 @@ sensuously	r7
 sensuousness	nm7
 sent	ndkj2
 sente	n9
-sentence	nv3
+sentence	nvi3
 sentenced	dk5
 sentencer	n9
 sentencers	p9
@@ -129116,7 +129116,7 @@ sequacious	j9
 sequaciously	r9
 sequacities	p9
 sequacity	n9
-sequel	n5
+sequel	ni5
 sequela	n9
 sequelae	p9
 sequels	p5
@@ -129183,7 +129183,7 @@ serenely	r6
 sereneness	nm7
 serener	c5
 serenest	u5
-serenity	nm5
+serenity	nmi5
 serer	c7
 serest	u7
 serf	n7
@@ -129192,7 +129192,7 @@ serfages	p9
 serfdom	nm7
 serfs	p7
 serge	nm7
-sergeant	n4
+sergeant	ni4
 sergeant-at-arms	?8
 sergeants	p5
 sergeants-at-arms	?8
@@ -129233,7 +129233,7 @@ sericulturist	n9
 sericulturists	p9
 seriema	n9
 seriemas	p9
-series	n4
+series	ni4
 series-wound	?9
 serif	n8
 seriffed	?9
@@ -129256,7 +129256,7 @@ seriously	r3
 seriousness	nm5
 serjeant	n9
 serjeants	p9
-sermon	n4
+sermon	ni4
 sermonise	v7@BD
 sermonised	dk7@BD
 sermoniser	n9@BD
@@ -129288,7 +129288,7 @@ serotonins	pV9
 serous	j7
 serow	n9
 serows	p9
-serpent	n5
+serpent	ni5
 serpentiform	j9
 serpentine	njm7
 serpents	p5
@@ -129309,7 +129309,7 @@ serum	n5
 serums	p5
 serval	n9
 servals	p9
-servant	n3
+servant	ni3
 servants	p3
 serve	nv3
 served	dk3
@@ -129466,7 +129466,7 @@ sewers	p5
 sewing	ngm5
 sewn	kj5
 sews	s5
-sex	nv4
+sex	nvi4
 sex-limited	j9
 sexagenarian	nj7
 sexagenarians	p7
@@ -129618,7 +129618,7 @@ shads	p7
 shaduf	n9
 shadufs	p9
 shady	j5
-shaft	nv5
+shaft	nvi5
 shafted	dk5
 shafting	g5
 shafts	ps5
@@ -129931,7 +129931,7 @@ sheerest	u5
 sheering	g5
 sheerness	nm8
 sheers	ps5
-sheet	nv3
+sheet	nvi3
 sheeting	nm7
 sheetlike	j8
 sheets	p4
@@ -129949,8 +129949,8 @@ shekel	n7
 shekels	p7
 shelduck	n9
 shelducks	p9
-shelf	n4
-shell	nv4
+shelf	ni4
+shell	nvi4
 shell-shocked	?8
 shellac	nv7
 shellacked	dk7
@@ -130070,7 +130070,7 @@ shillalahs	pV7
 shilled	dk7
 shillelagh	n7
 shillelaghs	p7
-shilling	ng4
+shilling	ngi4
 shillings	p3
 shills	ps7
 shilly-shallied	dk7
@@ -130130,7 +130130,7 @@ shinsplints	n8
 shinties	p9
 shinty	n9
 shiny	j5
-ship	nv2
+ship	nvi2
 ship-rigged	?9
 shipboard	nj7
 shipboards	p7
@@ -130271,7 +130271,7 @@ shoaling	gm5
 shoals	ps5
 shoat	n8
 shoats	p8
-shock	nvjr3
+shock	nvjri3
 shockabilities	p9
 shockability	n9
 shockable	j9
@@ -130292,7 +130292,7 @@ shoddiest	u5
 shoddily	r6
 shoddiness	nm7
 shoddy	njm5
-shoe	nv4
+shoe	nvi4
 shoebill	n9
 shoebills	p9
 shoeblack	n9
@@ -130358,7 +130358,7 @@ shootings	p6
 shootout	n7
 shootouts	p7
 shoots	ps5
-shop	nv3
+shop	nvi3
 shop-bought	?9
 shop-soiled	?9
 shopaholic	n7
@@ -130497,7 +130497,7 @@ shots	p5
 shotten	?9
 should	vdk0
 should've	o7
-shoulder	nv2
+shoulder	nvi2
 shoulder-high	?9
 shoulder-length	?9
 shouldered	dk4
@@ -130517,7 +130517,7 @@ shouts	ps4
 shouty	j9
 shove	nv4
 shoved	dk4
-shovel	nv5
+shovel	nvi5
 shovelboard	n9
 shoveled	dk5
 shoveler	n9@AC
@@ -130557,7 +130557,7 @@ showcasing	g5
 showdown	n5
 showdowns	p5
 showed	dk2
-shower	nv4
+shower	nvi4
 showered	dk5
 showerhead	n8
 showerheads	p8
@@ -130619,7 +130619,7 @@ shrewishnesses	p9
 shrewmice	p9
 shrewmouse	n9
 shrews	p5
-shriek	nv4
+shriek	nvi4
 shrieked	dk4
 shrieking	g5
 shrieks	ps4
@@ -130672,7 +130672,7 @@ shriving	g7
 shroff	n9
 shroffs	p9
 shroom	n9
-shroud	nv5
+shroud	nvi5
 shroud-laid	?9
 shrouded	dk5
 shrouding	gm5
@@ -130680,7 +130680,7 @@ shrouds	ps5
 shrove	dV7
 shrub	n5
 shrubberies	p5
-shrubbery	n5
+shrubbery	ni5
 shrubbier	c7
 shrubbiest	u7
 shrubbiness	n9
@@ -130850,7 +130850,7 @@ sicks	s5
 sics	s5
 siddur	n9
 siddurs	p9
-side	nvj1
+side	nvji1
 side-by-side	?7
 side-on	?9
 side-saddle	?8
@@ -130861,7 +130861,7 @@ sideband	n9
 sidebands	p9
 sidebar	n7
 sidebars	p7
-sideboard	n7
+sideboard	ni7
 sideboards	p7
 sideburn	n9
 sideburns	n6
@@ -130958,7 +130958,7 @@ sifters	p7
 sifting	g5
 sifts	s5
 sig.	a9
-sigh	nv3
+sigh	nvi3
 sighed	dk4
 sigher	n9
 sighers	p9
@@ -131001,9 +131001,9 @@ sigma	n5
 sigmas	p8
 sigmatism	n9
 sigmoid	j9
-sign	nv3
+sign	nvi3
 signage	nm8
-signal	nvj4
+signal	nvji4
 signaled	dk5
 signaler	n8@A
 signalers	p8@A
@@ -131156,7 +131156,7 @@ silkweeds	p9
 silkworm	n7
 silkworms	p7
 silky	j6
-sill	n4
+sill	ni4
 sillabub	n9
 sillabubs	p9
 sillier	c5
@@ -131515,7 +131515,7 @@ sissiest	u5
 sissified	j8
 sissy	nj5
 sissyish	j9
-sister	njr2
+sister	njri2
 sister-in-law	n5
 sisterhood	n5
 sisterhoods	p5
@@ -131552,7 +131552,7 @@ situate	v7
 situated	dkj4
 situates	s7
 situating	g7
-situation	n3
+situation	ni3
 situational	j8
 situationism	n9
 situationist	n9
@@ -131661,7 +131661,7 @@ skegs	p9
 skein	n5
 skeins	p5
 skeletal	j7
-skeleton	n4
+skeleton	ni4
 skeletons	p5
 skellum	n9
 skellums	p9
@@ -131734,7 +131734,7 @@ skied	dk5
 skier	n6
 skiers	p6
 skies	ps4
-skiff	n4
+skiff	ni4
 skiffle	n8
 skiffles	pV9
 skiffs	p7
@@ -131888,7 +131888,7 @@ skulker	n7
 skulkers	p7
 skulking	g5
 skulks	s5
-skull	n4
+skull	ni4
 skullcap	n6
 skullcaps	p6
 skullduggery	nV7
@@ -131900,7 +131900,7 @@ skunks	ps5
 skunkweed	n9
 skunkweeds	p9
 skunkworks	n9
-sky	nv2
+sky	nvi2
 sky-blue	nj8
 sky-high	r6
 skybox	n8
@@ -131929,7 +131929,7 @@ skylark	nv7
 skylarked	dk7
 skylarking	g7
 skylarks	ps7
-skylight	n5
+skylight	ni5
 skylighted	?9
 skylights	p5
 skyline	n5
@@ -131953,7 +131953,7 @@ skyways	p9
 skywriter	n7
 skywriters	p7
 skywriting	nm7
-slab	nv5
+slab	nvi5
 slabbed	dk5
 slabber	v9
 slabbered	dk9
@@ -132050,7 +132050,7 @@ slashers	p8
 slashes	ps5
 slashing	gj5
 slat	n5
-slate	nv4
+slate	nvi4
 slated	dk5
 slater	n9
 slaters	p9
@@ -132078,7 +132078,7 @@ slaughterhouse	n6
 slaughterhouses	p6
 slaughtering	g5
 slaughters	ps5
-slave	nvjr4
+slave	nvjri4
 slave-driver	n8
 slave-drivers	pV9
 slaved	dk5
@@ -132123,13 +132123,13 @@ sleaziest	u5
 sleazily	r7
 sleaziness	nm7
 sleazy	j5
-sled	nv4
+sled	nvi4
 sledded	dk5
 sledder	n8
 sledders	p8
 sledding	ng5
 sleddings	p9
-sledge	nv7
+sledge	nvi7
 sledged	dk7
 sledgehammer	nvjr5
 sledgehammered	dk6
@@ -132149,7 +132149,7 @@ sleekness	nm7
 sleeks	s5
 sleep	nv2
 sleepaway	j9
-sleeper	n5
+sleeper	ni5
 sleepers	p5
 sleepier	c5
 sleepiest	u5
@@ -132178,7 +132178,7 @@ sleeted	dk5
 sleeting	g5
 sleets	s5
 sleety	j7
-sleeve	n4
+sleeve	ni4
 sleeved	j8
 sleeveless	j5
 sleeves	p4
@@ -132211,7 +132211,7 @@ slew	nvd5
 slewed	dk5
 slewing	g5
 slews	ps5
-slice	nv4
+slice	nvi4
 sliceable	j9
 sliced	dkj5
 slicer	n7
@@ -132375,7 +132375,7 @@ slogs	ps5
 sloop	n7
 sloops	p7
 slop	nvm5
-slope	nv4
+slope	nvi4
 sloped	dk5
 slopes	ps5
 sloping	gj4
@@ -132871,7 +132871,7 @@ snailed	dk7
 snailfish	n9
 snailing	g7
 snails	p5
-snake	nv4
+snake	nvi4
 snakebird	n9
 snakebirds	p9
 snakebit	j9
@@ -132970,7 +132970,7 @@ sneaks	ps5
 sneaky	j5
 sneck	n9
 snecks	p9
-sneer	nv5
+sneer	nvi5
 sneered	dk5
 sneering	gj5
 sneeringly	r8
@@ -133402,7 +133402,7 @@ sociopathy	n9
 sociopolitical	j8
 sock	nv5
 socked	dk5
-socket	n5
+socket	ni5
 sockets	p5
 sockeye	np8
 sockeyes	pV8
@@ -133441,7 +133441,7 @@ sodomizing	g8@AZC
 sodomy	nm5
 sods	ps5
 soever	r8
-sofa	n3
+sofa	ni3
 sofabed	n9
 sofabeds	p9
 sofar	n9
@@ -133573,7 +133573,7 @@ solderers	p8
 soldering	g5
 solders	s5
 soldi	p9
-soldier	nv4
+soldier	nvi4
 soldiered	dk5
 soldiering	ng5
 soldierings	p9
@@ -133808,7 +133808,7 @@ somnolency	n9
 somnolent	j7
 somnolently	r9
 soms	p9
-son	n2
+son	ni2
 son-in-law	n5
 sonant	nj9
 sonants	p9
@@ -134005,7 +134005,7 @@ sorrowfulness	nm8
 sorrowing	gm5
 sorrows	ps4
 sorry	j2
-sort	nv1
+sort	nvi1
 sort-out	?9
 sorta	o5
 sorted	dk5
@@ -134055,7 +134055,7 @@ sought	dkj3
 sought-after	j6
 souk	n8
 souks	p8
-soul	n2
+soul	ni2
 soul-destroying	j8
 soul-searching	n6
 souled	j9
@@ -134119,7 +134119,7 @@ soupçons	p7
 sour	nvj4
 sourball	n9
 sourballs	p9
-source	nv4
+source	nvi4
 sourcebook	nV8
 sourcebooks	pV8
 sourced	dk5
@@ -134208,7 +134208,7 @@ souvenir	n5
 souvenirs	p5
 souvlaki	n9
 souvlakis	p9
-sovereign	nj4
+sovereign	nji4
 sovereignly	r9
 sovereigns	p5
 sovereignty	nm5
@@ -134287,7 +134287,7 @@ spacious	j5
 spaciously	r7
 spaciousness	nm6
 spacy	jV6
-spade	nv4
+spade	nvi4
 spaded	dk5
 spadefish	n9
 spadeful	n7
@@ -134375,7 +134375,7 @@ sparing	gj5
 sparingly	r6
 sparingness	n9
 sparingnesses	p9
-spark	nv4
+spark	nvi4
 sparked	dk5
 sparker	n9
 sparkers	p9
@@ -134420,7 +134420,7 @@ spartan	j7
 sparteine	n9
 sparteines	p9
 spas	p5
-spasm	n5
+spasm	ni5
 spasmodic	j5
 spasmodically	r7
 spasms	p5
@@ -134470,14 +134470,14 @@ speak	v1
 speakable	j9
 speakeasies	p7
 speakeasy	n7
-speaker	n4
+speaker	ni4
 speakerphone	n8
 speakerphones	p8
 speakers	p5
 speaking	ngj2
 speakings	p9
 speaks	s4
-spear	nv5
+spear	nvi5
 speared	dk5
 spearer	n9
 spearers	p9
@@ -134533,7 +134533,7 @@ specialty	n5@AC
 speciation	n9
 speciations	p9
 specie	nm7
-species	np3
+species	npi3
 speciesism	n9
 speciesisms	p9
 speciesist	n9
@@ -134553,14 +134553,14 @@ specifiers	p7
 specifies	s5
 specify	v5
 specifying	g5
-specimen	n4
+specimen	ni4
 specimens	p5
 speciosities	p9
 speciosity	n9
 specious	j5
 speciously	r7
 speciousness	nm8
-speck	nv4
+speck	nvi4
 specked	dkj5
 specking	g5
 speckle	nv7
@@ -134569,7 +134569,7 @@ speckles	ps7
 speckling	g7
 specks	ps5
 specs	nps7
-spectacle	n4
+spectacle	ni4
 spectacled	j9
 spectacles	np4
 spectacular	nj5
@@ -134588,7 +134588,7 @@ specters	p5@A
 spectra	p5
 spectral	j7
 spectrally	r9
-spectre	n5@BZCD
+spectre	ni5@BZCD
 spectres	p5@BZCD
 spectrochemistries	p9
 spectrochemistry	n9
@@ -134693,7 +134693,7 @@ speleological	j8
 speleologist	n8
 speleologists	p8
 speleology	nm8
-spell	nv4
+spell	nvi4
 spell-check	?8
 spellbind	v7
 spellbinder	n7
@@ -134796,7 +134796,7 @@ sphenogram	n9
 sphenograms	p9
 sphenoid	n9
 sphenoids	p9
-sphere	n5
+sphere	ni5
 spheres	p5
 spherical	j5
 spherically	r8
@@ -134821,7 +134821,7 @@ sphincters	p7
 sphinges	pV5
 sphingosine	n9
 sphingosines	p9
-sphinx	n5
+sphinx	ni5
 sphinxes	p5
 sphinxlike	j9
 sphygmic	j9
@@ -134859,7 +134859,7 @@ spicule	n8
 spicules	p8
 spiculum	n9
 spicy	j5
-spider	n4
+spider	ni4
 spiders	p4
 spiderweb	n8
 spiderwebs	p8
@@ -134940,7 +134940,7 @@ spindling	gm7
 spindly	j5
 spindrift	n9
 spindrifts	p9
-spine	n4
+spine	ni4
 spine-chilling	?8
 spine-tingling	?9
 spinel	n9
@@ -135299,7 +135299,7 @@ spooler	n9
 spoolers	p9
 spooling	g5
 spools	ps5
-spoon	nv4
+spoon	nvi4
 spoon-fed	?7
 spoon-feed	n6
 spoon-feeding	?9
@@ -135394,7 +135394,7 @@ sporulates	s9
 sporulating	g9
 sporule	n9
 sporules	p9
-spot	nvjr3
+spot	nvjri3
 spot-check	v7
 spot-checked	dk7
 spot-checking	g7
@@ -135425,7 +135425,7 @@ spousal	nj8
 spousals	p8
 spouse	n5
 spouses	p5
-spout	nv4
+spout	nvi4
 spouted	dk5
 spouter	n9
 spouters	p9
@@ -135633,7 +135633,7 @@ sputterers	p9
 sputtering	g5
 sputters	ps5
 sputum	n7
-spy	nv3
+spy	nvi3
 spyglass	n7
 spyglasses	p7
 spyhole	n9
@@ -135668,7 +135668,7 @@ squalider	c5
 squalidest	u5
 squalidly	r8
 squalidness	nm8
-squall	nv5
+squall	nvi5
 squalled	dk5
 squalling	g5
 squalls	ps5
@@ -135806,7 +135806,7 @@ squintest	u5
 squinting	gm5
 squints	ps5
 squinty	j9
-squire	nv3
+squire	nvi3
 squirearchies	p9
 squirearchy	n9
 squired	dk5
@@ -135875,7 +135875,7 @@ stabilizer	n7@AZC
 stabilizers	p7@AZC
 stabilizes	s5@AZC
 stabilizing	g5@AZC
-stable	nvj4
+stable	nvji4
 stableboy	n9
 stableboys	p9
 stablecoin	n8
@@ -135917,7 +135917,7 @@ stadium	n5
 stadiums	p5
 stadtholder	n9
 stadtholders	p9
-staff	nvjr5
+staff	nvjri5
 staffed	dk5
 staffer	n6
 staffers	p6
@@ -135925,7 +135925,7 @@ staffing	ngm5
 staffroom	nm9
 staffs	ps5
 stag	npj5
-stage	nv3
+stage	nvi3
 stage-manage	nv9
 stage-managed	dk9
 stage-manages	ps9
@@ -135983,8 +135983,8 @@ stainers	p9
 staining	g5
 stainless	njm7
 stains	ps5
-stair	n4
-staircase	n3
+stair	ni4
+staircase	ni3
 staircases	p5
 stairhead	n9
 stairheads	p9
@@ -136095,7 +136095,7 @@ stand-offs	p9
 stand-up	nj7
 stand-ups	p8
 standalone	j8
-standard	nj4
+standard	nji4
 standard-bearer	n7
 standard-bearers	p7
 standard-issue	?9
@@ -136289,7 +136289,7 @@ statelier	c5
 stateliest	u5
 stateliness	nm7
 stately	j4
-statement	nv4
+statement	nvi4
 statemented	dk5
 statementing	g5
 statements	ps5
@@ -136345,7 +136345,7 @@ stator	n9
 stators	p9
 stats	p6
 statuary	njm7
-statue	n4
+statue	ni4
 statues	p5
 statuesque	j7
 statuette	n7
@@ -136403,7 +136403,7 @@ steadings	p9
 steads	p7
 steady	nvjro3
 steadying	g5
-steak	n4
+steak	ni4
 steakhouse	n7
 steakhouses	p7
 steaks	p5
@@ -136422,10 +136422,10 @@ stealthily	r5
 stealthiness	nm8
 stealthy	j5
 steam	nvjm4
-steamboat	n4
+steamboat	ni4
 steamboats	p6
 steamed	dkj5
-steamer	n4
+steamer	ni4
 steamers	p7
 steamfitter	n8
 steamfitters	p8
@@ -136598,7 +136598,7 @@ stentors	p9@A
 stentour	n9@BZCD
 stentours	p9@BZCD
 stents	ps7
-step	nv2
+step	nvi2
 step-by-step	j6
 step-down	n8
 step-up	n8
@@ -136615,7 +136615,7 @@ stepdaughter	n6
 stepdaughters	p6
 stepfamilies	p8
 stepfamily	n8
-stepfather	n6
+stepfather	ni6
 stepfathers	p6
 stephanotis	n9
 stephanotises	p9
@@ -136770,7 +136770,7 @@ stevedore	n7
 stevedores	p7
 stevia	n8
 stew	nv5
-steward	nv4
+steward	nvi4
 stewarded	dk5
 stewardess	n5
 stewardesses	p5
@@ -136891,7 +136891,7 @@ stilbite	n9
 stilbites	p9
 stilboestrol	n9@BZCD
 stilboestrols	p9@BZCD
-stile	n4
+stile	ni4
 stiles	p7
 stiletto	n7
 stilettoes	pV7
@@ -136907,7 +136907,7 @@ stilled	dk5
 stiller	cm5
 stillest	u5
 stilling	gm5
-stillness	nm4
+stillness	nmi4
 stills	ps5
 stilly	j9
 stilt	n6
@@ -137044,7 +137044,7 @@ stochastically	r9
 stock	nvj3
 stock-in-trade	n8
 stock-still	jr7
-stockade	nv4
+stockade	nvi4
 stockaded	dk5
 stockades	ps5
 stockading	g5
@@ -137132,7 +137132,7 @@ stolidness	nm8
 stolon	n8
 stolons	p8
 stoma	n9
-stomach	nv4
+stomach	nvi4
 stomachache	n6
 stomachaches	p6
 stomached	dk5
@@ -137216,7 +137216,7 @@ stook	nv9
 stooked	dk9
 stooking	g9
 stooks	ps9
-stool	n4
+stool	ni4
 stoolie	n9
 stoolies	p9
 stools	p5
@@ -137275,7 +137275,7 @@ storeroom	n5
 storerooms	p5
 stores	ps4
 storewide	j9
-storey	n5
+storey	ni5
 storeyed	j9
 storeys	p5
 storied	j7
@@ -137285,7 +137285,7 @@ storiettes	p9
 storing	g5
 stork	n5
 storks	p5
-storm	nv3
+storm	nvi3
 stormed	dk5
 stormier	c5
 stormiest	u5
@@ -137295,7 +137295,7 @@ storming	gm5
 stormproof	j9
 storms	ps5
 stormy	j4
-story	n2
+story	ni2
 storyboard	n8
 storyboarding	n9
 storyboards	p8
@@ -137437,7 +137437,7 @@ strands	ps5
 strange	j1
 strangely	r3
 strangeness	nm5
-stranger	nc2
+stranger	nci2
 strangers	p3
 strangest	u4
 strangle	v5
@@ -137667,7 +137667,7 @@ stricture	n7
 strictured	j9
 strictures	p7
 stridden	k5
-stride	nv5
+stride	nvi5
 stridence	n9
 stridences	p9
 stridency	nm8
@@ -137708,7 +137708,7 @@ strikingly	r6
 strikings	p5
 strine	n5
 strines	pV9
-string	nv4
+string	nvi4
 stringboard	n9
 stringboards	p9
 stringed	j7
@@ -137728,7 +137728,7 @@ stringpiece	n9
 stringpieces	p9
 strings	ps?4
 stringy	j5
-strip	nv4
+strip	nvi4
 strip-mine	nv7
 strip-mined	dkV9
 strip-mines	psV9
@@ -137783,7 +137783,7 @@ strobotrons	p9
 strode	d4
 stroganoff	n8
 stroganoffs	p9
-stroke	nv4
+stroke	nvi4
 stroked	dk5
 stroker	n9
 strokers	p9
@@ -137938,7 +137938,7 @@ studhorses	p9
 studied	dkj4
 studiedly	r8
 studies	ps4
-studio	n5
+studio	ni5
 studios	p5
 studious	j5
 studiously	r7
@@ -137981,7 +137981,7 @@ stumbles	ps5
 stumbling	g5
 stumer	n9
 stumers	p9
-stump	nv4
+stump	nvi4
 stumpage	n9
 stumpages	p9
 stumped	dk5
@@ -138337,7 +138337,7 @@ subj.	a7
 subjacencies	p9
 subjacency	n9
 subjacent	j9
-subject	nvj2
+subject	nvji2
 subjected	dk5
 subjectified	dk9
 subjectifies	s9
@@ -138476,7 +138476,7 @@ suborder	n8
 suborders	p8
 subordinaries	p9
 subordinary	n9
-subordinate	nvj5
+subordinate	nvji5
 subordinated	dk5
 subordinately	r9
 subordinates	ps5
@@ -138656,7 +138656,7 @@ substation	n7
 substations	p7
 substituent	n8
 substituents	pV9
-substitute	nvj5
+substitute	nvji5
 substituted	dk5
 substitutes	ps5
 substituting	g5
@@ -138936,7 +138936,7 @@ sufferable	j9
 sufferably	r9
 sufferance	nm7
 suffered	dk3
-sufferer	n5
+sufferer	ni5
 sufferers	p5
 suffering	ng3
 sufferings	p4
@@ -139014,7 +139014,7 @@ suggester	n5
 suggestibility	nm8
 suggestible	j6
 suggesting	g5
-suggestion	n4
+suggestion	ni4
 suggestions	p5
 suggestive	j5
 suggestively	r6
@@ -139146,7 +139146,7 @@ sultriest	u5
 sultrily	r8
 sultriness	nm8
 sultry	j5
-sum	nv3
+sum	nvi3
 sumac	nm7
 sumach	nV7
 summa	n9
@@ -139193,7 +139193,7 @@ summerwoods	p9
 summery	j6
 summing	gm5
 summing-up	?9
-summit	n4
+summit	ni4
 summitry	nm7
 summits	p5
 summon	v5
@@ -139201,7 +139201,7 @@ summoned	dk4
 summoner	n7
 summoners	p7
 summoning	g5
-summons	nvs5
+summons	nvsi5
 summonsed	dk5
 summonses	ps5
 summonsing	g5
@@ -139216,7 +139216,7 @@ sumptuous	j5
 sumptuously	r8
 sumptuousness	nm8
 sums	ps5
-sun	nv2
+sun	nvi2
 sun-baked	?9
 sun-drenched	j8
 sun-dried	j8
@@ -139511,7 +139511,7 @@ superintend	v7
 superintended	dk7
 superintendence	nm7
 superintendency	nm7
-superintendent	n5
+superintendent	ni5
 superintendents	p5
 superintending	g7
 superintends	s7
@@ -139764,7 +139764,7 @@ supposed	dkj3
 supposedly	r5
 supposes	s5
 supposing	go3
-supposition	n5
+supposition	ni5
 suppositional	j9
 suppositions	p5
 suppositious	j9
@@ -139852,8 +139852,8 @@ sureties	p7
 surety	n7
 suretyship	n9
 suretyships	p9
-surf	nvm5
-surface	nvj3
+surf	nvmi5
+surface	nvji3
 surface-to-air	j9
 surface-to-surface	?9
 surfaced	dk5
@@ -139887,7 +139887,7 @@ surfs	s5
 surg.	a9
 surge	nv5
 surged	dk5
-surgeon	n4
+surgeon	ni4
 surgeonfish	n9
 surgeons	p5
 surgeries	p5
@@ -140251,7 +140251,7 @@ sweatbands	p8
 sweatbox	n9
 sweatboxes	p9
 sweated	dk5
-sweater	n5
+sweater	ni5
 sweaters	p5
 sweatier	c6
 sweatiest	u6
@@ -140307,7 +140307,7 @@ sweetening	ngm5
 sweetens	s5
 sweeter	c5
 sweetest	u4
-sweetheart	n5
+sweetheart	ni5
 sweethearts	p5
 sweetie	n6
 sweeties	p6
@@ -140548,7 +140548,7 @@ syllabize	v9@AZC
 syllabized	dk9@AZC
 syllabizes	s9@AZC
 syllabizing	g9@AZC
-syllable	n4
+syllable	ni4
 syllables	p5
 syllabub	n8
 syllabubs	p8
@@ -140922,7 +140922,7 @@ sysadmins	p7
 sysop	n7
 sysops	p7
 systaltic	j9
-system	n4
+system	ni4
 systematic	j5
 systematical	j8
 systematically	r5
@@ -140987,7 +140987,7 @@ tabla	n8
 tablas	p8
 tablature	n9
 tablatures	p9
-table	nv1
+table	nvi1
 table-hop	?8
 table-hopper	?8
 tableau	n7
@@ -141174,7 +141174,7 @@ tahsildar	n9
 tahsildars	p9
 taiga	n8
 taigas	p8
-tail	nvjr3
+tail	nvjri3
 tailback	n8
 tailbacks	p8
 tailboard	n8
@@ -141263,7 +141263,7 @@ talaria	n9
 talas	p9
 talc	nm5
 talcum	nm8
-tale	n3
+tale	ni3
 talebearer	n8
 talebearers	p8
 talebearing	j9
@@ -141442,7 +141442,7 @@ tangiest	u6
 tanginess	n9
 tanginesses	p9
 tangis	p9
-tangle	nv5
+tangle	nvi5
 tangled	dkj5
 tangles	ps5
 tangling	gm5
@@ -141701,7 +141701,7 @@ tasering	g7
 tasers	ps7
 tasimeter	n9
 tasimeters	p9
-task	nv3
+task	nvi3
 taskbar	n8
 taskbars	p8
 tasked	dk5
@@ -141957,7 +141957,7 @@ teal	npj7
 tealight	n7
 tealights	p7
 teals	p7
-team	nvjr4
+team	nvjri4
 teamed	dk5
 teaming	gm5
 teammate	n5
@@ -141966,7 +141966,7 @@ teams	ps5
 teamster	n5
 teamsters	p5
 teamwork	nm5
-teapot	n5
+teapot	ni5
 teapots	p5
 tear	nv3
 tear-gas	nv8
@@ -142194,7 +142194,7 @@ telegas	p9
 telegenic	j8
 telegonies	p9
 telegony	n9
-telegram	n4
+telegram	ni4
 telegrams	p5
 telegraph	nv4
 telegraphed	dk5
@@ -142401,7 +142401,7 @@ temperatures	p5
 tempered	dkj4
 tempering	g5
 tempers	ps5
-tempest	n4
+tempest	ni4
 tempests	p5
 tempestuous	j5
 tempestuously	r7
@@ -142472,7 +142472,7 @@ tenaille	n9
 tenailles	p9
 tenancies	p5
 tenancy	n5
-tenant	nv5
+tenant	nvi5
 tenantable	j9
 tenanted	dk5
 tenanting	g5
@@ -142486,7 +142486,7 @@ tendance	n9
 tendances	p9
 tended	dk5
 tendencies	p5
-tendency	n4
+tendency	ni4
 tendentious	j7
 tendentiously	r7
 tendentiousness	nm7
@@ -142607,7 +142607,7 @@ tensity	nm8
 tensive	j9
 tensor	n7
 tensors	p5
-tent	nv4
+tent	nvi4
 tentacle	n5
 tentacled	j8
 tentacles	p5
@@ -142723,7 +142723,7 @@ tergiversators	p9
 tergum	n9
 teriyaki	n8
 teriyakis	pV9
-term	nv4
+term	nvi4
 termagant	n7
 termagants	p7
 termed	dk5
@@ -142735,7 +142735,7 @@ terminate	v5
 terminated	dk5
 terminates	s5
 terminating	g5
-termination	n5
+termination	ni5
 terminations	p6
 terminative	j9
 terminator	n5
@@ -143040,7 +143040,7 @@ tetryl	n9
 tetryls	p9
 tetter	n9
 tetters	p9
-text	nv4
+text	nvi4
 textbook	nj5
 textbooks	p5
 texted	dk5
@@ -143191,7 +143191,7 @@ theists	p5
 them	o0
 thematic	j6
 thematically	r7
-theme	n4
+theme	ni4
 themed	j8
 themes	p5
 themself	no5
@@ -143270,7 +143270,7 @@ theorizer	n9@AZC
 theorizers	p9@AZC
 theorizes	s5@AZC
 theorizing	g5@AZC
-theory	n4
+theory	ni4
 theosopher	nm9
 theosophic	j8
 theosophical	j8
@@ -143451,7 +143451,7 @@ thickenings	p7
 thickens	s5
 thicker	c5
 thickest	u5
-thicket	n5
+thicket	ni5
 thickets	p5
 thickhead	n9
 thickheaded	n8
@@ -143470,7 +143470,7 @@ thievery	nm7
 thieves	ps5
 thieving	ngm7
 thievish	j7
-thigh	n5
+thigh	ni5
 thighbone	n7
 thighbones	p7
 thighs	p5
@@ -143480,7 +143480,7 @@ thigmotropism	n9
 thigmotropisms	p9
 thill	n9
 thills	p9
-thimble	n5
+thimble	ni5
 thimbleful	n7
 thimblefuls	p7
 thimblerig	n9
@@ -143493,7 +143493,7 @@ thimerosals	p9
 thin	vjr3
 thin-skinned	j7
 thine	jro4
-thing	n1
+thing	ni1
 thingamabob	n8
 thingamabobs	p8
 thingamajig	n6
@@ -143531,7 +143531,7 @@ thiouracil	n9
 thiouracils	p9
 thiourea	n9
 thioureas	p9
-third	njr2
+third	njri2
 third-class	?8
 third-degree	?9
 third-rate	j6
@@ -143681,7 +143681,7 @@ threap	v9@BZCD
 threaped	dk9@BZCD
 threaping	g9@BZCD
 threaps	s9@BZCD
-threat	n4
+threat	ni4
 threaten	v5
 threatened	dkj4
 threatening	gj4
@@ -143732,7 +143732,7 @@ threshers	p5
 threshes	ps5
 threshing	ng5
 threshings	p9
-threshold	n4
+threshold	ni4
 thresholds	p5
 threw	d2
 thrice	r4
@@ -143758,7 +143758,7 @@ thriver	n9
 thrivers	p9
 thrives	s5
 thriving	gj5
-throat	n3
+throat	ni3
 throated	j9
 throatier	c6
 throatiest	u6
@@ -143793,7 +143793,7 @@ thromboses	p7
 thrombosis	n7
 thrombotic	j8
 thrombus	n8
-throne	nv4
+throne	nvi4
 thrones	p5
 throng	nv5
 thronged	dkj5
@@ -143844,7 +143844,7 @@ thrustors	pV9
 thrusts	ps5
 thruway	n7@ABZD
 thruways	p7@ABZD
-thud	nv5
+thud	nvi5
 thudded	dk5
 thudding	gj5
 thuds	ps5
@@ -143904,7 +143904,7 @@ thundersquall	n9
 thundersqualls	p9
 thunderstone	n9
 thunderstones	p9
-thunderstorm	n5
+thunderstorm	ni5
 thunderstorms	p5
 thunderstricken	j9
 thunderstruck	j5
@@ -144016,7 +144016,7 @@ tiddlers	p8
 tiddly	j8
 tiddlywink	n8
 tiddlywinks	np7
-tide	nv3
+tide	nvi3
 tided	dk5
 tideland	n8
 tidelands	p8
@@ -144079,7 +144079,7 @@ tiffing	gm5
 tiffins	pV9
 tiffs	ps5
 tig	nm9
-tiger	n4
+tiger	ni4
 tiger's-eye	?9
 tigerish	j8
 tigers	p5
@@ -144142,7 +144142,7 @@ tillage	nm7
 tillandsia	n9
 tillandsias	p9
 tilled	dk5
-tiller	n7
+tiller	ni7
 tillers	p7
 tilling	g5
 tills	ps5
@@ -144468,7 +144468,7 @@ titivating	g8
 titivation	nm8
 titlark	n9
 titlarks	p9
-title	nv4
+title	nvi4
 titled	dkj5
 titleholder	n8
 titleholders	p8
@@ -144597,7 +144597,7 @@ todo	n8
 todos	p8
 tods	p9
 tody	n9
-toe	nv4
+toe	nvi4
 toe-curling	?9
 toe-in	n9
 toe-to-toe	r8
@@ -144648,7 +144648,7 @@ toiled	dk5
 toiler	n7
 toilers	p7
 toiles	p9
-toilet	nv5
+toilet	nvi5
 toilet-trained	j9
 toileted	dk5
 toileting	g5
@@ -144754,7 +144754,7 @@ tomatillo	n8
 tomatillos	p8
 tomato	n5
 tomatoes	p5
-tomb	nv4
+tomb	nvi4
 tombac	n9
 tombacs	p9
 tombed	dk5
@@ -144767,7 +144767,7 @@ tomboy	n5
 tomboyish	j8
 tomboys	p5
 tombs	ps5
-tombstone	n5
+tombstone	ni5
 tombstones	p5
 tomcat	n5
 tomcats	p5
@@ -144816,7 +144816,7 @@ tongas	p9
 tonged	dk8
 tonging	g8
 tongs	nps5
-tongue	nv3
+tongue	nvi3
 tongue-in-cheek	jr6
 tongue-lash	nv8
 tongue-lashed	dkV9
@@ -144897,7 +144897,7 @@ toot	nv5
 tooted	dk5
 tooter	n8
 tooters	p8
-tooth	n4
+tooth	ni4
 toothache	n5
 toothaches	p5
 toothbrush	n5
@@ -144928,7 +144928,7 @@ toots	ps5
 tootsie	n8
 tootsies	p8
 tootsy	n9
-top	nvj2
+top	nvji2
 top-down	j8
 top-drawer	?8
 top-dress	nv8
@@ -144973,7 +144973,7 @@ topi	np8
 topiarian	?9
 topiarist	nm9
 topiary	nm8
-topic	n4
+topic	ni4
 topical	j5
 topicality	nm8
 topically	r7
@@ -145041,7 +145041,7 @@ torahs	p9
 toras	pV9
 torbernite	n9
 torbernites	p9
-torch	nv5
+torch	nvi5
 torchbearer	n8
 torchbearers	p8
 torched	dk5
@@ -145099,7 +145099,7 @@ torrefied	dk9
 torrefies	s9
 torrefy	v9
 torrefying	g9
-torrent	n4
+torrent	ni4
 torrential	j5
 torrents	p5
 torrid	j5
@@ -145288,7 +145288,7 @@ toughness	nm5
 toughs	ps5
 toupee	n5
 toupees	p5
-tour	nv4
+tour	nvi4
 touraco	n9
 touracos	p9
 tourbillion	n9
@@ -145336,7 +145336,7 @@ towards	o1
 towboat	n8
 towboats	p8
 towed	dk5
-towel	nv4
+towel	nvi4
 toweled	dk5
 towelette	n8
 towelettes	p8
@@ -145346,7 +145346,7 @@ towelled	dk5
 towelling	ng5
 towellings	p7@BZCD
 towels	ps5
-tower	nv3
+tower	nvi3
 towered	dk5
 towerier	c9
 toweriest	u9
@@ -145354,7 +145354,7 @@ towering	gj5
 toweringly	r9
 towers	ps4
 towery	j9
-towhead	n7
+towhead	ni7
 towheaded	j7
 towheads	p7
 towhee	n8
@@ -145464,7 +145464,7 @@ trachytes	p9
 trachytic	j9
 tracing	ng5
 tracings	p7
-track	nv3
+track	nvi3
 track-and-field	?8
 trackable	j9
 trackage	n9
@@ -145564,7 +145564,7 @@ tragedians	p7
 tragedienne	n8
 tragediennes	p8
 tragedies	p5
-tragedy	n4
+tragedy	ni4
 tragi	p9
 tragic	j4
 tragical	j9
@@ -145577,7 +145577,7 @@ tragicomically	r9
 tragopan	n9
 tragopans	p9
 tragus	n9
-trail	nv4
+trail	nvi4
 trailblazer	n6
 trailblazers	p6
 trailblazing	njm8
@@ -145588,7 +145588,7 @@ trailhead	n8
 trailheads	p8
 trailing	ng5
 trails	ps5
-train	nv3
+train	nvi3
 trainable	j8
 trainband	n9
 trainbands	p9
@@ -145646,7 +145646,7 @@ trammels	ps7
 tramming	g7
 tramontane	nj9
 tramontanes	p9
-tramp	nv4
+tramp	nvi4
 tramped	dk5
 tramper	n8
 trampers	p8
@@ -145671,7 +145671,7 @@ tramroads	p9
 trams	ps7
 tramway	n8
 tramways	p8
-trance	n4
+trance	ni4
 trances	p5
 tranche	n8
 tranches	p8
@@ -145713,7 +145713,7 @@ trans.	a7
 transact	v5
 transacted	dk5
 transacting	g5
-transaction	n5
+transaction	ni5
 transactional	j?8
 transactions	p5
 transactor	n8
@@ -146065,7 +146065,7 @@ transvestite	nj6
 transvestites	p6
 transvestitism	n9
 transvestitisms	p9
-trap	nv4
+trap	nvi4
 trapan	v9
 trapanned	dk9
 trapanning	g9
@@ -146144,7 +146144,7 @@ travelers	p4@A
 traveling	ng5
 travelings	p8@A
 travelled	dkj4
-traveller	n3@BZCD
+traveller	ni3@BZCD
 travellers	p5@BZCD
 travelling	ng3
 travellings	p8@BZCD
@@ -146176,7 +146176,7 @@ trawler	n5
 trawlers	p5
 trawling	gm5
 trawls	ps5
-tray	n4
+tray	ni4
 trays	p5
 treacheries	p5
 treacherous	j5
@@ -146412,7 +146412,7 @@ tribal	j5
 tribalism	nm7
 tribally	r9
 tribasic	j9
-tribe	n4
+tribe	ni4
 tribes	p5
 tribesman	n7
 tribesmen	p7
@@ -146498,7 +146498,7 @@ trichromatic	j9
 trichromatism	n9
 trichromatisms	p9
 trichromats	p9
-trick	nvjr4
+trick	nvjri4
 trick-or-treating	?9
 tricked	dk5
 tricker	n9
@@ -146700,7 +146700,7 @@ triolets	p9
 trios	p5
 trioxide	n9
 trioxides	p9
-trip	nv4
+trip	nvi4
 tripalmitin	n9
 tripalmitins	p9
 tripartite	j7
@@ -147119,7 +147119,7 @@ trump	nv5
 trumped	dk5
 trumped-up	j6
 trumpery	njm7
-trumpet	nv4
+trumpet	nvi4
 trumpeted	dk5
 trumpeter	n6
 trumpeters	p6
@@ -147141,7 +147141,7 @@ trundler	n8
 trundlers	p8
 trundles	ps6
 trundling	g6
-trunk	n4
+trunk	ni4
 trunkfish	n9
 trunking	n5
 trunks	p?5
@@ -147345,7 +147345,7 @@ tumblebug	n9
 tumblebugs	p9
 tumbled	dk4
 tumbledown	j7
-tumbler	n5
+tumbler	ni5
 tumblerful	n9
 tumblerfuls	p9
 tumblers	p5
@@ -147398,7 +147398,7 @@ tunable	j?8
 tunas	p5
 tundra	n5
 tundras	p5
-tune	nv4
+tune	nvi4
 tune-up	n6
 tune-ups	p6
 tuneable	j9
@@ -147433,7 +147433,7 @@ tuning	ng5
 tunings	p9
 tunnage	n9
 tunnages	p9
-tunnel	nv5
+tunnel	nvi5
 tunneled	dk5
 tunneler	n8@A
 tunnelers	p8@A
@@ -147563,7 +147563,7 @@ turning	ng2
 turnings	p8
 turnip	n5
 turnips	p5
-turnkey	nj7
+turnkey	nji7
 turnkeys	p7
 turnoff	n7
 turnoffs	p7
@@ -147730,7 +147730,7 @@ twelve	nj3
 twelve-tone	?9
 twelvefold	j9
 twelvemo	n9
-twelvemonth	n8
+twelvemonth	ni8
 twelvemonths	p8
 twelvemos	p9
 twelves	p5
@@ -147940,7 +147940,7 @@ typesetter	n5
 typesetters	p7
 typesetting	ngm5
 typewrite	v7
-typewriter	n5
+typewriter	ni5
 typewriters	p5
 typewrites	s7
 typewriting	ngm7
@@ -148620,7 +148620,7 @@ unclasps	s7
 unclassical	j9
 unclassifiable	j9
 unclassified	j7
-uncle	n2
+uncle	ni2
 unclean	j5
 uncleaned	j8
 uncleaner	c5
@@ -149194,10 +149194,10 @@ undersurface	n9
 undersurfaces	p9
 undertake	v4
 undertaken	k5
-undertaker	n5
+undertaker	ni5
 undertakers	p5
 undertakes	s5
-undertaking	ng5
+undertaking	ngi5
 undertakings	p5
 undertenant	n9
 undertenants	p9
@@ -149879,7 +149879,7 @@ uninvited	j7
 uninviting	j7
 uninvitingly	r9
 uninvolved	j8
-union	n4
+union	ni4
 unionisation	nm7@BD
 unionise	v5@BD
 unionised	dkj5@BD
@@ -149962,10 +149962,10 @@ universalizes	s8@AZC
 universalizing	g8@AZC
 universally	r5
 universals	p5
-universe	n5
+universe	ni5
 universes	p5
 universities	p5
-university	n5
+university	ni5
 univocal	j8
 unjaundiced	j9
 unjointed	j9
@@ -151160,7 +151160,7 @@ unwieldy	j5
 unwilled	j9
 unwilling	j4
 unwillingly	r7
-unwillingness	nm5
+unwillingness	nmi5
 unwind	v5
 unwinding	g5
 unwinds	s5
@@ -151707,7 +151707,7 @@ utilizer	n9@AZC
 utilizers	p9@AZC
 utilizes	s5@AZC
 utilizing	g5@AZC
-utmost	njm3
+utmost	njmi3
 utopia	n6
 utopian	nj9
 utopianism	n9
@@ -151754,7 +151754,7 @@ v.i.	a8
 v.t.	a8
 vac	n8
 vacancies	p5
-vacancy	n5
+vacancy	ni5
 vacant	j4
 vacantly	r6
 vacate	v5
@@ -151861,7 +151861,7 @@ val.	a8
 valance	n7
 valanced	?9
 valances	p7
-vale	n7
+vale	ni7
 valediction	n8
 valedictions	p8
 valedictorian	n6
@@ -151879,7 +151879,7 @@ valerianaceous	j9
 valerians	p9
 valeric	j9
 vales	p7
-valet	nv4
+valet	nvi4
 valeted	dk5
 valeting	gm5
 valets	ps5
@@ -151912,7 +151912,7 @@ vallation	n9
 vallations	p9
 vallecula	n9
 valleculae	p9
-valley	n3
+valley	ni3
 valleys	p5
 valonia	n9
 valonias	p9
@@ -152265,7 +152265,7 @@ vatus	p9
 vaudeville	nm7
 vaudevillian	nj8
 vaudevillians	p8
-vault	nv4
+vault	nvi4
 vaulted	dkj5
 vaulter	n7
 vaulters	p7
@@ -152342,15 +152342,15 @@ vehemence	nm7
 vehemency	nm8
 vehement	j5
 vehemently	r5
-vehicle	n5
+vehicle	ni5
 vehicles	p5
 vehicular	j6
-veil	nv3
+veil	nvi3
 veiled	dkj5
 veiling	ng5
 veilings	p9
 veils	ps5
-vein	nv5
+vein	nvi5
 veined	dkj5
 veinier	c9
 veiniest	u9
@@ -152509,7 +152509,7 @@ ventilated	dkj5
 ventilates	s5
 ventilating	g5
 ventilation	nm5
-ventilator	n5
+ventilator	ni5
 ventilators	p5
 ventilatory	j8
 venting	g5
@@ -152614,7 +152614,7 @@ verdant	j7
 verdantly	r8
 verderer	n9
 verderers	p9
-verdict	n5
+verdict	ni5
 verdicts	p5
 verdigris	n7
 verdigrises	p7
@@ -152627,7 +152627,7 @@ verdured	j9
 verdurous	j9
 verecund	j9
 verey	n9@BZCD
-verge	nv4
+verge	nvi4
 vergeboard	n9
 verged	dk5
 verger	n8
@@ -152819,7 +152819,7 @@ vespiary	n9
 vespid	n9
 vespids	p9
 vespine	j9
-vessel	n3
+vessel	ni3
 vessels	p4
 vest	nv5
 vest-pocket	?7
@@ -152833,7 +152833,7 @@ vestibular	j9
 vestibule	n5
 vestibuled	j9
 vestibules	p5
-vestige	n5
+vestige	ni5
 vestiges	p5
 vestigial	j7
 vestigially	r8
@@ -152988,14 +152988,14 @@ vicinages	p9
 vicinal	j9
 vicing	g5
 vicinities	p5
-vicinity	n4
+vicinity	ni4
 vicious	j5
 viciously	r5
 viciousness	nm7
 vicissitude	n8
 vicissitudes	p7
 vicissitudinous	j9
-victim	n4
+victim	ni4
 victimhood	n8
 victimisation	nm6@BD
 victimise	v5@BD
@@ -153144,7 +153144,7 @@ vilipended	dk9
 vilipending	g9
 vilipends	s9
 villa	n5
-village	n2
+village	ni2
 villager	n5
 villagers	p5
 villages	p5
@@ -153417,7 +153417,7 @@ visitations	p5
 visited	dk4
 visiting	ng4
 visitings	p9
-visitor	n3
+visitor	ni3
 visitors	p4
 visits	ps4
 visor	n5
@@ -153637,7 +153637,7 @@ vocalizes	s7@AZC
 vocalizing	g7@AZC
 vocally	r7
 vocals	p5
-vocation	n5
+vocation	ni5
 vocational	j5
 vocationalism	n9
 vocationalisms	p9
@@ -153662,7 +153662,7 @@ vodkas	p5
 vogue	njr5
 vogues	p5
 voguish	j7
-voice	nv1
+voice	nvi1
 voice-over	n7
 voice-overs	p7
 voiced	dkj5
@@ -153766,7 +153766,7 @@ voluble	j7
 volubleness	n9
 volublenesses	p9
 volubly	r7
-volume	n4
+volume	ni4
 volumed	j9
 volumes	p5
 volumeter	n9
@@ -153890,7 +153890,7 @@ vowing	g5
 vows	ps5
 voxel	n8
 voxels	p8
-voyage	nv3
+voyage	nvi3
 voyaged	dk5
 voyager	n5
 voyagers	p5
@@ -154127,7 +154127,7 @@ wainscotting	ng7
 wainscottings	p7
 wainwright	n8
 wainwrights	p8
-waist	n4
+waist	ni4
 waist-deep	r8
 waist-high	r8
 waistband	n6
@@ -154143,7 +154143,7 @@ waists	p5
 wait	nv2
 wait-a-bit	?9
 waited	dk3
-waiter	n4
+waiter	ni4
 waiters	p5
 waiting	ngm2
 waitlist	nv9
@@ -154230,7 +154230,7 @@ walkup	n9
 walkups	p9
 walkway	n7
 walkways	p7
-wall	nv2
+wall	nvi2
 wall-mounted	?9
 wall-to-wall	?6
 wallabies	p7
@@ -154376,7 +154376,7 @@ warding	gm5
 wardmote	n9
 wardress	n8
 wardresses	p8
-wardrobe	n5
+wardrobe	ni5
 wardrobes	p5
 wardroom	n7
 wardrooms	p7
@@ -154621,7 +154621,7 @@ watching	g3
 watchmaker	n6
 watchmakers	p6
 watchmaking	nm8
-watchman	n4
+watchman	ni4
 watchmen	p5
 watchstrap	n8
 watchstraps	p8
@@ -154803,7 +154803,7 @@ waxwings	p7
 waxwork	n7
 waxworks	p7
 waxy	j5
-way	nr0
+way	nri0
 way-out	j6
 waybill	n8
 waybills	p8
@@ -154879,7 +154879,7 @@ weaning	ng5
 weanling	n9
 weanlings	p9
 weans	s5
-weapon	n4
+weapon	ni4
 weaponeer	n9
 weaponeers	p9
 weaponisation	n8
@@ -155023,7 +155023,7 @@ webzine	n9
 webzines	p9
 wed	vdk5
 wedded	dkj5
-wedding	ng3
+wedding	ngi3
 weddings	p5
 wedge	nv5
 wedged	dkj5
@@ -155038,7 +155038,7 @@ wee-wee	v9
 wee-weed	dk9
 wee-weeing	g9
 wee-wees	s9
-weed	nvdk4
+weed	nvdki4
 weeded	dk5
 weeder	n7
 weeders	p7
@@ -155053,7 +155053,7 @@ weedless	j8
 weeds	nps4
 weedy	j5
 weeing	g5
-week	n2
+week	ni2
 week-end	?8
 week-long	jV8
 weekday	n5
@@ -155164,7 +155164,7 @@ welders	p5
 welding	ng5
 weldings	p9
 welds	ps5
-welfare	nm5
+welfare	nmi5
 welfarism	n9
 welfarisms	p9
 welkin	nm7
@@ -155356,7 +155356,7 @@ whacko	n5
 whackos	pV9
 whacks	ps5
 whacky	jV6
-whale	npv1
+whale	npvi1
 whaleback	n9
 whalebacks	p9
 whaleboat	n8
@@ -155380,7 +155380,7 @@ whap	v9
 whapped	dk9
 whapping	g9
 whaps	s9
-wharf	n4
+wharf	ni4
 wharfage	n9
 wharfages	p9
 wharfinger	n9
@@ -155432,7 +155432,7 @@ wheedlers	p8
 wheedles	s5
 wheedling	g5
 wheedlingly	r9
-wheel	nv4
+wheel	nvi4
 wheelbarrow	n5
 wheelbarrows	p5
 wheelbase	n7
@@ -155606,7 +155606,7 @@ whins	p9
 whinstone	n9
 whinstones	p9
 whiny	j7
-whip	nv4
+whip	nvi4
 whip-round	n9
 whip-rounds	p9
 whipcord	nm7
@@ -155817,7 +155817,7 @@ whodunits	p6
 whodunnit	nV6
 whodunnits	pV6
 whoever	o4
-whole	njr1
+whole	njri1
 whole-hearted	?8
 whole-heartedly	?8
 whole-wheat	j6
@@ -155916,7 +155916,7 @@ wickedness	nm4
 wicker	nj5
 wickers	p5
 wickerwork	nm7
-wicket	n5
+wicket	ni5
 wicketkeeper	n9
 wicketkeepers	p9
 wickets	p5
@@ -155954,7 +155954,7 @@ widgeon	npV7
 widgeons	pV7
 widget	n7
 widgets	p7
-widow	nv3
+widow	nvi3
 widowed	dkj5
 widower	n5
 widowers	p5
@@ -155976,7 +155976,7 @@ wiener	n6
 wieners	p6
 wienie	n8
 wienies	p8
-wife	n2
+wife	ni2
 wifehood	n9
 wifehoods	p9
 wifeless	j8
@@ -156006,7 +156006,7 @@ wigwag	nv7
 wigwagged	dk7
 wigwagging	g7
 wigwags	ps7
-wigwam	n4
+wigwam	ni4
 wigwams	p5
 wiki	n7
 wikis	p7
@@ -156026,7 +156026,7 @@ wildcatting	g5
 wildebeest	np7
 wildebeests	p7
 wilder	c5
-wilderness	n4
+wilderness	ni4
 wildernesses	p5
 wildest	u5
 wildfire	n5
@@ -156164,14 +156164,14 @@ winding	ng4
 windings	p8
 windjammer	n7
 windjammers	p7
-windlass	n7
+windlass	ni7
 windlasses	p7
 windless	j8
 windmill	nv5
 windmilled	dk5
 windmilling	g5
 windmills	ps5
-window	nv1
+window	nvi1
 window-dress	v8
 window-shop	v7
 window-shopped	dk7
@@ -156239,7 +156239,7 @@ wineshops	p9
 wineskin	n9
 wineskins	p9
 winey	j9
-wing	nv4
+wing	nvi4
 wing-footed	?9
 wingback	n9
 wingbacks	p9
@@ -156347,7 +156347,7 @@ wiper	n5
 wipers	p5
 wipes	ps5
 wiping	gm4
-wire	nvjr4
+wire	nvjri4
 wire-haired	j8
 wired	ndkj5
 wiredraw	v9
@@ -156509,7 +156509,7 @@ witness	nv3
 witnessed	dk4
 witnesses	ps4
 witnessing	g5
-wits	np4
+wits	npi4
 witted	j8
 witter	v8
 wittered	dk8
@@ -156606,7 +156606,7 @@ wolverine	np7
 wolverines	p7
 wolvers	p9
 wolves	p4
-woman	n1
+woman	ni1
 woman-hater	n9
 woman-haters	p9
 womanhood	nm5
@@ -156731,7 +156731,7 @@ woodprint	n9
 woodprints	p9
 woodruff	n9
 woodruffs	p9
-woods	nps3
+woods	npsi3
 woodshed	n7
 woodsheds	p7
 woodshop	n8
@@ -156814,7 +156814,7 @@ wooziness	nm7
 woozy	j6
 wop	n8
 wops	p8
-word	nv1
+word	nvi1
 word-perfect	j9
 wordage	nm8
 wordbook	n8
@@ -156921,7 +156921,7 @@ workweek	n7
 workweeks	p7
 workwoman	n9
 workwomen	p9
-world	nj1
+world	nji1
 world-beater	n8
 world-beaters	p8
 world-beating	?9
@@ -156992,7 +156992,7 @@ worshipper	n5@BZCD
 worshippers	p5@BZCD
 worshipping	g5
 worships	s5
-worst	nvum3
+worst	nvumi3
 worsted	ndkjm5
 worsting	g5
 worsts	s5
@@ -157077,13 +157077,13 @@ wreaker	n9
 wreakers	p9
 wreaking	g5
 wreaks	s5
-wreath	n4
+wreath	ni4
 wreathe	v5
 wreathed	dk5
 wreathes	s5
 wreathing	g5
 wreaths	p5
-wreck	nv4
+wreck	nvi4
 wreckage	nm5
 wrecked	dkj4
 wrecker	n5
@@ -157141,7 +157141,7 @@ wrinklies	p7
 wrinkliest	u7
 wrinkling	g5
 wrinkly	nj7
-wrist	n4
+wrist	ni4
 wristband	n7
 wristbands	p7
 wristlet	n9
@@ -157159,7 +157159,7 @@ write-offs	p5
 write-up	n5
 write-ups	p5
 writeable	j?V8
-writer	n4
+writer	ni4
 writers	p5
 writes	s4
 writhe	nv5
@@ -157400,7 +157400,7 @@ yappers	p9
 yapping	g5
 yappy	j9
 yaps	ps5
-yard	n3
+yard	ni3
 yardage	n7
 yardages	p7
 yardarm	n7
@@ -157426,7 +157426,7 @@ yarmulka	n9
 yarmulkas	p9
 yarmulke	n6
 yarmulkes	p6
-yarn	n5
+yarn	ni5
 yarns	p5
 yarrow	nm8
 yashmak	n8
@@ -157473,7 +157473,7 @@ yeaning	g9
 yeanling	n9
 yeanlings	p9
 yeans	s9
-year	n2
+year	ni2
 year-round	j7
 yearbook	n6
 yearbooks	p6

@@ -29,6 +29,18 @@ const RUN_TOGETHER: &[(&str, &str)] = &[
     ("beacuse", "because"),
     ("wich", "which"),
     ("whith", "with"),
+    ("fo", "of"),
+    ("ot", "to"),
+    ("adn", "and"),
+    ("nad", "and"),
+    ("taht", "that"),
+    ("thta", "that"),
+    ("waht", "what"),
+    ("wiht", "with"),
+    ("jsut", "just"),
+    ("yuo", "you"),
+    ("tihs", "this"),
+    ("hte", "the"),
 ];
 
 /// Optimal string alignment distance (insert, delete, substitute, swap neighbours), or

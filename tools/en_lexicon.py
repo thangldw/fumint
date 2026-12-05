@@ -14,6 +14,7 @@ Reads `scowl-pre.txt` and the merge files next to it, keeps the words of size 70
 FLAGS  n noun  p plural  v verb base  d past  k past participle  g -ing  s third person
        j adjective  c comparative  u superlative  r adverb  o function word, interjection
        a abbreviation  m mass noun (its plural is not in use)  ? no part of speech recorded
+       i noun that the books write with a determiner in the singular ("a situation")
        V a variant or uncommon form: accepted, never suggested
 RANK   0 (most common) to 9 (least); see below
 REGIONS  the spellings the word belongs to, from A American, B British, Z British with
@@ -258,17 +259,62 @@ def regular_plural(w):
     return {w + "s", w + "es"}
 
 
-def frequencies(directory):
-    """Occurrences per million words, by exact spelling."""
+def books_text(directory):
     import glob
-    from collections import Counter
 
-    exact, total = Counter(), 0
     for path in sorted(glob.glob(f"{directory}/*.txt")):
         text = open(path, encoding="utf-8", errors="replace").read()
         # Project Gutenberg wraps each book in its own notices.
         start, end = text.find("*** START OF"), text.find("*** END OF")
-        text = text[start if start >= 0 else 0 : end if end >= 0 else len(text)]
+        yield text[start if start >= 0 else 0 : end if end >= 0 else len(text)]
+
+
+DETERMINERS = set(
+    "a an the this that my his her its our their your no any some each every one another what "
+    "which whose such many".split()
+)
+
+
+def counted(directory, flags):
+    """Nouns that the books write with a determiner in the singular ("a situation", never
+    "good situation"): at least ten times with one, and at most one time in five without."""
+    from collections import Counter
+
+    def noun(w):
+        return "n" in flags.get(w, ())
+
+    def adjective(w):
+        return "j" in flags.get(w, ())
+
+    def determined(w):
+        return w in DETERMINERS or w.endswith("'s")
+
+    having, bare = Counter(), Counter()
+    for text in books_text(directory):
+        for part in re.split(r"[.!?;:,()\"“”]|\n\s*\n", text):
+            words = re.findall(r"[A-Za-z']+", part)
+            lower = [w.lower() for w in words]
+            for i, w in enumerate(lower):
+                if i == 0 or words[i] != w or not noun(w):
+                    continue
+                if i + 1 < len(lower) and noun(lower[i + 1]):
+                    continue
+                before = lower[i - 1]
+                if determined(before):
+                    having[w] += 1
+                elif adjective(before) and i >= 2:
+                    (having if determined(lower[i - 2]) else bare)[w] += 1
+                elif not adjective(before) and not noun(before):
+                    bare[w] += 1
+    return {w for w, n in having.items() if n >= 10 and bare[w] * 5 <= n + bare[w]}
+
+
+def frequencies(directory):
+    """Occurrences per million words, by exact spelling."""
+    from collections import Counter
+
+    exact, total = Counter(), 0
+    for text in books_text(directory):
         for w in re.findall(r"[A-Za-z]+(?:'[a-z]+)?", text):
             exact[w] += 1
             total += 1
@@ -306,7 +352,9 @@ def main(data, out, books=None):
                 per_million += exact.get(w.capitalize(), 0)
             band = next((i for i, least in enumerate(BANDS) if per_million >= least), rank)
             lex.rank[w] = (min(rank, band), variant)
-    order = "npvdkgsjcuroam?"
+        for w in counted(books, lex.flags):
+            lex.flags[w].add("i")
+    order = "npvdkgsjcuroami?"
     with open(f"{out}/words.txt", "w", encoding="utf-8") as f:
         for w in sorted(lex.flags, key=lambda w: w.encode()):
             rank, variant = lex.rank[w]

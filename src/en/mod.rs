@@ -44,6 +44,10 @@ const RULES: &[RuleInfo] = &[
         description: "Flags \"a\" before a vowel sound and \"an\" before a consonant sound.",
     },
     RuleInfo {
+        name: "article",
+        description: "Flags a singular noun that is missing its article (is good idea), and an article next to another determiner (the these).",
+    },
+    RuleInfo {
         name: "agreement",
         description: "Flags a verb that does not agree with its subject (he go, they was).",
     },
@@ -97,6 +101,14 @@ pub fn is_word(word: &[char]) -> bool {
         .collect();
     let lex = lexicon();
     if lex.find(&w).is_some() {
+        return true;
+    }
+    // A possessive is a word when its owner is.
+    let w = w
+        .strip_suffix("'s")
+        .or_else(|| w.strip_suffix("s'").map(|_| &w[..w.len() - 1]))
+        .unwrap_or(&w);
+    if lex.find(w).is_some() {
         return true;
     }
     let lower = w.to_lowercase();
@@ -169,7 +181,7 @@ fn tokenize(src: &[char]) -> Vec<Tok> {
     let mut toks: Vec<Tok> = Vec::new();
     let mut i = 0;
     let (mut spaced, mut breaks) = (true, 0);
-    let apostrophe = |c: char| c == '\'' || c == '’' || c == '`';
+    let apostrophe = |c: char| c == '\'' || c == '’' || c == '`' || c == '´';
     while i < src.len() {
         let c = src[i];
         if c.is_whitespace() {
@@ -570,6 +582,24 @@ const NOT_AFTER_BE: &[&str] = &[
 
 /// (two words, the one word they should be)
 const JOIN: &[(&str, &str, &str)] = &[
+    ("up", "hill", "uphill"),
+    ("over", "night", "overnight"),
+    ("before", "hand", "beforehand"),
+    ("down", "hill", "downhill"),
+    ("up", "stairs", "upstairs"),
+    ("down", "stairs", "downstairs"),
+    ("down", "town", "downtown"),
+    ("bus", "boy", "busboy"),
+    ("bus", "boys", "busboys"),
+    ("sales", "person", "salesperson"),
+    ("sales", "persons", "salespersons"),
+    ("sales", "man", "salesman"),
+    ("sales", "men", "salesmen"),
+    ("boy", "friend", "boyfriend"),
+    ("girl", "friend", "girlfriend"),
+    ("web", "site", "website"),
+    ("pass", "word", "password"),
+    ("now", "days", "nowadays"),
     ("my", "self", "myself"),
     ("your", "self", "yourself"),
     ("him", "self", "himself"),
@@ -664,6 +694,47 @@ const JOIN: &[(&str, &str, &str)] = &[
 /// (wrong phrase, replacement, what is wrong)
 const PHRASES: &[(&str, &str, &str)] = &[
     ("could of", "could have", "\"of\" for \"have\""),
+    ("int he", "in the", "the space is one letter late"),
+    (
+        "the boarder with",
+        "the border with",
+        "a boarder is a lodger; a border divides",
+    ),
+    (
+        "the boarder between",
+        "the border between",
+        "a boarder is a lodger; a border divides",
+    ),
+    (
+        "of the boarder",
+        "of the border",
+        "a boarder is a lodger; a border divides",
+    ),
+    (
+        "across the boarder",
+        "across the border",
+        "a boarder is a lodger; a border divides",
+    ),
+    (
+        "cross the boarder",
+        "cross the border",
+        "a boarder is a lodger; a border divides",
+    ),
+    (
+        "boarder patrol",
+        "border patrol",
+        "a boarder is a lodger; a border divides",
+    ),
+    (
+        "boarder control",
+        "border control",
+        "a boarder is a lodger; a border divides",
+    ),
+    (
+        "boarder crossing",
+        "border crossing",
+        "a boarder is a lodger; a border divides",
+    ),
     ("should of", "should have", "\"of\" for \"have\""),
     ("would of", "would have", "\"of\" for \"have\""),
     ("must of", "must have", "\"of\" for \"have\""),
@@ -931,6 +1002,30 @@ const INTRODUCTIONS: &[(&str, bool)] = &[
     ("additionally", true),
     ("however", false),
     ("also", false),
+    ("second", false),
+    ("third", false),
+    ("yes", false),
+    ("in my view", true),
+    ("from my point of view", true),
+    ("in my point of view", true),
+    ("as far as i am concerned", true),
+    ("to begin with", true),
+    ("last but not least", true),
+    ("for this reason", true),
+    ("for these reasons", true),
+    ("on the contrary", true),
+    ("on the one hand", true),
+    ("to conclude", true),
+    ("all in all", true),
+    ("in simple words", true),
+    ("in reality", false),
+    ("in the end", false),
+    ("at the same time", false),
+    ("in particular", false),
+    ("otherwise", false),
+    ("indeed", false),
+    ("personally", false),
+    ("hopefully", false),
 ];
 const AFTER_INTRODUCTION: &[&str] = &[
     "the", "a", "an", "this", "these", "those", "there", "i", "we", "they", "he", "she", "it",
@@ -1231,6 +1326,7 @@ impl Linter {
         capitalization(&mut c);
         repeated(&mut c);
         articles(&mut c);
+        missing_articles(&mut c);
         agreement(&mut c);
         verb_forms(&mut c);
         noun_number(&mut c);
@@ -1243,9 +1339,11 @@ impl Linter {
         informal(&mut c);
         prefixes(&mut c);
         homophones(&mut c);
+        slips(&mut c);
         apostrophes(&mut c);
         commas(&mut c);
         garbled(&mut c);
+        abbreviations(&mut c, src);
         spacing(&mut c, src);
         sentence_length(&mut c);
         let mut out = c.out;
@@ -1303,13 +1401,15 @@ impl Linter {
                 continue;
             }
             // "mama`s": a backtick typed for an apostrophe.
-            if t.text.contains('`') {
+            if t.text.contains(['`', '´']) {
                 c.push(
                     "contraction",
                     Span::new(t.start, t.end),
                     LintKind::Punctuation,
-                    "Use an apostrophe, not a backtick.".into(),
-                    vec![Suggestion::ReplaceWith(chars(&t.text.replace('`', "'")))],
+                    "Use an apostrophe, not a backtick or an accent.".into(),
+                    vec![Suggestion::ReplaceWith(chars(
+                        &t.text.replace(['`', '´'], "'"),
+                    ))],
                 );
                 continue;
             }
@@ -1336,7 +1436,45 @@ impl Linter {
             let capital = first.is_uppercase();
             let caps_inside = rest.clone().any(char::is_uppercase);
             let all_caps = capital && rest.all(|c| !c.is_lowercase());
-            if caps_inside && !all_caps {
+            // "McDonalds", "Barrys Auto": a name the list has, without its apostrophe.
+            if capital
+                && !all_caps
+                && core == t.text
+                && lex.find(core).is_none()
+                && let Some(owner) = core.strip_suffix('s')
+            {
+                let owned = format!("{owner}'s");
+                // Not "the Kennedys", and not a surname after a first name ("Warren Jeffs").
+                let before_noun = c.next(i).is_some_and(|x| {
+                    let f = c.lex.flags(&x.lower);
+                    f & NOUN != 0 && f & (VERB | lexicon::OTHER) == 0
+                }) && !c.prev(i).is_some_and(|p| {
+                    p.one_of(&["the", "these", "those", "all"])
+                        || p.text.chars().next().is_some_and(char::is_uppercase) && !p.starts
+                });
+                let name = lex.find(owner).filter(|e| {
+                    e.rank <= 7
+                        && e.is(NOUN)
+                        && lex.get(&owner.to_lowercase()).is_none()
+                        && owner.chars().count() >= 4
+                });
+                if lex.find(&owned).is_some() || name.is_some() && before_noun {
+                    c.push(
+                        "contraction",
+                        span,
+                        LintKind::Punctuation,
+                        format!("\"{owned}\" is written with an apostrophe."),
+                        vec![Suggestion::ReplaceWith(chars(&owned))],
+                    );
+                    continue;
+                }
+                // "the Kennedys": a family.
+                if name.is_some() {
+                    continue;
+                }
+            }
+            // "iPhone", "PowerPoint"; a "Mc" name can still be misspelled ("McDonals").
+            if caps_inside && !all_caps && !(core.starts_with("Mc") && lex.find(core).is_none()) {
                 continue;
             }
             let hyphenated = (!t.spaced && i > 0 && c.toks[i - 1].punct('-'))
@@ -1447,6 +1585,8 @@ impl Linter {
                     f.rank <= 6
                         && (f.distance == 1 && n >= 6 || f.distance == 2 && f.alike && n >= 8)
                         || f.rank <= 4 && f.distance == 1 && n == 5
+                        // A long word two slips from a common one is rarely a name.
+                        || f.rank <= 4 && f.distance == 2 && n >= 10
                 });
             // A neighbour that is a name itself: capitalized and not a common word.
             let name_at = |k: usize| {
@@ -1461,7 +1601,7 @@ impl Linter {
             // The first word of a sentence has a capital whatever it is.
             let opens = capital
                 && t.starts
-                && c.next(i).is_some_and(Tok::lowercase)
+                && c.next(i).is_some_and(|x| x.lowercase() || x.text == "I")
                 && top().any(|f| {
                     f.rank <= 6
                         && (f.distance == 1 && n >= 4 || f.distance == 2 && f.alike && n >= 6)
@@ -1619,6 +1759,215 @@ fn articles(c: &mut Ctx) {
         let sound = if an { "a vowel" } else { "a consonant" };
         let message = format!("\"{}\" begins with {sound} sound: use \"{to}\".", b.text);
         c.flag("a_an", i, LintKind::Grammar, message, Some(to.into()));
+    }
+}
+
+/// Words between an article and its noun that are not what the article is missing from.
+const NOT_DESCRIBING: &[&str] = &[
+    "such", "many", "few", "several", "other", "another", "same", "own", "next", "last", "each",
+    "every", "both", "all", "any", "some", "more", "most", "less", "much", "enough", "half",
+    "first", "second", "third", "only", "what", "which", "whose", "either", "neither", "little",
+];
+const BEFORE_BARE_NOUN: &[&str] = &[
+    "is", "was", "be", "been", "are", "were", "am", "'s", "become", "becomes", "became", "have",
+    "has", "had", "having", "got", "get", "gets", "need", "needs", "needed", "want", "wants",
+    "wanted", "make", "makes", "made", "give", "gives", "gave", "bring", "brings", "brought",
+    "find", "found", "buy", "bought", "without", "into",
+];
+
+/// Set phrases written without their article.
+const ARTICLE_PHRASES: &[(&str, &str)] = &[
+    ("on other hand", "on the other hand"),
+    ("in other hand", "on the other hand"),
+    ("on the another hand", "on the other hand"),
+    ("for long time", "for a long time"),
+    ("take long time", "take a long time"),
+    ("takes long time", "takes a long time"),
+    ("took long time", "took a long time"),
+    ("on internet", "on the internet"),
+    ("in internet", "on the internet"),
+    ("all over world", "all over the world"),
+    ("around world", "around the world"),
+    ("in whole world", "in the whole world"),
+    ("as result", "as a result"),
+    ("as result of", "as a result of"),
+    ("in long run", "in the long run"),
+    ("for first time", "for the first time"),
+    ("at first time", "for the first time"),
+    ("on other side", "on the other side"),
+    ("in united states", "in the United States"),
+    ("of united states", "of the United States"),
+    ("to united states", "to the United States"),
+    ("in usa", "in the USA"),
+    ("in uk", "in the UK"),
+    ("play important role", "play an important role"),
+    ("plays important role", "plays an important role"),
+    ("played important role", "played an important role"),
+    ("have good time", "have a good time"),
+    ("had good time", "had a good time"),
+    ("in hurry", "in a hurry"),
+    ("as matter of fact", "as a matter of fact"),
+    ("at end of", "at the end of"),
+    ("at beginning of", "at the beginning of"),
+    ("in beginning of", "at the beginning of"),
+    ("in middle of", "in the middle of"),
+    ("at moment", "at the moment"),
+    ("in morning", "in the morning"),
+    ("in afternoon", "in the afternoon"),
+    ("in evening", "in the evening"),
+    ("one of most", "one of the most"),
+    ("one of best", "one of the best"),
+    ("is best way", "is the best way"),
+    ("in case of the", "in the case of the"),
+    ("most of people", "most people"),
+    ("lot of", "a lot of"),
+    ("few years ago", "a few years ago"),
+    ("few days ago", "a few days ago"),
+    ("in my point of view", "from my point of view"),
+];
+const DETERMINERS: &[&str] = &[
+    "this", "these", "those", "my", "your", "his", "our", "their", "a", "an",
+];
+
+/// "It will be good situation", "For the these reasons".
+fn missing_articles(c: &mut Ctx) {
+    for i in 0..c.toks.len() {
+        if c.word(i).is_none() {
+            continue;
+        }
+        for (wrong, right) in ARTICLE_PHRASES {
+            let words: Vec<&str> = wrong.split(' ').collect();
+            let fits = words.iter().enumerate().all(|(k, w)| {
+                c.word(i + k)
+                    .is_some_and(|t| t.lower == *w && (k == 0 || t.spaced && !t.starts))
+            });
+            // "a lot of", "the last few years ago".
+            let led = c.prev(i).is_some_and(|p| {
+                p.one_of(&[
+                    "a", "the", "an", "whole", "that", "this", "last", "past", "next",
+                ]) || c.flags(p) & ADJ != 0
+            });
+            let preposition =
+                ["in", "on", "at", "for", "as", "of", "to", "all"].contains(&words[0]);
+            if !fits || led && !preposition {
+                continue;
+            }
+            let last = i + words.len() - 1;
+            let span = Span::new(c.toks[i].start, c.toks[last].end);
+            let fix = Suggestion::replace_with_match_case(chars(right), &chars(&c.toks[i].text));
+            c.push(
+                "article",
+                span,
+                LintKind::Grammar,
+                format!("The phrase is \"{right}\"."),
+                vec![fix],
+            );
+            break;
+        }
+        // "the these reasons", "a my friend".
+        let t = &c.toks[i];
+        if t.one_of(&["the", "a", "an"])
+            && !t.techy
+            && (t.lowercase() || t.starts)
+            && let Some(n) = c.next(i)
+            && n.one_of(DETERMINERS)
+            && n.lowercase()
+            && !(t.is("the") && n.one_of(&["a", "an"]))
+            && !(n.one_of(&["a", "an"]) && t.one_of(&["a", "an"]))
+            && c.next(i + 1).is_some()
+        {
+            c.push(
+                "article",
+                Span::new(t.start, n.end),
+                LintKind::Grammar,
+                format!("\"{}\" and \"{}\" do not go together.", t.text, n.text),
+                vec![Suggestion::replace_with_match_case(
+                    chars(&n.text),
+                    &chars(&t.text),
+                )],
+            );
+        }
+        // "is not same": "the same".
+        if t.is("same")
+            && t.lowercase()
+            && !c.toks.get(i + 1).is_some_and(|n| !n.spaced && n.punct('-'))
+            && let Some(p) = c.prev(i)
+            && !p.one_of(&[
+                "the", "this", "that", "these", "those", "very", "exact", "my", "your", "his",
+                "her", "its", "our", "their", "all", "and", "or",
+            ])
+            && c.flags(p) & ADJ == 0
+            && p.kind == Kind::Word
+        {
+            c.flag(
+                "article",
+                i,
+                LintKind::Grammar,
+                "\"same\" goes with \"the\".".into(),
+                Some("the same".into()),
+            );
+        }
+    }
+    for i in 2..c.toks.len() {
+        let noun = &c.toks[i];
+        if noun.kind != Kind::Word
+            || noun.techy
+            || !noun.lowercase()
+            || noun.starts
+            || !noun.spaced
+            || c.lex.flags(&noun.lower) & lexicon::COUNT == 0
+            || c.lex.flags(&noun.lower) & ADJ != 0
+            || c.toks.get(i + 1).is_some_and(|n| n.kind == Kind::Number)
+            || FUNCTION_WORDS.contains(&noun.lower.as_str())
+        {
+            continue;
+        }
+        // "job market", "idea of": the noun must close its phrase.
+        if let Some(n) = c.toks.get(i + 1)
+            && n.kind == Kind::Word
+            && !n.starts
+            && c.flags(n) & (NOUN | PLURAL | GERUND) != 0
+        {
+            continue;
+        }
+        let describes = |t: &Tok| {
+            t.kind == Kind::Word
+                && !t.techy
+                && t.spaced
+                && !t.starts
+                && t.lowercase()
+                && c.flags(t) & ADJ != 0
+                && c.flags(t) & (lexicon::OTHER | PLURAL | PAST | PARTICIPLE) == 0
+                && !t.one_of(NOT_DESCRIBING)
+                && !t.one_of(NUMBERS)
+        };
+        if !describes(&c.toks[i - 1]) {
+            continue;
+        }
+        let mut first = i - 1;
+        if first >= 2 && c.toks[first - 1].one_of(&["very", "really", "quite"]) {
+            first -= 1;
+        }
+        let before = &c.toks[first - 1];
+        if !before.one_of(BEFORE_BARE_NOUN) || !c.toks[first].spaced || c.toks[first].starts {
+            continue;
+        }
+        let head = &c.toks[first];
+        let Some(an) = takes_an(head) else { continue };
+        let a = if an { "an" } else { "a" };
+        c.push(
+            "article",
+            Span::new(head.start, head.end),
+            LintKind::Grammar,
+            format!(
+                "\"{}\" takes an article here: \"{a} {} … {}\".",
+                noun.text, head.text, noun.text
+            ),
+            vec![Suggestion::ReplaceWith(chars(&format!(
+                "{a} {}",
+                head.text
+            )))],
+        );
     }
 }
 
@@ -1814,8 +2163,20 @@ fn verb_forms(c: &mut Ctx) {
             };
             let v = &c.toks[k];
             let f = c.flags(v);
+            // "it will causes heat": after its subject a modal is followed by a verb, so a
+            // word that is a plural as well is the verb. Not in a question ("will prices rise").
+            let stated =
+                c.prev(i).is_some_and(|p| {
+                    !p.one_of(&[
+                        "so", "nor", "neither", "as", "than", "only", "never", "rarely", "how",
+                        "what", "why", "when", "where", "which", "who", "whom", "whose", "and",
+                        "or", "but", "then", "that", "if", "whether",
+                    ]) && (p.one_of(SUBJECTS) || c.flags(p) & (NOUN | PLURAL) != 0)
+                }) && !matches!(lead, "can" | "may" | "might" | "should" | "need" | "dare");
             let wrong = f & VERB == 0
-                && (f & THIRD != 0 && f & (NOUN | PLURAL | ADJ | ADVERB) == 0
+                && (f & THIRD != 0
+                    && (f & (NOUN | PLURAL | ADJ | ADVERB) == 0
+                        || stated && f & (NOUN | ADJ | ADVERB) == 0 && k == i + 1)
                     // An adjective would need "be" as well: "could lost" is wrong either way.
                     || f & (PAST | PARTICIPLE) != 0 && f & ADVERB == 0);
             if wrong
@@ -2046,6 +2407,115 @@ fn noun_number(c: &mut Ctx) {
                 && c.next(i + 1).is_some_and(|o| {
                     o.one_of(&["the", "a", "an", "this", "that", "these", "those", "it", "them", "him", "her", "us", "me", "my", "your", "his", "their", "our"])
                 }));
+        // "a lot of scientist", "a couple of day".
+        let quantity = w == "of"
+            && i >= 1
+            && t.spaced
+            && ends
+            && (c.toks[i - 1].one_of(&[
+                "couple",
+                "number",
+                "dozens",
+                "hundreds",
+                "thousands",
+                "millions",
+            ]));
+        // "many subject in school": a word that is an adjective as well, where the phrase ends.
+        let named = f & ADJ == 0
+            || ends
+                && !c.toks.get(i + 2).is_some_and(|x| x.punct(','))
+                && lex
+                    .plural(noun)
+                    .is_some_and(|p| lex.get(&p).is_some_and(|e| e.rank <= 6))
+                && !matches!(
+                    noun,
+                    "present"
+                        | "public"
+                        | "right"
+                        | "left"
+                        | "kind"
+                        | "total"
+                        | "final"
+                        | "past"
+                        | "future"
+                        | "current"
+                        | "representative"
+                        | "individual"
+                        | "native"
+                        | "relative"
+                        | "general"
+                        | "local"
+                        | "regular"
+                        | "initial"
+                        | "original"
+                        | "potential"
+                        | "prior"
+                        | "official"
+                );
+        // "many new employee every year".
+        if t.kind == Kind::Word
+            && matches!(w, "many" | "several" | "various" | "numerous")
+            && f & ADJ != 0
+            && f & (PLURAL | lexicon::OTHER | COMPARATIVE) == 0
+            && n.lowercase()
+            && let Some(h) = c.next(i + 1)
+            && h.lowercase()
+            && !c
+                .next(i + 2)
+                .is_some_and(|x| c.flags(x) & (NOUN | PLURAL | GERUND) != 0)
+            && !COLLECTIVE.contains(&h.lower.as_str())
+            && !MASS_NOUNS.contains(&h.lower.as_str())
+        {
+            let hf = c.flags(h);
+            if hf & NOUN != 0
+                && hf & (PLURAL | ADJ | ADVERB | VERB | lexicon::OTHER | lexicon::MASS) == 0
+                && let Some(to) = lex.plural(&h.lower)
+                && to != h.lower
+            {
+                let m = format!("A plural noun follows \"{}\": use \"{to}\".", t.text);
+                c.flag("noun_number", i + 2, LintKind::Agreement, m, Some(to));
+                continue;
+            }
+        }
+        // "a slow movements": look past one adjective.
+        if matches!(w, "a" | "an")
+            && !(t.text == "A" && !t.starts)
+            && f & ADJ != 0
+            && f & (PLURAL | lexicon::OTHER | COMPARATIVE) == 0
+            && !n.one_of(&[
+                "few",
+                "many",
+                "great",
+                "good",
+                "further",
+                "additional",
+                "mere",
+                "full",
+                "whole",
+                "extra",
+                "total",
+                "record",
+                "estimated",
+                "more",
+                "little",
+                "bare",
+                "scant",
+            ])
+            && let Some(h) = c.next(i + 1)
+            && h.lowercase()
+            && !c.starts_noun_phrase(i + 3)
+            && !c.toks.get(i + 3).is_some_and(|x| !x.spaced && x.punct('-'))
+        {
+            let hf = c.flags(h);
+            if hf & PLURAL != 0
+                && hf & (NOUN | VERB | THIRD | ADJ | ADVERB) == 0
+                && let Some(to) = lex.singular(&h.lower)
+            {
+                let m = format!("A singular noun follows \"{}\": use \"{to}\".", t.text);
+                c.flag("noun_number", i + 2, LintKind::Agreement, m, Some(to));
+                continue;
+            }
+        }
         // "one of the major hospital": look past one adjective.
         if matches!(w, "the" | "my" | "his" | "her" | "our" | "their")
             && i >= 2
@@ -2078,9 +2548,10 @@ fn noun_number(c: &mut Ctx) {
             && c.toks[i - 2].is("one")
             && c.toks[i].spaced
             && c.toks[i - 1].spaced;
-        if (many || one_of)
+        if (many || one_of || quantity)
             && f & NOUN != 0
-            && f & (PLURAL | ADJ | ADVERB | lexicon::OTHER | lexicon::MASS) == 0
+            && named
+            && f & (PLURAL | ADVERB | lexicon::OTHER | lexicon::MASS) == 0
             && !compound
             && !COLLECTIVE.contains(&noun)
             && !MASS_NOUNS.contains(&noun)
@@ -2131,9 +2602,11 @@ fn noun_number(c: &mut Ctx) {
             && to != noun
         {
             let lead = if one_of {
-                "one of the"
+                "one of the".to_string()
+            } else if quantity {
+                format!("{} of", c.toks[i - 1].text)
             } else {
-                t.text.as_str()
+                t.text.clone()
             };
             let m = format!("A plural noun follows \"{lead}\": use \"{to}\".");
             c.flag("noun_number", i + 1, LintKind::Agreement, m, Some(to));
@@ -3138,11 +3611,473 @@ const INFORMAL: &[(&str, &str)] = &[
     ("pls", "please"),
     ("plz", "please"),
     ("thx", "thanks"),
+    ("nite", "night"),
+    ("luv", "love"),
+    ("altho", "although"),
     ("ur", "your"),
+];
+
+/// Verbs that take a clause: "I think it's time".
+const CLAUSE_VERBS: &[&str] = &[
+    "think",
+    "know",
+    "say",
+    "believe",
+    "guess",
+    "hope",
+    "feel",
+    "hear",
+    "see",
+    "suppose",
+    "assume",
+    "figure",
+    "realize",
+    "understand",
+    "find",
+    "mean",
+    "seem",
+    "look",
+    "sound",
+    "decide",
+    "agree",
+    "argue",
+    "claim",
+    "note",
+    "show",
+    "suggest",
+    "admit",
+    "explain",
+    "write",
+    "add",
+    "reply",
+    "answer",
+    "mention",
+    "wish",
+    "bet",
+    "swear",
+    "imagine",
+    "doubt",
+    "expect",
+    "remember",
+    "forget",
+    "notice",
+    "tell",
+    "read",
+    "pray",
+    "reckon",
+    "like",
+    "feels",
+    "seems",
+    "looks",
+    "check",
+    "ensure",
+    "sure",
+    "wonder",
+    "ask",
+    "prove",
+    "proves",
+    "proved",
+    "given",
+    "knowing",
+    "thinking",
+    "saying",
+    "meaning",
+    "hoping",
+    "assuming",
+    "seeing",
+    "considering",
+    "provided",
+];
+/// Verbs that say where: "we went there today".
+const PLACE_VERBS: &[&str] = &[
+    "go", "goes", "going", "went", "gone", "get", "gets", "getting", "got", "gotten", "be", "been",
+    "being", "live", "lives", "lived", "living", "stay", "stays", "stayed", "staying", "sit",
+    "sits", "sat", "sitting", "stand", "stands", "stood", "standing", "work", "works", "worked",
+    "working", "come", "comes", "came", "coming", "arrive", "arrived", "put", "puts", "putting",
+    "leave", "left", "stop", "stopped", "hang", "hung", "lie", "lay", "wait", "waited", "remain",
+    "remained", "sleep", "slept", "park", "parked", "drive", "drove", "walk", "walked", "move",
+    "moved", "play", "played", "look", "looked", "stuck", "end", "ended", "fit", "belong",
+    "belongs", "travel", "traveled", "fly", "flew", "head", "headed", "return", "returned", "run",
+    "ran", "study", "studied", "meet", "met", "happen", "happened", "exist", "exists", "appear",
+    "appeared", "die", "died", "grow", "grew", "start", "started", "begin", "began", "shop",
+    "shopped", "swim", "swam", "sits", "visit", "visited", "stuck", "born",
+];
+
+/// Common words typed for one another where the words around them leave no doubt.
+fn slips(c: &mut Ctx) {
+    const PREPOSITIONS: &[&str] = &[
+        "of", "in", "on", "with", "from", "by", "for", "at", "into", "about", "under", "through",
+        "within", "despite", "behind", "than",
+    ];
+    for i in 0..c.toks.len() {
+        let Some(t) = c.word(i) else { continue };
+        let w = t.lower.as_str();
+        let (prev, next) = (c.prev(i), c.next(i));
+        let after = c.next(i + 1);
+        let closes = c
+            .toks
+            .get(i + 2)
+            .is_none_or(|x| x.starts || x.kind == Kind::Punct);
+        // A verb that is nothing else, and no verb that takes a clause.
+        let acts = |p: &Tok| {
+            let f = c.lex.flags(&p.lower);
+            f & (VERB | PAST | THIRD | GERUND) != 0
+                // "opening" is a noun only as an -ing form is.
+                && (f & (NOUN | ADVERB | PLURAL) == 0 || f & GERUND != 0 && f & (ADVERB | PLURAL) == 0)
+                // "sold" is an adjective only as a participle is.
+                && (f & ADJ == 0 || f & (PAST | GERUND) != 0)
+                && !p.one_of(FUNCTION_WORDS)
+                && !p.one_of(CLAUSE_VERBS)
+                && !p.one_of(REPORTING)
+                && !p.one_of(MODALS)
+        };
+        let thing = |x: &Tok| {
+            let f = c.flags(x);
+            x.lowercase()
+                && (f & NOUN != 0 || x.is("own"))
+                && f & (lexicon::OTHER | GERUND | PARTICIPLE | PAST) == 0
+                // The list calls many nouns adverbs as well ("tail"); a counted noun is one.
+                && (f & ADVERB == 0 || c.lex.flags(&x.lower) & lexicon::COUNT != 0)
+        };
+        let found: Option<(&str, &str)> = match w {
+            // "wagged it's tail", "of it's own", "It's durability is great".
+            "it's"
+                if next.is_some_and(|n| {
+                    thing(n)
+                        && !n.one_of(&[
+                            "time",
+                            "fun",
+                            "home",
+                            "summer",
+                            "winter",
+                            "spring",
+                            "fall",
+                            "lunch",
+                            "dinner",
+                            "day",
+                            "night",
+                            "morning",
+                            "people",
+                            "something",
+                            "nothing",
+                            "everything",
+                            "part",
+                            "kind",
+                            "sort",
+                            "money",
+                            "business",
+                            "work",
+                            "one",
+                            "none",
+                            "worth",
+                            "ok",
+                            "like",
+                            "fine",
+                            "half",
+                        ])
+                }) && (prev.is_some_and(|p| {
+                    p.one_of(PREPOSITIONS) && !c.prev(i - 1).is_some_and(|x| x.is("what"))
+                        || acts(p)
+                }) && !next.is_some_and(|n| {
+                    c.flags(n) & ADJ != 0
+                        && prev.is_some_and(|p| !p.one_of(PREPOSITIONS))
+                        && n.one_of(&[
+                            "cold",
+                            "dark",
+                            "light",
+                            "fine",
+                            "wrong",
+                            "right",
+                            "safe",
+                            "secret",
+                            "normal",
+                            "standard",
+                            "good",
+                            "bad",
+                            "clear",
+                            "okay",
+                            "cool",
+                            "hot",
+                            "real",
+                            "fair",
+                            "legal",
+                            "illegal",
+                            "possible",
+                            "true",
+                            "false",
+                            "key",
+                            "empty",
+                            "full",
+                            "open",
+                            "close",
+                            "free",
+                            "ready",
+                            "common",
+                            "perfect",
+                            "simple",
+                            "total",
+                            "wet",
+                            "dry",
+                            "flat",
+                            "plain",
+                            "sound",
+                            "level",
+                            "even",
+                            "kind",
+                            "mean",
+                            "novel",
+                            "public",
+                            "private",
+                            "special",
+                            "general",
+                            "final",
+                            "particular",
+                            "past",
+                            "present",
+                            "future",
+                            "official",
+                            "necessary",
+                            "essential",
+                            "equal",
+                            "native",
+                            "terminal",
+                            "criminal",
+                        ])
+                }) || after
+                    .is_some_and(|v| v.one_of(&["is", "was", "are", "were", "has"]))
+                    && next.is_some_and(|n| c.flags(n) & (ADJ | VERB) == 0)) =>
+            {
+                Some((
+                    "its",
+                    "\"its\" means belonging to it; \"it's\" is \"it is\"",
+                ))
+            }
+            // "sold there house", "with there friends".
+            "there"
+                if next.is_some_and(|n| {
+                    let f = c.flags(n);
+                    n.lowercase()
+                        && f & (NOUN | PLURAL) != 0
+                        && f & (lexicon::OTHER | GERUND | PARTICIPLE | PAST) == 0
+                        && (f & (ADVERB | ADJ) == 0 || c.lex.flags(&n.lower) & lexicon::COUNT != 0)
+                        && !n.one_of(&[
+                            "today",
+                            "tomorrow",
+                            "tonight",
+                            "yesterday",
+                            "one",
+                            "people",
+                            "time",
+                            "way",
+                            "lots",
+                            "plenty",
+                            "things",
+                            "something",
+                            "nothing",
+                        ])
+                }) && prev.is_some_and(|p| {
+                    p.one_of(&["of", "with", "for", "about", "at", "by"])
+                        && !c.prev(i - 1).is_some_and(|x| x.is("out"))
+                        || acts(p) && !p.one_of(PLACE_VERBS)
+                }) && !after.is_some_and(|v| {
+                    v.one_of(BE) || v.one_of(MODALS) || v.one_of(HAVE) || v.one_of(DO)
+                }) =>
+            {
+                Some((
+                    "their",
+                    "\"their\" means belonging to them; \"there\" is a place",
+                ))
+            }
+            // "treat there employees", "to there customers".
+            "there"
+                if next.is_some_and(|n| {
+                    let f = c.flags(n);
+                    n.lowercase()
+                        && f & PLURAL != 0
+                        && f & (lexicon::OTHER | ADVERB | THIRD | NOUN | ADJ) == 0
+                        && !n.one_of(&["people", "lots", "things", "times", "days", "others"])
+                }) && prev.is_some_and(|p| {
+                    let f = c.lex.flags(&p.lower);
+                    p.is("to")
+                        || f & (VERB | PAST | THIRD | GERUND) != 0
+                            && f & ADVERB == 0
+                            && !p.one_of(FUNCTION_WORDS)
+                            && !p.one_of(PLACE_VERBS)
+                            && !p.one_of(CLAUSE_VERBS)
+                            && !p.one_of(REPORTING)
+                }) && !after.is_some_and(|v| {
+                    v.one_of(BE) || v.one_of(MODALS) || v.one_of(HAVE) || v.one_of(DO)
+                }) =>
+            {
+                Some((
+                    "their",
+                    "\"their\" means belonging to them; \"there\" is a place",
+                ))
+            }
+            // "every one knows".
+            "every"
+                if next.is_some_and(|n| n.is("one"))
+                    && after.is_some_and(|v| {
+                        let f = c.flags(v);
+                        v.one_of(&["is", "was", "has", "knows", "does"])
+                            || f & THIRD != 0 && f & (NOUN | PLURAL | ADJ) == 0
+                    }) =>
+            {
+                let (a, b) = (&c.toks[i], &c.toks[i + 1]);
+                c.push(
+                    "split_word",
+                    Span::new(a.start, b.end),
+                    LintKind::BoundaryError,
+                    "\"everyone\" is one word when it means all people.".into(),
+                    vec![Suggestion::replace_with_match_case(
+                        chars("everyone"),
+                        &chars(&a.text),
+                    )],
+                );
+                None
+            }
+            // "about you payment status".
+            "you"
+                if prev.is_some_and(|p| p.one_of(&["about", "of", "for", "with", "from"]))
+                    && next.is_some_and(|n| {
+                        let f = c.flags(n);
+                        n.lowercase()
+                            && f & NOUN != 0
+                            && f & (lexicon::OTHER | ADVERB | ADJ | VERB | GERUND | PLURAL) == 0
+                    })
+                    && after.is_some_and(|n| {
+                        let f = c.flags(n);
+                        n.lowercase() && f & NOUN != 0 && f & (lexicon::OTHER | VERB) == 0
+                    }) =>
+            {
+                Some(("your", "\"your\" means belonging to you"))
+            }
+            // "to know were we stand".
+            "were"
+                if prev.is_some_and(|p| {
+                    p.one_of(&[
+                        "know",
+                        "knows",
+                        "knew",
+                        "see",
+                        "wonder",
+                        "tell",
+                        "ask",
+                        "asked",
+                        "find",
+                        "remember",
+                        "understand",
+                        "idea",
+                        "exactly",
+                        "somewhere",
+                        "anywhere",
+                        "everywhere",
+                        "place",
+                        "from",
+                    ])
+                }) && next.is_some_and(|n| n.one_of(SUBJECTS))
+                    && after.is_some_and(|v| {
+                        c.lex.flags(&v.lower) & (VERB | THIRD | PAST) != 0
+                            || v.one_of(MODALS)
+                            || v.one_of(BE)
+                    }) =>
+            {
+                Some(("where", "\"where\" asks for a place; \"were\" is the verb"))
+            }
+            // "have you every traveled", "every since".
+            "every"
+                if next.is_some_and(|n| n.is("since"))
+                    || prev.is_some_and(|p| p.one_of(&["hardly", "if", "than"])) && closes
+                    || prev.is_some_and(|p| {
+                        p.one_of(HAVE)
+                            || p.one_of(SUBJECTS) && c.prev(i - 1).is_some_and(|h| h.one_of(HAVE))
+                    }) && next.is_some_and(|n| {
+                        let f = c.flags(n);
+                        f & (PAST | PARTICIPLE) != 0 && f & (NOUN | PLURAL) == 0
+                    }) =>
+            {
+                Some(("ever", "\"ever\" means at any time; \"every\" counts"))
+            }
+            // "want too go".
+            "too"
+                if prev.is_some_and(|p| {
+                    p.one_of(&[
+                        "going", "want", "wants", "wanted", "need", "needs", "needed", "have",
+                        "has", "had", "able", "trying", "tried", "supposed", "how", "order",
+                        "decided", "used", "like", "love",
+                    ])
+                }) && next.is_some_and(|n| {
+                    let f = c.flags(n);
+                    f & VERB != 0
+                        && (f & (ADJ | ADVERB) == 0
+                            || n.one_of(&["go", "be", "do", "get", "see", "come", "have", "make"]))
+                        && !n.one_of(TOO_SOON)
+                }) =>
+            {
+                Some((
+                    "to",
+                    "\"to\" goes with the verb; \"too\" means \"more than enough\"",
+                ))
+            }
+            // "skip te rest".
+            // "one that s just for you".
+            "s" if t.text == "s"
+                && t.spaced
+                && next.is_some()
+                && prev.is_some_and(|p| {
+                    p.one_of(&[
+                        "that", "it", "what", "he", "she", "there", "who", "here", "let", "where",
+                        "how",
+                    ])
+                }) =>
+            {
+                let p = &c.toks[i - 1];
+                let to = format!("{}'s", p.text);
+                c.push(
+                    "contraction",
+                    Span::new(p.start, t.end),
+                    LintKind::Punctuation,
+                    format!("The contraction is written \"{to}\"."),
+                    vec![Suggestion::ReplaceWith(chars(&to))],
+                );
+                None
+            }
+            "te" if t.lowercase()
+                && prev.is_some_and(|p| !p.one_of(&["the", "a", "la", "de"]))
+                && next
+                    .is_some_and(|n| n.lowercase() && c.flags(n) & (NOUN | ADJ | PLURAL) != 0) =>
+            {
+                Some(("the", "a letter is missing"))
+            }
+            _ => None,
+        };
+        if let Some((to, why)) = found {
+            let m = format!("Use \"{to}\": {why}.");
+            c.flag("confusion", i, LintKind::WordChoice, m, Some(to.into()));
+        }
+    }
+}
+
+const TOO_SOON: &[&str] = &[
+    "much", "many", "long", "far", "close", "open", "clean", "back",
 ];
 
 fn informal(c: &mut Ctx) {
     for i in 0..c.toks.len() {
+        let Some(t) = c.word(i) else { continue };
+        // "what r the rules".
+        let are = t.text == "r"
+            && c.prev(i).is_some_and(|p| {
+                p.one_of(&[
+                    "what", "they", "we", "you", "how", "where", "who", "there", "why",
+                ])
+            })
+            && c.next(i).is_some();
+        if are {
+            let m = "\"r\" is text-message spelling for \"are\".".to_string();
+            c.flag("informal", i, LintKind::Style, m, Some("are".into()));
+            continue;
+        }
         let Some(t) = c.word(i) else { continue };
         if let Some((_, to)) = INFORMAL.iter().find(|(w, _)| *w == t.lower) {
             let m = format!("\"{}\" is a spoken form; in writing, \"{to}\".", t.text);
@@ -3156,7 +4091,7 @@ fn prefixes(c: &mut Ctx) {
     for i in 0..c.toks.len() {
         let Some(t) = c.word(i) else { continue };
         let Some(n) = c.next(i) else { continue };
-        if !t.one_of(&["un", "dis", "mis", "non"]) || !n.lowercase() {
+        if !t.one_of(&["un", "dis", "mis", "non", "mid"]) || !n.lowercase() {
             continue;
         }
         let joined = format!("{}{}", t.lower, n.lower);
@@ -3835,7 +4770,21 @@ fn commas(c: &mut Ctx) {
                         || fv & (VERB | PAST | THIRD) != 0)
                     && words(i, k + 2)
             });
-            if let Some(k) = at {
+            // "When you are successful you will have a reason": the same subject again.
+            let again = || {
+                let who = c.toks.get(i + 1).filter(|t| t.one_of(SUBJECTS))?;
+                (i + 4..stop.saturating_sub(1)).find(|&k| {
+                    let (before, subject, verb) = (&c.toks[k - 1], &c.toks[k], &c.toks[k + 1]);
+                    let fb = c.flags(before);
+                    subject.lower == who.lower
+                        && before.kind == Kind::Word
+                        && fb & (NOUN | PLURAL | ADJ) != 0
+                        && fb & (VERB | PAST | THIRD | GERUND | lexicon::OTHER) == 0
+                        && (verb.one_of(MODALS) || verb.one_of(BE) || verb.one_of(DO_NOT))
+                        && words(i, k + 2)
+                })
+            };
+            if let Some(k) = at.or_else(again) {
                 comma(
                     c,
                     k - 1,
@@ -3845,32 +4794,37 @@ fn commas(c: &mut Ctx) {
         }
         // "In a market economy the price must reflect it": a noun of the opening phrase, then
         // the subject, with no verb before it.
-        let first = &c.toks[i];
-        if first.kind == Kind::Word
-            && first.one_of(&[
-                "in", "on", "at", "for", "with", "after", "before", "during", "by", "from", "as",
-                "without", "despite", "even",
-            ])
+        let lead = usize::from(
+            c.toks[i].one_of(&["so", "and", "but"]) && i + 1 < end && c.toks[i + 1].spaced,
+        );
         {
-            let stop = (i..end)
-                .find(|k| c.toks[*k].kind == Kind::Punct)
-                .unwrap_or(end);
-            let verbal = |t: &Tok| {
-                let f = c.lex.flags(&t.lower);
-                t.one_of(BE)
-                    || t.one_of(HAVE)
-                    || t.one_of(DO)
-                    || t.one_of(MODALS)
-                    || t.one_of(DO_NOT)
-                    || t.one_of(&["be", "been", "being"])
-                    || f & (PAST | THIRD | GERUND | VERB) != 0
-                        && f & (NOUN | PLURAL | ADJ) == 0
-                        && !t.one_of(FUNCTION_WORDS)
-            };
-            let at = (i + 2..(i + 8).min(stop.saturating_sub(1))).find(|&k| {
-                let before = &c.toks[k - 1];
-                let fb = c.flags(before);
-                c.toks[k].one_of(&[
+            let i = i + lead;
+            let first = &c.toks[i];
+            if first.kind == Kind::Word
+                && first.one_of(&[
+                    "in", "on", "at", "for", "with", "after", "before", "during", "by", "from",
+                    "as", "without", "despite", "even",
+                ])
+            {
+                let stop = (i..end)
+                    .find(|k| c.toks[*k].kind == Kind::Punct)
+                    .unwrap_or(end);
+                let verbal = |t: &Tok| {
+                    let f = c.lex.flags(&t.lower);
+                    t.one_of(BE)
+                        || t.one_of(HAVE)
+                        || t.one_of(DO)
+                        || t.one_of(MODALS)
+                        || t.one_of(DO_NOT)
+                        || t.one_of(&["be", "been", "being"])
+                        || f & (PAST | THIRD | GERUND | VERB) != 0
+                            && f & (NOUN | PLURAL | ADJ) == 0
+                            && !t.one_of(FUNCTION_WORDS)
+                };
+                let at = (i + 2..(i + 8).min(stop.saturating_sub(1))).find(|&k| {
+                    let before = &c.toks[k - 1];
+                    let fb = c.flags(before);
+                    c.toks[k].one_of(&[
                     "i",
                     "we",
                     "they",
@@ -3897,27 +4851,28 @@ fn commas(c: &mut Ctx) {
                     && !before.one_of(&[
                         "all", "both", "half", "kind", "sort", "lot", "one", "time", "way",
                     ])
-            });
-            if let Some(k) = at
-                && !(i..k)
-                    .any(|j| verbal(&c.toks[j]) || c.lex.flags(&c.toks[j].lower) & GERUND != 0)
-                && words(i, k + 1)
-                && !(c.toks[k].one_of(&[
-                    "the",
-                    "all",
-                    "this",
-                    "these",
-                    "many",
-                    "some",
-                    "different",
-                    "our",
-                    "my",
-                    "people",
-                ]) && first.one_of(&["as", "even", "for", "with", "by", "from"]))
-            {
-                let t = &c.toks[k - 1];
-                comma(c, k - 1, "A comma closes the opening phrase.");
-                let _ = t;
+                    // "young people" is one subject.
+                    && !(c.toks[k].is("people") && fb & ADJ != 0)
+                });
+                if let Some(k) = at
+                    && !(i..k)
+                        .any(|j| verbal(&c.toks[j]) || c.lex.flags(&c.toks[j].lower) & GERUND != 0)
+                    && words(i, k + 1)
+                    && !(c.toks[k].one_of(&[
+                        "the",
+                        "all",
+                        "this",
+                        "these",
+                        "many",
+                        "some",
+                        "different",
+                        "our",
+                        "my",
+                        "people",
+                    ]) && first.one_of(&["as", "even", "for", "with", "by", "from"]))
+                {
+                    comma(c, k - 1, "A comma closes the opening phrase.");
+                }
             }
         }
         for k in i + 3..end.saturating_sub(1) {
@@ -4061,6 +5016,26 @@ fn garbled(c: &mut Ctx) {
         let odd: Vec<usize> = (0..run.len())
             .filter(|k| run[*k].kind != Kind::Word)
             .collect();
+        // "$ometime$", "unde$tood".
+        if (2..=5).contains(&run.len())
+            && odd.len() >= 2
+            && odd.iter().all(|k| run[*k].text == "$")
+            && run.iter().all(|t| t.kind != Kind::Word || t.lowercase())
+        {
+            let word: String = run
+                .iter()
+                .map(|t| if t.text == "$" { "s" } else { t.text.as_str() })
+                .collect();
+            if word.chars().count() >= 5 && c.lex.get(&word).is_some_and(|e| e.rank <= 6) {
+                c.push(
+                    "spelling",
+                    Span::new(run[0].start, run[run.len() - 1].end),
+                    LintKind::Spelling,
+                    format!("\"$\" is typed into the word \"{word}\"."),
+                    vec![Suggestion::ReplaceWith(chars(&word))],
+                );
+            }
+        }
         if (2..=3).contains(&run.len()) && odd.len() == 1 && run[odd[0]].text.chars().count() == 1 {
             let k = odd[0];
             let ch = run[k].text.chars().next().unwrap_or(' ');
@@ -4133,6 +5108,87 @@ fn introductions(c: &mut Ctx) {
             );
             break;
         }
+    }
+}
+
+/// "i.e" without its second period, and "22th".
+fn abbreviations(c: &mut Ctx, src: &[char]) {
+    let word = |i: usize| src.get(i).is_some_and(|ch| ch.is_alphanumeric());
+    let mut i = 0;
+    while i < src.len() {
+        if i > 0 && (word(i - 1) || src[i - 1] == '.') {
+            i += 1;
+            continue;
+        }
+        let rest = &src[i..];
+        if rest.len() >= 3
+            && rest[..3] == ['e', 't', 'c']
+            && !word(i + 3)
+            && src.get(i + 3) != Some(&'.')
+        {
+            c.push(
+                "spelling",
+                Span::new(i, i + 3),
+                LintKind::Punctuation,
+                "\"etc.\" is an abbreviation and ends with a period.".into(),
+                vec![Suggestion::ReplaceWith(chars("etc."))],
+            );
+            i += 3;
+            continue;
+        }
+        let abbr = [("i.e", "i.e."), ("e.g", "e.g.")]
+            .into_iter()
+            .find(|(a, _)| {
+                rest.len() >= 3
+                    && rest[..3]
+                        .iter()
+                        .zip(a.chars())
+                        .all(|(x, y)| x.to_ascii_lowercase() == y)
+            });
+        if let Some((_, to)) = abbr
+            && !word(i + 3)
+            && src.get(i + 3) != Some(&'.')
+        {
+            c.push(
+                "spelling",
+                Span::new(i, i + 3),
+                LintKind::Punctuation,
+                format!("\"{to}\" is written with two periods."),
+                vec![Suggestion::replace_with_match_case(
+                    chars(to),
+                    &src[i..i + 3],
+                )],
+            );
+            i += 3;
+            continue;
+        }
+        let digits = rest.iter().take_while(|ch| ch.is_ascii_digit()).count();
+        if (1..=4).contains(&digits) && rest.len() >= digits + 2 && !word(i + digits + 2) {
+            let suffix: String = rest[digits..digits + 2].iter().collect();
+            let n: u32 = rest[..digits]
+                .iter()
+                .collect::<String>()
+                .parse()
+                .unwrap_or(0);
+            let right = match (n % 100, n % 10) {
+                (11..=13, _) => "th",
+                (_, 1) => "st",
+                (_, 2) => "nd",
+                (_, 3) => "rd",
+                _ => "th",
+            };
+            if ["st", "nd", "rd", "th"].contains(&suffix.as_str()) && suffix != right {
+                let to = format!("{n}{right}");
+                c.push(
+                    "spelling",
+                    Span::new(i, i + digits + 2),
+                    LintKind::Spelling,
+                    format!("The ordinal is written \"{to}\"."),
+                    vec![Suggestion::ReplaceWith(chars(&to))],
+                );
+            }
+        }
+        i += digits.max(1);
     }
 }
 
@@ -4244,6 +5300,140 @@ mod tests {
                 "We write the report.",
             ),
             ("This is an test.", "a_an", "This is a test."),
+            (
+                "They treat there employees well.",
+                "confusion",
+                "They treat their employees well.",
+            ),
+            (
+                "It is opening it's mouth again.",
+                "confusion",
+                "It is opening its mouth again.",
+            ),
+            (
+                "We think every one knows that.",
+                "split_word",
+                "We think everyone knows that.",
+            ),
+            (
+                "We shipped it over night.",
+                "split_word",
+                "We shipped it overnight.",
+            ),
+            (
+                "We bought paper, pens, etc and left.",
+                "spelling",
+                "We bought paper, pens, etc. and left.",
+            ),
+            ("Hi I´m from Brazil.", "contraction", "Hi I'm from Brazil."),
+            (
+                "We met on November 22th 2005.",
+                "spelling",
+                "We met on November 22nd 2005.",
+            ),
+            (
+                "Use a tool, i.e a hammer.",
+                "spelling",
+                "Use a tool, i.e. a hammer.",
+            ),
+            (
+                "It is one that s just for you.",
+                "contraction",
+                "It is one that's just for you.",
+            ),
+            (
+                "We left at mid day on Friday.",
+                "split_word",
+                "We left at midday on Friday.",
+            ),
+            (
+                "The path goes up hill from here.",
+                "split_word",
+                "The path goes uphill from here.",
+            ),
+            (
+                "It will be good situation.",
+                "article",
+                "It will be a good situation.",
+            ),
+            (
+                "We did it for the these reasons.",
+                "article",
+                "We did it for these reasons.",
+            ),
+            (
+                "The result is not same.",
+                "article",
+                "The result is not the same.",
+            ),
+            (
+                "We waited for long time.",
+                "article",
+                "We waited for a long time.",
+            ),
+            (
+                "The dog wagged it's tail.",
+                "confusion",
+                "The dog wagged its tail.",
+            ),
+            (
+                "They sold there house.",
+                "confusion",
+                "They sold their house.",
+            ),
+            (
+                "Have you every traveled before?",
+                "confusion",
+                "Have you ever traveled before?",
+            ),
+            ("I want too go home.", "confusion", "I want to go home."),
+            ("Skip te rest of it.", "confusion", "Skip the rest of it."),
+            (
+                "They live south of the boarder with Mexico.",
+                "confusion",
+                "They live south of the border with Mexico.",
+            ),
+            (
+                "We went to McDonalds yesterday.",
+                "contraction",
+                "We went to McDonald's yesterday.",
+            ),
+            (
+                "The scraping would causes heat.",
+                "verb_form",
+                "The scraping would cause heat.",
+            ),
+            (
+                "It may cause a slow movements.",
+                "noun_number",
+                "It may cause a slow movement.",
+            ),
+            (
+                "We hired many new employee every year.",
+                "noun_number",
+                "We hired many new employees every year.",
+            ),
+            (
+                "When you are successful you will have a reason.",
+                "comma",
+                "When you are successful, you will have a reason.",
+            ),
+            ("Yes they do.", "introductory_comma", "Yes, they do."),
+            (
+                "Tell me what r the rules.",
+                "informal",
+                "Tell me what are the rules.",
+            ),
+            (
+                "Go to the back fo the bird.",
+                "spelling",
+                "Go to the back of the bird.",
+            ),
+            (
+                "Hope it helps $ometime$.",
+                "spelling",
+                "Hope it helps sometimes.",
+            ),
             ("It took a hour.", "a_an", "It took an hour."),
             (
                 "She is an university student.",
@@ -4459,6 +5649,14 @@ mod tests {
             "Its main purpose is clear. Your new car is here. They know where we stand.",
             "After finding the car I wanted they left. If you give the dog the bone it sleeps.",
             "We sell them in the US only.\nUpdates come out every week",
+            "It is the same thing for a same-sex couple. A lot of people have good weather and great fun.",
+            "We go there today. He put it in there somewhere. I think it's time. After it's done we leave.",
+            "Will prices rise? Should prices rise, we sell. The Kennedys were here with Warren Jeffs today.",
+            "Every used car was sold. We have every reason to stay. It's what makes us happy.",
+            "It was too much to ask. They want to go, too. A few years ago it grew.",
+            "Yes or no? No one came. Second place is fine. Besides the obvious spots we saw two more.",
+            "The 1st, 2nd, 3rd, 11th, 12th, 13th, 21st, 22nd and 101st items, i.e. all of them, e.g. this.",
+            "Every one of them came. We went to there today, etc. They etch glass. Go there people say.",
             "- lowercase list item\n- another one\n\nshort heading\n",
         ] {
             assert_eq!(found(text), vec![], "{text}");
@@ -4468,6 +5666,7 @@ mod tests {
     #[test]
     fn rules_and_settings() {
         assert!(is_word(&chars("Test")) && is_word(&chars("english")) && !is_word(&chars("xong")));
+        assert!(is_word(&chars("principle's")) && is_word(&chars("teachers’")));
         assert_eq!(Linter::rules().len(), RULES.len());
         let src = chars("The colour of the organisation.");
         assert_eq!(Linter::new(Dialect::British).lint_tagged(&src).len(), 0);

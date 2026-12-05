@@ -3,6 +3,7 @@
 
     tools/en_bench.py FUMINT_BINARY jfleg DIR/dev/dev      # JFLEG: .src and .ref0-3
     tools/en_bench.py FUMINT_BINARY ud FILE.conllu ...     # UD treebank with Typo=Yes
+    ... --detect     # let Fumint decide per sentence whether it is English (default: --lang=en)
 
 JFLEG (https://github.com/keisks/jfleg) has four fluent rewrites of each learner sentence.
 A flagged token is correct when at least one rewrite changes it (or inserts next to it) and
@@ -10,7 +11,8 @@ wrong when all four keep it; recall is over the tokens that at least three rewri
 "Fix" applies the first suggestion of every finding and counts the sentences that moved
 towards or away from their nearest rewrite.
 
-UD English treebanks mark misspelled tokens with `Typo=Yes` and `CorrectForm=`. Everything
+UD English treebanks mark misspelled tokens with `Typo=Yes` and `CorrectForm=`. A typo counts
+as caught when a finding of at most five tokens touches it. Everything
 flagged elsewhere is reported per 1,000 tokens: the text is not error-free, so this is an
 upper bound on false alarms, comparable between two checkers on the same file.
 
@@ -48,18 +50,23 @@ def detok(tokens):
 
 def run(binary, lines, extra=()):
     """Findings per line: [(start, end, rule, kind, [suggestion dicts])], offsets in the line."""
+    # --detect: no --lang, and every sentence a paragraph of its own, as in a real document.
+    detect = "--detect" in extra
+    extra = [a for a in extra if a != "--detect"]
+    gap = 2 if detect else 1
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
+        f.write(("\n" * gap).join(lines) + "\n")
         path = f.name
-    cmd = [binary, "--lang=en", "--plain", "--no-config", "--format=json", *extra, path]
+    lang = [] if detect else ["--lang=en"]
+    cmd = [binary, *lang, "--plain", "--no-config", "--format=json", *extra, path]
     out = subprocess.run(cmd, capture_output=True, text=True).stdout
     starts, pos = [], 0
     for line in lines:
         starts.append(pos)
-        pos += len(line) + 1
+        pos += len(line) + gap
     found = [[] for _ in lines]
     for f in json.loads(out):
-        i = f["line"] - 1
+        i = (f["line"] - 1) // gap
         found[i].append((f["start"] - starts[i], f["end"] - starts[i], f["rule"], f["kind"], f["suggestions"]))
     return found
 
@@ -182,7 +189,11 @@ def ud(binary, paths, extra):
         n += len(toks)
         flagged = {}
         for f in fs:
-            for j in tokens_of(f[:2], sp):
+            hit = tokens_of(f[:2], sp)
+            # A finding about the whole sentence (its length) does not point at a word.
+            if len(hit) > 5:
+                continue
+            for j in hit:
                 flagged.setdefault(j, []).append(f)
         for j, (form, typo, correct) in enumerate(toks):
             if not typo:

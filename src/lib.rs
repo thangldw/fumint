@@ -852,6 +852,7 @@ mod tests {
             "資料を見れます。He said that it are fine today.\n",
             doc::Format::Plain,
         );
+        #[cfg(feature = "ja")]
         assert!(found.iter().any(|f| f.0 == "ra_nuki" && f.1 == Lang::Ja));
         assert!(found.iter().any(|f| f.1 == Lang::En), "{found:?}");
 

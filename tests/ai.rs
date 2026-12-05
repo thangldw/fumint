@@ -75,6 +75,9 @@ fn proofreader(_system: &str, user: &str) -> String {
             "Tôi đã đọc quyển sách của anh ấy.".into()
         }
         "以外と簡単な問題だった。" => "意外と簡単な問題だった。".into(),
+        "I recieve the principle's letter yesterday." => {
+            "I received the principal's letter yesterday.".into()
+        }
         // A model that ignores the instructions is not turned into findings.
         "Hôm nay trời đẹp quá." => {
             "Sure! Here is the corrected text: Hôm nay trời rất đẹp.".into()
@@ -135,6 +138,39 @@ fn ai_findings_join_the_rule_findings() {
         fixed,
         "Tôi đã đọc quyển sách của anh ấy.\n意外と簡単な問題だった。\nHôm nay trời đẹp quá.\n"
     );
+}
+
+#[test]
+fn ai_findings_join_the_english_rules() {
+    let endpoint = serve(proofreader);
+    let text = "I recieve the principle's letter yesterday.\n";
+    let args = |last: &'static str| {
+        vec![
+            "--ai".to_string(),
+            "--ai-model=test-model".to_string(),
+            format!("--ai-endpoint={endpoint}"),
+            last.to_string(),
+        ]
+    };
+    let json = args("--format=json");
+    let (_, out, _) = run(&json.iter().map(String::as_str).collect::<Vec<_>>(), text);
+    let found: Value = serde_json::from_str(&out).unwrap();
+    let got: Vec<(&str, &str)> = found
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|f| {
+            (
+                f["rule"].as_str().unwrap(),
+                f["suggestions"][0]["text"].as_str().unwrap_or(""),
+            )
+        })
+        .collect();
+    assert_eq!(got, [("spelling", "receive"), ("ai", "principal")], "{out}");
+    let fix = args("--fix");
+    let (_, fixed, _) = run(&fix.iter().map(String::as_str).collect::<Vec<_>>(), text);
+    // The misspelling has several candidates, so --fix leaves the choice to the writer.
+    assert_eq!(fixed, "I recieve the principal's letter yesterday.\n");
 }
 
 fn rewriter(system: &str, user: &str) -> String {
