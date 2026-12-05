@@ -1,0 +1,24 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+First public release.
+
+- **Vietnamese**: tone marks and their placement (old and new style), invalid syllables, Telex
+  residue, common misspellings, proper nouns, teencode, i/y consistency, number format,
+  redundant phrases, spacing and punctuation; optional word lists (Viet74K, hunspell).
+- **Japanese**: ら抜き, い抜き, さ入れ, 二重敬語, です・ます mixed with plain style, doubled
+  particles, の chains, kana preference, okurigana, variant spellings, brackets, punctuation and
+  width, platform-dependent characters; explanations in Vietnamese for learners (`--explain=vi`).
+  Morphological analysis with Lindera and IPADIC, built into the binary.
+- **English**: its own word list (SCOWL) and 19 rules: spelling with ranked suggestions, dialects,
+  articles, agreement, verb forms, noun number, confusable words, commas and more. On the JFLEG
+  test set it finds as many corrections as Harper 3.2 with higher precision (0.987 against
+  0.959); see README, Status.
+- Mixed documents: the language is detected per paragraph, and English phrases inside Vietnamese
+  or Japanese lines are checked as English.
+- Markdown, HTML, LaTeX and comments in source code; `--fix`, `--stats`, JSON and GitHub
+  annotations; `.fumint.toml` project settings, presets and term lists.
+- Optional pass by a language model running on the same machine (`--ai`, `--rewrite`).
+- Language server (`fumint --lsp`, `fumint-ls`), VS Code extension, Obsidian plugin, browser
+  extension (Chrome, Edge, Firefox), npm package, GitHub Action, pre-commit hook, Homebrew.

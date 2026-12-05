@@ -8,7 +8,7 @@ repository = "https://github.com/thangldw/fumint"
 readme = "README.md"
 keywords = ["grammar", "vietnamese", "japanese", "english", "linter"]
 categories = ["text-processing", "command-line-utilities"]
-include = ["/src/**", "/examples/**", "/tests/**", "/ja-dict/**", "/build.rs", "/README.md", "/LICENSE", "/Cargo.toml"]
+include = ["/src/**", "/examples/**", "/tests/**", "/ja-dict/**", "/build.rs", "/README.md", "/LICENSE", "/THIRD-PARTY-NOTICES.txt", "/Cargo.toml"]
 
 # docs.rs builds without network access, and the Japanese dictionary is downloaded at build time.
 [package.metadata.docs.rs]

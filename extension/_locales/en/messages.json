@@ -1,0 +1,77 @@
+{
+  "extName": {
+    "message": "Fumint: Vietnamese, Japanese & English checker"
+  },
+  "extDescription": {
+    "message": "Checks spelling, grammar and style in Vietnamese, Japanese and English in any text field. Runs entirely on your device."
+  },
+  "popupEnabled": {
+    "message": "Check text"
+  },
+  "popupSite": {
+    "message": "On this site"
+  },
+  "popupOptions": {
+    "message": "Rules and options"
+  },
+  "optKind": {
+    "message": "Kind of text"
+  },
+  "optNormal": {
+    "message": "Standard"
+  },
+  "optBusiness": {
+    "message": "Business correspondence"
+  },
+  "optTechnical": {
+    "message": "Technical documents"
+  },
+  "optOfficial": {
+    "message": "Official documents"
+  },
+  "optStrict": {
+    "message": "Strict"
+  },
+  "optCasual": {
+    "message": "Casual (chat, blog)"
+  },
+  "optTone": {
+    "message": "Vietnamese tone mark placement (oa, oe, uy)"
+  },
+  "optToneAuto": {
+    "message": "Follow the text"
+  },
+  "optToneOld": {
+    "message": "Old style: hòa, thủy"
+  },
+  "optToneNew": {
+    "message": "New style: hoà, thuỷ"
+  },
+  "optExplain": {
+    "message": "Explain Japanese findings in Vietnamese"
+  },
+  "optRules": {
+    "message": "Rules"
+  },
+  "optLoading": {
+    "message": "Loading…"
+  },
+  "optSitesOff": {
+    "message": "Sites where Fumint is off"
+  },
+  "optNoSites": {
+    "message": "None yet."
+  },
+  "optRulesError": {
+    "message": "Could not load the list of rules."
+  },
+  "optLocal": {
+    "message": "Text is checked inside your browser and never sent anywhere."
+  },
+  "cardRemove": {
+    "message": "Remove"
+  },
+  "optEnglishSwitch": {
+    "message": "All English checking, on or off"
+  }
+}

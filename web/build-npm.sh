@@ -7,4 +7,4 @@ cargo build --release --target wasm32-unknown-unknown --no-default-features --ta
 cargo build --release --target wasm32-unknown-unknown
 wasm-bindgen --target nodejs --out-dir npm/vi target/vi/wasm32-unknown-unknown/release/fumint_wasm.wasm
 wasm-bindgen --target nodejs --out-dir npm/full target/wasm32-unknown-unknown/release/fumint_wasm.wasm
-cp ../LICENSE npm/
+cp ../LICENSE ../THIRD-PARTY-NOTICES.txt npm/

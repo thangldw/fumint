@@ -43,5 +43,6 @@ const loadFull = (bytes) => fumintLoad(fumintGlueFull(), bytes);
 {plugin}""")
 PY
 cp manifest.json styles.css dist/
+cp ../../THIRD-PARTY-NOTICES.txt dist/
 rm -rf build
 ls -la dist

@@ -1,0 +1,77 @@
+{
+  "extName": {
+    "message": "Fumint: kiểm tra tiếng Việt, tiếng Nhật, tiếng Anh"
+  },
+  "extDescription": {
+    "message": "Kiểm tra chính tả, ngữ pháp tiếng Việt, 日本語 và English trong mọi ô nhập văn bản. Chạy hoàn toàn trên máy bạn."
+  },
+  "popupEnabled": {
+    "message": "Bật kiểm tra"
+  },
+  "popupSite": {
+    "message": "Bật trên trang này"
+  },
+  "popupOptions": {
+    "message": "Quy tắc và tuỳ chọn"
+  },
+  "optKind": {
+    "message": "Loại văn bản"
+  },
+  "optNormal": {
+    "message": "Thông thường"
+  },
+  "optBusiness": {
+    "message": "Thư công việc"
+  },
+  "optTechnical": {
+    "message": "Tài liệu kỹ thuật"
+  },
+  "optOfficial": {
+    "message": "Văn bản hành chính"
+  },
+  "optStrict": {
+    "message": "Nghiêm ngặt"
+  },
+  "optCasual": {
+    "message": "Thân mật (chat, blog)"
+  },
+  "optTone": {
+    "message": "Vị trí dấu (oa, oe, uy)"
+  },
+  "optToneAuto": {
+    "message": "Theo văn bản"
+  },
+  "optToneOld": {
+    "message": "Kiểu cũ: hòa, thủy"
+  },
+  "optToneNew": {
+    "message": "Kiểu mới: hoà, thuỷ"
+  },
+  "optExplain": {
+    "message": "Giải thích lỗi tiếng Nhật bằng tiếng Việt"
+  },
+  "optRules": {
+    "message": "Quy tắc"
+  },
+  "optLoading": {
+    "message": "Đang tải…"
+  },
+  "optSitesOff": {
+    "message": "Trang đã tắt"
+  },
+  "optNoSites": {
+    "message": "Chưa có trang nào."
+  },
+  "optRulesError": {
+    "message": "Không tải được danh sách quy tắc."
+  },
+  "optLocal": {
+    "message": "Văn bản được kiểm tra ngay trong trình duyệt, không gửi đi đâu."
+  },
+  "cardRemove": {
+    "message": "Xoá"
+  },
+  "optEnglishSwitch": {
+    "message": "Bật/tắt toàn bộ kiểm tra tiếng Anh"
+  }
+}

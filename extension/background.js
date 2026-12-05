@@ -55,7 +55,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
         // One switch for English as a whole, ahead of its rules.
         const rules = JSON.parse(Full.rules());
         if (rules.some((r) => r.lang === "en")) {
-          rules.push({ lang: "en", name: "en", description: "English: bật/tắt toàn bộ kiểm tra tiếng Anh" });
+          rules.push({ lang: "en", name: "en", description: chrome.i18n.getMessage("optEnglishSwitch") || "All English checking" });
         }
         reply({ ok: true, rules });
       } catch (e) {

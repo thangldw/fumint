@@ -5,27 +5,27 @@
 <body class="page">
   <h1>Fumint <span>文</span></h1>
   <div class="row">
-    <label for="preset">Loại văn bản</label>
+    <label for="preset" data-i18n="optKind"></label>
     <select id="preset">
-      <option value="">Thông thường</option>
-      <option value="business">Thư công việc / ビジネスメール</option>
-      <option value="technical">Tài liệu kỹ thuật / 技術文書</option>
-      <option value="official">Văn bản hành chính / 公用文</option>
-      <option value="strict">Nghiêm ngặt</option>
-      <option value="casual">Thân mật (chat, blog)</option>
+      <option value="" data-i18n="optNormal"></option>
+      <option value="business" data-i18n="optBusiness"></option>
+      <option value="technical" data-i18n="optTechnical"></option>
+      <option value="official" data-i18n="optOfficial"></option>
+      <option value="strict" data-i18n="optStrict"></option>
+      <option value="casual" data-i18n="optCasual"></option>
     </select>
-    <label for="tone">Vị trí dấu (oa, oe, uy)</label>
+    <label for="tone" data-i18n="optTone"></label>
     <select id="tone">
-      <option value="auto">Theo văn bản</option>
-      <option value="old">Kiểu cũ: hòa, thủy</option>
-      <option value="new">Kiểu mới: hoà, thuỷ</option>
+      <option value="auto" data-i18n="optToneAuto"></option>
+      <option value="old" data-i18n="optToneOld"></option>
+      <option value="new" data-i18n="optToneNew"></option>
     </select>
   </div>
-  <label><input type="checkbox" id="explain"> Giải thích lỗi tiếng Nhật bằng tiếng Việt</label>
-  <h2>Quy tắc</h2>
-  <div class="rules" id="rules">Đang tải…</div>
-  <h2>Trang đã tắt</h2>
+  <label><input type="checkbox" id="explain"> <span data-i18n="optExplain"></span></label>
+  <h2 data-i18n="optRules"></h2>
+  <div class="rules" id="rules" data-i18n="optLoading"></div>
+  <h2 data-i18n="optSitesOff"></h2>
   <div id="hosts"></div>
-  <p class="note">Văn bản được kiểm tra ngay trong trình duyệt, không gửi đi đâu.</p>
+  <p class="note" data-i18n="optLocal"></p>
   <script type="module" src="options.js"></script>
 </body>

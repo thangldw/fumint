@@ -12,10 +12,13 @@ jobs:
     strategy:
       matrix:
         include:
+          # musl: one static binary that runs on any Linux distribution.
           - os: ubuntu-latest
-            target: x86_64-unknown-linux-gnu
+            target: x86_64-unknown-linux-musl
           - os: macos-latest
             target: aarch64-apple-darwin
+          - os: macos-latest
+            target: x86_64-apple-darwin
           - os: windows-latest
             target: x86_64-pc-windows-msvc
     runs-on: ${{ matrix.os }}
@@ -32,7 +35,11 @@ jobs:
             "https://github.com/${{ github.repository }}" "${{ github.sha }}"
           git checkout -q FETCH_HEAD
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo build --release --locked --features lsp
+        with:
+          targets: ${{ matrix.target }}
+      - if: contains(matrix.target, 'musl')
+        run: sudo apt-get install -y musl-tools
+      - run: cargo build --release --locked --features lsp --target ${{ matrix.target }}
       - name: Package
         shell: bash
         env:
@@ -40,15 +47,26 @@ jobs:
         run: |
           name="fumint-${GITHUB_REF_NAME//\//-}-${TARGET}"
           mkdir "$name"
-          cp target/release/fumint* README.md LICENSE "$name"/ 2>/dev/null || true
-          rm -f "$name"/*.d "$name"/*.pdb
-          tar czf "$name.tar.gz" "$name"
+          cp target/"$TARGET"/release/fumint target/"$TARGET"/release/fumint-ls "$name"/ 2>/dev/null \
+            || cp target/"$TARGET"/release/fumint.exe target/"$TARGET"/release/fumint-ls.exe "$name"/
+          cp README.md LICENSE THIRD-PARTY-NOTICES.txt CHANGELOG.md "$name"/
+          if [[ "$TARGET" == *windows* ]]; then
+            7z a -tzip -bso0 "$name.zip" "$name"
+            archive="$name.zip"
+          else
+            tar czf "$name.tar.gz" "$name"
+            archive="$name.tar.gz"
+          fi
+          # sha256sum on Linux and Windows (Git Bash), shasum on macOS.
+          (command -v sha256sum >/dev/null && sha256sum "$archive" || shasum -a 256 "$archive") > "$archive.sha256"
       - name: Keep (trial run)
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         uses: actions/upload-artifact@v4
         with:
           name: fumint-${{ matrix.target }}
-          path: fumint-*.tar.gz
+          path: |
+            fumint-*.tar.gz*
+            fumint-*.zip*
       - name: Upload
         if: startsWith(github.ref, 'refs/tags/')
         shell: bash
@@ -58,7 +76,7 @@ jobs:
           # A tag such as v0.2.0-rc.1 is published as a pre-release.
           pre=""; [[ "$GITHUB_REF_NAME" == *-* ]] && pre="--prerelease"
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes $pre 2>/dev/null || true
-          gh release upload "$GITHUB_REF_NAME" fumint-*.tar.gz --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload "$GITHUB_REF_NAME" fumint-*.tar.gz* fumint-*.zip* --repo "$GITHUB_REPOSITORY" --clobber
   # Browser extension zip and the Obsidian plugin files.
   plugins:
     runs-on: ubuntu-latest
@@ -99,4 +117,4 @@ jobs:
           gh release upload "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --clobber \
             extension/fumint-extension.zip editors/obsidian/dist/main.js \
             editors/obsidian/dist/manifest.json editors/obsidian/dist/styles.css \
-            editors/obsidian/dist/fumint-ja.gz.wasm
+            editors/obsidian/dist/fumint-ja.gz.wasm THIRD-PARTY-NOTICES.txt

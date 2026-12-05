@@ -1,0 +1,77 @@
+{
+  "extName": {
+    "message": "Fumint：日本語・ベトナム語・英語の文章チェック"
+  },
+  "extDescription": {
+    "message": "あらゆる入力欄で日本語・ベトナム語・英語の誤字、文法、表記ゆれを検出します。処理はすべてお使いの端末内で完結します。"
+  },
+  "popupEnabled": {
+    "message": "チェックを有効にする"
+  },
+  "popupSite": {
+    "message": "このサイトで有効"
+  },
+  "popupOptions": {
+    "message": "ルールと設定"
+  },
+  "optKind": {
+    "message": "文書の種類"
+  },
+  "optNormal": {
+    "message": "標準"
+  },
+  "optBusiness": {
+    "message": "ビジネスメール"
+  },
+  "optTechnical": {
+    "message": "技術文書"
+  },
+  "optOfficial": {
+    "message": "公用文"
+  },
+  "optStrict": {
+    "message": "厳格"
+  },
+  "optCasual": {
+    "message": "カジュアル（チャット、ブログ）"
+  },
+  "optTone": {
+    "message": "ベトナム語の声調記号の位置（oa, oe, uy）"
+  },
+  "optToneAuto": {
+    "message": "文書に合わせる"
+  },
+  "optToneOld": {
+    "message": "旧式：hòa, thủy"
+  },
+  "optToneNew": {
+    "message": "新式：hoà, thuỷ"
+  },
+  "optExplain": {
+    "message": "日本語の指摘をベトナム語で解説する"
+  },
+  "optRules": {
+    "message": "ルール"
+  },
+  "optLoading": {
+    "message": "読み込み中…"
+  },
+  "optSitesOff": {
+    "message": "無効にしたサイト"
+  },
+  "optNoSites": {
+    "message": "まだありません。"
+  },
+  "optRulesError": {
+    "message": "ルール一覧を読み込めませんでした。"
+  },
+  "optLocal": {
+    "message": "文章はブラウザ内でチェックされ、外部へ送信されることはありません。"
+  },
+  "cardRemove": {
+    "message": "削除"
+  },
+  "optEnglishSwitch": {
+    "message": "英語のチェック全体を有効／無効にします"
+  }
+}

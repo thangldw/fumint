@@ -15,3 +15,14 @@ export function load() {
 export function save(patch) {
   return new Promise((resolve) => chrome.storage.sync.set(patch, resolve));
 }
+
+/** The message `key` in the browser's language (English when it has none of ours). */
+export function t(key) {
+  return chrome.i18n.getMessage(key) || key;
+}
+
+/** Fills every element marked `data-i18n` with its message. */
+export function localize(root = document) {
+  document.documentElement.lang = chrome.i18n.getUILanguage();
+  for (const el of root.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
+}

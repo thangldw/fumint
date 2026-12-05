@@ -6,6 +6,7 @@ cd "$(dirname "$0")"
 ../web/build.sh
 rm -rf pkg-vi pkg-full fumint-extension.zip
 cp -r ../web/www/pkg-vi ../web/www/pkg-full .
+cp ../LICENSE ../THIRD-PARTY-NOTICES.txt .
 python3 - <<'PY'
 import zipfile, pathlib
 keep = [p for p in sorted(pathlib.Path(".").rglob("*"))

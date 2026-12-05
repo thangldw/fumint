@@ -356,6 +356,6 @@ Publishing steps for every channel are in [docs/PUBLISHING.md](docs/PUBLISHING.m
 
 ## License
 
-Apache-2.0. Builds with Japanese contain data from mecab-ipadic, under the notice in
-[ja-dict/NOTICE.txt](ja-dict/NOTICE.txt); the English word list is under
-[src/en/LICENSE-wordlist](src/en/LICENSE-wordlist).
+Apache-2.0. Fumint contains data from mecab-ipadic and from the English Speller Database
+(SCOWL), under the notices in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt), which every
+release package carries.

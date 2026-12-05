@@ -11,6 +11,6 @@
     ".": { "types": "./full/fumint_wasm.d.ts", "default": "./full/fumint_wasm.js" },
     "./vi": { "types": "./vi/fumint_wasm.d.ts", "default": "./vi/fumint_wasm.js" }
   },
-  "files": ["full", "vi", "README.md"],
+  "files": ["full", "vi", "README.md", "THIRD-PARTY-NOTICES.txt"],
   "engines": { "node": ">=18" }
 }

@@ -1,4 +1,6 @@
-import { load, save } from "./settings.js";
+import { load, localize, save } from "./settings.js";
+
+localize();
 
 const $ = (id) => document.getElementById(id);
 const settings = await load();

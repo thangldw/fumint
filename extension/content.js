@@ -168,7 +168,7 @@
           b.className = "fix";
           b.dataset.i = i;
           b.dataset.j = j;
-          b.textContent = s.kind === "remove" ? "Xoá" : `→ ${s.text.replace(/ /g, "␣")}`;
+          b.textContent = s.kind === "remove" ? chrome.i18n.getMessage("cardRemove") || "Remove" : `→ ${s.text.replace(/ /g, "␣")}`;
           item.append(b);
         });
         return item;

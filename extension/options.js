@@ -1,4 +1,6 @@
-import { load, save } from "./settings.js";
+import { load, localize, save, t } from "./settings.js";
+
+localize();
 
 const $ = (id) => document.getElementById(id);
 const settings = await load();
@@ -13,7 +15,7 @@ $("explain").addEventListener("change", (e) => save({ explainVi: e.target.checke
 function renderHosts() {
   const box = $("hosts");
   if (!settings.disabledHosts.length) {
-    box.textContent = "Chưa có trang nào.";
+    box.textContent = t("optNoSites");
     return;
   }
   box.replaceChildren(
@@ -37,7 +39,7 @@ renderHosts();
 chrome.runtime.sendMessage({ type: "fumint-rules" }, (res) => {
   const box = $("rules");
   if (!res?.ok) {
-    box.textContent = "Không tải được danh sách quy tắc.";
+    box.textContent = t("optRulesError");
     return;
   }
   box.replaceChildren(
