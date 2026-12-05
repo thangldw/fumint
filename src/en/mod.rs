@@ -1762,6 +1762,26 @@ fn articles(c: &mut Ctx) {
     }
 }
 
+/// Adjective and noun used together without an article, as a name for a kind of thing.
+const FIXED_PAIRS: &[(&str, &str)] = &[
+    ("open", "source"),
+    ("closed", "source"),
+    ("free", "software"),
+    ("public", "domain"),
+    ("real", "time"),
+    ("full", "time"),
+    ("part", "time"),
+    ("high", "quality"),
+    ("low", "cost"),
+    ("good", "value"),
+    ("common", "sense"),
+    ("first", "class"),
+    ("top", "priority"),
+    ("high", "priority"),
+    ("low", "priority"),
+    ("second", "nature"),
+];
+
 /// Words between an article and its noun that are not what the article is missing from.
 const NOT_DESCRIBING: &[&str] = &[
     "such", "many", "few", "several", "other", "another", "same", "own", "next", "last", "each",
@@ -1941,7 +1961,9 @@ fn missing_articles(c: &mut Ctx) {
                 && !t.one_of(NOT_DESCRIBING)
                 && !t.one_of(NUMBERS)
         };
-        if !describes(&c.toks[i - 1]) {
+        if !describes(&c.toks[i - 1])
+            || FIXED_PAIRS.contains(&(c.toks[i - 1].lower.as_str(), noun.lower.as_str()))
+        {
             continue;
         }
         let mut first = i - 1;
@@ -5656,6 +5678,7 @@ mod tests {
             "It was too much to ask. They want to go, too. A few years ago it grew.",
             "Yes or no? No one came. Second place is fine. Besides the obvious spots we saw two more.",
             "The 1st, 2nd, 3rd, 11th, 12th, 13th, 21st, 22nd and 101st items, i.e. all of them, e.g. this.",
+            "The tool is open source, free software in the public domain. It runs in real time.",
             "Every one of them came. We went to there today, etc. They etch glass. Go there people say.",
             "- lowercase list item\n- another one\n\nshort heading\n",
         ] {

@@ -75,6 +75,7 @@ candidates. The word list comes from the [English Speller Database](https://gith
 
 ```sh
 cargo install fumint                       # CLI: fumint   (or: cargo install --path .)
+# or download fumint and fumint-ls for Linux, macOS or Windows from the GitHub releases
 fumint file.txt other.md                        # language detected per line; or --lang=vi|ja|en
 echo "Tôi yêu Vieetj Nam" | fumint
 fumint --format=json docs/*.md                  # machine-readable output

@@ -6,7 +6,7 @@ First public release.
 
 - **Vietnamese**: tone marks and their placement (old and new style), invalid syllables, Telex
   residue, common misspellings, proper nouns, teencode, i/y consistency, number format,
-  redundant phrases, spacing and punctuation; optional word lists (Viet74K, hunspell).
+  redundant phrases, spacing and punctuation; optional word lists (Viet74K, Hunspell).
 - **Japanese**: ら抜き, い抜き, さ入れ, 二重敬語, です・ます mixed with plain style, doubled
   particles, の chains, kana preference, okurigana, variant spellings, brackets, punctuation and
   width, platform-dependent characters; explanations in Vietnamese for learners (`--explain=vi`).

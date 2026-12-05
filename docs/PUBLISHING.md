@@ -11,6 +11,13 @@ Before anything else:
 2. Run the checks: `cargo fmt --check && cargo clippy --features lsp --all-targets -- -D warnings && cargo test --features lsp`.
 3. Versions live in five files; bump the ones you publish: `Cargo.toml`, `web/npm/package.json`,
    `editors/vscode/package.json`, `extension/manifest.json`, `editors/obsidian/manifest.json`.
+   Move the "unreleased" heading of `CHANGELOG.md` to the version and date.
+4. Optional rehearsal: Actions → Release → **Run workflow** on `main` builds everything and keeps
+   the files as workflow artifacts, without a release.
+
+Store texts (English, Japanese, Vietnamese), permission justifications and reviewer notes are in
+[store-listing.md](store-listing.md); screenshots are `docs/images/store-*.png` (1280×800); the
+privacy policy is [PRIVACY.md](../PRIVACY.md).
 
 ## 1. GitHub release (binaries, extension zip, Obsidian files)
 
@@ -18,9 +25,11 @@ Before anything else:
 git tag v0.1.0 && git push origin v0.1.0
 ```
 
-`.github/workflows/release.yml` builds `fumint` and `fumint-ls` for Linux, macOS (Apple
-silicon) and Windows, plus `fumint-extension.zip` and the Obsidian files, and attaches them
-to the release. A tag with a hyphen (`v0.1.0-rc.1`) becomes a prerelease.
+`.github/workflows/release.yml` builds `fumint` and `fumint-ls` for Linux (static, musl),
+macOS (Apple silicon and Intel) and Windows (`.zip`), each archive with a `.sha256` file and
+`THIRD-PARTY-NOTICES.txt`, plus `fumint-extension.zip` and the Obsidian files, and attaches them
+to the release. A tag with a hyphen (`v0.1.0-rc.1`) becomes a prerelease. Tags have to be pushed
+from your own machine.
 
 ## 2. crates.io
 
@@ -90,13 +99,13 @@ The extension only starts `fumint-ls`, a launcher for `fumint --lsp`; users inst
    the contact e-mail address.
 2. `./extension/build.sh` writes `extension/fumint-extension.zip` (or take it from the release).
 3. **New item** → upload the zip, then fill in:
-   - Store listing: description, category, at least one screenshot of exactly 1280×800 or
-     640×400 (the extension screenshots in `docs/images` have another shape and must be
-     retaken at that size); the 128×128 icon is taken from the package.
-   - Privacy: single purpose ("checks Vietnamese and Japanese text in text fields"); a
-     justification for each of `storage`, `activeTab` and the content script that runs on all
-     sites (it has to read the text field the user is typing in); declare that no user data is
-     collected or transmitted; a privacy-policy URL (a page in the repository is enough).
+   - Store listing: the detailed description and category from
+     [store-listing.md](store-listing.md), in each language you add; the screenshots
+     `docs/images/store-ja.png`, `store-vi.png`, `store-en.png` (1280×800); the name, summary and
+     128×128 icon are taken from the package (`_locales`).
+   - Privacy: the single purpose, the justifications for `storage`, `activeTab` and the content
+     script, and the data-usage answers in [store-listing.md](store-listing.md); privacy-policy
+     URL `https://github.com/thangldw/fumint/blob/main/PRIVACY.md`.
 4. **Submit for review**. Extensions that run on all sites get a longer review, usually days.
 
 The same zip can be submitted to Microsoft Edge Add-ons through

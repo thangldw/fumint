@@ -13,7 +13,7 @@ send the text you check, or anything about you, to the authors or to anyone else
 
 - **Browser extension**: makes no network requests. It reads the text field you are typing in
   to check it, inside the browser. Your settings (which rules are on, which sites are excluded)
-  are kept with `chrome.storage.sync`, so the browser may synchronise them between your own
+  are kept with `chrome.storage.sync`, so the browser may synchronize them between your own
   devices through your browser account.
 - **Obsidian plugin**: Japanese and English checking needs one file, `fumint-ja.gz.wasm`. When
   you press the download button, the plugin fetches it once from the project's GitHub releases.

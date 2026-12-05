@@ -1,5 +1,5 @@
 # Checks this repository's own documentation (see the `action` job in CI).
 words = [
     "Fumint", "fumint", "CodeMirror", "VSX", "VSCodium", "AMO", "wasm", "bindgen", "cli",
-    "lsp", "ons", "teencode", "Lindera", "IPADIC", "webmail", "npm", "vsix", "okurigana",
+    "lsp", "ons", "teencode", "Lindera", "IPADIC", "webmail", "npm", "vsix", "okurigana", "musl",
 ]
