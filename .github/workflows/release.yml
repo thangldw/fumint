@@ -76,7 +76,9 @@ jobs:
           # A tag such as v0.2.0-rc.1 is published as a pre-release.
           pre=""; [[ "$GITHUB_REF_NAME" == *-* ]] && pre="--prerelease"
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes $pre 2>/dev/null || true
-          gh release upload "$GITHUB_REF_NAME" fumint-*.tar.gz* fumint-*.zip* --repo "$GITHUB_REPOSITORY" --clobber
+          shopt -s nullglob   # a platform has either .tar.gz or .zip files, not both
+          files=(fumint-*.tar.gz* fumint-*.zip*)
+          gh release upload "$GITHUB_REF_NAME" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
   # Browser extension zip and the Obsidian plugin files.
   plugins:
     runs-on: ubuntu-latest
