@@ -106,8 +106,8 @@
                border:1px solid #d9d2c0; border-radius:8px; box-shadow:0 6px 24px #0003;
                font:13px/1.45 system-ui,sans-serif; }
       .item { padding:8px 12px; border-bottom:1px solid #eee6d4; }
-      .item.info .q { color:#8a6d1c; }
-      .q { font-weight:700; color:#c8361b; overflow-wrap:anywhere; }
+      .item.info .q { color:#6f560f; }
+      .q { font-weight:600; color:#c8361b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
       .m { margin:2px 0 6px; white-space:pre-line; }
       .fix { font:inherit; margin:0 6px 4px 0; padding:3px 8px; border:1px solid #d9d2c0; border-radius:5px;
              background:#fff; color:inherit; cursor:pointer; }
@@ -141,8 +141,15 @@
     const r = target.el.getBoundingClientRect();
     badge.style.left = `${r.right + scrollX - 30}px`;
     badge.style.top = `${r.bottom + scrollY - 28}px`;
-    panel.style.left = `${Math.max(8, r.right + scrollX - 320)}px`;
-    panel.style.top = `${r.bottom + scrollY + 4}px`;
+    panel.style.left = `${Math.max(8, Math.min(r.right, innerWidth - 8) + scrollX - 320)}px`;
+    // Open on the side of the field with more room, and never taller than that room.
+    const below = innerHeight - r.bottom - 12;
+    const above = r.top - 12;
+    const up = below < 200 && above > below;
+    const room = Math.max(120, up ? above : below);
+    panel.style.maxHeight = `${Math.min(320, room)}px`;
+    panel.style.top = `${(up ? r.top - 4 : r.bottom + 4) + scrollY}px`;
+    panel.style.transform = up ? "translateY(-100%)" : "none";
   }
 
   function render() {
@@ -158,6 +165,7 @@
         const q = document.createElement("div");
         q.className = "q";
         q.textContent = `“${f.text}”`;
+        q.title = f.text;
         const m = document.createElement("div");
         m.className = "m";
         m.textContent = f.message;
