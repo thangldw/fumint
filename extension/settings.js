@@ -2,7 +2,8 @@
 export const DEFAULTS = {
   enabled: true, // master switch
   disabledHosts: [], // host names where Fumint stays off
-  disabledRules: [], // rule names
+  // Long sentences are normal in contracts and business mail, so that advice starts switched off.
+  disabledRules: ["sentence_length"], // rule names
   toneStyle: "auto", // "auto" | "old" | "new"
   explainVi: false, // explain Japanese findings in Vietnamese
   preset: "", // "" | "business" | "technical" | "official" | "strict" | "casual"

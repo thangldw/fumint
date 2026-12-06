@@ -174,6 +174,9 @@ conversion, or text typed without diacritics. For those, Fumint can ask a langua
 runs **on your machine**. Nothing is sent anywhere else: endpoints off the loopback interface
 are refused unless `[ai] remote = true`.
 
+The rules do not flag Vietnamese typed without diacritics (`hom nay troi dep`); `--rewrite=diacritics`
+restores them with the local model.
+
 It speaks the OpenAI-compatible API served by [Ollama](https://ollama.com), llama.cpp's
 `llama-server` and LM Studio:
 

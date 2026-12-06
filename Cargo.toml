@@ -1,6 +1,6 @@
 [package]
 name = "fumint"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Fumint: grammar checker for Vietnamese, Japanese and English"
 license = "Apache-2.0"

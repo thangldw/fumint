@@ -109,3 +109,16 @@ fn github_annotations_and_code_comments() {
         1
     );
 }
+
+#[test]
+fn prints_the_version() {
+    let out = std::process::Command::new(env!("CARGO_BIN_EXE_fumint"))
+        .arg("--version")
+        .output()
+        .unwrap();
+    assert!(out.status.success());
+    assert_eq!(
+        String::from_utf8_lossy(&out.stdout).trim(),
+        format!("fumint {}", env!("CARGO_PKG_VERSION"))
+    );
+}

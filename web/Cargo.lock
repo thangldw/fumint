@@ -329,7 +329,7 @@ dependencies = [
 
 [[package]]
 name = "fumint"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "lindera",
  "lindera-dictionary",
@@ -339,7 +339,7 @@ dependencies = [
 
 [[package]]
 name = "fumint-wasm"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "fumint",
  "wasm-bindgen",

@@ -1,6 +1,6 @@
 [package]
 name = "fumint-wasm"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "WebAssembly bindings for Fumint"
 license = "Apache-2.0"

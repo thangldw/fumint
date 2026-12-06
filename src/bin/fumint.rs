@@ -49,6 +49,7 @@ options:
   --fix                  print the input with the first suggestion of each finding applied
   --write                with --fix: rewrite FILEs in place instead of printing
   --list-rules           print rule names and descriptions
+  -V, --version          print the version
   -h, --help
 
 exit status: 0 nothing at warning level or above (or --fix), 1 findings, 2 usage or I/O error";
@@ -86,6 +87,10 @@ fn parse() -> Result<Option<Opts>, String> {
         match (k, v) {
             ("-h" | "--help", None) => {
                 println!("{USAGE}");
+                return Ok(None);
+            }
+            ("-V" | "--version", None) => {
+                println!("fumint {}", env!("CARGO_PKG_VERSION"));
                 return Ok(None);
             }
             ("--list-rules", None) => {

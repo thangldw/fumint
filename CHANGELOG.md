@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (2026-12-06)
+
+- CLI: `-V` / `--version`.
+- Browser extension 0.5.1: the `sentence_length` advice starts switched off (turn it on in Options).
+- Known limitation, documented: Vietnamese written without diacritics ("hom nay troi dep") is not detected.
+
 ## 0.1.0 (2026-12-05)
 
 First public release.
