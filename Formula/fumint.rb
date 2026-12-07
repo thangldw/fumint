@@ -7,8 +7,8 @@
 class Fumint < Formula
   desc "Offline grammar and style checker for Vietnamese, Japanese and English"
   homepage "https://github.com/thangldw/fumint"
-  url "https://github.com/thangldw/fumint/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "c8fbc6b91981ee69dca80325a969e3674b66a630bb40287976cd2525ee73d3d0"
+  url "https://github.com/thangldw/fumint/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "98ca24406b27d2428c50826bba23bf0cf59d9486ed6e4ac4949381a19a347b69"
   license "Apache-2.0"
   head "https://github.com/thangldw/fumint.git", branch: "main"
 
