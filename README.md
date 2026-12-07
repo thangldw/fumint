@@ -231,7 +231,7 @@ annotations on the changed lines of the pull request:
 ```yaml
 - uses: thangldw/fumint@main
   with:
-    version: v0.1.0
+    version: v0.1.1
     files: "docs/**/*.md README.md"
     args: "--disable=max_ten"
 ```
