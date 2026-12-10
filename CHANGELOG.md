@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Web demo: draft autosave, cleanliness bar, findings tally by kind, English sample, copy button, and a 合格 seal when the text is clean. The page now declares UTF-8 and a viewport, so it renders correctly from servers that send no charset.
+
 ## 0.1.1 (2026-12-06)
 
 - CLI: `-V` / `--version`.
