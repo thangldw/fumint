@@ -64,6 +64,7 @@ summary{cursor:pointer;font-weight:500}
 @media(prefers-reduced-motion:reduce){.hanko.show{animation:none;opacity:.92}}
 .meter{height:4px;background:var(--rule);border-radius:2px;margin:0 18px 0;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--ok);transition:width .4s ease,background .4s}
+.stats{margin:6px 18px 0;color:var(--mute);font-size:12.5px}
 .tally{display:flex;flex-wrap:wrap;gap:6px;padding:8px 18px 0}
 .tally span{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--redbg);color:var(--red)}
 .keys{color:var(--mute);font-size:13px;margin:14px 0 0}.keys kbd{font:12px ui-monospace,monospace;padding:1px 5px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;background:var(--paper)}
@@ -104,6 +105,7 @@ footer a{color:inherit}
       <h2>Ghi chú sửa <span class="count" id="count">–</span></h2>
       <div class="meter" title="Độ sạch: tỉ lệ ký tự không bị đánh dấu"><i id="meter" style="width:0"></i></div>
       <div class="tally" id="tally"></div>
+      <p class="stats" id="stats" aria-live="polite"></p>
       <ol id="list"></ol>
       <div class="status" id="status">Đang tải bộ kiểm tra…</div>
     </aside>
@@ -246,6 +248,11 @@ function render() {
   $('meter').style.background = clean > .97 ? 'var(--ok)' : 'var(--red)';
   const kinds = {};
   for (const l of lints) kinds[l.kind] = (kinds[l.kind] || 0) + 1;
+  // Length and reading time: CJK characters count one each (≈ 500/min); other text by words (≈ 220/min).
+  const cjk = (text.match(/[\u3040-\u30ff\u3400-\u9fff]/g) || []).length;
+  const words = text.replace(/[\u3000-\u30ff\u3400-\u9fff\uff00-\uffef]/g, ' ').split(/\s+/).filter(Boolean).length;
+  const mins = Math.max(1, Math.round(words / 220 + cjk / 500));
+  $('stats').textContent = text.trim() ? `${words} từ${cjk ? ` · ${cjk} ký tự Nhật` : ''} · ${text.length} ký tự · đọc khoảng ${mins} phút` : '';
   $('tally').innerHTML = Object.entries(kinds).map(([k, c]) => '<span>' + esc(k) + ' · ' + c + '</span>').join('');
   const stamp = !lints.length && text.trim().length > 0 && checked;
   const h = $('hanko');

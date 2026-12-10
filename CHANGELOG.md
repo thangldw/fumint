@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Web demo: word/character counts and an estimated reading time (Japanese counted by character).
 - Web demo: keyboard shortcuts (Alt+↓/↑ between findings, Alt+Enter applies the first suggestion, Ctrl+Shift+F fixes all) and a light/dark/system theme switch.
 - Web demo: draft autosave, cleanliness bar, findings tally by kind, English sample, copy button, and a 合格 seal when the text is clean. The page now declares UTF-8 and a viewport, so it renders correctly from servers that send no charset.
 
