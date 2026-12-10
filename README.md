@@ -265,7 +265,7 @@ carries IPADIC and the English word list (about 8 MB gzipped) and loads on the f
 locally; no text leaves the page. API: `new Fumint(disabled?, toneStyle?, words?, explainVi?, preset?, dialect?)`, `.lint(text, lang?, markdown?)`
 (JSON with UTF-16 offsets `start16`/`end16`), `.fix(text, lang?, markdown?)`, `Fumint.rules()`.
 
-The demo page (`web/www/index.html`) keeps your draft in `localStorage` (`fumint-draft`), shows a cleanliness bar and a count per kind of finding, has Vietnamese, Japanese and English samples and a copy button, and stamps a 合格 seal when the text comes back clean. Keyboard: Alt+↓/↑ walks the findings, Alt+Enter applies the first suggestion, Ctrl+Shift+F fixes all; a ◐ button cycles system/light/dark (`fumint-theme`). Under the notes it shows word and character counts with an estimated reading time. ✎ Tập trung (Ctrl+.) hides everything but the sheet and toolbar; Esc leaves.
+The demo page (`web/www/index.html`) keeps your draft in `localStorage` (`fumint-draft`), shows a cleanliness bar and a count per kind of finding, has Vietnamese, Japanese and English samples and a copy button, and stamps a 合格 seal when the text comes back clean. Keyboard: Alt+↓/↑ walks the findings, Alt+Enter applies the first suggestion, Ctrl+Shift+F fixes all; a ◐ button cycles system/light/dark (`fumint-theme`). Under the notes it shows word and character counts with an estimated reading time, plus a lifetime count of applied fixes (`fumint-fixed`). ✎ Tập trung (Ctrl+.) hides everything but the sheet and toolbar; Esc leaves.
 
 ### Browser extension
 

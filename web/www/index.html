@@ -257,6 +257,7 @@ function render() {
   const words = text.replace(/[\u3000-\u30ff\u3400-\u9fff\uff00-\uffef]/g, ' ').split(/\s+/).filter(Boolean).length;
   const mins = Math.max(1, Math.round(words / 220 + cjk / 500));
   $('stats').textContent = text.trim() ? `${words} từ${cjk ? ` · ${cjk} ký tự Nhật` : ''} · ${text.length} ký tự · đọc khoảng ${mins} phút` : '';
+  if (fixed) $('stats').textContent += (text.trim() ? ' · ' : '') + `🌸 đã sửa ${fixed} lỗi`;
   $('tally').innerHTML = Object.entries(kinds).map(([k, c]) => '<span>' + esc(k) + ' · ' + c + '</span>').join('');
   const stamp = !lints.length && text.trim().length > 0 && checked;
   const h = $('hanko');
@@ -279,7 +280,12 @@ function setText(next) {
   saveDraft();
 }
 
+// Lifetime count of applied fixes (one per suggestion), kept in this browser only.
+let fixed = 0; try { fixed = +localStorage.getItem('fumint-fixed') || 0; } catch {}
+function countFixes(n) { fixed += n; try { localStorage.setItem('fumint-fixed', String(fixed)); } catch {} }
+
 function apply(l, s) {
+  countFixes(1);
   const t = els.text.value, orig = t.slice(l.start16, l.end16);
   const rep = s.kind === 'remove' ? '' : s.kind === 'insert_after' ? orig + s.text : s.text;
   setText(t.slice(0, l.start16) + rep + t.slice(l.end16));
@@ -298,15 +304,16 @@ els.list.addEventListener('click', e => {
 });
 els.fixAll.addEventListener('click', () => {
   const t = els.text.value;
-  let out = t, limit = Infinity;
+  let out = t, limit = Infinity, n = 0;
   // An English spelling finding with several candidates is a guess; leave it to the writer.
   [...lints].filter(l => l.suggestions.length && !(l.lang === 'en' && l.kind === 'Spelling' && l.suggestions.length > 1)).sort((a, b) => b.start16 - a.start16).forEach(l => {
     if (l.end16 > limit) return;
     const s = l.suggestions[0], orig = out.slice(l.start16, l.end16);
     const rep = s.kind === 'remove' ? '' : s.kind === 'insert_after' ? orig + s.text : s.text;
     out = out.slice(0, l.start16) + rep + out.slice(l.end16);
-    limit = l.start16;
+    limit = l.start16; n++;
   });
+  countFixes(n);
   setText(out);
 });
 // Zen: only the sheet and the toolbar; Ctrl+. toggles, Esc leaves.
