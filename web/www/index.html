@@ -1,3 +1,6 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fumint Checker</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,6 +56,16 @@ summary{cursor:pointer;font-weight:500}
 .rules code{font-size:13px}
 .rules small{display:block;color:var(--mute)}
 .opts{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:12px;font-size:14px}
+/* hanko: a vermilion 合格 seal stamped on the sheet when a non-empty text comes back clean */
+.hanko{position:absolute;right:22px;bottom:22px;width:92px;height:92px;display:grid;place-items:center;border:4px solid var(--red);border-radius:50%;color:var(--red);font:700 26px/1 "Shippori Mincho",serif;letter-spacing:.06em;transform:rotate(-12deg);opacity:0;pointer-events:none;background:color-mix(in srgb,var(--paper) 70%,transparent)}
+.hanko small{display:block;font:500 10px/1.2 "Be Vietnam Pro",sans-serif;letter-spacing:.08em;text-align:center}
+.hanko.show{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes stamp{0%{opacity:0;transform:rotate(-12deg) scale(1.8)}100%{opacity:.92;transform:rotate(-12deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){.hanko.show{animation:none;opacity:.92}}
+.meter{height:4px;background:var(--rule);border-radius:2px;margin:0 18px 0;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);transition:width .4s ease,background .4s}
+.tally{display:flex;flex-wrap:wrap;gap:6px;padding:8px 18px 0}
+.tally span{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--redbg);color:var(--red)}
 footer{color:var(--mute);font-size:13px;margin-top:20px}
 footer a{color:inherit}
 </style>
@@ -66,6 +79,7 @@ footer a{color:inherit}
     <div class="bar">
       <button id="exVi" type="button">Mẫu tiếng Việt</button>
       <button id="exJa" type="button">日本語の例</button>
+      <button id="exEn" type="button">English sample</button>
       <select id="lang" aria-label="Ngôn ngữ">
         <option value="auto">Tự nhận diện</option>
         <option value="vi">Tiếng Việt</option>
@@ -74,6 +88,7 @@ footer a{color:inherit}
       </select>
       <button id="fixAll" class="primary" type="button" disabled>Sửa tất cả</button>
       <button id="undo" type="button" disabled>Hoàn tác</button>
+      <button id="copy" type="button">Sao chép</button>
     </div>
   </header>
 
@@ -81,9 +96,12 @@ footer a{color:inherit}
     <div class="sheet">
       <div class="hl" id="hl" aria-hidden="true"></div>
       <textarea id="text" spellcheck="false" aria-label="Văn bản cần kiểm tra"></textarea>
+      <div class="hanko" id="hanko" aria-hidden="true"><span>合格<small>SẠCH LỖI</small></span></div>
     </div>
     <aside class="notes" aria-live="polite">
       <h2>Ghi chú sửa <span class="count" id="count">–</span></h2>
+      <div class="meter" title="Độ sạch: tỉ lệ ký tự không bị đánh dấu"><i id="meter" style="width:0"></i></div>
+      <div class="tally" id="tally"></div>
       <ol id="list"></ol>
       <div class="status" id="status">Đang tải bộ kiểm tra…</div>
     </aside>
@@ -122,6 +140,7 @@ const $ = id => document.getElementById(id);
 const els = {text:$('text'), hl:$('hl'), list:$('list'), count:$('count'), status:$('status'), fixAll:$('fixAll'), undo:$('undo'), lang:$('lang'), tone:$('tone'), rules:$('rules'), md:$('md'), explain:$('explain'), preset:$('preset')};
 const EX = {
   vi: 'Hôm qua tôi đi chợ  mua nhiều trái cây .Trái xoài này rất ngọt\nNguyễn Trãi là nhà thơ lớn cuả dân tộc. chúng ta cần xử dụng tiếng Việt cho đúng.\nTôi yêu Vieetj Nam và và mong muốn đất nước hòa bình, hoà hợp.\nCon kà nhỏ ngồi trên cành cây, ngê ngóng tiếng gió.\nMình ko chia sẽ dc vì lãi xuất ở việt nam tăng 1,234,567 đồng.',
+  en: 'Their going to the libary tomorow, and they will brings a apple for there teacher.\nI could of done it better if I had more time.',
   ja: '朝ご飯を食べれる人は少ないです。社長がおっしゃられた通り、会議は明日です。\nこれはペンである。サーバーとサーバの設定を確認しました!ｶﾀｶﾅとＡＢＣも混在しています。\n私がが説明します。資料を作ってる。確認する事が大切です。'
 };
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -129,7 +148,7 @@ const hasKana = s => /[぀-ヿ]/.test(s);
 // Four plain ASCII words in a row: worth loading the build that knows English.
 const looksEnglish = s => /(?:^|[^\p{L}'])[A-Za-z']{2,}(?: [A-Za-z']{2,}){3}(?![\p{L}])/u.test(s);
 
-let vi = null, full = null, fullLoading = null, lints = [], active = -1, history = [], disabled = new Set(), timer = 0;
+let checked = false, vi = null, full = null, fullLoading = null, lints = [], active = -1, history = [], disabled = new Set(), timer = 0;
 
 async function loadVi() {
   const m = await import('./pkg-vi/fumint_wasm.js');
@@ -194,14 +213,16 @@ async function check() {
     els.status.textContent = 'Lỗi: ' + e.message; return;
   }
   const ms = performance.now() - t0;
-  active = -1;
+  active = -1; checked = true;
   render();
   const langs = [...new Set(lints.map(l => l.lang))];
   if (!langs.length) langs.push(els.lang.value === 'auto' ? (hasKana(text) ? 'ja' : looksEnglish(text) ? 'en' : 'vi') : els.lang.value);
   els.status.textContent = langs.map(l => ({ja: '日本語', en: 'English', vi: 'Tiếng Việt'}[l])).join(' + ') + ' · ' + [...text].length + ' ký tự · ' + ms.toFixed(1) + ' ms';
 }
 
-function schedule() { clearTimeout(timer); timer = setTimeout(check, 120); }
+const DRAFT = 'fumint-draft';
+function saveDraft() { try { localStorage.setItem(DRAFT, els.text.value); } catch {} }
+function schedule() { clearTimeout(timer); timer = setTimeout(() => { check(); saveDraft(); }, 120); }
 
 function render() {
   const text = els.text.value;
@@ -215,6 +236,18 @@ function render() {
   els.hl.scrollTop = els.text.scrollTop;
   els.count.textContent = lints.length ? lints.length + ' lỗi' : 'Sạch';
   els.count.classList.toggle('zero', !lints.length);
+  // Cleanliness: share of characters not covered by a finding.
+  const n = text.length || 1, marked = lints.reduce((t, l) => t + Math.max(1, l.end16 - l.start16), 0);
+  const clean = Math.max(0, Math.min(1, 1 - marked / n));
+  $('meter').style.width = (clean * 100).toFixed(0) + '%';
+  $('meter').style.background = clean > .97 ? 'var(--ok)' : 'var(--red)';
+  const kinds = {};
+  for (const l of lints) kinds[l.kind] = (kinds[l.kind] || 0) + 1;
+  $('tally').innerHTML = Object.entries(kinds).map(([k, c]) => '<span>' + esc(k) + ' · ' + c + '</span>').join('');
+  const stamp = !lints.length && text.trim().length > 0 && checked;
+  const h = $('hanko');
+  if (stamp && !h.classList.contains('show')) h.classList.add('show');
+  else if (!stamp) h.classList.remove('show');
   els.fixAll.disabled = !lints.some(l => l.suggestions.length);
   els.undo.disabled = !history.length;
   els.list.innerHTML = lints.length ? lints.map((l, i) => {
@@ -227,7 +260,9 @@ function setText(next) {
   history.push(els.text.value);
   if (history.length > 50) history.shift();
   els.text.value = next;
+  checked = false;
   check();
+  saveDraft();
 }
 
 function apply(l, s) {
@@ -261,7 +296,13 @@ els.fixAll.addEventListener('click', () => {
   setText(out);
 });
 els.undo.addEventListener('click', () => { if (!history.length) return; els.text.value = history.pop(); check(); });
-els.text.addEventListener('input', () => { render(); schedule(); });
+els.text.addEventListener('input', () => { checked = false; render(); schedule(); });
+$('copy').addEventListener('click', async () => {
+  const b = $('copy');
+  try { await navigator.clipboard.writeText(els.text.value); b.textContent = 'Đã chép ✓'; } catch { els.text.select(); b.textContent = 'Chọn sẵn, nhấn Ctrl+C'; }
+  setTimeout(() => { b.textContent = 'Sao chép'; }, 1600);
+});
+$('exEn').addEventListener('click', () => { els.lang.value = 'auto'; setText(EX.en); });
 els.text.addEventListener('scroll', () => { els.hl.scrollTop = els.text.scrollTop; });
 $('exVi').addEventListener('click', () => { els.lang.value = 'auto'; setText(EX.vi); });
 $('exJa').addEventListener('click', () => { els.lang.value = 'auto'; setText(EX.ja); });
@@ -284,7 +325,9 @@ els.rules.addEventListener('change', e => {
   rebuild(); check();
 });
 
-els.text.value = EX.vi;
+let draft = null;
+try { draft = localStorage.getItem(DRAFT); } catch {}
+els.text.value = draft && draft.trim() ? draft : EX.vi;
 render();
 loadVi().then(m => {
   vi = m; rebuild();
