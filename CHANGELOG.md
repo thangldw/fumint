@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Web demo: a lifetime “🌸 đã sửa N lỗi” counter under the notes (every applied suggestion counts; `fumint-fixed` in `localStorage`).
 - Web demo: focus mode (✎ Tập trung, Ctrl+.) shows only the sheet and toolbar; Esc leaves.
 - Web demo: word/character counts and an estimated reading time (Japanese counted by character).
 - Web demo: keyboard shortcuts (Alt+↓/↑ between findings, Alt+Enter applies the first suggestion, Ctrl+Shift+F fixes all) and a light/dark/system theme switch.
