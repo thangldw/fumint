@@ -64,6 +64,9 @@ summary{cursor:pointer;font-weight:500}
 @media(prefers-reduced-motion:reduce){.hanko.show{animation:none;opacity:.92}}
 .meter{height:4px;background:var(--rule);border-radius:2px;margin:0 18px 0;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--ok);transition:width .4s ease,background .4s}
+.zen .grid{grid-template-columns:1fr}.zen .grid>:not(.sheet),.zen details,.zen .keys,.zen footer,.zen header>p{display:none}
+.zen .sheet{max-width:820px;margin:0 auto;width:100%;transition:max-width .3s}
+#zen[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .stats{margin:6px 18px 0;color:var(--mute);font-size:12.5px}
 .tally{display:flex;flex-wrap:wrap;gap:6px;padding:8px 18px 0}
 .tally span{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--redbg);color:var(--red)}
@@ -91,6 +94,7 @@ footer a{color:inherit}
       <button id="fixAll" class="primary" type="button" disabled>Sửa tất cả</button>
       <button id="undo" type="button" disabled>Hoàn tác</button>
       <button id="copy" type="button">Sao chép</button>
+      <button id="zen" type="button" aria-pressed="false" title="Chế độ viết tập trung (Ctrl+.)">✎ Tập trung</button>
       <button id="theme" type="button" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">◐</button>
     </div>
   </header>
@@ -135,7 +139,7 @@ footer a{color:inherit}
     <div class="rules" id="rules"></div>
   </details>
 
-  <p class="keys">Phím tắt: <kbd>Alt</kbd>+<kbd>↓</kbd>/<kbd>↑</kbd> chuyển lỗi · <kbd>Alt</kbd>+<kbd>Enter</kbd> áp dụng gợi ý đầu · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> sửa tất cả · <kbd>Ctrl</kbd>+<kbd>Z</kbd> trong ô vẫn là hoàn tác của trình duyệt</p>
+  <p class="keys">Phím tắt: <kbd>Alt</kbd>+<kbd>↓</kbd>/<kbd>↑</kbd> chuyển lỗi · <kbd>Alt</kbd>+<kbd>Enter</kbd> áp dụng gợi ý đầu · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> sửa tất cả · <kbd>Ctrl</kbd>+<kbd>.</kbd> chế độ tập trung · <kbd>Ctrl</kbd>+<kbd>Z</kbd> trong ô vẫn là hoàn tác của trình duyệt</p>
   <footer>Chạy hoàn toàn bằng WebAssembly. Tiếng Nhật cần tải thêm từ điển IPADIC (khoảng 11 MB) ở lần đầu. Mã nguồn: thangldw/fumint.</footer>
 </div>
 
@@ -304,6 +308,13 @@ els.fixAll.addEventListener('click', () => {
     limit = l.start16;
   });
   setText(out);
+});
+// Zen: only the sheet and the toolbar; Ctrl+. toggles, Esc leaves.
+function setZen(on) { document.body.classList.toggle('zen', on); $('zen').setAttribute('aria-pressed', String(on)); if (on) els.text.focus(); }
+$('zen').addEventListener('click', () => setZen(!document.body.classList.contains('zen')));
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === '.') { e.preventDefault(); setZen(!document.body.classList.contains('zen')); }
+  else if (e.key === 'Escape' && document.body.classList.contains('zen')) setZen(false);
 });
 // Theme: auto (system) -> light -> dark, remembered on this device.
 const THEMES = ['auto', 'light', 'dark'];
