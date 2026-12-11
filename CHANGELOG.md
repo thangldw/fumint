@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Dependencies: Lindera 7.4 (IPADIC prebuilt 7.4.1), ureq 3, toml 1, serde_json 1.0.157. VS Code extension: vscode-languageclient 12, which needs VS Code 1.91 or later.
 - Web demo: a lifetime “🌸 đã sửa N lỗi” counter under the notes (every applied suggestion counts; `fumint-fixed` in `localStorage`).
 - Web demo: focus mode (✎ Tập trung, Ctrl+.) shows only the sheet and toolbar; Esc leaves.
 - Web demo: word/character counts and an estimated reading time (Japanese counted by character).
