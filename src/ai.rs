@@ -85,23 +85,24 @@ impl Client {
             "stream": false,
         });
         let url = format!("{}/chat/completions", self.endpoint);
-        let reply = ureq::post(&url)
-            .timeout(self.timeout)
-            .set("Content-Type", "application/json")
-            .send_string(&body.to_string())
-            .map_err(|e| match e {
-                ureq::Error::Status(code, r) => {
-                    format!(
-                        "{url}: HTTP {code}: {}",
-                        r.into_string().unwrap_or_default().trim()
-                    )
-                }
-                ureq::Error::Transport(t) => {
-                    format!("{url}: {t} (is the local model server running?)")
-                }
-            })?
-            .into_string()
+        let mut response = ureq::post(&url)
+            .config()
+            .timeout_global(Some(self.timeout))
+            // Read error bodies below; and, as before, ignore HTTP(S)_PROXY for a local server.
+            .http_status_as_error(false)
+            .proxy(None)
+            .build()
+            .header("Content-Type", "application/json")
+            .send(body.to_string())
+            .map_err(|e| format!("{url}: {e} (is the local model server running?)"))?;
+        let status = response.status();
+        let reply = response
+            .body_mut()
+            .read_to_string()
             .map_err(|e| format!("{url}: {e}"))?;
+        if !status.is_success() {
+            return Err(format!("{url}: HTTP {}: {}", status.as_u16(), reply.trim()));
+        }
         let v: serde_json::Value =
             serde_json::from_str(&reply).map_err(|e| format!("{url}: bad JSON: {e}"))?;
         v.pointer("/choices/0/message/content")

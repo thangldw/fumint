@@ -2,6 +2,6 @@
   "key": "lindera-ipadic",
   "format_version": 3,
   "base_url": "https://github.com/lindera/lindera/releases/download",
-  "path": "v7.3.0/lindera-ipadic-7.3.0.zip",
-  "sha256": "fdf5e04c40be2d49d98610d875ac575fac21ffc67463a8bf808ec717d72d6451"
+  "path": "v7.4.1/lindera-ipadic-7.4.1.zip",
+  "sha256": "03621dae3e4c4a80537236810d97234c144ddf7a4e92cea9c94abb5182e6b22c"
 }
