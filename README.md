@@ -1,11 +1,17 @@
 # Fumint (文 + lint)
 
-Crate: `fumint` (library `fumint`, binaries `fumint`, `fumint-ls`).
-
 Offline grammar and style checker for **Vietnamese**, **Japanese** and **English**, in Rust.
 Each language has its own tokenizer and rules here, with no other grammar checker underneath,
 and all three report with the same `Lint` / `Suggestion` / `Span` types, so one document may
 mix them freely.
+
+It ships as a CLI (`fumint`), a language server (`fumint-ls`), a Rust library, a WebAssembly
+build with a demo page, an npm package, a browser extension, and VS Code and Obsidian plugins.
+Nothing is sent over the network; the optional AI mode only talks to a model on your machine.
+
+**Latest release:** [v0.1.1](https://github.com/thangldw/fumint/releases/tag/v0.1.1)
+(2026-12-06) · [crates.io](https://crates.io/crates/fumint) · [Changelog](CHANGELOG.md) ·
+[Roadmap](ROADMAP.md) · [Privacy](PRIVACY.md)
 
 ![Web checker with Vietnamese text](docs/images/fumint-web-vi-light.png)
 
