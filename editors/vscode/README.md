@@ -1,7 +1,7 @@
 # Fumint for VS Code
 
 Vietnamese, Japanese and English grammar and style checking in plain text, Markdown, HTML and LaTeX
-files, with quick fixes. Runs entirely on your machine.
+files, with quick fixes. Runs entirely on your machine. Needs VS Code 1.91 or later.
 
 This extension starts the language server `fumint-ls`, which must be installed separately:
 

@@ -95,7 +95,11 @@ fumint --list-rules
 fumint --stats docs/*.md                      # counts per rule
 ```
 
-Exit status: `0` nothing at warning level or above, `1` findings, `2` usage or I/O error, so `fumint` can gate CI.
+Exit status: `0` nothing at warning level or above (and always with `--fix`), `1` findings, `2`
+usage or I/O error, so `fumint` can gate CI.
+
+Building from source needs Rust 1.89 or later (the Lindera crates require it). With the default
+`ja` feature the build downloads the prebuilt IPADIC (about 10 MB) from Lindera's GitHub release.
 
 ```sh
 cargo install fumint --features lsp        # language server: fumint --lsp (stdio), or fumint-ls
@@ -143,6 +147,7 @@ tone_style = "auto"            # "auto" | "old" | "new"
 preset = "strict"              # see "Presets" below
 disabled = ["max_ten"]         # rule names; "vi", "ja" or "en" turns a language off
 words = ["FPT", "Kubernetes"]  # never flagged; more in .fumint-words.txt, one per line
+dictionary = "words.txt"       # optional, must exist: replaces .fumint-words.txt
 
 vi_dictionary = "Viet74K.txt"  # optional Vietnamese word list, see below
 
@@ -158,7 +163,8 @@ note = "社内表記ルール"         # optional reason shown with the finding
 model = "qwen2.5:7b"
 ```
 
-In editors, the "add to dictionary" quick fix appends to `.fumint-words.txt`.
+In editors, the "add to dictionary" quick fix appends to `.fumint-words.txt` (or to the file
+named by `dictionary`). Paths are relative to the `.fumint.toml` that names them.
 
 ### Presets
 
@@ -256,16 +262,19 @@ Pushing a `v*` tag builds release archives for Linux, macOS and Windows, the bro
 zip and the Obsidian plugin files (`.github/workflows/release.yml`); a tag with a hyphen
 (`v0.2.0-rc.1`) becomes a pre-release.
 
-Homebrew (this repository is also a tap, see `Formula/fumint.rb`):
+Homebrew (this repository is also a tap, see `Formula/fumint.rb`); both build from source and
+install `fumint` and `fumint-ls`:
 
 ```sh
 brew tap thangldw/fumint https://github.com/thangldw/fumint
-brew install --HEAD fumint
+brew install fumint          # the tagged release (v0.1.1)
+brew install --HEAD fumint   # main
 ```
 
 ### Browser (WebAssembly)
 
-`web/` builds the checker for the browser (`web/build.sh`, needs `wasm-bindgen-cli`). The
+`web/` builds the checker for the browser (`web/build.sh`; needs the `wasm32-unknown-unknown`
+Rust target and `wasm-bindgen-cli` of the version in `web/Cargo.lock`, currently 0.2.130). The
 Vietnamese bundle is about 350 KB (150 KB gzipped) and loads up front; the full bundle
 carries IPADIC and the English word list (about 8 MB gzipped) and loads on the first Japanese or English input. Everything runs
 locally; no text leaves the page. API: `new Fumint(disabled?, toneStyle?, words?, explainVi?, preset?, dialect?)`, `.lint(text, lang?, markdown?)`
@@ -282,17 +291,17 @@ explanations, kind of writing). It makes no network requests. See [extension/REA
 
 ### Node.js
 
-`web/build-npm.sh` builds an npm package in `web/npm` (`require("fumint")` for both languages,
+`web/build-npm.sh` builds an npm package in `web/npm` (`require("fumint")` for all three languages,
 `require("fumint/vi")` for the 350 KB Vietnamese-only build). See `web/npm/README.md`.
 
 ### Editors
 
-- **VS Code**: `editors/vscode` (`npm install`, then `npx @vscode/vsce package` and install the
-  `.vsix`). Set `fumint.path` if `fumint-ls` is not on `PATH`. `fumint-ls` is a small launcher
+- **VS Code** 1.91 or later: `editors/vscode` (`npm install`, then `npx @vscode/vsce package` and
+  install the `.vsix`). Set `fumint.path` if `fumint-ls` is not on `PATH`. `fumint-ls` is a small launcher
   for `fumint --lsp` and looks for `fumint` in its own folder first, so keep the two together.
 - **Obsidian**: `editors/obsidian` (see its README). Vietnamese is embedded; the Japanese
   dictionary is fetched once on request.
-- Settings (VS Code `fumint.*`, or LSP `initializationOptions` / `workspace/didChangeConfiguration`): `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new", "explain": "vi", "preset": "business"}`.
+- Settings (VS Code `fumint.*`, or LSP `initializationOptions` / `workspace/didChangeConfiguration`): `{"disabled": ["spacing"], "toneStyle": "auto" | "old" | "new", "explain": "vi", "preset": "business", "dialect": "british"}`.
 - The language server uses incremental sync and lints once per burst of edits.
 - **Neovim** (0.11+):
   ```lua
