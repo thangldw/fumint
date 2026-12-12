@@ -13,7 +13,7 @@ inputs:
     required: false
     default: ""
   version:
-    description: Release tag (for example v0.1.0, installs the prebuilt binary on Linux x64) or any other git ref of thangldw/fumint (built from source)
+    description: Release tag (for example v0.1.1, installs the prebuilt binary on Linux x64 and macOS) or any other git ref of thangldw/fumint (built from source)
     required: false
     default: main
   token:
@@ -32,8 +32,15 @@ runs:
         repo=https://github.com/thangldw/fumint
         bin="$RUNNER_TEMP/fumint-bin"
         mkdir -p "$bin"
-        asset="fumint-$VERSION-x86_64-unknown-linux-gnu"
-        if [[ "$VERSION" == v* && "$RUNNER_OS" == Linux && "$RUNNER_ARCH" == X64 ]] &&
+        # Prebuilt targets published by .github/workflows/release.yml.
+        case "$RUNNER_OS/$RUNNER_ARCH" in
+          Linux/X64) target=x86_64-unknown-linux-musl ;;
+          macOS/ARM64) target=aarch64-apple-darwin ;;
+          macOS/X64) target=x86_64-apple-darwin ;;
+          *) target="" ;;
+        esac
+        asset="fumint-$VERSION-$target"
+        if [[ "$VERSION" == v* && -n "$target" ]] &&
           curl -fsSL -o "$RUNNER_TEMP/fumint.tar.gz" "$repo/releases/download/$VERSION/$asset.tar.gz"; then
           tar xzf "$RUNNER_TEMP/fumint.tar.gz" -C "$RUNNER_TEMP"
           cp "$RUNNER_TEMP/$asset/fumint" "$bin/"
