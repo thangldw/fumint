@@ -230,7 +230,7 @@ alarms on real text, so those stay in the hand-written `common_misspellings` tab
 
 ### CI and hooks
 
-GitHub Actions. With a release tag as `version` the prebuilt Linux binary is downloaded;
+GitHub Actions. With a release tag as `version` the prebuilt binary is downloaded on Linux x64 and macOS;
 any other ref is built from source (cache `~/.cargo` for speed). Findings appear as
 annotations on the changed lines of the pull request:
 
