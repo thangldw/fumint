@@ -33,10 +33,10 @@ Status of every planned feature. "Done" means implemented with tests in this rep
 | vi: restoring diacritics on unaccented text | `--rewrite=diacritics` through the local model; the answer is used only if it differs from the input in diacritics alone |
 | vi: capitalization of organization names, date formats | Not started |
 | ja: 常用漢字 check, more 表記ゆれ pairs | Not started |
-| npm package (Node.js, both builds) | Built and tested from the packed tarball; not published |
+| npm package (Node.js, both builds) | Published on npm (0.1.1) |
 | Browser extension: `<textarea>`, `<input>`, `contenteditable`, underlines, popup, options | Done (tested in Chromium, offline; not run in Firefox; not in any store) |
 | Extension: Google Docs (canvas rendering) | Not possible by reading the page; needs the Docs add-on API |
-| Homebrew formula | Written (`Formula/fumint.rb`, head-only until a release is tagged); not run with `brew` |
+| Homebrew formula | Written (`Formula/fumint.rb`, v0.1.1 and `--HEAD`); not run with `brew` |
 | Obsidian plugin | Built and tested against CodeMirror 6 with the Obsidian API stubbed; not run inside Obsidian |
 
 ## Model-based features
