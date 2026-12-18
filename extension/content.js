@@ -102,14 +102,14 @@
       .badge { position:absolute; min-width:22px; height:22px; padding:0 6px; border:0; border-radius:11px;
                font:600 12px/22px system-ui,sans-serif; color:#fff; background:#b04a4a; cursor:pointer; }
       .badge.ok { background:#3f57d1; }
-      .panel { position:absolute; width:320px; max-height:320px; overflow:auto; background:#fff; color:#1f2433;
-               border:1px solid #e5e1d8; border-radius:14px; box-shadow:0 8px 28px rgb(31 36 51/.12);
+      .panel { position:absolute; width:320px; max-height:320px; overflow:auto; background:#fff; color:#1d2233;
+               border:1px solid #e4e0d8; border-radius:14px; box-shadow:0 8px 28px rgb(29 34 51/.12);
                font:13px/1.45 system-ui,sans-serif; }
       .item { padding:8px 12px; border-bottom:1px solid #efece5; }
       .item.info .q { color:#8f6512; }
       .q { font-weight:600; color:#b04a4a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
       .m { margin:2px 0 6px; white-space:pre-line; }
-      .fix { font:inherit; margin:0 6px 4px 0; padding:3px 8px; border:1px solid #e5e1d8; border-radius:999px;
+      .fix { font:inherit; margin:0 6px 4px 0; padding:3px 8px; border:1px solid #e4e0d8; border-radius:999px;
              background:#fff; color:inherit; cursor:pointer; }
       .fix:hover { border-color:#3f57d1; }
     </style>

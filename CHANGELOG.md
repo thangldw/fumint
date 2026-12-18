@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Look: the web demo, the extension popup and options pages, and the extension’s in-page badge and panel move to the palette shared with thangldw.github.io (warm cream ground, white cards with large radii, blue `#3F57D1` brand and banner, rose for findings, mint for clean; matching dark mode). Text keeps WCAG AA contrast. No change to features or wording.
+- Look: the web demo, the extension popup and options pages, and the extension’s in-page badge and panel move to the palette shared with thangldw.github.io (tokens from its DESIGN.md: warm cream `#FAF8F5` ground, white cards with large radii, blue `#3F57D1` brand and banner, rose for findings, mint for clean; matching dark mode). Text keeps WCAG AA contrast. No change to features or wording.
 - `[[rule]]` in `.fumint.toml`: project regex rules with a message and an optional replacement (`$1` capture groups), reported as the `custom` rule.
 - Dependencies: Lindera 7.4 (IPADIC prebuilt 7.4.1), ureq 3, toml 1, serde_json 1.0.157. VS Code extension: vscode-languageclient 12, which needs VS Code 1.91 or later.
 - Web demo: a lifetime “🌸 đã sửa N lỗi” counter under the notes (every applied suggestion counts; `fumint-fixed` in `localStorage`).
