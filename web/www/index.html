@@ -7,21 +7,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work tool, quiet and exact
-   IDEA a teacher's corrections on a calm sheet: Fumint's sage look, shared with thangldw.github.io (its DESIGN.md "Portfolio palette (sage)")
-   PICTURE the manuscript itself: the text with rose underlines and margin notes, under a sage banner
-   COLOUR warm off-white #faf8f5 ground, white cards, sage #4d735b brand (banner #476b54), rose #b04a4a for findings, mint #2e7d46 for "clean";
-          dark: #121713 ground, #1a211c cards, sage #8cc0a0, banner #2a4233, rose #f0908a, mint #7fcf98. Text meets WCAG AA in both.
+   IDEA a teacher's corrections on a calm sheet: Fumint's blue look, shared with thangldw.github.io (option A: warm cream ground, #3F57D1 brand)
+   PICTURE the manuscript itself: the text with rose underlines and margin notes, under a blue banner
+   COLOUR warm cream #faf8f3 ground, white cards, blue #3f57d1 brand and banner, rose #b04a4a for findings, mint #2e7d46 for "clean";
+          dark: #12141c ground, #1a1d28 cards, blue #9aa9f2, banner #2b3a86, rose #f0908a, mint #7fcf98. Text meets WCAG AA in both.
    SHAPE cards 20px, banner 28px, controls 12px, pills 999px; 1px warm borders and very light shadows
    TYPE Shippori Mincho 700 for the title + Be Vietnam Pro (Vietnamese diacritics) for text
-   LAYOUT laptop: sage banner (title + toolbar), manuscript 2/3 left, margin notes 1/3 right, same height; phone: banner, manuscript, notes */
-:root{color-scheme:light dark;--bg:light-dark(#faf8f5,#121713);--paper:light-dark(#ffffff,#1a211c);--track:light-dark(#f4f2ee,#202923);--ink:light-dark(#1f2a23,#e7ece8);--mute:light-dark(#5f6a62,#9aa69d);--rule:light-dark(#e4e0d8,#2c3730);--line:light-dark(#efece6,#232b25);--brand:light-dark(#4d735b,#8cc0a0);--brand-strong:light-dark(#3f604b,#a6d0b5);--brand-soft:light-dark(#eaf2ec,#1f2f25);--on-brand:light-dark(#ffffff,#121713);--hero:light-dark(#476b54,#2a4233);--red:light-dark(#b04a4a,#f0908a);--redbg:light-dark(#b04a4a1a,#f0908a26);--ok:light-dark(#2e7d46,#7fcf98);--shadow:0 1px 2px rgb(31 42 35/.04),0 6px 20px rgb(31 42 35/.05);--card:20px;--ctl:12px}
+   LAYOUT laptop: blue banner (title + toolbar), manuscript 2/3 left, margin notes 1/3 right, same height; phone: banner, manuscript, notes */
+:root{color-scheme:light dark;--bg:light-dark(#faf8f3,#12141c);--paper:light-dark(#ffffff,#1a1d28);--track:light-dark(#f3f1ec,#212533);--ink:light-dark(#1f2433,#e6e8ef);--mute:light-dark(#5d6270,#9da3b4);--rule:light-dark(#e5e1d8,#2c3142);--line:light-dark(#efece5,#232736);--brand:light-dark(#3f57d1,#9aa9f2);--brand-strong:light-dark(#3346b0,#b4c0f6);--brand-soft:light-dark(#eceffc,#222a4a);--on-brand:light-dark(#ffffff,#12141c);--hero:light-dark(#3f57d1,#2b3a86);--red:light-dark(#b04a4a,#f0908a);--redbg:light-dark(#b04a4a1a,#f0908a26);--ok:light-dark(#2e7d46,#7fcf98);--shadow:0 1px 2px rgb(31 36 51/.04),0 6px 20px rgb(31 36 51/.05);--card:20px;--ctl:12px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;margin:0}
 .band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
 header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 24px;margin-bottom:20px;padding:clamp(20px,3vw,32px);background:var(--hero);color:#fff;border-radius:28px}
 h1{font:700 clamp(32px,4.5vw,48px)/1.05 "Shippori Mincho",serif;letter-spacing:-.02em;margin:0}
-h1 span{color:#d6ecdd}
+h1 span{color:#dfe5ff}
 .sub{color:rgb(255 255 255/.86);margin:8px 0 0;max-width:60ch}
 .bar{display:flex;flex-wrap:wrap;gap:8px}
 button,select{font:500 14px/1 inherit;font-family:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:var(--ctl);padding:10px 14px;min-height:40px;cursor:pointer;transition:border-color .15s,background-color .15s}
@@ -35,10 +35,10 @@ header button,header select{background:rgb(255 255 255/.12);color:#fff;border-co
 header button:hover,header select:hover{border-color:rgb(255 255 255/.7)}
 header button:focus-visible,header select:focus-visible{outline-color:#fff}
 header select option{color:var(--ink);background:var(--paper)}
-header button.primary{background:#fff;color:#3f604b;border-color:#fff}
-header button.primary:hover:not(:disabled){background:#eaf2ec;border-color:#eaf2ec}
-:root[data-theme=dark] header button.primary{background:#8cc0a0;color:#121713;border-color:#8cc0a0}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header button.primary{background:#8cc0a0;color:#121713;border-color:#8cc0a0}}
+header button.primary{background:#fff;color:#3346b0;border-color:#fff}
+header button.primary:hover:not(:disabled){background:#eceffc;border-color:#eceffc}
+:root[data-theme=dark] header button.primary{background:#9aa9f2;color:#12141c;border-color:#9aa9f2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header button.primary{background:#9aa9f2;color:#12141c;border-color:#9aa9f2}}
 .grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;align-items:stretch}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
 .sheet{position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:var(--card);box-shadow:var(--shadow);min-height:460px;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-position:0 23px}
@@ -80,7 +80,7 @@ input[type=checkbox]{accent-color:var(--brand)}
 .meter i{display:block;height:100%;border-radius:999px;background:var(--ok);transition:width .4s ease,background .4s}
 .zen .grid{grid-template-columns:1fr}.zen .grid>:not(.sheet),.zen details,.zen .keys,.zen footer,.zen header>p{display:none}
 .zen .sheet{max-width:820px;margin:0 auto;width:100%;transition:max-width .3s}
-#zen[aria-pressed=true]{background:#fff;color:#3f604b;border-color:#fff}
+#zen[aria-pressed=true]{background:#fff;color:#3346b0;border-color:#fff}
 .stats{margin:8px 20px 0;color:var(--mute);font-size:12.5px}
 .tally{display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px 0}
 .tally span{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--redbg);color:var(--red)}
