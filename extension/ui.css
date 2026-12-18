@@ -1,16 +1,20 @@
-:root { color-scheme: light dark; --bg: light-dark(#fffdf7, #1d1b16); --ink: light-dark(#16140f, #ece6d8);
-        --mute: light-dark(#6b6457, #a79f8f); --rule: light-dark(#e2dccd, #35312a); --red: light-dark(#c8361b, #ff7a5c); }
+:root { color-scheme: light dark; --bg: light-dark(#faf8f5, #12141c); --ink: light-dark(#1d2233, #e6e8f0);
+        --mute: light-dark(#4b5162, #b3b8c8); --rule: light-dark(#e4e0d8, #2c3142); --red: light-dark(#b04a4a, #f0908a);
+        --brand: light-dark(#3f57d1, #9aa8f2); --card: light-dark(#ffffff, #1a1d28); }
+/* Fumint's blue look (#3f57d1 on warm cream), shared with web/www/index.html and thangldw.github.io. */
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 system-ui, sans-serif; }
-h1 { font-size: 18px; margin: 0 0 12px; } h1 span { color: var(--red); }
+h1 { font-size: 18px; margin: 0 0 12px; } h1 span { color: var(--brand); }
 h2 { font-size: 14px; margin: 20px 0 8px; }
 label { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; }
 small { color: var(--mute); display: block; }
-select { font: inherit; padding: 4px 8px; }
-a { color: inherit; }
+select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 6px 10px; }
+select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+input[type=checkbox] { accent-color: var(--brand); }
+a { color: var(--brand); font-weight: 600; }
 .popup { width: 280px; padding: 14px 16px; }
 .page { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; }
-.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2px 24px; }
+.rules { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 10px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2px 24px; }
 .row { display: flex; gap: 12px; align-items: center; padding: 4px 0; }
 .note { color: var(--mute); margin-top: 16px; }
 code { font-size: 13px; }
