@@ -100,18 +100,18 @@
     <style>
       :host { all: initial; }
       .badge { position:absolute; min-width:22px; height:22px; padding:0 6px; border:0; border-radius:11px;
-               font:600 12px/22px system-ui,sans-serif; color:#fff; background:#c8361b; cursor:pointer; }
-      .badge.ok { background:#4d6b3c; }
-      .panel { position:absolute; width:320px; max-height:320px; overflow:auto; background:#fffdf7; color:#16140f;
-               border:1px solid #d9d2c0; border-radius:8px; box-shadow:0 6px 24px #0003;
+               font:600 12px/22px system-ui,sans-serif; color:#fff; background:#b04a4a; cursor:pointer; }
+      .badge.ok { background:#4d735b; }
+      .panel { position:absolute; width:320px; max-height:320px; overflow:auto; background:#fff; color:#1f2a23;
+               border:1px solid #e4e0d8; border-radius:14px; box-shadow:0 8px 28px rgb(31 42 35/.12);
                font:13px/1.45 system-ui,sans-serif; }
-      .item { padding:8px 12px; border-bottom:1px solid #eee6d4; }
-      .item.info .q { color:#6f560f; }
-      .q { font-weight:600; color:#c8361b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .item { padding:8px 12px; border-bottom:1px solid #efece6; }
+      .item.info .q { color:#8f6512; }
+      .q { font-weight:600; color:#b04a4a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
       .m { margin:2px 0 6px; white-space:pre-line; }
-      .fix { font:inherit; margin:0 6px 4px 0; padding:3px 8px; border:1px solid #d9d2c0; border-radius:5px;
+      .fix { font:inherit; margin:0 6px 4px 0; padding:3px 8px; border:1px solid #e4e0d8; border-radius:999px;
              background:#fff; color:inherit; cursor:pointer; }
-      .fix:hover { border-color:#16140f; }
+      .fix:hover { border-color:#4d735b; }
     </style>
     <button class="badge" hidden type="button" aria-label="Fumint"></button>
     <div class="panel" hidden></div>`;
@@ -122,8 +122,8 @@
   const canHighlight = typeof Highlight === "function" && !!CSS.highlights;
   const style = document.createElement("style");
   style.textContent =
-    "::highlight(fumint){text-decoration:underline wavy #c8361b;text-decoration-skip-ink:none}" +
-    "::highlight(fumint-info){text-decoration:underline dotted #8a6d1c}";
+    "::highlight(fumint){text-decoration:underline wavy #b04a4a;text-decoration-skip-ink:none}" +
+    "::highlight(fumint-info){text-decoration:underline dotted #8f6512}";
 
   function underline() {
     if (!canHighlight) return;
