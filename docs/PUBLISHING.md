@@ -21,15 +21,27 @@ privacy policy is [PRIVACY.md](../PRIVACY.md).
 
 ## 1. GitHub release (binaries, extension zip, Obsidian files)
 
+There is no release workflow (removed on 2026-12-18), so releases are built locally. For each
+target you can build on your machine (`aarch64-apple-darwin`, `x86_64-apple-darwin`; Linux musl and
+Windows need a machine or cross toolchain for that target):
+
 ```sh
-git tag v0.1.0 && git push origin v0.1.0
+cargo build --release --locked --features lsp --target aarch64-apple-darwin
+./extension/build.sh
+./editors/obsidian/build.sh
 ```
 
-`.github/workflows/release.yml` builds `fumint` and `fumint-ls` for Linux (static, musl),
-macOS (Apple silicon and Intel) and Windows (`.zip`), each archive with a `.sha256` file and
-`THIRD-PARTY-NOTICES.txt`, plus `fumint-extension.zip` and the Obsidian files, and attaches them
-to the release. A tag with a hyphen (`v0.1.0-rc.1`) becomes a prerelease. Tags have to be pushed
-from your own machine.
+Pack `fumint` and `fumint-ls` with `THIRD-PARTY-NOTICES.txt` into `fumint-<tag>-<target>.tar.gz`
+(`.zip` for Windows) with a `.sha256` file, then tag and attach everything:
+
+```sh
+git tag v0.1.0 && git push origin v0.1.0
+gh release create v0.1.0 fumint-*.tar.gz fumint-*.sha256 fumint-extension.zip
+```
+
+Mark a tag with a hyphen (`v0.1.0-rc.1`) as a prerelease (`--prerelease`). The GitHub Action
+(`uses: thangldw/fumint@<tag>`) downloads `fumint-<tag>-x86_64-unknown-linux-gnu.tar.gz`, so a release without it makes the
+action build from source.
 
 ## 2. crates.io
 

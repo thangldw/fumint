@@ -262,9 +262,8 @@ repos:
       - id: fumint
 ```
 
-Pushing a `v*` tag builds release archives for Linux, macOS and Windows, the browser extension
-zip and the Obsidian plugin files (`.github/workflows/release.yml`); a tag with a hyphen
-(`v0.2.0-rc.1`) becomes a pre-release.
+There is no release workflow: release archives, the browser extension zip and the Obsidian
+plugin files are built locally and attached to a GitHub release ([docs/PUBLISHING.md](docs/PUBLISHING.md)).
 
 Homebrew (this repository is also a tap, see `Formula/fumint.rb`):
 
