@@ -18,6 +18,12 @@
 //! patterns = ["サーバ"]
 //! note = "社内表記ルール"       # optional reason shown with the finding
 //!
+//! [[rule]]                      # project regex rule, reported as `custom`
+//! name = "no-bikkuri"
+//! pattern = "！{2,}"            # Rust regex syntax
+//! message = "感嘆符は1つまで"
+//! replace = "！"                # optional; $1 / ${name} refer to capture groups
+//!
 //! [ai]                          # local model for --ai and --rewrite
 //! endpoint = "http://127.0.0.1:11434/v1"  # OpenAI-compatible; default is Ollama's
 //! model = "qwen2.5:7b"
@@ -30,7 +36,7 @@ use std::path::{Path, PathBuf};
 use toml::{Table, Value};
 
 use crate::vi::ToneStyle;
-use crate::{Config, Lang, Severity, Term};
+use crate::{Config, CustomRule, Lang, Severity, Term};
 
 pub const FILE: &str = ".fumint.toml";
 pub const WORDS_FILE: &str = ".fumint-words.txt";
@@ -174,6 +180,42 @@ fn parse_paths(text: &str) -> Result<(Project, Option<String>, Option<String>), 
                     });
                 }
             }
+            "rule" => {
+                let bad = "`rule` must be an array of tables with `name`, `pattern` and `message`";
+                for t in v.as_array().ok_or(bad)? {
+                    let t = t.as_table().ok_or(bad)?;
+                    if let Some(k) = t
+                        .keys()
+                        .find(|k| !matches!(k.as_str(), "name" | "pattern" | "message" | "replace"))
+                    {
+                        return Err(format!("unknown key in [[rule]]: {k}"));
+                    }
+                    let field = |k: &str| -> Result<String, String> {
+                        Ok(string(k, t.get(k).ok_or(bad)?)?.to_string())
+                    };
+                    let rule = CustomRule {
+                        name: field("name")?,
+                        pattern: field("pattern")?,
+                        message: field("message")?,
+                        replace: match t.get("replace") {
+                            Some(r) => Some(string("replace", r)?.to_string()),
+                            None => None,
+                        },
+                    };
+                    let re = regex::Regex::new(&rule.pattern)
+                        .map_err(|e| format!("[[rule]] {}: {e}", rule.name))?;
+                    if re.is_match("") {
+                        return Err(format!(
+                            "[[rule]] {}: pattern matches empty text",
+                            rule.name
+                        ));
+                    }
+                    if p.config.rules.iter().any(|r| r.name == rule.name) {
+                        return Err(format!("[[rule]] {}: name used twice", rule.name));
+                    }
+                    p.config.rules.push(rule);
+                }
+            }
             "ai" => {
                 let t = v.as_table().ok_or("`ai` must be a table")?;
                 for (k, v) in t {
@@ -306,6 +348,30 @@ patterns = ["サーバ"]
             crate::Dialect::British
         );
         assert!(parse("[[term]]\nexpected = \"a\"").is_err());
+    }
+
+    #[test]
+    fn parses_regex_rules() {
+        let (p, _) = parse(
+            r#"
+[[rule]]
+name = "no-bikkuri"
+pattern = "！{2,}"
+message = "感嘆符は1つまで"
+replace = "！"
+"#,
+        )
+        .unwrap();
+        assert_eq!(p.config.rules[0].name, "no-bikkuri");
+        assert_eq!(p.config.rules[0].replace.as_deref(), Some("！"));
+        assert!(parse("[[rule]]\nname = \"a\"\npattern = \"(\"\nmessage = \"m\"").is_err());
+        assert!(parse("[[rule]]\nname = \"a\"\npattern = \"x*\"\nmessage = \"m\"").is_err());
+        assert!(parse("[[rule]]\nname = \"a\"\npattern = \"x\"").is_err());
+        assert!(
+            parse("[[rule]]\nname = \"a\"\npattern = \"x\"\nmessage = \"m\"\nfix = \"y\"").is_err()
+        );
+        let twice = "[[rule]]\nname = \"a\"\npattern = \"x\"\nmessage = \"m\"\n".repeat(2);
+        assert!(parse(&twice).unwrap_err().contains("used twice"));
     }
 
     #[test]

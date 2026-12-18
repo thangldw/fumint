@@ -141,6 +141,18 @@ pub struct Term {
     pub note: Option<String>,
 }
 
+/// A project's own regex rule (`[[rule]]` in `.fumint.toml`), reported as [`CUSTOM_RULE`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CustomRule {
+    /// Shown in brackets before the message, so findings of different rules can be told apart.
+    pub name: String,
+    /// Regular expression (Rust `regex` syntax); validated when the configuration is parsed.
+    pub pattern: String,
+    pub message: String,
+    /// Replacement for the match; `$1`, `${name}` refer to capture groups.
+    pub replace: Option<String>,
+}
+
 /// User-facing settings shared by the CLI, the language server and the WASM build.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Config {
@@ -152,6 +164,8 @@ pub struct Config {
     pub words: Vec<String>,
     /// Project terminology, reported by the `term` rule.
     pub terms: Vec<Term>,
+    /// Project regex rules, reported by the `custom` rule (needs the `config` feature).
+    pub rules: Vec<CustomRule>,
     /// Per-rule severity overrides.
     pub severity: Vec<(String, Severity)>,
     /// Append a Vietnamese explanation to Japanese findings (for learners of Japanese).
@@ -404,6 +418,47 @@ fn occurrences(src: &[char], needle: &[char]) -> Vec<usize> {
                 && !(katakana(last) && end < src.len() && katakana(src[end]))
         })
         .collect()
+}
+
+/// Name of the rule that reports [`Config::rules`].
+pub const CUSTOM_RULE: &str = "custom";
+
+/// Lints for the project's regex rules. Offsets are converted from bytes of `text` to the
+/// `char` indices every other lint uses.
+#[cfg(feature = "config")]
+fn custom_lints(text: &str, rules: &[CustomRule]) -> Result<Vec<Lint>, String> {
+    let mut chars = vec![0; text.len() + 1];
+    let mut n = 0;
+    for (b, _) in text.char_indices() {
+        chars[b] = n;
+        n += 1;
+    }
+    chars[text.len()] = n;
+    let mut out = Vec::new();
+    for r in rules {
+        let re = regex::Regex::new(&r.pattern).map_err(|e| format!("rule {}: {e}", r.name))?;
+        for caps in re.captures_iter(text) {
+            let m = caps.get(0).expect("group 0 always matches");
+            if m.is_empty() {
+                continue;
+            }
+            let suggestions = match &r.replace {
+                Some(rep) => {
+                    let mut to = String::new();
+                    caps.expand(rep, &mut to);
+                    vec![Suggestion::ReplaceWith(to.chars().collect())]
+                }
+                None => Vec::new(),
+            };
+            out.push(lint(
+                Span::new(chars[m.start()], chars[m.end()]),
+                LintKind::Style,
+                format!("[{}] {}", r.name, r.message),
+                suggestions,
+            ));
+        }
+    }
+    Ok(out)
 }
 
 fn term_lints(src: &[char], terms: &[Term]) -> Vec<Lint> {
@@ -687,6 +742,12 @@ impl Checker {
                 found.push((TERM_RULE, lang_at(lint.span.start), lint));
             }
         }
+        #[cfg(feature = "config")]
+        if !self.config.disabled.iter().any(|d| d == CUSTOM_RULE) {
+            for lint in custom_lints(text, &self.config.rules)? {
+                found.push((CUSTOM_RULE, lang_at(lint.span.start), lint));
+            }
+        }
 
         let lines = doc::lines(&src);
         let off = doc::directives(&src);
@@ -940,6 +1001,58 @@ mod tests {
             ]
         );
         assert!(fix(text, &found).contains("Dùng Kubernetes và Vieetj."));
+    }
+
+    #[cfg(feature = "config")]
+    #[test]
+    fn custom_regex_rules() {
+        let text = "Tuyệt vời！！ Mã TICKET-12 và ticket-7.\n<!-- fumint-disable-next-line custom -->\nLại！！\n";
+        let rules = vec![
+            CustomRule {
+                name: "bikkuri".into(),
+                pattern: "！{2,}".into(),
+                message: "một dấu chấm than thôi".into(),
+                replace: Some("！".into()),
+            },
+            CustomRule {
+                name: "ticket".into(),
+                pattern: "(?i)ticket-(\\d+)".into(),
+                message: "viết mã ticket dạng #số".into(),
+                replace: Some("#$1".into()),
+            },
+        ];
+        let config = Config {
+            rules,
+            severity: vec![("custom".into(), Severity::Error)],
+            ..Config::default()
+        };
+        let found = Checker::new(config.clone())
+            .check(text, Some(Lang::Vi), doc::Format::Markdown)
+            .unwrap();
+        let custom: Vec<_> = found.iter().filter(|f| f.rule == CUSTOM_RULE).collect();
+        let src: Vec<char> = text.chars().collect();
+        let got: Vec<_> = custom
+            .iter()
+            .map(|f| (f.lint.get_str(&src), f.severity))
+            .collect();
+        assert_eq!(
+            got,
+            [
+                ("！！".to_string(), Severity::Error),
+                ("TICKET-12".to_string(), Severity::Error),
+                ("ticket-7".to_string(), Severity::Error)
+            ]
+        );
+        assert!(custom[0].lint.message.starts_with("[bikkuri] "));
+        assert!(fix(text, &found).starts_with("Tuyệt vời！ Mã #12 và #7."));
+        let off = Config {
+            disabled: vec!["custom".into()],
+            ..config
+        };
+        let found = Checker::new(off)
+            .check(text, Some(Lang::Vi), doc::Format::Markdown)
+            .unwrap();
+        assert!(found.iter().all(|f| f.rule != CUSTOM_RULE));
     }
 
     #[test]

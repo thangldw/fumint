@@ -38,8 +38,8 @@ default = ["ja", "en", "config", "ai"]
 ja = ["dep:lindera", "dep:regex", "dep:lindera-dictionary"]
 # English: an embedded word list (~2 MB, from SCOWL) and its rules.
 en = []
-# `.fumint.toml` project configuration (used by both binaries).
-config = ["dep:toml"]
+# `.fumint.toml` project configuration (used by both binaries), including its regex rules.
+config = ["dep:toml", "dep:regex"]
 # Optional pass by a language model served on this machine (Ollama, llama.cpp, LM Studio).
 ai = ["dep:ureq", "dep:serde_json"]
 # Language server binary `fumint-ls`.

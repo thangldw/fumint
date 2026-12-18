@@ -154,6 +154,12 @@ expected = "サーバー"
 patterns = ["サーバ"]
 note = "社内表記ルール"         # optional reason shown with the finding
 
+[[rule]]                       # project regex rule, reported by the `custom` rule
+name = "ticket-id"             # shown as [ticket-id] before the message
+pattern = "(?i)ticket-(\\d+)"  # Rust regex syntax, checked when the file is read
+message = "Viết mã ticket dạng #số."
+replace = "#$1"                # optional quick fix; $1 / ${name} are capture groups
+
 [ai]                           # local model for --ai and --rewrite, see "Local model"
 model = "qwen2.5:7b"
 ```
@@ -171,7 +177,11 @@ In editors, the "add to dictionary" quick fix appends to `.fumint-words.txt`.
 | `business` | wording for correspondence: 了解しました → 承知しました, 御社 → 貴社 in writing, ご苦労様 → お疲れ様, 拝見させていただきました → 拝見しました, "cám ơn" → "cảm ơn" (10 entries) |
 
 Set it in `.fumint.toml`, with `--preset=`, in the editor settings or on the extension's options
-page. The project's own `[severity]` and `[[term]]` entries are applied on top.
+page. The project's own `[severity]`, `[[term]]` and `[[rule]]` entries are applied on top.
+
+`[[rule]]` findings all carry the rule name `custom`, so `disabled = ["custom"]`,
+`[severity] custom = "error"` and `fumint-disable-next-line custom` work on them together. A
+pattern that can match empty text is rejected, and so is a name used twice.
 
 ### Local model (optional)
 
