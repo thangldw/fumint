@@ -7,7 +7,8 @@ const settings = await load();
 const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 let host = "";
 try {
-  host = new URL(tab?.url ?? "").hostname;
+  const url = new URL(tab?.url ?? "");
+  if (/^(https?|file):$/.test(url.protocol)) host = url.hostname;
 } catch {
   // Internal pages have no host; the per-site switch stays disabled.
 }
@@ -23,7 +24,7 @@ $("site").addEventListener("change", (e) => {
   settings.disabledHosts = e.target.checked ? others : [...others, host];
   save({ disabledHosts: settings.disabledHosts });
 });
-$("options").addEventListener("click", (e) => {
-  e.preventDefault();
+$("options").addEventListener("click", () => {
   chrome.runtime.openOptionsPage();
+  close();
 });

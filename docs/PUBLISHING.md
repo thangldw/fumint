@@ -12,11 +12,9 @@ Before anything else:
 3. Versions live in five files; bump the ones you publish: `Cargo.toml`, `web/npm/package.json`,
    `editors/vscode/package.json`, `extension/manifest.json`, `editors/obsidian/manifest.json`.
    Move the "unreleased" heading of `CHANGELOG.md` to the version and date.
-4. Optional rehearsal: Actions → Release → **Run workflow** on `main` builds everything and keeps
-   the files as workflow artifacts, without a release.
 
 Store texts (English, Japanese, Vietnamese), permission justifications and reviewer notes are in
-[store-listing.md](store-listing.md); screenshots are `docs/images/store-*.png` (1280×800); the
+[store-listing.md](store-listing.md); images are `docs/images/store-*.png`; the
 privacy policy is [PRIVACY.md](../PRIVACY.md).
 
 ## 1. GitHub release (binaries, extension zip, Obsidian files)
@@ -35,13 +33,13 @@ Pack `fumint` and `fumint-ls` with `THIRD-PARTY-NOTICES.txt` into `fumint-<tag>-
 (`.zip` for Windows) with a `.sha256` file, then tag and attach everything:
 
 ```sh
-git tag v0.1.0 && git push origin v0.1.0
-gh release create v0.1.0 fumint-*.tar.gz fumint-*.sha256 fumint-extension.zip
+git tag <tag> && git push origin <tag>
+gh release create <tag> fumint-*.tar.gz fumint-*.sha256 fumint-extension.zip
 ```
 
-Mark a tag with a hyphen (`v0.1.0-rc.1`) as a prerelease (`--prerelease`). The GitHub Action
-(`uses: thangldw/fumint@<tag>`) downloads `fumint-<tag>-x86_64-unknown-linux-gnu.tar.gz`, so a release without it makes the
-action build from source.
+Mark a tag with a hyphen (`v0.2.0-rc.1`) as a prerelease (`--prerelease`). The GitHub Action
+(`uses: thangldw/fumint@<tag>`) downloads the archive for `x86_64-unknown-linux-musl`;
+without it, the action builds from source.
 
 ## 2. crates.io
 
@@ -58,7 +56,7 @@ action build from source.
 
 Notes: a published version can be yanked, but never deleted or replaced. The `docs.rs` build runs
 without network access, so `Cargo.toml` tells it to skip the `ja` feature (the dictionary is
-downloaded at build time). The name `fumint` was free on 2026-12-04.
+downloaded at build time).
 
 ## 3. npm
 
@@ -74,7 +72,7 @@ downloaded at build time). The name `fumint` was free on 2026-12-04.
    ```
 
 The package carries both builds (about 22 MB unpacked, 9 MB packed, most of it the Japanese dictionary).
-The name `fumint` was free on 2026-12-04. A version cannot be published again after it is
+A version cannot be published again after it is
 unpublished.
 
 ## 4. VS Code Marketplace (and Open VSX)
@@ -112,8 +110,8 @@ The extension only starts `fumint-ls`, a launcher for `fumint --lsp`; users inst
 2. `./extension/build.sh` writes `extension/fumint-extension.zip` (or take it from the release).
 3. **New item** → upload the zip, then fill in:
    - Store listing: the detailed description and category from
-     [store-listing.md](store-listing.md), in each language you add; the screenshots
-     `docs/images/store-ja.png`, `store-vi.png`, `store-en.png` (1280×800); the name, summary and
+     [store-listing.md](store-listing.md), in each language you add; the screenshots (two per
+     language) and promo tiles listed there under "Images"; the name, summary and
      128×128 icon are taken from the package (`_locales`).
    - Privacy: the single purpose, the justifications for `storage`, `activeTab` and the content
      script, and the data-usage answers in [store-listing.md](store-listing.md); privacy-policy
@@ -141,11 +139,10 @@ Firefox" → "Load Temporary Add-on" before submitting.
 
 ## 7. Homebrew
 
-After the first release, add the archive to `Formula/fumint.rb` so that `brew install fumint`
-works without `--HEAD`:
+After each release, point `Formula/fumint.rb` at the new archive:
 
 ```ruby
-url "https://github.com/thangldw/fumint/archive/refs/tags/v0.1.0.tar.gz"
+url "https://github.com/thangldw/fumint/archive/refs/tags/<tag>.tar.gz"
 sha256 "<output of: curl -L <url> | shasum -a 256>"
 ```
 

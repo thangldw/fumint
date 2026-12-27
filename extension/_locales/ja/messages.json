@@ -73,5 +73,75 @@
   },
   "optEnglishSwitch": {
     "message": "英語のチェック全体を有効／無効にします"
+  },
+  "cardFixAll": {
+    "message": "確実な $N$ 件を修正",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "cardIgnore": {
+    "message": "無視"
+  },
+  "cardAddWord": {
+    "message": "辞書に追加"
+  },
+  "cardSiteOff": {
+    "message": "このサイトでオフ"
+  },
+  "cardClean": {
+    "message": "問題は見つかりませんでした。"
+  },
+  "cardClose": {
+    "message": "閉じる"
+  },
+  "badgeLabel": {
+    "message": "Fumint：指摘 $N$ 件",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupSpelling": {
+    "message": "表記"
+  },
+  "groupGrammar": {
+    "message": "文法"
+  },
+  "groupStyle": {
+    "message": "文体"
+  },
+  "optWords": {
+    "message": "個人辞書"
+  },
+  "optWordsHelp": {
+    "message": "1 行に 1 語。ここにある語は指摘されません。"
+  },
+  "optSaveError": {
+    "message": "保存できません。辞書がブラウザの同期上限を超えています。"
+  },
+  "optDialect": {
+    "message": "英語の綴り"
+  },
+  "optAmerican": {
+    "message": "アメリカ"
+  },
+  "optBritish": {
+    "message": "イギリス"
+  },
+  "optAustralian": {
+    "message": "オーストラリア"
+  },
+  "optCanadian": {
+    "message": "カナダ"
+  },
+  "optIndian": {
+    "message": "インド"
+  },
+  "optSearch": {
+    "message": "ルールを検索"
   }
 }
