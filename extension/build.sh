@@ -10,7 +10,8 @@ cp ../LICENSE ../THIRD-PARTY-NOTICES.txt .
 python3 - <<'PY'
 import zipfile, pathlib
 keep = [p for p in sorted(pathlib.Path(".").rglob("*"))
-        if p.is_file() and p.name not in {"build.sh", "README.md", ".gitignore", "fumint-extension.zip"}]
+        if p.is_file() and not p.name.startswith(".")
+        and p.name not in {"build.sh", "README.md", "fumint-extension.zip"}]
 with zipfile.ZipFile("fumint-extension.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for p in keep:
         z.write(p)

@@ -16,7 +16,7 @@ Before anything else:
    the files as workflow artifacts, without a release.
 
 Store texts (English, Japanese, Vietnamese), permission justifications and reviewer notes are in
-[store-listing.md](store-listing.md); screenshots are `docs/images/store-*.png` (1280×800); the
+[store-listing.md](store-listing.md); images are `docs/images/store-*.png`; the
 privacy policy is [PRIVACY.md](../PRIVACY.md).
 
 ## 1. GitHub release (binaries, extension zip, Obsidian files)
@@ -112,8 +112,8 @@ The extension only starts `fumint-ls`, a launcher for `fumint --lsp`; users inst
 2. `./extension/build.sh` writes `extension/fumint-extension.zip` (or take it from the release).
 3. **New item** → upload the zip, then fill in:
    - Store listing: the detailed description and category from
-     [store-listing.md](store-listing.md), in each language you add; the screenshots
-     `docs/images/store-ja.png`, `store-vi.png`, `store-en.png` (1280×800); the name, summary and
+     [store-listing.md](store-listing.md), in each language you add; the screenshots (two per
+     language) and promo tiles listed there under "Images"; the name, summary and
      128×128 icon are taken from the package (`_locales`).
    - Privacy: the single purpose, the justifications for `storage`, `activeTab` and the content
      script, and the data-usage answers in [store-listing.md](store-listing.md); privacy-policy

@@ -24,9 +24,13 @@ underlines the mistakes with a suggested fix.
 Mixed text is fine: each paragraph, and each English phrase inside a Vietnamese or Japanese
 sentence, is checked in its own language.
 
+Click an underlined word to see why it is marked and fix it, ignore it, or add it to your
+personal dictionary. The badge in the corner of the field lists everything and can fix all clear
+errors at once. Rules, kind of text and English dialect are in the options, and Fumint can be
+turned off for any site.
+
 Everything runs inside your browser. Fumint does not send your text anywhere, needs no
-account and collects nothing. Turn rules on or off, or switch Fumint off for a site, from the
-toolbar button.
+account and collects nothing.
 
 Fumint is open source (Apache-2.0): <https://github.com/thangldw/fumint>
 
@@ -46,9 +50,13 @@ Fumint は、Web ページのあらゆる入力欄で、日本語・ベトナム
 複数の言語が混在する文章にも対応しています。段落ごと、また日本語やベトナム語の文中に含まれる
 英語の語句ごとに、それぞれの言語として判定します。
 
+下線の付いた語をクリックすると、理由と修正候補が表示されます。その場で修正するほか、無視したり、
+個人辞書に追加したりできます。入力欄の隅のバッジからは、指摘の一覧と、確実な誤りの一括修正を
+ご利用いただけます。ルール、文章の種類、英語のつづり（米・英など）は設定画面で変更でき、サイトごとに
+オフにすることもできます。
+
 処理はすべてブラウザ内で完結し、入力された文章を外部に送信することはありません。アカウント
-登録は不要で、利用データの収集も一切行いません。ツールバーのボタンから、ルールの切り替えや
-サイトごとの無効化を設定いただけます。
+登録は不要で、利用データの収集も一切行いません。
 
 Fumint はオープンソースソフトウェア（Apache-2.0）です：<https://github.com/thangldw/fumint>
 
@@ -67,9 +75,12 @@ tiếng Anh, gạch chân lỗi và gợi ý cách sửa.
 Văn bản trộn nhiều ngôn ngữ vẫn được kiểm tra đúng: mỗi đoạn, và mỗi cụm tiếng Anh nằm trong
 câu tiếng Việt hay tiếng Nhật, được kiểm tra theo ngôn ngữ của nó.
 
+Bấm vào chữ được gạch chân để xem lý do rồi sửa, bỏ qua hoặc thêm vào từ điển cá nhân. Nút ở góc
+ô nhập liệt kê mọi lỗi và sửa một lần tất cả lỗi chắc chắn. Quy tắc, loại văn bản và kiểu chính
+tả tiếng Anh nằm trong phần tuỳ chọn; bạn cũng có thể tắt Fumint trên từng trang web.
+
 Mọi xử lý diễn ra trong trình duyệt của bạn. Fumint không gửi văn bản đi đâu, không cần tài
-khoản và không thu thập dữ liệu. Bật tắt từng rule hoặc tắt Fumint cho một trang web ngay từ
-nút trên thanh công cụ.
+khoản và không thu thập dữ liệu.
 
 Fumint là phần mềm mã nguồn mở (Apache-2.0): <https://github.com/thangldw/fumint>
 
@@ -77,8 +88,9 @@ Fumint là phần mềm mã nguồn mở (Apache-2.0): <https://github.com/thang
 
 - Single purpose: "Checks spelling and grammar of Vietnamese, Japanese and English text that the
   user types into text fields, and suggests corrections."
-- `storage`: "Saves the user's settings: which rules are on, the language and the sites where
-  the extension is turned off."
+- `storage`: "Saves the user's settings: which rules are on, the kind of text, the English
+  dialect, the words in the user's personal dictionary and the sites where the extension is
+  turned off."
 - `activeTab`: "Lets the toolbar popup turn checking on or off for the site in the current tab."
 - Content script on all sites: "The user can type text on any site; the script reads the text
   field the user is editing in order to check it, and draws the underlines. The text is checked
@@ -103,6 +115,13 @@ Short description (from `editors/vscode/package.json`) is already set. Add to th
 > `fumint` and `fumint-ls` from a GitHub release and keep them in one folder. Text is checked on
 > your machine; nothing is sent anywhere.
 
-## Screenshots
+## Images
 
-1280×800 PNG files for the stores are in `docs/images/store-*.png`.
+All in `docs/images/`. The 128×128 icon comes from the package.
+
+| File | Size | Where |
+|---|---|---|
+| `store-{en,ja,vi}.png` | 1280×800 | Screenshot 1, per language: the list of findings |
+| `store-{en,ja,vi}-card.png` | 1280×800 | Screenshot 2, per language: the card beside a word |
+| `store-promo-440x280.png` | 440×280 | Chrome: small promo tile (same for every language) |
+| `store-marquee-1400x560.png` | 1400×560 | Chrome: marquee tile (same for every language) |
