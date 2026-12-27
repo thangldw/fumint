@@ -3,7 +3,7 @@
 <title>Fumint</title>
 <link rel="stylesheet" href="ui.css">
 <body class="page">
-  <h1>Fumint <span>文</span></h1>
+  <header><h1>Fumint <span lang="ja">文</span></h1></header>
   <div class="row">
     <label for="preset" data-i18n="optKind"></label>
     <select id="preset">
@@ -14,6 +14,8 @@
       <option value="strict" data-i18n="optStrict"></option>
       <option value="casual" data-i18n="optCasual"></option>
     </select>
+  </div>
+  <div class="row">
     <label for="tone" data-i18n="optTone"></label>
     <select id="tone">
       <option value="auto" data-i18n="optToneAuto"></option>
@@ -21,8 +23,23 @@
       <option value="new" data-i18n="optToneNew"></option>
     </select>
   </div>
+  <div class="row">
+    <label for="dialect" data-i18n="optDialect"></label>
+    <select id="dialect">
+      <option value="american" data-i18n="optAmerican"></option>
+      <option value="british" data-i18n="optBritish"></option>
+      <option value="australian" data-i18n="optAustralian"></option>
+      <option value="canadian" data-i18n="optCanadian"></option>
+      <option value="indian" data-i18n="optIndian"></option>
+    </select>
+  </div>
   <label><input type="checkbox" id="explain"> <span data-i18n="optExplain"></span></label>
+  <h2 data-i18n="optWords"></h2>
+  <p class="note" id="wordsHelp" data-i18n="optWordsHelp"></p>
+  <textarea id="words" rows="6" spellcheck="false" aria-describedby="wordsHelp"></textarea>
+  <p class="error" id="wordsError" role="alert" data-i18n="optSaveError" hidden></p>
   <h2 data-i18n="optRules"></h2>
+  <input type="search" id="ruleSearch" data-i18n-label="optSearch">
   <div class="rules" id="rules" data-i18n="optLoading"></div>
   <h2 data-i18n="optSitesOff"></h2>
   <div id="hosts"></div>

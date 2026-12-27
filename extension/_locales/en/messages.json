@@ -73,5 +73,75 @@
   },
   "optEnglishSwitch": {
     "message": "All English checking, on or off"
+  },
+  "cardFixAll": {
+    "message": "Fix $N$ clear errors",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "cardIgnore": {
+    "message": "Ignore"
+  },
+  "cardAddWord": {
+    "message": "Add to dictionary"
+  },
+  "cardSiteOff": {
+    "message": "Turn off on this site"
+  },
+  "cardClean": {
+    "message": "No errors found."
+  },
+  "cardClose": {
+    "message": "Close"
+  },
+  "badgeLabel": {
+    "message": "Fumint: $N$ findings",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupSpelling": {
+    "message": "Spelling"
+  },
+  "groupGrammar": {
+    "message": "Grammar"
+  },
+  "groupStyle": {
+    "message": "Style"
+  },
+  "optWords": {
+    "message": "Personal dictionary"
+  },
+  "optWordsHelp": {
+    "message": "One word per line. These are never flagged."
+  },
+  "optSaveError": {
+    "message": "Not saved: the dictionary is longer than the browser can sync."
+  },
+  "optDialect": {
+    "message": "English spelling"
+  },
+  "optAmerican": {
+    "message": "American"
+  },
+  "optBritish": {
+    "message": "British"
+  },
+  "optAustralian": {
+    "message": "Australian"
+  },
+  "optCanadian": {
+    "message": "Canadian"
+  },
+  "optIndian": {
+    "message": "Indian"
+  },
+  "optSearch": {
+    "message": "Search rules"
   }
 }

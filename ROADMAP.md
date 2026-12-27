@@ -26,7 +26,7 @@ Status of every planned feature. "Done" means implemented with tests in this rep
 | LSP incremental sync, one lint per burst of edits | Done (the lint itself still covers the whole document) |
 | Presets `strict` and `casual` | Done |
 | Domain presets `technical`, `official`, `business` | Done (small built-in term lists: 15 and 10 entries) |
-| User-defined pattern rules beyond `[[term]]` | Not started (`[[term]]` now takes a `note`) |
+| User-defined pattern rules beyond `[[term]]` | Done (`[[rule]]`) |
 | vi: word-list rules (`unknown_syllable`, `stray_syllable`) with a user-supplied list | Done (available lists are GPL, so none is bundled) |
 | vi: context-dependent confusions between real words (`quyển xách`, `hổ trợ`) | Through the optional local model (`--ai`); the dictionary-only approach was measured on UD Vietnamese-VTB and gave 89 findings with one real error |
 | Advisory rules default to `info`; rules tuned on UD Vietnamese-VTB and UD Japanese-GSD | Done |
@@ -34,7 +34,7 @@ Status of every planned feature. "Done" means implemented with tests in this rep
 | vi: capitalization of organization names, date formats | Not started |
 | ja: 常用漢字 check, more 表記ゆれ pairs | Not started |
 | npm package (Node.js, both builds) | Built and tested from the packed tarball; not published |
-| Browser extension: `<textarea>`, `<input>`, `contenteditable`, underlines, popup, options | Done (tested in Chromium, offline; not run in Firefox; not in any store) |
+| Browser extension: `<textarea>`, `<input>`, `contenteditable`, underlines, fix cards, dictionary, popup, options | Done (tested in Chromium, offline; not run in Firefox; not in any store) |
 | Extension: Google Docs (canvas rendering) | Not possible by reading the page; needs the Docs add-on API |
 | Homebrew formula | Written (`Formula/fumint.rb`, head-only until a release is tagged); not run with `brew` |
 | Obsidian plugin | Built and tested against CodeMirror 6 with the Obsidian API stubbed; not run inside Obsidian |
@@ -47,7 +47,7 @@ README). There is no hosted service, so quality depends on the model the user in
 | Feature | Approach | Status |
 | --- | --- | --- |
 | 誤変換 (homophone kanji) detection | `--ai` proofreading prompt; differences become findings | Done in the CLI; a 3B model found `初めます` and missed `以外と` |
-| Context-aware correction, rewriting | `--ai` and `--rewrite=formal\|concise` | Done in the CLI; not in the language server or the browser builds |
+| Context-aware correction, rewriting | `--ai` and `--rewrite=formal\|concise` | Done in the CLI and the web app; not in the language server or the browser extension |
 | Keigo level conversion | `--rewrite=polite\|plain` | Done in the CLI; no role check |
 | Business e-mail review (openings, closings, cushioning phrases) | `business` preset covers wording; structure is not checked | Partly |
 | Vietnamese–Japanese translation check (omissions, numbers, terminology) | Sentence alignment + number and `[[term]]` comparison; alignment needs a bilingual model | Not started |

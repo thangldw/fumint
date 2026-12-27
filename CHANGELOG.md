@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Web app: the demo page is now a full editor. Several documents with search, backup and import; opens `.txt`, `.md` and `.docx`; a card beside each underlined word (fix, ignore, add to dictionary, turn off the rule); spelling, grammar and style groups; settings that are remembered; interface in Vietnamese, English and Japanese; phone layout; command list (Ctrl/⌘+K); offline use and installation. Checking runs in a worker, so long texts no longer block typing, and Ctrl/⌘+Z undoes fixes. The old draft and theme are carried over.
+- Web app: “Rewrite” panel for a language model on the same machine: contextual proofreading, polite, formal, plain, concise, and restoring Vietnamese diacritics.
+- Web app: fonts are served with the page instead of from Google Fonts, and a Content-Security-Policy limits connections to the page's own files and this machine.
+- “Fix all” in the web app no longer applies advice (`info` findings); those are left to the writer.
+- Browser extension 0.6.0: underlines in `<textarea>` and `<input>` too, a card on click, fix all, ignore, personal dictionary, English dialect, “turn off on this site” from the panel, dark panel, rule search in the options.
+- New icon in the brand blue (web app, browser extension, VS Code).
 - Browser extension 0.5.2: the new look (below) in the popup, options page and in-page panel.
 - Look: the web demo, the extension popup and options pages, and the extension’s in-page badge and panel move to the palette shared with thangldw.github.io (tokens from its DESIGN.md: warm cream `#FAF8F5` ground, white cards with large radii, blue `#3F57D1` brand and banner, rose for findings, mint for clean; matching dark mode). Text keeps WCAG AA contrast. No change to features or wording.
 - `[[rule]]` in `.fumint.toml`: project regex rules with a message and an optional replacement (`$1` capture groups), reported as the `custom` rule.

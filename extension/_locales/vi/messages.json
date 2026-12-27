@@ -73,5 +73,75 @@
   },
   "optEnglishSwitch": {
     "message": "Bật/tắt toàn bộ kiểm tra tiếng Anh"
+  },
+  "cardFixAll": {
+    "message": "Sửa $N$ lỗi chắc chắn",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "cardIgnore": {
+    "message": "Bỏ qua"
+  },
+  "cardAddWord": {
+    "message": "Thêm vào từ điển"
+  },
+  "cardSiteOff": {
+    "message": "Tắt trên trang này"
+  },
+  "cardClean": {
+    "message": "Không tìm thấy lỗi nào."
+  },
+  "cardClose": {
+    "message": "Đóng"
+  },
+  "badgeLabel": {
+    "message": "Fumint: $N$ lỗi",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupSpelling": {
+    "message": "Chính tả"
+  },
+  "groupGrammar": {
+    "message": "Ngữ pháp"
+  },
+  "groupStyle": {
+    "message": "Văn phong"
+  },
+  "optWords": {
+    "message": "Từ điển cá nhân"
+  },
+  "optWordsHelp": {
+    "message": "Mỗi dòng một từ. Những từ này không bao giờ bị báo lỗi."
+  },
+  "optSaveError": {
+    "message": "Không lưu được: từ điển quá dài so với giới hạn đồng bộ của trình duyệt."
+  },
+  "optDialect": {
+    "message": "Chính tả tiếng Anh"
+  },
+  "optAmerican": {
+    "message": "Mỹ"
+  },
+  "optBritish": {
+    "message": "Anh"
+  },
+  "optAustralian": {
+    "message": "Úc"
+  },
+  "optCanadian": {
+    "message": "Canada"
+  },
+  "optIndian": {
+    "message": "Ấn Độ"
+  },
+  "optSearch": {
+    "message": "Tìm quy tắc"
   }
 }

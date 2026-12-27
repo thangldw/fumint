@@ -2,8 +2,8 @@
 
 Checks Vietnamese, Japanese and English text where you type it: `<textarea>`, text `<input>` and
 rich-text editors built on `contenteditable` (webmail, comment boxes, chat). A badge on the
-field shows the number of findings; its panel lists them and applies fixes. In rich-text
-editors the findings are also underlined.
+field shows the number of findings; its panel lists them and can fix all clear errors at once.
+Findings are underlined in the text: click one to fix it, ignore it or add it to the dictionary.
 
 Everything runs inside the browser. The extension makes no network requests: both checkers,
 including the Japanese dictionary and the English rules, are part of the package.
@@ -25,12 +25,11 @@ including the Japanese dictionary and the English rules, are part of the package
 ## Settings
 
 The toolbar button turns Fumint on or off, globally or for the current site. The options page
-sets the Vietnamese tone-placement style, Vietnamese explanations for Japanese findings, and
-which rules run.
+sets the kind of writing, the Vietnamese tone-placement style, the English dialect, Vietnamese
+explanations for Japanese findings, the personal dictionary and which rules run.
 
 ## Limits
 
 - Editors that draw their own text (Google Docs, which renders to a canvas) cannot be read.
-- Underlines need the CSS Custom Highlight API; in `<textarea>` and `<input>` only the badge
-  and panel are shown.
+- In rich-text editors, underlines need the CSS Custom Highlight API.
 - Fields longer than 20,000 characters are skipped.

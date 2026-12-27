@@ -2,9 +2,10 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="ui.css">
 <body class="popup">
-  <h1>Fumint <span>文</span></h1>
-  <label><input type="checkbox" id="enabled"> <span data-i18n="popupEnabled"></span></label>
-  <label><input type="checkbox" id="site"> <span><span data-i18n="popupSite"></span><small id="host"></small></span></label>
-  <p class="note"><a href="#" id="options" data-i18n="popupOptions"></a></p>
+  <header><h1>Fumint <span lang="ja">文</span></h1></header>
+  <label class="switch"><span data-i18n="popupEnabled"></span><input type="checkbox" role="switch" id="enabled"></label>
+  <label class="switch"><span><span data-i18n="popupSite"></span><small id="host"></small></span><input type="checkbox" role="switch" id="site"></label>
+  <button type="button" id="options" data-i18n="popupOptions"></button>
+  <p class="note" data-i18n="optLocal"></p>
   <script type="module" src="popup.js"></script>
 </body>

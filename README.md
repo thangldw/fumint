@@ -280,14 +280,30 @@ carries IPADIC and the English word list (about 8 MB gzipped) and loads on the f
 locally; no text leaves the page. API: `new Fumint(disabled?, toneStyle?, words?, explainVi?, preset?, dialect?)`, `.lint(text, lang?, markdown?)`
 (JSON with UTF-16 offsets `start16`/`end16`), `.fix(text, lang?, markdown?)`, `Fumint.rules()`.
 
-The demo page (`web/www/index.html`) keeps your draft in `localStorage` (`fumint-draft`), shows a cleanliness bar and a count per kind of finding, has Vietnamese, Japanese and English samples and a copy button, and stamps a 合格 seal when the text comes back clean. Keyboard: Alt+↓/↑ walks the findings, Alt+Enter applies the first suggestion, Ctrl+Shift+F fixes all; a ◐ button cycles system/light/dark (`fumint-theme`). Under the notes it shows word and character counts with an estimated reading time, plus a lifetime count of applied fixes (`fumint-fixed`). ✎ Tập trung (Ctrl+.) hides everything but the sheet and toolbar; Esc leaves.
+`web/www` is a complete writing app on top of it, with no framework and no build step of its own:
+
+- several documents, saved in this browser (`localStorage`), with search, backup and import;
+- opens `.txt`, `.md` and `.docx` (text only), by button or by dropping a file; saves `.txt` / `.md`;
+- click an underlined word to fix it, ignore it, add it to the personal dictionary or turn its rule off;
+  findings are grouped into spelling, grammar and style, and a clean text gets the 合格 seal;
+- "Rewrite" asks a language model on the same machine (see [Local model](#local-model-optional)) to
+  proofread, change the tone or restore Vietnamese diacritics, and shows the difference before replacing;
+  a page served from anything but localhost must be allowed by the model server (`OLLAMA_ORIGINS`);
+- interface in Vietnamese, English and Japanese, light and dark, phone layout, focus mode, command list
+  (Ctrl/⌘+K);
+- installable, and works offline after the first visit. The page's Content-Security-Policy allows
+  connections to its own files and to `localhost` / `127.0.0.1` only.
+
+Keys: Alt+↓/↑ walks the findings, Alt+Enter applies the first suggestion, Ctrl/⌘+Shift+F fixes all clear
+errors, Ctrl/⌘+. toggles focus mode, and Ctrl/⌘+Z undoes fixes like typing.
+Tests of its text, file and model code: `node --test web/tests/web.test.mjs`.
 
 ### Browser extension
 
 `extension/` is a Manifest V3 extension for Chrome, Edge and Firefox. It checks `<textarea>`,
-text `<input>` and `contenteditable` editors on any page, underlines findings in rich-text
-editors, and has a popup (on/off, per site) and an options page (rules, tone style, Vietnamese
-explanations, kind of writing). It makes no network requests. See [extension/README.md](extension/README.md).
+text `<input>` and `contenteditable` editors on any page and underlines findings in all of them; click
+a word to fix it, ignore it or add it to the dictionary. It has a popup (on/off, per site) and an
+options page (rules, dictionary, tone style, English dialect, Vietnamese explanations, kind of writing). It makes no network requests. See [extension/README.md](extension/README.md).
 
 ### Node.js
 
