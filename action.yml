@@ -1,5 +1,5 @@
 name: Fumint
-description: Check Vietnamese and Japanese prose with fumint
+description: Check Vietnamese, Japanese and English prose with fumint
 branding:
   icon: edit-3
   color: red
@@ -13,7 +13,7 @@ inputs:
     required: false
     default: ""
   version:
-    description: Release tag (for example v0.1.0, installs the prebuilt binary on Linux x64) or any other git ref of thangldw/fumint (built from source)
+    description: Release tag (for example v0.1.1, installs the prebuilt binary on Linux x64) or any other git ref of thangldw/fumint (built from source)
     required: false
     default: main
   token:
@@ -32,7 +32,7 @@ runs:
         repo=https://github.com/thangldw/fumint
         bin="$RUNNER_TEMP/fumint-bin"
         mkdir -p "$bin"
-        asset="fumint-$VERSION-x86_64-unknown-linux-gnu"
+        asset="fumint-$VERSION-x86_64-unknown-linux-musl"
         if [[ "$VERSION" == v* && "$RUNNER_OS" == Linux && "$RUNNER_ARCH" == X64 ]] &&
           curl -fsSL -o "$RUNNER_TEMP/fumint.tar.gz" "$repo/releases/download/$VERSION/$asset.tar.gz"; then
           tar xzf "$RUNNER_TEMP/fumint.tar.gz" -C "$RUNNER_TEMP"

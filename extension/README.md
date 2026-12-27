@@ -11,12 +11,12 @@ including the Japanese dictionary and the English rules, are part of the package
 ## Install from source
 
 ```sh
-./build.sh        # needs the Rust toolchain; see ../web/build.sh
+./build.sh        # runs ../web/build.sh: needs Rust, the wasm32-unknown-unknown target and wasm-bindgen-cli
 ```
 
 - **Chrome / Edge / Brave**: open `chrome://extensions`, turn on "Developer mode", choose
   "Load unpacked" and pick this folder.
-- **Firefox** (128+): open `about:debugging#/runtime/this-firefox`, choose "Load Temporary
+- **Firefox** (140+): open `about:debugging#/runtime/this-firefox`, choose "Load Temporary
   Add-on" and pick `manifest.json`. The manifest carries the Firefox keys, but the extension
   has only been run in Chromium so far.
 
